@@ -59,6 +59,10 @@ export const tvProducts = pgTable(
     created_at: timestamp('created_at').defaultNow(),
     updated_at: timestamp('updated_at').defaultNow(),
     buy_links: jsonb('buy_links'),
+    slug: varchar('slug', { length: 100 }).unique(),
+    review_sources: jsonb('review_sources'),
+    spec_summary: jsonb('spec_summary'),
+    active_in_regions: varchar('active_in_regions', { length: 10 }).array(),
   },
   (table) => [
     index('idx_size_sort').on(table.size_inches, table.sort_order),
@@ -150,5 +154,65 @@ export const tvVotes = pgTable(
   (table) => [
     index('idx_vote_type').on(table.vote_type),
     uniqueIndex('unique_session_vote').on(table.session_id),
+  ]
+);
+
+// Arena lineups — monthly mainstream list per (size, region)
+export const arenaLineups = pgTable(
+  'arena_lineups',
+  {
+    id: serial('id').primaryKey(),
+    year_month: varchar('year_month', { length: 7 }).notNull(),
+    size_inches: integer('size_inches').notNull(),
+    region: varchar('region', { length: 10 }).notNull(),
+    tv_product_ids: integer('tv_product_ids').array().notNull(),
+    generated_at: timestamp('generated_at').defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('uniq_lineup').on(table.year_month, table.size_inches, table.region),
+  ]
+);
+
+// Arena rebuttals — AI-generated reasons per (TV, month, region, distance bucket)
+export const arenaRebuttals = pgTable(
+  'arena_rebuttals',
+  {
+    id: serial('id').primaryKey(),
+    tv_product_id: integer('tv_product_id').notNull().references(() => tvProducts.id),
+    year_month: varchar('year_month', { length: 7 }).notNull(),
+    region: varchar('region', { length: 10 }).notNull(),
+    distance_bucket: varchar('distance_bucket', { length: 20 }).notNull(),
+    reasons_for: jsonb('reasons_for').notNull(),
+    reasons_against: jsonb('reasons_against').notNull(),
+    generated_at: timestamp('generated_at').defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('uniq_rebut').on(
+      table.tv_product_id, table.year_month, table.region, table.distance_bucket
+    ),
+  ]
+);
+
+// Arena votes — one row per (session, year_month, size, region), UPSERT on revote
+export const arenaVotes = pgTable(
+  'arena_votes',
+  {
+    id: serial('id').primaryKey(),
+    session_id: varchar('session_id', { length: 64 }).notNull(),
+    year_month: varchar('year_month', { length: 7 }).notNull(),
+    size_inches: integer('size_inches').notNull(),
+    region: varchar('region', { length: 10 }).notNull(),
+    distance_bucket: varchar('distance_bucket', { length: 20 }).notNull(),
+    tv_product_id: integer('tv_product_id').notNull().references(() => tvProducts.id),
+    created_at: timestamp('created_at').defaultNow(),
+    updated_at: timestamp('updated_at').defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('uniq_vote_session').on(
+      table.session_id, table.year_month, table.size_inches, table.region
+    ),
+    index('idx_arena_votes_aggregate').on(
+      table.year_month, table.size_inches, table.region, table.distance_bucket, table.tv_product_id
+    ),
   ]
 );
