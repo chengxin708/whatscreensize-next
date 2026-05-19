@@ -4,6 +4,8 @@ import { CalculatorTile } from '@/components/bento/CalculatorTile';
 import { TodayDuelTile } from '@/components/bento/TodayDuelTile';
 import { MonthChampionTile } from '@/components/bento/MonthChampionTile';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'WhatScreenSize — Find your screen size and join the monthly arena',
   description: 'Distance calculator + monthly mainstream TV arena. Vote for your pick and see how the crowd votes.',
