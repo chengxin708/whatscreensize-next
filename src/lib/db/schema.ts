@@ -178,7 +178,7 @@ export const arenaRebuttals = pgTable(
   'arena_rebuttals',
   {
     id: serial('id').primaryKey(),
-    tv_product_id: integer('tv_product_id').notNull().references(() => tvProducts.id),
+    tv_product_id: integer('tv_product_id').notNull().references(() => tvProducts.id, { onDelete: 'cascade' }),
     year_month: varchar('year_month', { length: 7 }).notNull(),
     region: varchar('region', { length: 10 }).notNull(),
     distance_bucket: varchar('distance_bucket', { length: 20 }).notNull(),
@@ -203,7 +203,7 @@ export const arenaVotes = pgTable(
     size_inches: integer('size_inches').notNull(),
     region: varchar('region', { length: 10 }).notNull(),
     distance_bucket: varchar('distance_bucket', { length: 20 }).notNull(),
-    tv_product_id: integer('tv_product_id').notNull().references(() => tvProducts.id),
+    tv_product_id: integer('tv_product_id').notNull().references(() => tvProducts.id, { onDelete: 'restrict' }),
     created_at: timestamp('created_at').defaultNow(),
     updated_at: timestamp('updated_at').defaultNow(),
   },
