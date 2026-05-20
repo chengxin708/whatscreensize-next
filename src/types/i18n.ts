@@ -3,6 +3,7 @@ export type Language = 'en' | 'zh';
 export interface TranslationKeys {
   navHome: string;
   navTv: string;
+  navArchive: string;
   navMonitor: string;
   heroTitlePrefix: string;
   heroTitleSuffix: string;

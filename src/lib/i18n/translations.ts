@@ -4,6 +4,7 @@ export const translations: Translations = {
   en: {
     navHome: 'Home',
     navTv: 'TV',
+    navArchive: 'Archive',
     navMonitor: 'Monitor',
     heroTitlePrefix: 'Find Your Perfect',
     heroTitleSuffix: 'Screen Size',
@@ -51,6 +52,7 @@ export const translations: Translations = {
   zh: {
     navHome: '\u9996\u9875',
     navTv: '\u7535\u89c6',
+    navArchive: '\u6218\u62a5',
     navMonitor: '\u663e\u793a\u5668',
     heroTitlePrefix: '\u627e\u5230\u4f60\u7684\u5b8c\u7f8e',
     heroTitleSuffix: '\u5c4f\u5e55\u5c3a\u5bf8',

@@ -13,6 +13,7 @@ export function Navbar() {
   const navLinks = [
     { label: t.navHome, path: '/' },
     { label: t.navTv, path: '/tv' },
+    { label: t.navArchive, path: '/tv/archive' },
     { label: t.navMonitor, path: '/monitor' },
   ] as const;
 
