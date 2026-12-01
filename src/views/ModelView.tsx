@@ -88,7 +88,7 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
           <p className="mt-3 text-[17px] text-ink-2">{t.model.fits(formatDistanceRange(range.min, range.max, lang))}</p>
           {l.image && (
             <figure className="mt-6 m-0">
-              <img src={l.image.src} alt={`${f.name} ${size}"`} className="w-full max-w-[560px] h-auto object-contain" />
+              <img src={l.image.src} alt={`${f.name} ${size}"`} className="w-full max-w-[460px] h-auto object-contain" />
               <figcaption className="mt-1 text-[13px] text-ink-3">{lang === 'zh' ? `图片：${l.image.credit}` : `Image: ${l.image.credit}`}</figcaption>
             </figure>
           )}

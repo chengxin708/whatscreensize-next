@@ -88,6 +88,13 @@
           "standIncluded": false,
           "standSource": "https://www.lg.com/us/tvs/lg-oled83g6wua-oled-4k-tv"
         }
+      ],
+      "images": [
+        {
+          "file": "lg-g6.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled65g6wua-oled-4k-tv"
+        }
       ]
     },
     {
@@ -159,6 +166,13 @@
             "depthIn": 16.3
           },
           "standSource": "https://www.lg.com/us/tvs/lg-100mrgb95bu-mrgb-4k-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "lg-mrgb95b.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/press-release/micro-rgb-evo-2026"
         }
       ]
     },
@@ -246,6 +260,26 @@
           },
           "standSource": "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv"
         }
+      ],
+      "images": [
+        {
+          "file": "lg-c6__42.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled42c6pua-oled-4k-tv",
+          "sizes": [
+            42
+          ]
+        },
+        {
+          "file": "lg-c6__48-65.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
+          "sizes": [
+            48,
+            55,
+            65
+          ]
+        }
       ]
     },
     {
@@ -300,6 +334,13 @@
             "depthIn": 11.7
           },
           "standSource": "https://www.lg.com/us/tvs/lg-oled83c6hup-oled-4k-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "lg-c6h.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled77c6hup-oled-4k-tv"
         }
       ]
     },
@@ -387,6 +428,13 @@
             "depthIn": 11.8
           },
           "standSource": "https://www.lg.com/us/tvs/lg-oled83b6gua-oled-4k-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "lg-b6.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv"
         }
       ]
     },
@@ -502,6 +550,13 @@
           },
           "standSource": "https://www.lg.com/us/tvs/lg-85qned75bua-qned-4k-tv"
         }
+      ],
+      "images": [
+        {
+          "file": "lg-qned75b.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-65qned75bua-qned-4k-tv"
+        }
       ]
     },
     {
@@ -587,6 +642,13 @@
             "depthIn": 14.53
           },
           "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s95h-sku-qn83s95haexza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-s95h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/"
         }
       ]
     },
@@ -705,6 +767,28 @@
           },
           "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s90h-sku-qn83s90haexza/"
         }
+      ],
+      "images": [
+        {
+          "file": "samsung-s90h__42.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/oled-tv/42-inch-oled-4k-tv-s90h-sku-qn42s90haexza/",
+          "sizes": [
+            42
+          ]
+        },
+        {
+          "file": "samsung-s90h__48-83.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/",
+          "sizes": [
+            48,
+            55,
+            65,
+            77,
+            83
+          ]
+        }
       ]
     },
     {
@@ -810,6 +894,13 @@
           },
           "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s85h-sku-qn83s85haexza/"
         }
+      ],
+      "images": [
+        {
+          "file": "samsung-s85h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/"
+        }
       ]
     },
     {
@@ -880,6 +971,13 @@
             "altSpanIn": 14.21
           },
           "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-qn90h-sku-qn85qn90hafxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-qn90h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
         }
       ]
     },
@@ -985,6 +1083,13 @@
             "depthIn": 16.35
           },
           "standSource": "https://www.samsung.com/us/tvs/qled-tv/100-inch-neo-qled-4k-tv-qn80h-sku-qn100qn80hfxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-qn80h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/"
         }
       ]
     },
@@ -1095,6 +1200,13 @@
             "altSpanIn": 14.57
           },
           "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-qn70h-sku-qn85qn70hafxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-qn70h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/"
         }
       ]
     },
@@ -1221,6 +1333,13 @@
           },
           "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/85-inch-crystal-uhd-4k-tv-u8000h-sku-un85u8000hfxza/"
         }
+      ],
+      "images": [
+        {
+          "file": "samsung-u8000h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/uhd-4k-tv/65-inch-crystal-uhd-4k-tv-u8000h-sku-un65u8000hfxza/"
+        }
       ]
     },
     {
@@ -1286,6 +1405,13 @@
           },
           "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k85xr90m2"
         }
+      ],
+      "images": [
+        {
+          "file": "sony-bravia-9-ii.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2"
+        }
       ]
     },
     {
@@ -1339,6 +1465,13 @@
             "depthIn": 13.3
           },
           "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2"
+        }
+      ],
+      "images": [
+        {
+          "file": "sony-bravia-8-ii.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2"
         }
       ]
     },
@@ -1441,6 +1574,28 @@
           },
           "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k98xr70m2"
         }
+      ],
+      "images": [
+        {
+          "file": "sony-bravia-7-ii__50-85.webp",
+          "credit": "Sony Electronics",
+          "source": "https://sony.mediaroom.com/2026-05-27-The-Future-of-Color-and-Sound-is-Here-Sony-Electronics-Introduces-BRAVIA-R-9-II-and-BRAVIA-7-II-RGB-TVs-and-the-BRAVIA-Theater-Trio",
+          "sizes": [
+            50,
+            55,
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "sony-bravia-7-ii__98.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k98xr70m2",
+          "sizes": [
+            98
+          ]
+        }
       ]
     },
     {
@@ -1528,6 +1683,13 @@
             "depthIn": 15.7
           },
           "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
+        }
+      ],
+      "images": [
+        {
+          "file": "sony-bravia-6.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65a60"
         }
       ]
     },
@@ -1642,6 +1804,13 @@
           },
           "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k100xr30m2"
         }
+      ],
+      "images": [
+        {
+          "file": "sony-bravia-3-ii.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2"
+        }
       ]
     },
     {
@@ -1730,6 +1899,13 @@
           },
           "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75s20m2"
         }
+      ],
+      "images": [
+        {
+          "file": "sony-bravia-2-ii.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2"
+        }
       ]
     },
     {
@@ -1801,6 +1977,13 @@
             "depthIn": 16.5
           },
           "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "tcl-x11l.webp",
+          "credit": "TCL",
+          "source": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
         }
       ]
     },
@@ -1889,6 +2072,18 @@
             "depthIn": 16.5
           },
           "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+        }
+      ],
+      "images": [
+        {
+          "file": "tcl-qm8l__65-85.webp",
+          "credit": "TCL",
+          "source": "https://us.tcl.com/products/qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv",
+          "sizes": [
+            65,
+            75,
+            85
+          ]
         }
       ]
     },
@@ -1987,6 +2182,19 @@
           },
           "widthIn": 85.8,
           "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "tcl-qm7l__55-85.webp",
+          "credit": "TCL",
+          "source": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv",
+          "sizes": [
+            55,
+            65,
+            75,
+            85
+          ]
         }
       ]
     },
@@ -2093,6 +2301,13 @@
           },
           "standSource": "https://us.tcl.com/products/qm6k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv"
         }
+      ],
+      "images": [
+        {
+          "file": "tcl-qm6k.webp",
+          "credit": "TCL",
+          "source": "https://us.tcl.com/products/qm6k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv"
+        }
       ]
     },
     {
@@ -2195,6 +2410,13 @@
           },
           "standSource": "https://web.archive.org/web/20251011111659/https://www.tcl.com/us/en/products/home-theater/qm5k/85-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-85qm5k"
         }
+      ],
+      "images": [
+        {
+          "file": "tcl-qm5k.webp",
+          "credit": "TCL",
+          "source": "https://www.tcl.com/us/en/products/home-theater/qm5k/65-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-65qm5k"
+        }
       ]
     },
     {
@@ -2282,6 +2504,26 @@
             "altSpanIn": 28.5
           },
           "standSource": "https://static.pcrichard.com/docs/100UR9SG_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-ur9__65-85.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ur9-series/hisense-65-class-ur9-series-rgb-miniled-4k-google-tv-65ur9sg",
+          "sizes": [
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "hisense-ur9__100.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ur9-series/hisense-100-class-ur9-series-rgb-miniled-4k-google-tv-100ur9sg",
+          "sizes": [
+            100
+          ]
         }
       ]
     },
@@ -2374,6 +2616,27 @@
             "altSpanIn": 29.6
           },
           "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-ur8__55-85.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ur8-series/hisense-65-ur8-series-rgb-miniled-google-tv-65ur8sg",
+          "sizes": [
+            55,
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "hisense-ur8__100.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ur8-series/hisense-100-ur8-series-rgb-miniled-google-tv-100ur8sg",
+          "sizes": [
+            100
+          ]
         }
       ]
     },
@@ -2476,6 +2739,27 @@
             "depthIn": 18.9
           },
           "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-u8qg__55-85.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u8-series/hisense-65-class-u8-series-miniled-uled-4k-google-tv-65u8qg",
+          "sizes": [
+            55,
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "hisense-u8qg__100.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u8-series/hisense-100-class-u8-series-miniled-uled-4k-google-tv-100u8qg",
+          "sizes": [
+            100
+          ]
         }
       ]
     },
@@ -2581,6 +2865,27 @@
           },
           "standSource": "https://static.pcrichard.com/docs/100U7SG_Specifications-Sheet_01.pdf"
         }
+      ],
+      "images": [
+        {
+          "file": "hisense-u7sg__55-85.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u7-series/hisense-65-class-u7-series-uled-miniled-4k-google-tv-65u7sg",
+          "sizes": [
+            55,
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "hisense-u7sg__100.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u7-series/hisense-100-class-u7-series-uled-miniled-4k-google-tv-100u7sg",
+          "sizes": [
+            100
+          ]
+        }
       ]
     },
     {
@@ -2681,6 +2986,13 @@
             "altSpanIn": 35.2
           },
           "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-u6sf-pro.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u6-pro-series/hisense-65-class-u6-pro-series-uled-miniled-4k-fire-tv-65u6sf-pro"
         }
       ]
     },
@@ -2788,6 +3100,13 @@
           },
           "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
         }
+      ],
+      "images": [
+        {
+          "file": "hisense-qd7qf.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/qd7-series/65-class-miniled-4k-fire-tv"
+        }
       ]
     },
     {
@@ -2863,6 +3182,13 @@
             "altSpanIn": 45
           },
           "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
+        }
+      ],
+      "images": [
+        {
+          "file": "roku-pro-series.webp",
+          "credit": "Roku",
+          "source": "https://web.archive.org/web/20250912200636/https://www.roku.com/products/roku-tv/roku-made-tvs/pro-series"
         }
       ]
     },
@@ -2961,6 +3287,13 @@
             "depthIn": 15.14
           },
           "standSource": "https://www.vizio.com/en/tv/mini-led/VQM85C-1010"
+        }
+      ],
+      "images": [
+        {
+          "file": "vizio-quantum-mini-led.webp",
+          "credit": "VIZIO",
+          "source": "https://www.vizio.com/en/tv/mini-led/VQM65C-1004"
         }
       ]
     },
