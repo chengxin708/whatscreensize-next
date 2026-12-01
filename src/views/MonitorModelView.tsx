@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ProsCons } from '@/components/tv/PriceBits';
+import { MonitorBuyNotes } from '@/components/monitor/MonitorBuyNotes';
+import { MonitorStepBar } from '@/components/flow/MonitorStepBar';
 import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { copyFor, type Lang } from '@/lib/i18n/copy';
@@ -11,7 +12,6 @@ import { toCompactMonitor } from '@/lib/catalog/monitors';
 import { formatUsd } from '@/lib/pricing/stats';
 import { breadcrumbJsonLd } from '@/lib/structured';
 import { MONITOR_USES, monitorOverall, monitorScores, sharpFromCm, type MonitorScoreKey } from '@/lib/reco/monitorScoring';
-import { monitorProsCons } from '@/lib/reco/monitorPicks';
 
 const TYPICAL_CM = 70;
 
@@ -22,11 +22,20 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
   const m = l.m;
   const compact = toCompactMonitor(l);
   const scores = monitorScores(l.base, l.ppi, TYPICAL_CM);
-  const pc = monitorProsCons(compact, TYPICAL_CM, 'everyday', lang);
-  // no visitor seat on this page; the sharp-from distance is stated on its own
-  const pros = pc.pros.filter((r) => r.key !== 'sharp');
-  const cons = pc.cons.filter((r) => r.key !== 'soft');
   const sharpCm = sharpFromCm(l.ppi);
+  const pct = l.stats ? Math.round(Math.abs(l.stats.vsAvg90) * 100) : 0;
+  const verdict =
+    l.priceIsMsrp || !l.stats
+      ? t.notes.verdictMsrp
+      : l.stats.verdict === 'lowest'
+        ? t.notes.verdictLowest
+        : l.stats.verdict === 'good'
+          ? t.notes.verdictGood(pct)
+          : l.stats.verdict === 'high'
+            ? t.notes.verdictHigh(pct)
+            : l.stats.verdict === 'new'
+              ? t.notes.verdictNew
+              : t.notes.verdictNormal;
   const yesNo = (v: boolean | null) => (v == null ? t.model.unknown : v ? t.mon.yes : t.mon.no);
   const u = t.model.unknown;
 
@@ -99,23 +108,18 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
           ]),
         ]}
       />
-      <nav aria-label="Breadcrumb" className="pt-8 text-[15px] text-ink-3">
-        <Link href={hrefFor(lang, '/monitor')} className="hover:text-ink">
-          <span aria-hidden="true">← </span>
-          {t.mon.crumb}
-        </Link>
-      </nav>
+      <MonitorStepBar lang={lang} step={3} modelName={m.name} />
 
-      <section className="mt-3 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div>
+      <section className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <div className="min-w-0">
           <h1 className="cond text-[40px] md:text-[56px] font-[820] leading-[1]">{m.name}</h1>
           <p className="mt-3 text-[17px] text-ink-2 num">{t.mon.meta(m.size, m.resolution.replace('x', '×'), m.panel, m.refreshHz)}</p>
-          <p className="mt-2 text-[17px]">{t.mon.sharpFrom(sharpCm, Math.round(sharpCm / 2.54))}</p>
-          <div className="mt-6">
-            <ProsCons t={t} pros={pros.map((r) => r.text)} cons={cons.map((r) => r.text)} />
-          </div>
+          <p className="mt-2 text-[16px] text-ink-2">{t.mon.sharpFrom(sharpCm, Math.round(sharpCm / 2.54))}</p>
+          <MonitorBuyNotes lang={lang} m={compact} arms={arms.map((x) => x.a)} />
         </div>
-        <aside className="lg:border-l lg:border-line lg:pl-8">
+        <aside className="lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8">
+          <h2 className="text-[19px] font-semibold">{t.notes.priceTitle}</h2>
+          <p className="mt-1 mb-4 text-[15px] text-ink-2">{verdict}</p>
           <OffersPanel lang={lang} p={l} />
         </aside>
       </section>
@@ -124,7 +128,7 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
 
       <section className="mt-16 grid gap-12 lg:grid-cols-2" aria-label={t.scores.title}>
         <div>
-          <h2 className="cond text-[32px] font-[800] leading-none">{t.scores.title}</h2>
+          <h2 className="cond text-[32px] font-[800] leading-none">{t.notes.detailsTitle}</h2>
           <dl className="mt-6 grid gap-2.5">
             {scoreRows.map(([k, label]) => (
               <div key={k} className="grid grid-cols-[minmax(7.5rem,10rem)_1fr_2.5rem] items-center gap-3">

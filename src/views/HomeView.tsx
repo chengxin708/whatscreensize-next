@@ -1,12 +1,9 @@
 import Link from 'next/link';
 import { HomeCalculator } from '@/components/home/HomeCalculator';
-import { SizeStrip } from '@/components/tv/SizeStrip';
 import { copyFor, type Lang } from '@/lib/i18n/copy';
-import { hrefFor, tvSizePath } from '@/lib/i18n/paths';
-import { availableSizes, listingsForSize } from '@/lib/catalog/data';
+import { hrefFor } from '@/lib/i18n/paths';
+import { availableSizes } from '@/lib/catalog/data';
 import { listGuides } from '@/lib/guides';
-import { DEFAULT_DISTANCE_M, tvSizeGuide } from '@/lib/calculators';
-import { toCompact } from '@/lib/reco/recommend';
 import { Faq } from '@/components/seo/Faq';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { homeFaq } from '@/lib/faq';
@@ -16,11 +13,7 @@ export function HomeView({ lang }: { lang: Lang }) {
   const t = copyFor(lang);
   const sizes = availableSizes();
   const sizeNums = sizes.map((s) => s.size);
-  const wanted = tvSizeGuide(DEFAULT_DISTANCE_M).recommended;
-  const initialSize = sizeNums.length ? sizeNums.reduce((p, c) => (Math.abs(c - wanted) < Math.abs(p - wanted) ? c : p)) : wanted;
   const guides = listGuides(lang).slice(0, 4);
-  const MAIN_SIZES = [43, 50, 55, 65, 75, 85, 98];
-  const stripSizes = sizes.filter((s) => MAIN_SIZES.includes(s.size));
   const faq = homeFaq(lang);
 
   return (
@@ -33,17 +26,7 @@ export function HomeView({ lang }: { lang: Lang }) {
           faqJsonLd(faq),
         ]}
       />
-      <HomeCalculator lang={lang} sizes={sizeNums} initial={{ size: initialSize, tvs: listingsForSize(initialSize).map(toCompact) }} />
-
-      {stripSizes.length > 0 && (
-        <section aria-labelledby="sizes-title" className="mt-24">
-          <h2 id="sizes-title" className="cond text-[36px] md:text-[48px] font-[800] leading-none">{t.home.sizesTitle}</h2>
-          <p className="mt-2 text-[17px] text-ink-2 max-w-[56ch]">{t.home.sizesLede}</p>
-          <div className="mt-8">
-            <SizeStrip sizes={stripSizes} hrefFor={(s) => tvSizePath(lang, s)} countLabel={(n) => (lang === 'zh' ? `${n} 台` : `${n} TVs`)} />
-          </div>
-        </section>
-      )}
+      <HomeCalculator lang={lang} sizes={sizeNums} />
 
       <Faq title={t.faqTitle} items={faq} />
       <p className="mt-6">

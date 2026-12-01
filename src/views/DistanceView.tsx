@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { RoomScene } from '@/components/measure/RoomScene';
-import { PicksPanel } from '@/components/tv/PicksPanel';
 import { Faq } from '@/components/seo/Faq';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { copyFor, formatDistance, type Lang } from '@/lib/i18n/copy';
@@ -9,7 +8,6 @@ import { hrefFor, tvSizePath } from '@/lib/i18n/paths';
 import { availableSizes, listingsForSize } from '@/lib/catalog/data';
 import { fovForDiagonal, sizeFit, tvSizeGuide } from '@/lib/calculators';
 import { DISTANCE_FEET, distanceFaq, distanceSlug } from '@/lib/faq';
-import { toCompact } from '@/lib/reco/recommend';
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/structured';
 
 const FT = 0.3048;
@@ -74,7 +72,7 @@ export function DistanceView({ lang, ft }: { lang: Lang; ft: number }) {
   const faq = distanceFaq(ft, lang);
   const sizes = availableSizes().map((s) => s.size);
   const pickSize = nearest(g.recommended, sizes);
-  const tvs = listingsForSize(pickSize).map(toCompact);
+  const tvs = listingsForSize(pickSize);
   const path = `/tv-size/${distanceSlug(ft)}`;
 
   return (
@@ -158,12 +156,11 @@ export function DistanceView({ lang, ft }: { lang: Lang; ft: number }) {
       </section>
 
       {tvs.length > 0 && (
-        <section className="mt-20" aria-labelledby="picks-title">
-          <h2 id="picks-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">{t.distance.picksTitle(pickSize)}</h2>
-          <div className="mt-6">
-            <PicksPanel lang={lang} tvs={tvs} />
-          </div>
-        </section>
+        <p className="mt-12">
+          <Link href={`${hrefFor(lang, `/tv/${pickSize}`)}?d=${m.toFixed(2)}`} className="btn !min-h-[52px] !px-6 !text-[17px]">
+            {t.flow.next(pickSize)}
+          </Link>
+        </p>
       )}
 
       <Faq title={t.faqTitle} items={faq.slice(1)} />

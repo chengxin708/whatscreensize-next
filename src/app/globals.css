@@ -158,8 +158,9 @@ a {
   align-items: center;
   text-decoration: none;
 }
-.seg button:hover,
-.seg a:hover {
+/* hover only for options that aren't selected, so a selected pill never turns dark-on-dark */
+.seg button:not([aria-pressed="true"]):hover,
+.seg a:not([aria-current="page"]):hover {
   box-shadow: inset 0 0 0 1px var(--color-line-strong);
   color: var(--color-ink);
 }

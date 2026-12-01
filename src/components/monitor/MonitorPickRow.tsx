@@ -13,6 +13,7 @@ export function MonitorPickRow({
   m,
   use,
   distanceCm,
+  chooseHref,
 }: {
   t: Copy;
   lang: Lang;
@@ -20,10 +21,11 @@ export function MonitorPickRow({
   m: RankedMonitor;
   use: MonitorUse;
   distanceCm: number;
+  chooseHref?: string;
 }) {
   const { pros, cons } = monitorProsCons(m, distanceCm, use, lang);
   const why = kind === 'best' ? t.mon.bestWhy : kind === 'value' ? t.pick.valueWhy : t.pick.budgetWhy;
-  const href = hrefFor(lang, `/monitor/${m.slug}`);
+  const href = chooseHref ?? hrefFor(lang, `/monitor/${m.slug}`);
   return (
     <article className="grid gap-5 py-7 border-t border-line md:grid-cols-[11rem_minmax(0,1fr)_15rem] md:gap-8">
       <header>
@@ -59,13 +61,8 @@ export function MonitorPickRow({
           }}
         />
         <div className="flex flex-wrap gap-2">
-          {m.url && m.retailer && (
-            <a href={m.url} target="_blank" rel="sponsored nofollow noopener" className="btn">
-              {t.price.viewAt(m.retailer)}
-            </a>
-          )}
-          <Link href={href} className="btn btn-quiet">
-            {t.pick.details}
+          <Link href={href} className="btn">
+            {t.mflow.choose}
           </Link>
         </div>
       </div>

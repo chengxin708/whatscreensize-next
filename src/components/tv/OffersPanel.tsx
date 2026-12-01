@@ -22,11 +22,11 @@ export function OffersPanel({ lang, p }: { lang: Lang; p: PricedFields }) {
           spark: [],
         }}
       />
-      {p.offers.length > 0 && (
+      {p.offers.some((o) => o.priceCents != null) && (
         <>
           <h2 className="mt-6 text-[15px] font-semibold">{t.price.allRetailers}</h2>
           <ul className="mt-2 border-t border-line">
-            {p.offers.map((o) => (
+            {p.offers.filter((o) => o.priceCents != null).map((o) => (
               <li key={o.retailer} className="flex items-center justify-between gap-3 py-3 border-b border-line">
                 <span>
                   <span className="block font-medium">{o.retailerName}</span>

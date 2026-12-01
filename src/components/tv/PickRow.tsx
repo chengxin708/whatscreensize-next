@@ -15,7 +15,7 @@ export function PickRow({
   tv,
   useLabel,
   standStatus,
-  preview,
+  chooseHref,
 }: {
   t: Copy;
   lang: Lang;
@@ -24,13 +24,13 @@ export function PickRow({
   useLabel: string;
   /** set when the visitor told us their stand width */
   standStatus?: FitStatus | null;
-  /** "See it on my stand" toggle (home page only) */
-  preview?: { active: boolean; onClick: () => void } | null;
+  /** step ③ link, carrying the visitor's answers */
+  chooseHref?: string;
 }) {
   const { pros, cons } = prosAndCons(tv.specs, tv.scores, lang, 2);
   const why = kind === 'best' ? t.pick.bestWhy : kind === 'value' ? t.pick.valueWhy : t.pick.budgetWhy;
   const label = t.pick[kind];
-  const detailHref = tvModelPath(lang, tv.size, tv.familySlug);
+  const detailHref = chooseHref ?? tvModelPath(lang, tv.size, tv.familySlug);
 
   return (
     <article className="grid gap-5 py-7 border-t border-line md:grid-cols-[11rem_minmax(0,1fr)_15rem] md:gap-8">
@@ -84,19 +84,9 @@ export function PickRow({
           </p>
         )}
         <div className="flex flex-wrap gap-2">
-          {tv.url && tv.retailer && (
-            <a href={tv.url} target="_blank" rel="sponsored nofollow noopener" className="btn">
-              {t.price.viewAt(tv.retailer)}
-            </a>
-          )}
-          <Link href={detailHref} className="btn btn-quiet">
-            {t.pick.details}
+          <Link href={detailHref} className="btn">
+            {t.flow.choose}
           </Link>
-          {preview && (
-            <button type="button" className="btn btn-quiet" aria-pressed={preview.active} onClick={preview.onClick}>
-              {preview.active ? t.stand.previewing : t.stand.preview}
-            </button>
-          )}
         </div>
       </div>
     </article>

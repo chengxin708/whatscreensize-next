@@ -19,7 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry('/', priced, 1),
     entry('/tv-size', built, 0.8),
-    entry('/monitor', priced, 0.8),
+    entry('/monitor', built, 0.8),
+    entry('/monitor/best', priced, 0.9),
     ...allMonitors().map((l) => entry(`/monitor/${l.m.slug}`, priced, 0.6)),
     entry('/guides', built, 0.5),
     ...availableSizes().map((s) => entry(`/tv/${s.size}`, priced, 0.9)),

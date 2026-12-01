@@ -1,46 +1,64 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('home calculator', () => {
-  test('recommends a size and three TVs, and follows the tape', async ({ page }) => {
+test.describe('step ① size', () => {
+  test('works out the size from the tape and moves on to step ②', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/How far is your couch/);
+    await expect(page.getByText('65-inch TV', { exact: true })).toBeVisible(); // default 9 ft
 
-    // default 9 ft → 65"
-    await expect(page.getByText('65-inch TV', { exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: '65-inch TVs worth buying' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Best picture' })).toBeVisible();
-
-    // keyboard on the tape: 9 ft → 11 ft 6 in
     const tape = page.getByRole('slider');
     await tape.focus();
     for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowRight');
     await expect(page.getByText('85-inch TV', { exact: true })).toBeVisible();
-
-    // the 85" data file loads and the picks switch over
-    await expect(page.getByRole('heading', { name: '85-inch TVs worth buying' })).toBeVisible();
-    await expect(page.locator('article').first()).toContainText(/\$/);
     await expect(page).toHaveURL(/d=3\.51/);
-  });
 
-  test('budget filter narrows the picks', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Up to $1,000' }).click();
-    const prices = await page.locator('article .cond.num').allTextContents();
-    for (const p of prices) {
-      expect(Number(p.replace(/[$,]/g, ''))).toBeLessThanOrEqual(1000);
-    }
+    await page.getByRole('link', { name: 'Next: the best 85-inch TVs' }).click();
+    await expect(page).toHaveURL(/\/tv\/85\?.*d=3\.51/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('The best 85-inch TVs');
   });
 });
 
-test('size page ranks every TV and links to model pages', async ({ page }) => {
-  await page.goto('/tv/65?d=2.74');
+test('the three steps carry your answers through to "before you buy"', async ({ page }) => {
+  await page.goto('/?d=2.74');
+  await page.getByRole('button', { name: 'On a TV stand' }).click();
+  await page.getByLabel('Stand width').fill('55');
+  await page.getByRole('link', { name: 'Next: the best 65-inch TVs' }).click();
+
+  // step ②
+  const steps = page.getByRole('navigation', { name: 'Buying steps' });
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Model');
+  await expect(page.getByText(/From 9 ft: right size, on a 55 in stand/)).toBeVisible();
+  await page.getByRole('button', { name: 'Games' }).click();
+  await expect(page.locator('article').first()).toContainText(/for games/i);
+
+  // budget filter narrows the picks
+  await page.getByRole('button', { name: 'Up to $1,000' }).click();
+  for (const p of await page.locator('article .cond.num').allTextContents()) {
+    expect(Number(p.replace(/[$,]/g, ''))).toBeLessThanOrEqual(1000);
+  }
+
+  // step ③
+  await page.locator('article').first().getByRole('link', { name: 'Choose this TV' }).click();
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Before you buy');
+  await expect(page.getByRole('heading', { name: 'Before you buy' })).toBeVisible();
+  await expect(page.getByText(/is the right size from 9 ft/)).toBeVisible();
+  await expect(page.getByText(/(fits your 55 in stand|wider than your 55 in stand|stand measurements yet|inner position)/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Price', exact: true })).toBeVisible();
+
+  // step ① is one click back, with the answers kept
+  await steps.getByRole('link', { name: /Size/ }).click();
+  await expect(page.getByLabel('Stand width')).toHaveValue('55');
+});
+
+test('size page lists every TV and links to step ③', async ({ page }) => {
+  await page.goto('/tv/65');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The best 65-inch TVs');
-  await expect(page.getByText(/From your seat .*Right size/)).toBeVisible();
-  const rows = page.locator('tbody tr');
+  await expect(page.getByRole('link', { name: 'Not sure about the size? Start with step 1' })).toBeVisible();
+  const rows = page.locator('#all-title + p + ul > li');
   expect(await rows.count()).toBeGreaterThan(10);
-  await rows.first().getByRole('link').click();
-  await expect(page).toHaveURL(/\/tv\/65\/[a-z0-9-]+$/);
-  await expect(page.getByRole('heading', { name: 'Specs' })).toBeVisible();
+  await rows.first().getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/tv\/65\/[a-z0-9-]+/);
+  await expect(page.getByRole('heading', { name: 'Specs and scores' })).toBeVisible();
 });
 
 test('language switch keeps you on the same page', async ({ page }) => {
@@ -54,22 +72,31 @@ test('language switch keeps you on the same page', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('monitor finder: picks for your distance and use, with model pages', async ({ page }) => {
+test('monitor steps: distance → picks → before you buy, with arms that fit', async ({ page }) => {
   await page.goto('/monitor?cm=70');
   await expect(page.getByText(/You need about 125 pixels per inch/)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Top pick' })).toBeVisible();
-
-  await page.getByRole('button', { name: 'Fast games' }).click();
   await page.getByRole('button', { name: 'About 27"' }).click();
-  await expect(page).toHaveURL(/use=esports/);
+  await page.getByRole('button', { name: 'Fast games' }).click();
+  await page.getByRole('link', { name: 'Next: monitors for your desk' }).click();
+
+  // step ②
+  await expect(page).toHaveURL(/\/monitor\/best\?.*cm=70/);
+  const steps = page.getByRole('navigation', { name: 'Buying steps' });
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Model');
+  await expect(page.getByText(/you need about 125 PPI/)).toBeVisible();
   const first = page.locator('article').first();
   await expect(first).toContainText(/27"|26\.5"/);
   await expect(first).toContainText(/Hz/);
+  await expect(page.getByRole('heading', { name: 'Monitor arms and stands' })).toBeVisible();
 
-  await first.getByRole('link', { name: 'Details' }).click();
-  await expect(page).toHaveURL(/\/monitor\/[a-z0-9-]+$/);
-  await expect(page.getByRole('heading', { name: 'Specs' })).toBeVisible();
-  await expect(page.getByText(/Pixels disappear from \d+ cm/)).toBeVisible();
+  // step ③
+  await first.getByRole('link', { name: 'Choose this monitor' }).click();
+  await expect(page).toHaveURL(/\/monitor\/[a-z0-9-]+\?.*use=esports/);
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Before you buy');
+  await expect(page.getByRole('heading', { name: 'Sharpness from your seat' })).toBeVisible();
+  await expect(page.getByText(/PPI is (sharp|close|soft)/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'For fast games' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Price', exact: true })).toBeVisible();
 });
 
 test('distance page answers "what size TV for 10 feet"', async ({ page }) => {

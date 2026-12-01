@@ -76,10 +76,19 @@ export const meta = {
     pageMeta(
       lang,
       '/monitor',
-      zh(lang) ? `显示器推荐与尺寸计算器（${monthLabel(lang)}）` : `Best Monitors for Your Desk (${monthLabel(lang)}) and Size Calculator`,
+      zh(lang) ? '显示器尺寸与分辨率计算器' : 'Monitor Size Calculator: Size and Resolution for Your Desk',
       zh(lang)
-        ? `按你离屏幕的距离和用途，从 ${allMonitors().length} 台显示器里挑出最值得买的，附 Best Buy、Amazon、Walmart 每日价格。`
-        : `Set how far you sit and what you do, and we rank ${allMonitors().length} monitors for gaming, work and photo editing, with daily prices.`
+        ? '按眼睛到屏幕的距离，算出需要多少 PPI，哪些尺寸和分辨率看起来清楚，再看值得买的型号。'
+        : 'From your eye-to-screen distance, find the pixel density you need and which sizes and resolutions look sharp, then see the monitors worth buying.'
+    ),
+  monitorBest: (lang: Lang) =>
+    pageMeta(
+      lang,
+      '/monitor/best',
+      zh(lang) ? `显示器推荐（${monthLabel(lang)}）` : `Best Monitors (${monthLabel(lang)}): Gaming, Work and Photo`,
+      zh(lang)
+        ? `按你的距离和用途，从 ${allMonitors().length} 台显示器里挑出最值得买的，附各商店今日价格和支架推荐。`
+        : `${allMonitors().length} monitors ranked for your distance and use, from fast gaming to photo editing, with today’s prices and arms that fit.`
     ),
   monitorModel: (lang: Lang, slug: string) => {
     const l = findMonitor(slug);

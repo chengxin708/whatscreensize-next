@@ -1,9 +1,8 @@
 import { notFound } from 'next/navigation';
-import { PicksPanel } from '@/components/tv/PicksPanel';
-import { SizeTable } from '@/components/tv/SizeTable';
+import { SizeBrowser } from '@/components/tv/SizeBrowser';
+import { StepBar } from '@/components/flow/StepBar';
 import { SizeTabs } from '@/components/tv/SizeTabs';
 import { RememberSize } from '@/components/site/RememberSize';
-import { SeatFit } from '@/components/tv/SeatFit';
 import { copyFor, formatCheckedAt, formatDistanceRange, monthLabel, type Lang } from '@/lib/i18n/copy';
 import { availableSizes, listingsForSize, pricesUpdatedAt } from '@/lib/catalog/data';
 import { idealDistanceRange } from '@/lib/calculators';
@@ -44,6 +43,7 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
         ]}
       />
       <RememberSize size={size} />
+      <StepBar lang={lang} step={2} size={size} />
       <section className="pt-8">
         <SizeTabs lang={lang} sizes={availableSizes(2).map((x) => x.size)} current={size} label={t.sizePage.sizesLabel} />
         <p className="mt-8 text-[15px] text-ink-3">
@@ -53,25 +53,13 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
         <h1 className="mt-2 cond text-[44px] md:text-[72px] font-[820] leading-[0.98] max-w-[18ch]">{t.sizePage.title(size)}</h1>
         <p className="mt-4 max-w-[60ch] text-[18px] text-ink-2">{t.sizePage.lede(size, formatDistanceRange(range.min, range.max, lang))}</p>
         {summary && <p className="mt-4 max-w-[64ch] text-[18px]">{summary}</p>}
-        <SeatFit lang={lang} size={size} />
-        <p className="mt-4">
-          <Link href={hrefFor(lang, '/')} className="link text-[16px]">
-            {t.sizePage.notSure}
-          </Link>
-        </p>
       </section>
 
-      <section className="mt-12" aria-label={t.home.picksTitle(size)}>
-        <PicksPanel lang={lang} tvs={compact} />
+      <section className="mt-10">
+        <SizeBrowser lang={lang} size={size} tvs={compact} />
       </section>
 
-      <section className="mt-20" aria-labelledby="all-title">
-        <h2 id="all-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">{t.sizePage.allTitle(size, items.length)}</h2>
-        <p className="mt-2 text-[15px] text-ink-3 max-w-[70ch]">{t.scores.method}</p>
-        <div className="mt-6">
-          <SizeTable t={t} lang={lang} items={items} />
-        </div>
-      </section>
+
 
       <Faq title={t.faqTitle} items={faq} />
 
