@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -9,17 +8,22 @@ export interface NavItem {
   label: string;
   /** bare paths (no /zh) that count as this section: exact, or a prefix when written as "/tv/*" */
   match: string[];
-  /** "Best TVs" jumps to the size the visitor last worked out */
-  rememberSize?: boolean;
+  /** secondary link (guides): lighter type */
+  quiet?: boolean;
 }
 
 export const LAST_SIZE_KEY = 'wss-size';
 const SIZE_EVENT = 'wss-size';
 
-/** Store the size the visitor is looking at and tell the nav. */
+/** Store the TV size the visitor is looking at, so "Best TVs" can return to it. */
 export function rememberSize(size: number) {
   localStorage.setItem(LAST_SIZE_KEY, String(size));
   window.dispatchEvent(new CustomEvent<number>(SIZE_EVENT, { detail: size }));
+}
+
+export function lastRememberedSize(): number | null {
+  const v = Number(localStorage.getItem(LAST_SIZE_KEY));
+  return v > 0 ? v : null;
 }
 
 function bare(pathname: string): string {
@@ -27,35 +31,29 @@ function bare(pathname: string): string {
   return pathname.startsWith('/zh/') ? pathname.slice(3) : pathname;
 }
 
-export function NavLinks({ links, lang, sizes }: { links: NavItem[]; lang: 'en' | 'zh'; sizes: number[] }) {
-  const path = bare(usePathname() || '/');
-  const [lastSize, setLastSize] = useState<number | null>(null);
-  useEffect(() => {
-    const v = Number(localStorage.getItem(LAST_SIZE_KEY));
-    if (sizes.includes(v)) setLastSize(v);
-    const onSize = (e: Event) => {
-      const n = (e as CustomEvent<number>).detail;
-      if (sizes.includes(n)) setLastSize(n);
-    };
-    window.addEventListener(SIZE_EVENT, onSize);
-    return () => window.removeEventListener(SIZE_EVENT, onSize);
-  }, [sizes]);
+export function isActive(item: NavItem, pathname: string): boolean {
+  const path = bare(pathname);
+  return item.match.some((m) => (m.endsWith('/*') ? path.startsWith(m.slice(0, -1)) : path === m));
+}
 
+/** Header tabs: the current section gets the tape-yellow rule along the header's bottom edge. */
+export function NavTabs({ items, className = '' }: { items: NavItem[]; className?: string }) {
+  const pathname = usePathname() || '/';
   return (
-    <ul className="flex items-center gap-1 whitespace-nowrap">
-      {links.map((l) => {
-        const active = l.match.some((m) => (m.endsWith('/*') ? path.startsWith(m.slice(0, -1)) : path === m));
-        const href = l.rememberSize && lastSize ? `${lang === 'zh' ? '/zh' : ''}/tv/${lastSize}` : l.href;
+    <ul className={`flex items-stretch gap-1 whitespace-nowrap ${className}`}>
+      {items.map((l) => {
+        const active = isActive(l, pathname);
         return (
-          <li key={l.label}>
+          <li key={l.label} className="flex">
             <Link
-              href={href}
+              href={l.href}
               aria-current={active ? 'page' : undefined}
-              className={`inline-flex items-center min-h-[40px] px-3 rounded-full text-[15px] font-medium no-underline ${
-                active ? 'text-ink bg-[#f1f3f5]' : 'text-ink-2 hover:text-ink'
-              }`}
+              className={`relative inline-flex items-center px-3 no-underline ${
+                l.quiet ? 'text-[15px] font-medium' : 'text-[17px] font-semibold'
+              } ${active ? 'text-ink' : 'text-ink-2 hover:text-ink'}`}
             >
               {l.label}
+              {active && <span aria-hidden="true" className="absolute left-3 right-3 bottom-0 h-[3px] rounded-t-[2px] bg-tape" />}
             </Link>
           </li>
         );

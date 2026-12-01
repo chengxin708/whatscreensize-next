@@ -93,7 +93,7 @@ export function HomeCalculator({ lang, sizes }: Props) {
 
   return (
     <div>
-      <StepBar lang={lang} step={1} />
+      <StepBar lang={lang} step={1} size={size} />
 
       <section aria-labelledby="calc-title" className="pt-8 md:pt-10">
         <h1 id="calc-title" className="cond text-[44px] md:text-[72px] font-[820] leading-[0.98] tracking-[-0.01em] max-w-[16ch]">

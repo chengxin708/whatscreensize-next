@@ -10,7 +10,7 @@ export type Lang = 'en' | 'zh';
 
 const en = {
   siteName: 'My Screen Size Calculator',
-  nav: { home: 'Home', size: 'TV size', tv: 'Best TVs', monitor: 'Monitors', deals: 'Price drops', guides: 'Guides' },
+  nav: { home: 'Home', tvCat: 'TV', monitorCat: 'Monitors', size: 'TV size', tv: 'Best TVs', monitor: 'Monitors', deals: 'Price drops', guides: 'Guides', categories: 'Product', monitorSize: 'Monitor size', bestMonitors: 'Best monitors' },
   langSwitch: '中文',
   langSwitchLabel: 'Switch to Chinese',
 
@@ -359,7 +359,7 @@ const en = {
   },
 
   flow: {
-    steps: ['Size', 'Model', 'Before you buy'] as [string, string, string],
+    steps: ['TV size', 'Best TVs', 'Before you buy'] as [string, string, string],
     stepLabel: 'Buying steps',
     next: (n: number) => `Next: the best ${n}-inch TVs`,
     knowSize: 'Already know the size?',
@@ -399,7 +399,7 @@ const en = {
   },
 
   mflow: {
-    steps: ['Distance', 'Model', 'Before you buy'] as [string, string, string],
+    steps: ['Monitor size', 'Best monitors', 'Before you buy'] as [string, string, string],
     next: 'Next: monitors for your desk',
     screenLede: 'Which screen size are you after? The marks show what looks sharp from here.',
     sharpHere: 'sharp from here',
@@ -431,7 +431,7 @@ export type Copy = typeof en;
 
 const zh: Copy = {
   siteName: 'My Screen Size Calculator',
-  nav: { home: '首页', size: '电视尺寸', tv: '电视推荐', monitor: '显示器', deals: '降价', guides: '指南' },
+  nav: { home: '首页', tvCat: '电视', monitorCat: '显示器', size: '电视尺寸', tv: '电视推荐', monitor: '显示器', deals: '降价', guides: '指南', categories: '产品', monitorSize: '显示器尺寸', bestMonitors: '显示器推荐' },
   langSwitch: 'English',
   langSwitchLabel: '切换到英文',
 
@@ -773,7 +773,7 @@ const zh: Copy = {
   },
 
   flow: {
-    steps: ['尺寸', '型号', '注意与价格'],
+    steps: ['电视尺寸', '电视推荐', '注意与价格'],
     stepLabel: '购买步骤',
     next: (n) => `下一步：看 ${n} 寸电视推荐`,
     knowSize: '已经知道尺寸？',
@@ -813,7 +813,7 @@ const zh: Copy = {
   },
 
   mflow: {
-    steps: ['距离', '型号', '注意与价格'],
+    steps: ['显示器尺寸', '显示器推荐', '注意与价格'],
     next: '下一步：看推荐的显示器',
     screenLede: '想要多大的屏幕？标记的是从这里看清楚的尺寸。',
     sharpHere: '从这里看清楚',

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { StepBar } from '@/components/flow/StepBar';
 import { notFound } from 'next/navigation';
 import { RoomScene } from '@/components/measure/RoomScene';
 import { Faq } from '@/components/seo/Faq';
@@ -28,7 +29,8 @@ export function DistanceHubView({ lang }: { lang: Lang }) {
           { name: t.distance.crumb, path: hrefFor(lang, '/tv-size') },
         ])}
       />
-      <section className="pt-10 md:pt-14">
+      <StepBar lang={lang} step={1} />
+      <section className="pt-8 md:pt-10">
         <h1 className="cond text-[44px] md:text-[72px] font-[820] leading-[0.98] max-w-[18ch]">{t.distance.hubTitle}</h1>
         <p className="mt-4 max-w-[60ch] text-[18px] text-ink-2">{t.distance.hubLede}</p>
       </section>
@@ -87,7 +89,8 @@ export function DistanceView({ lang, ft }: { lang: Lang; ft: number }) {
           faqJsonLd(faq),
         ]}
       />
-      <nav aria-label="Breadcrumb" className="pt-8 text-[15px] text-ink-3">
+      <StepBar lang={lang} step={1} size={pickSize} distanceM={m} />
+      <nav aria-label="Breadcrumb" className="pt-6 text-[15px] text-ink-3">
         <Link href={hrefFor(lang, '/tv-size')} className="hover:text-ink">{t.distance.crumb}</Link>
       </nav>
 

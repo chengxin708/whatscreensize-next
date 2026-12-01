@@ -7,7 +7,10 @@ export interface StepItem {
   href?: string | null;
 }
 
-/** ① → ② → ③ progress. Done steps link back; the current one is marked; later ones are inert. */
+/**
+ * ① → ② → ③: the section's sub-navigation and the visitor's progress in one.
+ * Any step with a destination links (back or ahead); the current one is marked.
+ */
 export function Steps({ items, current, label }: { items: StepItem[]; current: number; label: string }) {
   return (
     <nav aria-label={label} className="pt-6">
@@ -38,7 +41,7 @@ export function Steps({ items, current, label }: { items: StepItem[]; current: n
               className={`flex-1 min-w-0 border-t-[3px] pt-2.5 ${isCurrent ? 'border-tape' : done ? 'border-ink' : 'border-line'}`}
               aria-current={isCurrent ? 'step' : undefined}
             >
-              {done && it.href ? (
+              {!isCurrent && it.href ? (
                 <Link href={it.href} className="block no-underline hover:underline underline-offset-4">
                   {body}
                 </Link>

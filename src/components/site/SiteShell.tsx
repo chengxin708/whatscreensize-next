@@ -12,7 +12,7 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn">
         {lang === 'zh' ? '跳到正文' : 'Skip to content'}
       </a>
-      <Header lang={lang} t={t} sizes={sizes} />
+      <Header lang={lang} t={t} />
       <main id="main" className="flex-1 w-full mx-auto max-w-[1200px] px-5 md:px-8">
         {children}
       </main>

@@ -26,7 +26,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
 
   // step ②
   const steps = page.getByRole('navigation', { name: 'Buying steps' });
-  await expect(steps.locator('[aria-current="step"]')).toContainText('Model');
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Best TVs');
   await expect(page.getByText(/From 9 ft: right size, on a 55 in stand/)).toBeVisible();
   await page.getByRole('button', { name: 'Games' }).click();
   await expect(page.locator('article').first()).toContainText(/for games/i);
@@ -46,7 +46,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
   await expect(page.getByRole('heading', { name: 'Price', exact: true })).toBeVisible();
 
   // step ① is one click back, with the answers kept
-  await steps.getByRole('link', { name: /Size/ }).click();
+  await steps.getByRole('link', { name: /TV size/ }).click();
   await expect(page.getByLabel('TV stand width')).toHaveValue('55');
 });
 
@@ -82,7 +82,7 @@ test('monitor steps: distance → picks → before you buy, with arms that fit',
   // step ②
   await expect(page).toHaveURL(/\/monitor\/best\?.*cm=70/);
   const steps = page.getByRole('navigation', { name: 'Buying steps' });
-  await expect(steps.locator('[aria-current="step"]')).toContainText('Model');
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Best monitors');
   await expect(page.getByText(/you need about 125 PPI/)).toBeVisible();
   const first = page.locator('article').first();
   await expect(first).toContainText(/27"|26\.5"/);
@@ -109,22 +109,30 @@ test('distance page answers "what size TV for 10 feet"', async ({ page }) => {
   await expect(page).toHaveURL(/\?d=3\.05/);
 });
 
-test('nav: one section highlighted, and "Best TVs" returns to the size you worked out', async ({ page }) => {
+test('nav: TV and Monitors on top, the steps below as each section’s sub-navigation', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' }).filter({ visible: true });
-  await expect(nav.locator('[aria-current="page"]')).toHaveText('TV size');
+  const steps = page.getByRole('navigation', { name: 'Buying steps' });
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('TV');
+  await expect(steps.locator('[aria-current="step"]')).toContainText('TV size');
 
-  // work out 85" on the calculator, then go to Best TVs
+  // work out 85", then "Best TVs" goes to that size
   await page.getByRole('slider').focus();
   for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowRight');
   await expect(page.getByText('85-inch TV', { exact: true })).toBeVisible();
-  await nav.getByRole('link', { name: 'Best TVs' }).click();
-  await expect(page).toHaveURL(/\/tv\/85$/);
-  await expect(nav.locator('[aria-current="page"]')).toHaveText('Best TVs');
+  await steps.getByRole('link', { name: /Best TVs/ }).click();
+  await expect(page).toHaveURL(/\/tv\/85(\?|$)/);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('TV');
 
   // size tabs switch the page
   await page.getByRole('navigation', { name: 'Screen size' }).getByRole('link', { name: '75"' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The best 75-inch TVs');
+
+  // Monitors is its own section with its own steps
+  await nav.getByRole('link', { name: 'Monitors' }).click();
+  await expect(page).toHaveURL(/\/monitor$/);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Monitors');
+  await expect(steps.locator('[aria-current="step"]')).toContainText('Monitor size');
 });
 
 test('TV stand: a typical 71 in stand to start, balance on the wall, feet and balance on the stand', async ({ page }) => {

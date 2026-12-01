@@ -5,15 +5,17 @@ import type { NavItem } from './NavLinks';
 export const DEFAULT_TV_SIZE = 65;
 
 /**
- * One place for the site's sections, used by header and footer.
- * TV size = the calculator (home + distance pages); Best TVs = the size pages.
+ * Two product sections, TV (the default: the size calculator is the home page) and Monitors.
+ * Inside each, the ① size → ② best → ③ before-you-buy bar on the page is the sub-navigation.
+ * Guides sit apart, as a quieter link.
  */
-export function navItems(lang: Lang, t: Copy, sizes: number[]): NavItem[] {
-  const tvSize = sizes.includes(DEFAULT_TV_SIZE) ? DEFAULT_TV_SIZE : sizes[0] ?? DEFAULT_TV_SIZE;
+export function navCategories(lang: Lang, t: Copy): NavItem[] {
   return [
-    { href: hrefFor(lang, '/'), label: t.nav.size, match: ['/', '/tv-size', '/tv-size/*'] },
-    { href: hrefFor(lang, `/tv/${tvSize}`), label: t.nav.tv, match: ['/tv/*'], rememberSize: true },
-    { href: hrefFor(lang, '/monitor'), label: t.nav.monitor, match: ['/monitor', '/monitor/*'] },
-    { href: hrefFor(lang, '/guides'), label: t.nav.guides, match: ['/guides', '/guides/*'] },
+    { href: hrefFor(lang, '/'), label: t.nav.tvCat, match: ['/', '/tv/*', '/tv-size', '/tv-size/*'] },
+    { href: hrefFor(lang, '/monitor'), label: t.nav.monitorCat, match: ['/monitor', '/monitor/*'] },
   ];
+}
+
+export function navGuides(lang: Lang, t: Copy): NavItem {
+  return { href: hrefFor(lang, '/guides'), label: t.nav.guides, match: ['/guides', '/guides/*'], quiet: true };
 }
