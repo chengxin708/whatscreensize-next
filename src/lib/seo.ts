@@ -19,7 +19,16 @@ const MAX_TITLE = 65;
  * Title gets "| My Screen Size Calculator" from the root layout template, unless
  * that would push it past ~65 characters (where Google starts cutting it off).
  */
-export function pageMeta(lang: Lang, path: string, title: string, description: string, opts: MetaOptions = {}): Metadata {
+/** Search results show ~160 characters; cut at a word boundary instead of letting Google do it. */
+function capDescription(d: string): string {
+  if (d.length <= 160) return d;
+  const cut = d.slice(0, 157);
+  const space = cut.lastIndexOf(' ');
+  return (space > 120 ? cut.slice(0, space) : cut).replace(/[,;:]$/, '') + '…';
+}
+
+export function pageMeta(lang: Lang, path: string, title: string, rawDescription: string, opts: MetaOptions = {}): Metadata {
+  const description = capDescription(rawDescription);
   const url = hrefFor(lang, path);
   const canonical = opts.englishOnly ? hrefFor('en', path) : url;
   const branded = `${title} | ${BRAND}`;
