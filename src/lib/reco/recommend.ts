@@ -5,6 +5,7 @@
 import type { TVListing } from '@/lib/catalog/listings';
 import type { PriceVerdict } from '@/lib/pricing/stats';
 import { choosePicks, overallScore, type FamilySpecs, type SubScores, type UseCase } from './scoring';
+import type { StandInfo } from './standFit';
 
 export interface CompactTV {
   slug: string;
@@ -26,6 +27,8 @@ export interface CompactTV {
   low90Cents: number | null;
   /** daily lowest price, last 90 days */
   spark: number[];
+  widthIn: number | null;
+  stand: StandInfo | null;
 }
 
 export function toCompact(l: TVListing): CompactTV {
@@ -48,6 +51,8 @@ export function toCompact(l: TVListing): CompactTV {
     vsAvg90: l.stats?.vsAvg90 ?? null,
     low90Cents: l.stats?.low90Cents ?? null,
     spark: l.history.slice(-90).map((p) => p.cents),
+    widthIn: l.widthIn,
+    stand: l.stand,
   };
 }
 

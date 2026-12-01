@@ -297,6 +297,16 @@ const en = {
     noneFits: 'Even a 32" TV is wider than this stand. Consider mounting it on the wall.',
     less: 'Narrower',
     more: 'Wider',
+    preview: 'See it on my stand',
+    previewing: 'Shown above',
+    badge: { fits: 'Fits your stand', tight: 'Just fits your stand', no: 'Too wide for your stand', unknown: '' },
+    fitFeet: (name: string, need: string, stand: string) => `${name}: its feet are ${need} apart, so it fits your ${stand} stand.`,
+    fitPedestal: (name: string, need: string, stand: string) => `${name}: its center stand is ${need} wide, so it fits your ${stand} stand.`,
+    fitNarrow: (name: string, need: string) => `${name}: move its feet to the inner position (${need} apart) and it fits.`,
+    fitTight: (name: string, need: string, stand: string) => `${name}: its stand needs ${need}, which only just fits your ${stand} stand.`,
+    fitNo: (name: string, need: string, stand: string) =>
+      `${name}: its feet are ${need} apart, wider than your ${stand} stand. Mount it on the wall or use a wider stand.`,
+    fitUnknown: (name: string) => `We don't have the ${name}'s stand measurements yet, so the feet above are a guess.`,
   },
 
   notFound: {
@@ -594,6 +604,15 @@ const zh: Copy = {
     noneFits: '这个柜子连 32 寸都放不下，建议挂墙。',
     less: '窄一点',
     more: '宽一点',
+    preview: '看看放在我的柜子上',
+    previewing: '已在上方画面显示',
+    badge: { fits: '放得下你的柜子', tight: '刚好放得下', no: '柜子放不下', unknown: '' },
+    fitFeet: (name, need, stand) => `${name}：两个支脚相距 ${need}，放得下你 ${stand} 宽的柜子。`,
+    fitPedestal: (name, need, stand) => `${name}：中间底座宽 ${need}，放得下你 ${stand} 宽的柜子。`,
+    fitNarrow: (name, need) => `${name}：把支脚装到内侧位置（相距 ${need}）就放得下。`,
+    fitTight: (name, need, stand) => `${name}：底座需要 ${need}，放在 ${stand} 宽的柜子上刚好够。`,
+    fitNo: (name, need, stand) => `${name}：两个支脚相距 ${need}，比你 ${stand} 宽的柜子还宽。建议挂墙或换更宽的柜子。`,
+    fitUnknown: (name) => `还没查到 ${name} 的底座尺寸，上面画的支脚只是示意。`,
   },
 
   notFound: {

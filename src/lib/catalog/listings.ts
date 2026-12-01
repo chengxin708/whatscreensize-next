@@ -3,6 +3,7 @@
  * No file or network access here so it can be tested and reused client-side.
  */
 import { subScores, type FamilySpecs, type SubScores } from '@/lib/reco/scoring';
+import type { StandInfo } from '@/lib/reco/standFit';
 import { priceFields, type PricedFields } from './offers';
 import { skuSlug, type Catalog, type CatalogFamily, type HistoryFile, type OffersFile } from './types';
 
@@ -16,6 +17,8 @@ export interface TVListing extends PricedFields {
   family: Omit<CatalogFamily, 'skus' | 'sources'>;
   specs: FamilySpecs;
   scores: SubScores;
+  widthIn: number | null;
+  stand: StandInfo | null;
 }
 
 export function familySpecs(f: CatalogFamily): FamilySpecs {
@@ -52,6 +55,10 @@ export function buildListings(
         family: familyInfo,
         specs,
         scores,
+        widthIn: sku.widthIn ?? null,
+        stand: sku.stand
+          ? { type: sku.stand.type, spanIn: sku.stand.spanIn, altSpanIn: sku.stand.altSpanIn ?? null, depthIn: sku.stand.depthIn ?? null }
+          : null,
         ...priceFields(slug, sku.msrp, offersFile, history, now),
       });
     }

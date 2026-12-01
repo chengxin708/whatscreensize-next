@@ -24,15 +24,23 @@ interface Props {
   placement?: 'wall' | 'stand';
   /** the visitor's real stand width; default is a stand a bit wider than the TV */
   consoleWidthM?: number;
+  /** a specific TV being previewed: its real width and its own stand */
+  model?: {
+    widthIn: number | null;
+    stand: { type: 'feet' | 'pedestal' | 'adjustable'; spanIn: number | null; altSpanIn: number | null } | null;
+    position: 'wide' | 'narrow' | 'center' | null;
+    /** its stand doesn't fit on the console */
+    bad: boolean;
+  };
 }
 
-export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, compareLabel, sizeLabel, placement = 'wall', consoleWidthM }: Props) {
+export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, compareLabel, sizeLabel, placement = 'wall', consoleWidthM, model }: Props) {
   const d = Math.max(0.6, distanceM);
   const sx = (x: number) => W / 2 + (F * x) / d;
   const sy = (y: number) => HORIZON - (F * (y - EYE)) / d;
   const px = (m: number) => (F * m) / d;
 
-  const tvW = size * DIAG_TO_W;
+  const tvW = model?.widthIn ? model.widthIn * 0.0254 : size * DIAG_TO_W;
   const tvH = (tvW * 9) / 16;
   const onStand = placement === 'stand';
   const consoleW = consoleWidthM ?? Math.max(1.8, tvW + 0.3);
@@ -142,13 +150,37 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, com
             </g>
           )}
 
-          {/* the TV (feet only when it stands) */}
-          {onStand && (
-            <>
-              <rect x={sx(-tvW * 0.32)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} fill="#2b3038" />
-              <rect x={sx(tvW * 0.32) - px(0.05)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} fill="#2b3038" />
-            </>
-          )}
+          {/* the TV's own stand, only when it stands on the console */}
+          {onStand && (() => {
+            const color = model?.bad ? 'var(--color-high)' : '#2b3038';
+            const st = model?.stand;
+            const spanIn = st ? (model?.position === 'narrow' ? st.altSpanIn : st.spanIn) : null;
+            if (st && spanIn) {
+              const span = spanIn * 0.0254;
+              if (st.type === 'pedestal') {
+                return (
+                  <g fill={color}>
+                    <rect x={sx(-span / 2)} y={sy(consoleH + 0.015)} width={px(span)} height={px(0.015)} rx={px(0.005)} />
+                    <rect x={sx(-0.04)} y={sy(tvBottom)} width={px(0.08)} height={px(feet - 0.015)} />
+                  </g>
+                );
+              }
+              const foot = 0.06;
+              return (
+                <g fill={color}>
+                  <rect x={sx(-span / 2)} y={sy(tvBottom)} width={px(foot)} height={px(feet)} />
+                  <rect x={sx(span / 2 - foot)} y={sy(tvBottom)} width={px(foot)} height={px(feet)} />
+                </g>
+              );
+            }
+            // unknown stand: generic feet
+            return (
+              <g fill={color}>
+                <rect x={sx(-tvW * 0.32)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} />
+                <rect x={sx(tvW * 0.32) - px(0.05)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} />
+              </g>
+            );
+          })()}
           <rect x={tvRect.x} y={tvRect.y} width={tvRect.w} height={tvRect.h} rx={Math.max(1.5, px(0.008))} fill="#05070a" />
           <rect
             x={tvRect.x + px(0.008)}

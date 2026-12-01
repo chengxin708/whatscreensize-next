@@ -18,6 +18,11 @@ export interface CatalogSku {
   /** launch list price in USD */
   msrp: number | null;
   ids?: Partial<Record<RetailerId, string | null>>;
+  /** overall TV width without stand, inches */
+  widthIn?: number | null;
+  /** the TV's own stand: feet near the edges, a center pedestal, or adjustable feet */
+  stand?: { type: 'feet' | 'pedestal' | 'adjustable'; spanIn: number | null; altSpanIn?: number | null; depthIn?: number | null } | null;
+  standSource?: string | null;
 }
 
 export interface CatalogFamily {

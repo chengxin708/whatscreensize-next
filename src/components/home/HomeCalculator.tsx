@@ -11,6 +11,7 @@ import { StandPicker } from './StandPicker';
 import { tvSizePath } from '@/lib/i18n/paths';
 import { DEFAULT_DISTANCE_M, defaultStandWidthIn, fovForDiagonal, largestSizeWithin, tvSizeGuide, tvWidthIn } from '@/lib/calculators';
 import type { CompactTV } from '@/lib/reco/recommend';
+import { standFit } from '@/lib/reco/standFit';
 import { isUseCase, type UseCase } from '@/lib/reco/scoring';
 import type { UnitType } from '@/types/calculator';
 
@@ -33,6 +34,8 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
   const [use, setUse] = useState<UseCase>('everyday');
   const [budget, setBudget] = useState<number | null>(null);
   const [standIn, setStandIn] = useState<number | null>(null);
+  const [previewSlug, setPreviewSlug] = useState<string | null>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<Record<number, CompactTV[]>>({ [initial.size]: initial.tvs });
   const [loading, setLoading] = useState(false);
 
@@ -98,6 +101,39 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
   }, [size, sizes, data]);
 
   const tvs = data[size];
+  const previewTV = previewSlug ? tvs?.find((x) => x.slug === previewSlug) ?? null : null;
+
+  const onPreview = (slug: string) => {
+    if (slug === previewSlug) {
+      setPreviewSlug(null);
+      return;
+    }
+    if (standIn == null) setStandIn(defaultStandWidthIn(size));
+    setPreviewSlug(slug);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sceneRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  };
+
+  // the previewed TV's own stand on the visitor's console
+  const previewFit = previewTV && standIn != null ? standFit(previewTV.stand, standIn) : null;
+  const previewNote = (() => {
+    if (!previewTV || !previewFit || standIn == null) return null;
+    const len = (v: number) => formatLength(v, unit, lang);
+    const name = `${previewTV.name} ${previewTV.size}"`;
+    const need = previewFit.needIn != null ? len(previewFit.needIn) : '';
+    switch (previewFit.status) {
+      case 'unknown':
+        return { tone: 'neutral', text: t.stand.fitUnknown(name) };
+      case 'no':
+        return { tone: 'bad', text: t.stand.fitNo(name, need, len(standIn)) };
+      case 'tight':
+        return { tone: 'warn', text: t.stand.fitTight(name, need, len(standIn)) };
+      default:
+        if (previewFit.position === 'narrow') return { tone: 'good', text: t.stand.fitNarrow(name, need) };
+        if (previewFit.position === 'center') return { tone: 'good', text: t.stand.fitPedestal(name, need, len(standIn)) };
+        return { tone: 'good', text: t.stand.fitFeet(name, need, len(standIn)) };
+    }
+  })();
 
   useEffect(() => {
     if (hydrated.current && sizes.includes(size)) rememberSize(size);
@@ -146,17 +182,40 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
               )}
             </div>
           </div>
-          <RoomScene
+<div ref={sceneRef}>
+                      <RoomScene
             distanceM={meters}
-            size={wanted}
+            size={previewTV ? previewTV.size : wanted}
             tapedSize={choice === 'recommended' ? guide.immersive : guide.recommended}
-            sizeLabel={`${wanted}"`}
+            sizeLabel={previewTV ? `${previewTV.brand} ${previewTV.size}"` : `${wanted}"`}
             tapedLabel={t.scene.taped(choice === 'recommended' ? guide.immersive : guide.recommended)}
             compareLabel={t.scene.compare(choice === 'recommended' ? guide.immersive : guide.recommended)}
             placement={standIn != null ? 'stand' : 'wall'}
             consoleWidthM={standIn != null ? standIn * 0.0254 : undefined}
+            model={
+              previewTV
+                ? {
+                    widthIn: previewTV.widthIn,
+                    stand: previewTV.stand,
+                    position: previewFit?.position ?? null,
+                    bad: previewFit?.status === 'no',
+                  }
+                : undefined
+            }
             caption={t.scene.caption(distLabel)}
           />
+            {previewNote && (
+              <p className="mt-3 flex gap-2 text-[15px]" aria-live="polite">
+                <span
+                  aria-hidden="true"
+                  className={`mt-[6px] h-2.5 w-2.5 shrink-0 rounded-[2px] ${
+                    previewNote.tone === 'bad' ? 'bg-high' : previewNote.tone === 'warn' ? 'bg-tape' : previewNote.tone === 'good' ? 'bg-deal' : 'bg-line-strong'
+                  }`}
+                />
+                <span>{previewNote.text}</span>
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
@@ -166,7 +225,12 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
         </h2>
 
         <div className="mt-6">
-          <PicksPanel lang={lang} tvs={tvs} loading={loading} control={{ use, setUse, budget, setBudget }} />
+          <PicksPanel
+            lang={lang}
+            tvs={tvs}
+            loading={loading}
+            control={{ use, setUse, budget, setBudget, standIn, previewSlug: previewTV?.slug ?? null, onPreview }}
+          />
         </div>
 
         {sizes.includes(size) && (

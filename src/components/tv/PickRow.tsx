@@ -4,6 +4,7 @@ import type { CompactTV, Ranked } from '@/lib/reco/recommend';
 import { prosAndCons } from '@/lib/reco/reasons';
 import { tvModelPath } from '@/lib/i18n/paths';
 import { PriceBlock, ProsCons } from './PriceBits';
+import type { FitStatus } from '@/lib/reco/standFit';
 
 export type PickKind = 'best' | 'value' | 'budget';
 
@@ -13,12 +14,18 @@ export function PickRow({
   kind,
   tv,
   useLabel,
+  standStatus,
+  preview,
 }: {
   t: Copy;
   lang: Lang;
   kind: PickKind;
   tv: Ranked<CompactTV>;
   useLabel: string;
+  /** set when the visitor told us their stand width */
+  standStatus?: FitStatus | null;
+  /** "See it on my stand" toggle (home page only) */
+  preview?: { active: boolean; onClick: () => void } | null;
 }) {
   const { pros, cons } = prosAndCons(tv.specs, tv.scores, lang, 2);
   const why = kind === 'best' ? t.pick.bestWhy : kind === 'value' ? t.pick.valueWhy : t.pick.budgetWhy;
@@ -61,6 +68,15 @@ export function PickRow({
             spark: tv.spark,
           }}
         />
+        {standStatus && standStatus !== 'unknown' && (
+          <p className="flex items-center gap-2 text-[14px] font-semibold">
+            <span
+              aria-hidden="true"
+              className={`h-2.5 w-2.5 rounded-[2px] ${standStatus === 'no' ? 'bg-high' : standStatus === 'tight' ? 'bg-tape' : 'bg-deal'}`}
+            />
+            {t.stand.badge[standStatus]}
+          </p>
+        )}
         <div className="flex flex-wrap gap-2">
           {tv.url && tv.retailer && (
             <a href={tv.url} target="_blank" rel="sponsored nofollow noopener" className="btn">
@@ -70,6 +86,11 @@ export function PickRow({
           <Link href={detailHref} className="btn btn-quiet">
             {t.pick.details}
           </Link>
+          {preview && (
+            <button type="button" className="btn btn-quiet" aria-pressed={preview.active} onClick={preview.onClick}>
+              {preview.active ? t.stand.previewing : t.stand.preview}
+            </button>
+          )}
         </div>
       </div>
     </article>
