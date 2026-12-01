@@ -69,3 +69,21 @@ test('distance page answers "what size TV for 10 feet"', async ({ page }) => {
   await page.getByRole('link', { name: 'Measure your exact distance' }).click();
   await expect(page).toHaveURL(/\?d=3\.05/);
 });
+
+test('nav: one section highlighted, and "Best TVs" returns to the size you worked out', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Main' }).filter({ visible: true });
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('TV size');
+
+  // work out 85" on the calculator, then go to Best TVs
+  await page.getByRole('slider').focus();
+  for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowRight');
+  await expect(page.getByText('85-inch TV', { exact: true })).toBeVisible();
+  await nav.getByRole('link', { name: 'Best TVs' }).click();
+  await expect(page).toHaveURL(/\/tv\/85$/);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Best TVs');
+
+  // size tabs switch the page
+  await page.getByRole('navigation', { name: 'Screen size' }).getByRole('link', { name: '75"' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The best 75-inch TVs');
+});

@@ -29,13 +29,6 @@ export const meta = {
         ? '输入沙发到电视的距离，几秒算出该买多大的电视，并按用途推荐这个尺寸值得买的型号，附 Best Buy、Amazon、Walmart 每日价格。'
         : 'Enter how far you sit and get the right TV size in seconds, then see which TVs are worth buying at that size today, with daily Best Buy, Amazon and Walmart prices.'
     ),
-  tvIndex: (lang: Lang) =>
-    pageMeta(
-      lang,
-      '/tv',
-      zh(lang) ? '各尺寸电视推荐：43 到 100 寸' : 'Best TVs by Size: 43 to 100 Inches',
-      zh(lang) ? '43 到 100 寸，每个尺寸值得买的电视和今天的价格。' : 'The TVs worth buying at every size from 43 to 100 inches, ranked by picture and value, with today’s prices.'
-    ),
   size: (lang: Lang, size: number) => {
     const n = listingsForSize(size).length;
     return pageMeta(

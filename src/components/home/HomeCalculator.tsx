@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { TapeMeasure } from '@/components/measure/TapeMeasure';
 import { RoomScene } from '@/components/measure/RoomScene';
 import { PicksPanel } from '@/components/tv/PicksPanel';
+import { rememberSize } from '@/components/site/NavLinks';
 import { copyFor, formatDistance, type Lang } from '@/lib/i18n/copy';
 import { tvSizePath } from '@/lib/i18n/paths';
 import { DEFAULT_DISTANCE_M, fovForDiagonal, tvSizeGuide } from '@/lib/calculators';
@@ -81,6 +82,10 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
   }, [size, sizes, data]);
 
   const tvs = data[size];
+
+  useEffect(() => {
+    if (hydrated.current && sizes.includes(size)) rememberSize(size);
+  }, [size, sizes]);
 
   return (
     <div>

@@ -10,8 +10,8 @@ export function GuidesView({ lang }: { lang: Lang }) {
   const t = copyFor(lang);
   const guides = listGuides();
   const groups: Array<[string, typeof guides]> = [
-    [t.nav.tv, guides.filter((g) => g.topic === 'tv')],
-    [t.nav.monitor, guides.filter((g) => g.topic === 'monitor')],
+    [t.guides.tvGroup, guides.filter((g) => g.topic === 'tv')],
+    [t.guides.monitorGroup, guides.filter((g) => g.topic === 'monitor')],
   ];
   return (
     <section className="pt-10 md:pt-14">

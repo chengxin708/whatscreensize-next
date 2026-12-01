@@ -18,7 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     entry('/', priced, 1),
-    entry('/tv', priced, 0.8),
     entry('/tv-size', built, 0.8),
     entry('/deals', priced, 0.7),
     entry('/monitor', built, 0.7),

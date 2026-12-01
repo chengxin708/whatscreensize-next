@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { PicksPanel } from '@/components/tv/PicksPanel';
 import { SizeTable } from '@/components/tv/SizeTable';
-import { SizeStrip } from '@/components/tv/SizeStrip';
+import { SizeTabs } from '@/components/tv/SizeTabs';
+import { RememberSize } from '@/components/site/RememberSize';
 import { SeatFit } from '@/components/tv/SeatFit';
 import { copyFor, formatCheckedAt, formatDistanceRange, monthLabel, type Lang } from '@/lib/i18n/copy';
 import { availableSizes, listingsForSize, pricesUpdatedAt } from '@/lib/catalog/data';
@@ -32,8 +33,8 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
       <JsonLd
         data={[
           breadcrumbJsonLd([
-            { name: t.nav.tv, path: hrefFor(lang, '/tv') },
-            { name: `${size}"`, path: tvSizePath(lang, size) },
+            { name: t.nav.home, path: hrefFor(lang, '/') },
+            { name: t.sizePage.crumb(size), path: tvSizePath(lang, size) },
           ]),
           itemListJsonLd(
             t.sizePage.title(size),
@@ -42,11 +43,10 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
           faqJsonLd(faq),
         ]}
       />
-      <nav aria-label="Breadcrumb" className="pt-8 text-[15px] text-ink-3">
-        <Link href={hrefFor(lang, '/tv')} className="hover:text-ink">{t.nav.tv}</Link>
-      </nav>
-      <section className="pt-3">
-        <p className="text-[15px] text-ink-3">
+      <RememberSize size={size} />
+      <section className="pt-8">
+        <SizeTabs lang={lang} sizes={availableSizes(2).map((x) => x.size)} current={size} label={t.sizePage.sizesLabel} />
+        <p className="mt-8 text-[15px] text-ink-3">
           {t.sizePage.month(monthLabel(lang))}
           {checked ? (lang === 'zh' ? `，${t.price.checked(checked)}` : `. ${t.price.checked(checked)}`) : ''}
         </p>
@@ -54,6 +54,11 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
         <p className="mt-4 max-w-[60ch] text-[18px] text-ink-2">{t.sizePage.lede(size, formatDistanceRange(range.min, range.max, lang))}</p>
         {summary && <p className="mt-4 max-w-[64ch] text-[18px]">{summary}</p>}
         <SeatFit lang={lang} size={size} />
+        <p className="mt-4">
+          <Link href={hrefFor(lang, '/')} className="link text-[16px]">
+            {t.sizePage.notSure}
+          </Link>
+        </p>
       </section>
 
       <section className="mt-12" aria-label={t.home.picksTitle(size)}>
@@ -70,12 +75,7 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
 
       <Faq title={t.faqTitle} items={faq} />
 
-      <section className="mt-20" aria-labelledby="other-title">
-        <h2 id="other-title" className="cond text-[28px] font-[800] leading-none">{t.sizePage.otherSizes}</h2>
-        <div className="mt-6">
-          <SizeStrip sizes={availableSizes(2)} current={size} hrefFor={(s) => tvSizePath(lang, s)} />
-        </div>
-      </section>
+
     </>
   );
 }

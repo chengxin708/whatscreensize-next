@@ -10,7 +10,7 @@ export type Lang = 'en' | 'zh';
 
 const en = {
   siteName: 'My Screen Size Calculator',
-  nav: { tv: 'TV sizes', deals: 'Price drops', monitor: 'Monitors', guides: 'Guides' },
+  nav: { home: 'Home', size: 'TV size', tv: 'Best TVs', monitor: 'Monitor size', deals: 'Price drops', guides: 'Guides' },
   langSwitch: '中文',
   langSwitchLabel: 'Switch to Chinese',
 
@@ -132,6 +132,9 @@ const en = {
     colPrice: 'Today',
     colTrend: '90 days',
     otherSizes: 'Other sizes',
+    sizesLabel: 'Screen size',
+    notSure: 'Not sure which size? Use the TV size calculator',
+    crumb: (n: number) => `Best ${n}" TVs`,
     empty: 'We have not added TVs at this size yet.',
   },
 
@@ -193,6 +196,8 @@ const en = {
     lede: 'Short answers to the questions people ask before buying a screen.',
     minutes: (n: number) => `${n} min read`,
     back: 'All guides',
+    tvGroup: 'TVs',
+    monitorGroup: 'Monitors',
   },
 
   footer: {
@@ -234,7 +239,7 @@ export type Copy = typeof en;
 
 const zh: Copy = {
   siteName: 'My Screen Size Calculator',
-  nav: { tv: '电视尺寸', deals: '降价', monitor: '显示器', guides: '选购指南' },
+  nav: { home: '首页', size: '电视尺寸', tv: '电视推荐', monitor: '显示器尺寸', deals: '降价', guides: '指南' },
   langSwitch: 'English',
   langSwitchLabel: '切换到英文',
 
@@ -356,6 +361,9 @@ const zh: Copy = {
     colPrice: '今日价格',
     colTrend: '90 天',
     otherSizes: '其他尺寸',
+    sizesLabel: '屏幕尺寸',
+    notSure: '不确定买多大？用电视尺寸计算器',
+    crumb: (n) => `${n} 寸电视推荐`,
     empty: '这个尺寸还没有收录电视。',
   },
 
@@ -417,6 +425,8 @@ const zh: Copy = {
     lede: '买屏幕之前大家最常问的问题，简短回答。',
     minutes: (n) => `${n} 分钟读完`,
     back: '全部指南',
+    tvGroup: '电视',
+    monitorGroup: '显示器',
   },
 
   footer: {

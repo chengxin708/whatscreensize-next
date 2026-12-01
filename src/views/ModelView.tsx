@@ -12,6 +12,7 @@ import { overallScore, USE_CASES } from '@/lib/reco/scoring';
 import { prosAndCons } from '@/lib/reco/reasons';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbJsonLd } from '@/lib/structured';
+import { RememberSize } from '@/components/site/RememberSize';
 
 export function ModelView({ lang, size, family }: { lang: Lang; size: number; family: string }) {
   const t = copyFor(lang);
@@ -65,16 +66,18 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
         data={[
           jsonLd,
           breadcrumbJsonLd([
-            { name: t.nav.tv, path: hrefFor(lang, '/tv') },
-            { name: `${size}"`, path: tvSizePath(lang, size) },
+            { name: t.nav.home, path: hrefFor(lang, '/') },
+            { name: t.sizePage.crumb(size), path: tvSizePath(lang, size) },
             { name: `${f.name} ${size}"`, path: tvModelPath(lang, size, family) },
           ]),
         ]}
       />
+      <RememberSize size={size} />
       <nav aria-label="Breadcrumb" className="pt-8 text-[15px] text-ink-3">
-        <Link href={hrefFor(lang, '/tv')} className="hover:text-ink">{t.nav.tv}</Link>
-        <span aria-hidden="true" className="mx-2">/</span>
-        <Link href={tvSizePath(lang, size)} className="hover:text-ink num">{size}&quot;</Link>
+        <Link href={tvSizePath(lang, size)} className="hover:text-ink">
+          <span aria-hidden="true">← </span>
+          {t.sizePage.crumb(size)}
+        </Link>
       </nav>
 
       <section className="mt-3 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
