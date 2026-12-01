@@ -23,6 +23,8 @@ export interface CatalogSku {
   /** the TV's own stand: feet near the edges, a center pedestal, or adjustable feet */
   stand?: { type: 'feet' | 'pedestal' | 'adjustable'; spanIn: number | null; altSpanIn?: number | null; depthIn?: number | null } | null;
   standSource?: string | null;
+  /** false when the set ships with a wall bracket and the stand is sold separately */
+  standIncluded?: boolean;
 }
 
 export interface CatalogFamily {

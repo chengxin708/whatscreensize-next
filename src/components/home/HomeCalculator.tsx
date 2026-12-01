@@ -118,20 +118,21 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
   const previewFit = previewTV && standIn != null ? standFit(previewTV.stand, standIn) : null;
   const previewNote = (() => {
     if (!previewTV || !previewFit || standIn == null) return null;
+    const extra = previewTV.standIncluded ? '' : ` ${t.stand.soldSeparately}`;
     const len = (v: number) => formatLength(v, unit, lang);
     const name = `${previewTV.name} ${previewTV.size}"`;
     const need = previewFit.needIn != null ? len(previewFit.needIn) : '';
     switch (previewFit.status) {
       case 'unknown':
-        return { tone: 'neutral', text: t.stand.fitUnknown(name) };
+        return { tone: 'neutral', text: t.stand.fitUnknown(name) + extra };
       case 'no':
-        return { tone: 'bad', text: t.stand.fitNo(name, need, len(standIn)) };
+        return { tone: 'bad', text: t.stand.fitNo(name, need, len(standIn)) + extra };
       case 'tight':
-        return { tone: 'warn', text: t.stand.fitTight(name, need, len(standIn)) };
+        return { tone: 'warn', text: t.stand.fitTight(name, need, len(standIn)) + extra };
       default:
-        if (previewFit.position === 'narrow') return { tone: 'good', text: t.stand.fitNarrow(name, need) };
-        if (previewFit.position === 'center') return { tone: 'good', text: t.stand.fitPedestal(name, need, len(standIn)) };
-        return { tone: 'good', text: t.stand.fitFeet(name, need, len(standIn)) };
+        if (previewFit.position === 'narrow') return { tone: 'good', text: t.stand.fitNarrow(name, need) + extra };
+        if (previewFit.position === 'center') return { tone: 'good', text: t.stand.fitPedestal(name, need, len(standIn)) + extra };
+        return { tone: 'good', text: t.stand.fitFeet(name, need, len(standIn)) + extra };
     }
   })();
 

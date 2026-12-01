@@ -19,6 +19,7 @@ export interface TVListing extends PricedFields {
   scores: SubScores;
   widthIn: number | null;
   stand: StandInfo | null;
+  standIncluded: boolean;
   image: { src: string; credit: string } | null;
 }
 
@@ -63,6 +64,7 @@ export function buildListings(
         scores,
         image: imageFor(sku.size),
         widthIn: sku.widthIn ?? null,
+        standIncluded: sku.standIncluded !== false,
         stand: sku.stand
           ? { type: sku.stand.type, spanIn: sku.stand.spanIn, altSpanIn: sku.stand.altSpanIn ?? null, depthIn: sku.stand.depthIn ?? null }
           : null,

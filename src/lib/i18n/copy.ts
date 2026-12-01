@@ -307,6 +307,7 @@ const en = {
     fitNo: (name: string, need: string, stand: string) =>
       `${name}: its feet are ${need} apart, wider than your ${stand} stand. Mount it on the wall or use a wider stand.`,
     fitUnknown: (name: string) => `We don't have the ${name}'s stand measurements yet, so the feet above are a guess.`,
+    soldSeparately: 'It ships with a wall bracket; the stand is sold separately.',
   },
 
   acc: {
@@ -650,6 +651,7 @@ const zh: Copy = {
     fitTight: (name, need, stand) => `${name}：底座需要 ${need}，放在 ${stand} 宽的柜子上刚好够。`,
     fitNo: (name, need, stand) => `${name}：两个支脚相距 ${need}，比你 ${stand} 宽的柜子还宽。建议挂墙或换更宽的柜子。`,
     fitUnknown: (name) => `还没查到 ${name} 的底座尺寸，上面画的支脚只是示意。`,
+    soldSeparately: '出厂只带壁挂架，底座需另买。',
   },
 
   acc: {

@@ -30,7 +30,15 @@
           "msrp": 2499,
           "ids": {
             "bestbuy": "6673125"
-          }
+          },
+          "widthIn": 48.1,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 19.1,
+            "depthIn": 10.4
+          },
+          "standIncluded": false,
+          "standSource": "https://www.lg.com/us/tvs/lg-oled55g6wua-oled-4k-tv"
         },
         {
           "size": 65,
@@ -38,7 +46,15 @@
           "msrp": 3399,
           "ids": {
             "bestbuy": "6673119"
-          }
+          },
+          "widthIn": 56.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 19.1,
+            "depthIn": 10.4
+          },
+          "standIncluded": false,
+          "standSource": "https://www.lg.com/us/tvs/lg-oled65g6wua-oled-4k-tv"
         },
         {
           "size": 77,
@@ -46,7 +62,15 @@
           "msrp": 4499,
           "ids": {
             "bestbuy": "6673143"
-          }
+          },
+          "widthIn": 67.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 19.7,
+            "depthIn": 12.6
+          },
+          "standIncluded": false,
+          "standSource": "https://www.lg.com/us/tvs/lg-oled77g6wua-oled-4k-tv"
         },
         {
           "size": 83,
@@ -54,7 +78,15 @@
           "msrp": 6499,
           "ids": {
             "bestbuy": "6673110"
-          }
+          },
+          "widthIn": 72.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 19.7,
+            "depthIn": 12.6
+          },
+          "standIncluded": false,
+          "standSource": "https://www.lg.com/us/tvs/lg-oled83g6wua-oled-4k-tv"
         }
       ]
     },
@@ -88,7 +120,15 @@
           "msrp": 4999.99,
           "ids": {
             "bestbuy": "6673111"
-          }
+          },
+          "widthIn": 65.9,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 53.0,
+            "depthIn": 14.1,
+            "altSpanIn": 20.6
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-75mrgb95bua-mrgb-4k-tv"
         },
         {
           "size": 86,
@@ -96,7 +136,14 @@
           "msrp": 6999.99,
           "ids": {
             "bestbuy": "6673134"
-          }
+          },
+          "widthIn": 75.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 60.3,
+            "depthIn": 14.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-86mrgb95bua-mrgb-4k-tv"
         },
         {
           "size": 100,
@@ -104,7 +151,14 @@
           "msrp": 7999.99,
           "ids": {
             "bestbuy": "6673141"
-          }
+          },
+          "widthIn": 87.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 67.9,
+            "depthIn": 16.3
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-100mrgb95bu-mrgb-4k-tv"
         }
       ]
     },
@@ -138,7 +192,14 @@
           "msrp": 1399,
           "ids": {
             "bestbuy": "6673131"
-          }
+          },
+          "widthIn": 36.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 28.3,
+            "depthIn": 6.7
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled42c6pua-oled-4k-tv"
         },
         {
           "size": 48,
@@ -146,7 +207,14 @@
           "msrp": 1599,
           "ids": {
             "bestbuy": "6673113"
-          }
+          },
+          "widthIn": 42.2,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.5,
+            "depthIn": 9.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled48c6pua-oled-4k-tv"
         },
         {
           "size": 55,
@@ -154,7 +222,14 @@
           "msrp": 1999,
           "ids": {
             "bestbuy": "6673121"
-          }
+          },
+          "widthIn": 48.1,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.5,
+            "depthIn": 9.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled55c6pua-oled-4k-tv"
         },
         {
           "size": 65,
@@ -162,7 +237,14 @@
           "msrp": 2699,
           "ids": {
             "bestbuy": "6673112"
-          }
+          },
+          "widthIn": 56.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.5,
+            "depthIn": 9.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv"
         }
       ]
     },
@@ -195,7 +277,14 @@
           "msrp": 3699,
           "ids": {
             "bestbuy": "6673142"
-          }
+          },
+          "widthIn": 67.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 20.5,
+            "depthIn": 10.5
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled77c6hup-oled-4k-tv"
         },
         {
           "size": 83,
@@ -203,7 +292,14 @@
           "msrp": 5299,
           "ids": {
             "bestbuy": "6673139"
-          }
+          },
+          "widthIn": 72.5,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.1,
+            "depthIn": 11.7
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled83c6hup-oled-4k-tv"
         }
       ]
     },
@@ -237,7 +333,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6679051"
-          }
+          },
+          "widthIn": 42.1,
+          "stand": {
+            "type": "feet",
+            "spanIn": 37.2,
+            "depthIn": 8.6
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled48b6gua-oled-4k-tv"
         },
         {
           "size": 65,
@@ -246,7 +349,14 @@
           "ids": {
             "bestbuy": "6673135",
             "walmart": "19645622225"
-          }
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 42.1,
+            "depthIn": 8.6
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv"
         },
         {
           "size": 77,
@@ -254,7 +364,14 @@
           "msrp": 2799,
           "ids": {
             "bestbuy": "6673117"
-          }
+          },
+          "widthIn": 67.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 54.7,
+            "depthIn": 10.6
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled77b6gua-oled-4k-tv"
         },
         {
           "size": 83,
@@ -262,7 +379,14 @@
           "msrp": 4499,
           "ids": {
             "bestbuy": "1334205"
-          }
+          },
+          "widthIn": 72.5,
+          "stand": {
+            "type": "feet",
+            "spanIn": 58.1,
+            "depthIn": 11.8
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled83b6gua-oled-4k-tv"
         }
       ]
     },
@@ -294,7 +418,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6673107"
-          }
+          },
+          "widthIn": 37.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.2,
+            "depthIn": 7.9
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-43qned75bua-qned-4k-tv"
         },
         {
           "size": 50,
@@ -302,7 +433,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6673099"
-          }
+          },
+          "widthIn": 43.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 35.5,
+            "depthIn": 9.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-50qned75bua-qned-4k-tv"
         },
         {
           "size": 55,
@@ -310,7 +448,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6673096"
-          }
+          },
+          "widthIn": 48.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 38.9,
+            "depthIn": 9.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-55qned75bua-qned-4k-tv"
         },
         {
           "size": 65,
@@ -318,7 +463,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6673095"
-          }
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 46.7,
+            "depthIn": 10.6
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-65qned75bua-qned-4k-tv"
         },
         {
           "size": 75,
@@ -326,7 +478,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6673132"
-          }
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 51.1,
+            "depthIn": 14.2
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-75qned75bua-qned-4k-tv"
         },
         {
           "size": 85,
@@ -334,7 +493,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6673106"
-          }
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "feet",
+            "spanIn": 61.6,
+            "depthIn": 14.3
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-85qned75bua-qned-4k-tv"
         }
       ]
     },
@@ -368,7 +534,14 @@
           "msrp": 2499.99,
           "ids": {
             "bestbuy": "6671661"
-          }
+          },
+          "widthIn": 50.81,
+          "stand": {
+            "type": "feet",
+            "spanIn": 35.68,
+            "depthIn": 8.58
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s95h-sku-qn55s95hafxza/"
         },
         {
           "size": 65,
@@ -376,7 +549,14 @@
           "msrp": 3399.99,
           "ids": {
             "bestbuy": "6671662"
-          }
+          },
+          "widthIn": 59.43,
+          "stand": {
+            "type": "feet",
+            "spanIn": 43.08,
+            "depthIn": 10.11
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s95h-sku-qn65s95hafxza/"
         },
         {
           "size": 77,
@@ -384,7 +564,14 @@
           "msrp": 4499.99,
           "ids": {
             "bestbuy": "6671658"
-          }
+          },
+          "widthIn": 70.18,
+          "stand": {
+            "type": "feet",
+            "spanIn": 49.89,
+            "depthIn": 12.6
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/77-inch-oled-4k-tv-s95h-sku-qn77s95hafxza/"
         },
         {
           "size": 83,
@@ -392,7 +579,14 @@
           "msrp": 6499.99,
           "ids": {
             "bestbuy": "6671663"
-          }
+          },
+          "widthIn": 75.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 49.89,
+            "depthIn": 14.53
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s95h-sku-qn83s95haexza/"
         }
       ]
     },
@@ -427,7 +621,14 @@
           "msrp": 1399.99,
           "ids": {
             "bestbuy": "6671659"
-          }
+          },
+          "widthIn": 36.79,
+          "stand": {
+            "type": "feet",
+            "spanIn": 25.69,
+            "depthIn": 8.12
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/42-inch-oled-4k-tv-s90h-sku-qn42s90haexza/"
         },
         {
           "size": 48,
@@ -435,7 +636,14 @@
           "msrp": 1599.99,
           "ids": {
             "bestbuy": "6671660"
-          }
+          },
+          "widthIn": 42.1,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.41,
+            "depthIn": 10.44
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/48-inch-oled-4k-tv-s90h-sku-qn48s90haexza/"
         },
         {
           "size": 55,
@@ -443,7 +651,14 @@
           "msrp": 1999.99,
           "ids": {
             "bestbuy": "6671591"
-          }
+          },
+          "widthIn": 48.24,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.41,
+            "depthIn": 10.44
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s90h-sku-qn55s90haexza/"
         },
         {
           "size": 65,
@@ -451,7 +666,14 @@
           "msrp": 2699.99,
           "ids": {
             "bestbuy": "6671584"
-          }
+          },
+          "widthIn": 56.86,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.41,
+            "depthIn": 10.44
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s90h-sku-qn65s90haexza/"
         },
         {
           "size": 77,
@@ -459,7 +681,14 @@
           "msrp": 3699.99,
           "ids": {
             "bestbuy": "6671592"
-          }
+          },
+          "widthIn": 67.66,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.41,
+            "depthIn": 14.13
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/77-inch-oled-4k-tv-s90h-sku-qn77s90haexza/"
         },
         {
           "size": 83,
@@ -467,7 +696,14 @@
           "msrp": 5299.99,
           "ids": {
             "bestbuy": "6671589"
-          }
+          },
+          "widthIn": 72.87,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.41,
+            "depthIn": 14.13
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s90h-sku-qn83s90haexza/"
         }
       ]
     },
@@ -501,7 +737,14 @@
           "msrp": 1199.99,
           "ids": {
             "bestbuy": "6671361"
-          }
+          },
+          "widthIn": 42.1,
+          "stand": {
+            "type": "feet",
+            "spanIn": 21.02,
+            "depthIn": 8.25
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/48-inch-oled-4k-tv-s85h-sku-qn48s85haexza/"
         },
         {
           "size": 55,
@@ -509,7 +752,15 @@
           "msrp": 1499.99,
           "ids": {
             "bestbuy": "6671360"
-          }
+          },
+          "widthIn": 48.26,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 35.31,
+            "depthIn": 9.26,
+            "altSpanIn": 10.22
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s85h-sku-qn55s85haexza/"
         },
         {
           "size": 65,
@@ -517,7 +768,15 @@
           "msrp": 1999.99,
           "ids": {
             "bestbuy": "6671348"
-          }
+          },
+          "widthIn": 56.95,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 37.52,
+            "depthIn": 10.37,
+            "altSpanIn": 12.19
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s85h-sku-qn65s85haexza/"
         },
         {
           "size": 77,
@@ -525,7 +784,15 @@
           "msrp": 2799.99,
           "ids": {
             "bestbuy": "6671347"
-          }
+          },
+          "widthIn": 67.77,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 45.35,
+            "depthIn": 13.0,
+            "altSpanIn": 13.94
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/77-inch-oled-4k-tv-s85h-sku-qn77s85haexza/"
         },
         {
           "size": 83,
@@ -533,7 +800,15 @@
           "msrp": 4499.99,
           "ids": {
             "bestbuy": "6671356"
-          }
+          },
+          "widthIn": 72.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 49.37,
+            "depthIn": 13.73,
+            "altSpanIn": 14.72
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s85h-sku-qn83s85haexza/"
         }
       ]
     },
@@ -564,7 +839,15 @@
           "msrp": 1199.99,
           "ids": {
             "bestbuy": "6688406"
-          }
+          },
+          "widthIn": 56.77,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 47.64,
+            "depthIn": 10.1,
+            "altSpanIn": 11.83
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
         },
         {
           "size": 75,
@@ -572,7 +855,15 @@
           "msrp": 1499.99,
           "ids": {
             "bestbuy": "6688402"
-          }
+          },
+          "widthIn": 65.63,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.24,
+            "depthIn": 12.59,
+            "altSpanIn": 13.41
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-qn90h-sku-qn75qn90hafxza/"
         },
         {
           "size": 85,
@@ -580,7 +871,15 @@
           "msrp": 1999.99,
           "ids": {
             "bestbuy": "6688399"
-          }
+          },
+          "widthIn": 74.33,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 64.02,
+            "depthIn": 14.53,
+            "altSpanIn": 14.21
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-qn90h-sku-qn85qn90hafxza/"
         }
       ]
     },
@@ -614,7 +913,15 @@
           "msrp": 1299.99,
           "ids": {
             "bestbuy": "6671358"
-          }
+          },
+          "widthIn": 48.19,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 40.73,
+            "depthIn": 8.58,
+            "altSpanIn": 9.84
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-tv-qn80h-sku-qn55qn80hafxza/"
         },
         {
           "size": 65,
@@ -622,7 +929,15 @@
           "msrp": 1599.99,
           "ids": {
             "bestbuy": "6671346"
-          }
+          },
+          "widthIn": 56.81,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 47.62,
+            "depthIn": 10.11,
+            "altSpanIn": 11.82
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn80h-sku-qn65qn80hafxza/"
         },
         {
           "size": 75,
@@ -630,7 +945,15 @@
           "msrp": 1999.99,
           "ids": {
             "bestbuy": "6671355"
-          }
+          },
+          "widthIn": 65.61,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.24,
+            "depthIn": 12.59,
+            "altSpanIn": 13.41
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-tv-qn80h-sku-qn75qn80hafxza/"
         },
         {
           "size": 85,
@@ -638,7 +961,15 @@
           "msrp": 3299.99,
           "ids": {
             "bestbuy": "6671359"
-          }
+          },
+          "widthIn": 74.36,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 63.98,
+            "depthIn": 14.53,
+            "altSpanIn": 14.2
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-tv-qn80h-sku-qn85qn80hafxza/"
         },
         {
           "size": 100,
@@ -646,7 +977,14 @@
           "msrp": 5499.99,
           "ids": {
             "bestbuy": "6671351"
-          }
+          },
+          "widthIn": 87.79,
+          "stand": {
+            "type": "feet",
+            "spanIn": 67.83,
+            "depthIn": 16.35
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/100-inch-neo-qled-4k-tv-qn80h-sku-qn100qn80hfxza/"
         }
       ]
     },
@@ -679,7 +1017,14 @@
           "msrp": 599.99,
           "ids": {
             "bestbuy": "6671350"
-          }
+          },
+          "widthIn": 38.01,
+          "stand": {
+            "type": "feet",
+            "spanIn": 27.17,
+            "depthIn": 7.81
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/43-inch-neo-qled-4k-qn70h-sku-qn43qn70hafxza/"
         },
         {
           "size": 50,
@@ -687,12 +1032,27 @@
           "msrp": 749.99,
           "ids": {
             "bestbuy": "6671349"
-          }
+          },
+          "widthIn": 44.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 29.9,
+            "depthIn": 9.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/QN75QN70H_Specifications-Sheet_01.pdf"
         },
         {
           "size": 55,
           "model": "QN55QN70HAFXZA",
-          "msrp": 899.99
+          "msrp": 899.99,
+          "widthIn": 48.5,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 35.83,
+            "depthIn": 9.39,
+            "altSpanIn": 10.16
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/"
         },
         {
           "size": 65,
@@ -700,17 +1060,41 @@
           "msrp": 1199.99,
           "ids": {
             "bestbuy": "6671353"
-          }
+          },
+          "widthIn": 57.1,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 41.33,
+            "depthIn": 10.65,
+            "altSpanIn": 12.14
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/"
         },
         {
           "size": 75,
           "model": "QN75QN70HAFXZA",
-          "msrp": 1499.99
+          "msrp": 1499.99,
+          "widthIn": 66.0,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 49.35,
+            "depthIn": 12.9,
+            "altSpanIn": 13.76
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-qn70h-sku-qn75qn70hafxza/"
         },
         {
           "size": 85,
           "model": "QN85QN70HAFXZA",
-          "msrp": 2299.99
+          "msrp": 2299.99,
+          "widthIn": 74.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.91,
+            "depthIn": 14.4,
+            "altSpanIn": 14.57
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-qn70h-sku-qn85qn70hafxza/"
         }
       ]
     },
@@ -739,22 +1123,50 @@
         {
           "size": 43,
           "model": "UN43U8000HFXZA",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 37.71,
+          "stand": {
+            "type": "feet",
+            "spanIn": 24.13,
+            "depthIn": 6.18
+          },
+          "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/43-inch-crystal-uhd-4k-tv-u8000h-sku-un43u8000hfxza/"
         },
         {
           "size": 50,
           "model": "UN50U8000HFXZA",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 43.73,
+          "stand": {
+            "type": "feet",
+            "spanIn": 29.41,
+            "depthIn": 7.83
+          },
+          "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/50-inch-crystal-uhd-4k-tv-u8000h-sku-un50u8000hfxza/"
         },
         {
           "size": 55,
           "model": "UN55U8000HFXZA",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 48.21,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.99,
+            "depthIn": 7.84
+          },
+          "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/55-inch-crystal-uhd-4k-tv-u8000h-sku-un55u8000hfxza/"
         },
         {
           "size": 58,
           "model": "UN58U8000HFXZA",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 50.62,
+          "stand": {
+            "type": "feet",
+            "spanIn": 34.76,
+            "depthIn": 8.74
+          },
+          "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/58-inch-crystal-uhd-4k-tv-u8000h-sku-un58u8000hfxza/"
         },
         {
           "size": 65,
@@ -762,22 +1174,52 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6670835"
-          }
+          },
+          "widthIn": 56.85,
+          "stand": {
+            "type": "feet",
+            "spanIn": 39.55,
+            "depthIn": 8.74
+          },
+          "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/65-inch-crystal-uhd-4k-tv-u8000h-sku-un65u8000hfxza/"
         },
         {
           "size": 70,
           "model": "UN70U8000HFXZA",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 61.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 44.21,
+            "depthIn": 11.02
+          },
+          "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/70-inch-crystal-uhd-4k-tv-u8000h-sku-un70u8000hfxza/"
         },
         {
           "size": 75,
           "model": "UN75U8000HFXZA",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 65.7,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 49.21,
+            "depthIn": 11.02,
+            "altSpanIn": 31.22
+          },
+          "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/75-inch-crystal-uhd-4k-tv-u8000h-sku-un75u8000hfxza/"
         },
         {
           "size": 85,
           "model": "UN85U8000HFXZA",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 74.4,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.6,
+            "depthIn": 12.8,
+            "altSpanIn": 37.56
+          },
+          "standSource": "https://www.samsung.com/us/tvs/uhd-4k-tv/85-inch-crystal-uhd-4k-tv-u8000h-sku-un85u8000hfxza/"
         }
       ]
     },
@@ -811,17 +1253,38 @@
           "msrp": 3599.99,
           "ids": {
             "bestbuy": "6674085"
-          }
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 13.5,
+            "depthIn": 13.4
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2"
         },
         {
           "size": 75,
           "model": "K-75XR90M2",
-          "msrp": 4599.99
+          "msrp": 4599.99,
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 13.5,
+            "depthIn": 15.2
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75xr90m2"
         },
         {
           "size": 85,
           "model": "K-85XR90M2",
-          "msrp": 6499.99
+          "msrp": 6499.99,
+          "widthIn": 74.5,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 17.4,
+            "depthIn": 17.4
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k85xr90m2"
         }
       ]
     },
@@ -853,7 +1316,14 @@
         {
           "size": 55,
           "model": "K-55XR80M2",
-          "msrp": 3499.99
+          "msrp": 3499.99,
+          "widthIn": 48.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 48.1,
+            "depthIn": 10.8
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55xr80m2"
         },
         {
           "size": 65,
@@ -861,7 +1331,14 @@
           "msrp": 3999.99,
           "ids": {
             "bestbuy": "6626032"
-          }
+          },
+          "widthIn": 56.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 56.8,
+            "depthIn": 13.3
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2"
         }
       ]
     },
@@ -892,12 +1369,26 @@
         {
           "size": 50,
           "model": "K-50XR70M2",
-          "msrp": 1599.99
+          "msrp": 1599.99,
+          "widthIn": 43.9,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.9,
+            "depthIn": 7.2
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-7-ii/spec"
         },
         {
           "size": 55,
           "model": "K-55XR70M2",
-          "msrp": 2099.99
+          "msrp": 2099.99,
+          "widthIn": 48.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 13.5,
+            "depthIn": 8.2
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55xr70m2"
         },
         {
           "size": 65,
@@ -905,22 +1396,50 @@
           "msrp": 2599.99,
           "ids": {
             "bestbuy": "6674086"
-          }
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 13.5,
+            "depthIn": 13.4
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr70m2"
         },
         {
           "size": 75,
           "model": "K-75XR70M2",
-          "msrp": 3099.99
+          "msrp": 3099.99,
+          "widthIn": 65.8,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 13.5,
+            "depthIn": 15.2
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75xr70m2"
         },
         {
           "size": 85,
           "model": "K-85XR70M2",
-          "msrp": 3999.99
+          "msrp": 3999.99,
+          "widthIn": 74.6,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 17.4,
+            "depthIn": 17.4
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k85xr70m2"
         },
         {
           "size": 98,
           "model": "K-98XR70M2",
-          "msrp": 8999.99
+          "msrp": 8999.99,
+          "widthIn": 85.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 72.9,
+            "depthIn": 21.3
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k98xr70m2"
         }
       ]
     },
@@ -950,12 +1469,26 @@
         {
           "size": 48,
           "model": "K-48A60",
-          "msrp": 1299.99
+          "msrp": 1299.99,
+          "widthIn": 42.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.3,
+            "depthIn": 10.8
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
         },
         {
           "size": 55,
           "model": "K-55A60",
-          "msrp": 1499.99
+          "msrp": 1499.99,
+          "widthIn": 48.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.7,
+            "depthIn": 11.0
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
         },
         {
           "size": 65,
@@ -963,17 +1496,38 @@
           "msrp": 1999.99,
           "ids": {
             "bestbuy": "6684102"
-          }
+          },
+          "widthIn": 56.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.7,
+            "depthIn": 11.9
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
         },
         {
           "size": 77,
           "model": "K-77A60",
-          "msrp": 2999.99
+          "msrp": 2999.99,
+          "widthIn": 67.5,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.7,
+            "depthIn": 14.1
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
         },
         {
           "size": 83,
           "model": "K-83A60",
-          "msrp": 3999.99
+          "msrp": 3999.99,
+          "widthIn": 72.6,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.8,
+            "depthIn": 15.7
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
         }
       ]
     },
@@ -1004,17 +1558,38 @@
         {
           "size": 43,
           "model": "K-43XR30M2",
-          "msrp": 599.99
+          "msrp": 599.99,
+          "widthIn": 37.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.88,
+            "depthIn": 9.69
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k43xr30m2"
         },
         {
           "size": 50,
           "model": "K-50XR30M2",
-          "msrp": 699.99
+          "msrp": 699.99,
+          "widthIn": 43.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 36.25,
+            "depthIn": 9.69
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k50xr30m2"
         },
         {
           "size": 55,
           "model": "K-55XR30M2",
-          "msrp": 799.99
+          "msrp": 799.99,
+          "widthIn": 48.25,
+          "stand": {
+            "type": "feet",
+            "spanIn": 40.62,
+            "depthIn": 10.25
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55xr30m2"
         },
         {
           "size": 65,
@@ -1022,22 +1597,50 @@
           "msrp": 899.99,
           "ids": {
             "bestbuy": "6672938"
-          }
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 49.44,
+            "depthIn": 11.44
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2"
         },
         {
           "size": 75,
           "model": "K-75XR30M2",
-          "msrp": 1199.99
+          "msrp": 1199.99,
+          "widthIn": 65.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 58.69,
+            "depthIn": 13.69
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75xr30m2"
         },
         {
           "size": 85,
           "model": "K-85XR30M2",
-          "msrp": 1599.99
+          "msrp": 1599.99,
+          "widthIn": 74.5,
+          "stand": {
+            "type": "feet",
+            "spanIn": 66.25,
+            "depthIn": 17.75
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k85xr30m2"
         },
         {
           "size": 100,
           "model": "K-100XR30M2",
-          "msrp": 3099.99
+          "msrp": 3099.99,
+          "widthIn": 87.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 79.56,
+            "depthIn": 19.44
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k100xr30m2"
         }
       ]
     },
@@ -1067,17 +1670,38 @@
         {
           "size": 43,
           "model": "K-43S20M2",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 37.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 30.7,
+            "depthIn": 10.0
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k43s20m2"
         },
         {
           "size": 50,
           "model": "K-50S20M2",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 43.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 34.9,
+            "depthIn": 10.0
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k50s20m2"
         },
         {
           "size": 55,
           "model": "K-55S20M2",
-          "msrp": 699.99
+          "msrp": 699.99,
+          "widthIn": 48.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 40.1,
+            "depthIn": 11.3
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55s20m2"
         },
         {
           "size": 65,
@@ -1085,12 +1709,26 @@
           "msrp": 799.99,
           "ids": {
             "bestbuy": "6623764"
-          }
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 46.9,
+            "depthIn": 12.9
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2"
         },
         {
           "size": 75,
           "model": "K-75S20M2",
-          "msrp": 1099.99
+          "msrp": 1099.99,
+          "widthIn": 65.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 56.7,
+            "depthIn": 15.5
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75s20m2"
         }
       ]
     },
@@ -1125,7 +1763,14 @@
           "msrp": 6999,
           "ids": {
             "bestbuy": "6668234"
-          }
+          },
+          "widthIn": 65.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 58.9,
+            "depthIn": 15.0
+          },
+          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
         },
         {
           "size": 85,
@@ -1133,7 +1778,14 @@
           "msrp": 7999,
           "ids": {
             "bestbuy": "6668232"
-          }
+          },
+          "widthIn": 74.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 67.6,
+            "depthIn": 15.0
+          },
+          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
         },
         {
           "size": 98,
@@ -1141,7 +1793,14 @@
           "msrp": 9999,
           "ids": {
             "bestbuy": "6668233"
-          }
+          },
+          "widthIn": 85.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 78.9,
+            "depthIn": 16.5
+          },
+          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
         }
       ]
     },
@@ -1177,7 +1836,14 @@
           "msrp": 2499.99,
           "ids": {
             "bestbuy": "6672675"
-          }
+          },
+          "widthIn": 56.5,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.3,
+            "depthIn": 14.5
+          },
+          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
         },
         {
           "size": 75,
@@ -1185,7 +1851,14 @@
           "msrp": 2999.99,
           "ids": {
             "bestbuy": "6672672"
-          }
+          },
+          "widthIn": 65.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.3,
+            "depthIn": 14.5
+          },
+          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
         },
         {
           "size": 85,
@@ -1193,7 +1866,14 @@
           "msrp": 3999.99,
           "ids": {
             "bestbuy": "6672677"
-          }
+          },
+          "widthIn": 74.0,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.1,
+            "depthIn": 14.9
+          },
+          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
         },
         {
           "size": 98,
@@ -1201,7 +1881,14 @@
           "msrp": 5999.99,
           "ids": {
             "bestbuy": "6672679"
-          }
+          },
+          "widthIn": 85.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 73.0,
+            "depthIn": 16.5
+          },
+          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
         }
       ]
     },
@@ -1237,7 +1924,14 @@
           "msrp": 1199.99,
           "ids": {
             "bestbuy": "6673190"
-          }
+          },
+          "widthIn": 48.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 12.4,
+            "depthIn": 10.6
+          },
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
         },
         {
           "size": 65,
@@ -1245,7 +1939,14 @@
           "msrp": 1499.99,
           "ids": {
             "bestbuy": "6673185"
-          }
+          },
+          "widthIn": 56.8,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.2,
+            "depthIn": 14.5
+          },
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
         },
         {
           "size": 75,
@@ -1253,7 +1954,14 @@
           "msrp": 1999.99,
           "ids": {
             "bestbuy": "6672674"
-          }
+          },
+          "widthIn": 65.6,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.2,
+            "depthIn": 14.5
+          },
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
         },
         {
           "size": 85,
@@ -1261,7 +1969,14 @@
           "msrp": 2499.99,
           "ids": {
             "bestbuy": "6672676"
-          }
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.0,
+            "depthIn": 14.9
+          },
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
         },
         {
           "size": 98,
@@ -1269,7 +1984,9 @@
           "msrp": 3999.99,
           "ids": {
             "bestbuy": "6672673"
-          }
+          },
+          "widthIn": 85.8,
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
         }
       ]
     },
@@ -1304,7 +2021,14 @@
           "msrp": 799.99,
           "ids": {
             "bestbuy": "6617496"
-          }
+          },
+          "widthIn": 48.4,
+          "stand": {
+            "type": "feet",
+            "spanIn": 39.5,
+            "depthIn": 11.6
+          },
+          "standSource": "https://web.archive.org/web/20251229100206/https://www.tcl.com/us/en/products/home-theater/qm6-class/55-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-55qm6k"
         },
         {
           "size": 65,
@@ -1312,7 +2036,15 @@
           "msrp": 999.99,
           "ids": {
             "bestbuy": "6617498"
-          }
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 46.6,
+            "depthIn": 11.6,
+            "altSpanIn": 23.5
+          },
+          "standSource": "https://us.tcl.com/products/qm6k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv"
         },
         {
           "size": 75,
@@ -1320,7 +2052,15 @@
           "msrp": 1299.99,
           "ids": {
             "bestbuy": "6617497"
-          }
+          },
+          "widthIn": 65.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 56.9,
+            "depthIn": 13.4,
+            "altSpanIn": 30.4
+          },
+          "standSource": "https://us.tcl.com/products/qm6k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv"
         },
         {
           "size": 85,
@@ -1328,7 +2068,15 @@
           "msrp": 1999.99,
           "ids": {
             "bestbuy": "6617500"
-          }
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 64.8,
+            "depthIn": 14.6,
+            "altSpanIn": 35.1
+          },
+          "standSource": "https://us.tcl.com/products/qm6k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv"
         },
         {
           "size": 98,
@@ -1336,7 +2084,14 @@
           "msrp": 2999.99,
           "ids": {
             "bestbuy": "6617499"
-          }
+          },
+          "widthIn": 85.83,
+          "stand": {
+            "type": "feet",
+            "spanIn": 71.21,
+            "depthIn": 16.54
+          },
+          "standSource": "https://us.tcl.com/products/qm6k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv"
         }
       ]
     },
@@ -1369,7 +2124,14 @@
           "msrp": 649.99,
           "ids": {
             "bestbuy": "6625833"
-          }
+          },
+          "widthIn": 43.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 33.5,
+            "depthIn": 11.1
+          },
+          "standSource": "https://web.archive.org/web/20251011112023/https://www.tcl.com/us/en/products/home-theater/qm5k/50-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-50qm5k"
         },
         {
           "size": 55,
@@ -1377,7 +2139,14 @@
           "msrp": 699.99,
           "ids": {
             "bestbuy": "6625835"
-          }
+          },
+          "widthIn": 48.4,
+          "stand": {
+            "type": "feet",
+            "spanIn": 39.3,
+            "depthIn": 11.0
+          },
+          "standSource": "https://web.archive.org/web/20251011111710/https://www.tcl.com/us/en/products/home-theater/qm5k/55-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-55qm5k"
         },
         {
           "size": 65,
@@ -1385,7 +2154,15 @@
           "msrp": 899.99,
           "ids": {
             "bestbuy": "6625874"
-          }
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 46.7,
+            "depthIn": 12.7,
+            "altSpanIn": 23.7
+          },
+          "standSource": "https://web.archive.org/web/20251011111623/https://www.tcl.com/us/en/products/home-theater/qm5k/65-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-65qm5k"
         },
         {
           "size": 75,
@@ -1393,7 +2170,15 @@
           "msrp": 1199.99,
           "ids": {
             "bestbuy": "6625834"
-          }
+          },
+          "widthIn": 65.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.6,
+            "depthIn": 13.4,
+            "altSpanIn": 29.1
+          },
+          "standSource": "https://web.archive.org/web/20250616230026/https://www.tcl.com/us/en/products/home-theater/qm5k/75-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-75qm5k"
         },
         {
           "size": 85,
@@ -1401,7 +2186,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6643446"
-          }
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 64.8,
+            "depthIn": 14.6
+          },
+          "standSource": "https://web.archive.org/web/20251011111659/https://www.tcl.com/us/en/products/home-theater/qm5k/85-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-85qm5k"
         }
       ]
     },
@@ -1436,7 +2228,14 @@
           "msrp": 3499.99,
           "ids": {
             "bestbuy": "6673154"
-          }
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.6,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR9SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 75,
@@ -1444,7 +2243,14 @@
           "msrp": 4999.99,
           "ids": {
             "bestbuy": "6673153"
-          }
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.0,
+            "depthIn": 13.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/75UR9SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 85,
@@ -1452,7 +2258,14 @@
           "msrp": 5999.99,
           "ids": {
             "bestbuy": "6673158"
-          }
+          },
+          "widthIn": 74.6,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 19.2,
+            "depthIn": 14.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/85UR9SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 100,
@@ -1460,7 +2273,15 @@
           "msrp": 8999.99,
           "ids": {
             "bestbuy": "6673157"
-          }
+          },
+          "widthIn": 88.1,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 65.8,
+            "depthIn": 19.7,
+            "altSpanIn": 28.5
+          },
+          "standSource": "https://static.pcrichard.com/docs/100UR9SG_Specifications-Sheet_01.pdf"
         }
       ]
     },
@@ -1493,7 +2314,14 @@
         {
           "size": 55,
           "model": "55UR8SG",
-          "msrp": 1299.99
+          "msrp": 1299.99,
+          "widthIn": 48.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.8,
+            "depthIn": 10.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 65,
@@ -1501,22 +2329,51 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6673609"
-          }
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.6,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 75,
           "model": "75UR8SG",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.8,
+            "depthIn": 12.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 85,
           "model": "85UR8SG",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 74.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.9,
+            "depthIn": 14.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 100,
           "model": "100UR8SG",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 87.7,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 78.1,
+            "depthIn": 18.9,
+            "altSpanIn": 29.6
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
         }
       ]
     },
@@ -1551,7 +2408,14 @@
           "msrp": 1499.99,
           "ids": {
             "bestbuy": "6620383"
-          }
+          },
+          "widthIn": 48.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.7,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 65,
@@ -1559,7 +2423,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6621215"
-          }
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.7,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 75,
@@ -1567,7 +2438,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6621214"
-          }
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.7,
+            "depthIn": 13.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 85,
@@ -1575,7 +2453,14 @@
           "msrp": 3499.99,
           "ids": {
             "bestbuy": "6621197"
-          }
+          },
+          "widthIn": 74.6,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 17.3,
+            "depthIn": 15.7
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 100,
@@ -1583,7 +2468,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6621198"
-          }
+          },
+          "widthIn": 87.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 68.3,
+            "depthIn": 18.9
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
         }
       ]
     },
@@ -1619,7 +2511,14 @@
           "msrp": 1299.99,
           "ids": {
             "bestbuy": "6672764"
-          }
+          },
+          "widthIn": 48.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.8,
+            "depthIn": 10.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 65,
@@ -1627,7 +2526,14 @@
           "msrp": 1499.99,
           "ids": {
             "bestbuy": "6672762"
-          }
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.6,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 75,
@@ -1635,7 +2541,14 @@
           "msrp": 1999.99,
           "ids": {
             "bestbuy": "6672760"
-          }
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.8,
+            "depthIn": 12.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 85,
@@ -1643,7 +2556,14 @@
           "msrp": 2499.99,
           "ids": {
             "bestbuy": "6672761"
-          }
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.9,
+            "depthIn": 14.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
         },
         {
           "size": 100,
@@ -1651,7 +2571,15 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6672763"
-          }
+          },
+          "widthIn": 87.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 68.3,
+            "depthIn": 18.9,
+            "altSpanIn": 35.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/100U7SG_Specifications-Sheet_01.pdf"
         }
       ]
     },
@@ -1684,7 +2612,14 @@
           "msrp": 849,
           "ids": {
             "bestbuy": "6673623"
-          }
+          },
+          "widthIn": 48.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 38.7,
+            "depthIn": 11.7
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
         },
         {
           "size": 65,
@@ -1692,7 +2627,15 @@
           "msrp": 1099,
           "ids": {
             "bestbuy": "6673625"
-          }
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 49.1,
+            "depthIn": 11.7,
+            "altSpanIn": 15.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
         },
         {
           "size": 75,
@@ -1700,7 +2643,15 @@
           "msrp": 1399,
           "ids": {
             "bestbuy": "6673624"
-          }
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 54.3,
+            "depthIn": 11.7,
+            "altSpanIn": 16.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
         },
         {
           "size": 85,
@@ -1708,12 +2659,28 @@
           "msrp": 1999,
           "ids": {
             "bestbuy": "6673621"
-          }
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 58.5,
+            "depthIn": 16.9,
+            "altSpanIn": 24.0
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
         },
         {
           "size": 100,
           "model": "100U6SF-PRO",
-          "msrp": 3499
+          "msrp": 3499,
+          "widthIn": 87.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 68.3,
+            "depthIn": 18.9,
+            "altSpanIn": 35.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
         }
       ]
     },
@@ -1747,7 +2714,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6621484"
-          }
+          },
+          "widthIn": 43.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 32.0,
+            "depthIn": 9.7
+          },
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
         },
         {
           "size": 55,
@@ -1755,7 +2729,9 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6621483"
-          }
+          },
+          "widthIn": 48.3,
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
         },
         {
           "size": 65,
@@ -1763,7 +2739,14 @@
           "msrp": 499.99,
           "ids": {
             "bestbuy": "6621486"
-          }
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "feet",
+            "spanIn": 44.6,
+            "depthIn": 11.7
+          },
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
         },
         {
           "size": 75,
@@ -1771,7 +2754,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6621482"
-          }
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 49.8,
+            "depthIn": 14.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
         },
         {
           "size": 85,
@@ -1779,7 +2769,9 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6621485"
-          }
+          },
+          "widthIn": 74.5,
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
         },
         {
           "size": 100,
@@ -1787,7 +2779,14 @@
           "msrp": null,
           "ids": {
             "bestbuy": "6621488"
-          }
+          },
+          "widthIn": 87.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 68.3,
+            "depthIn": 18.9
+          },
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
         }
       ]
     },
@@ -1823,7 +2822,14 @@
           "ids": {
             "bestbuy": "6625616",
             "walmart": "15938762038"
-          }
+          },
+          "widthIn": 48.6,
+          "stand": {
+            "type": "feet",
+            "spanIn": 45,
+            "depthIn": 11.5
+          },
+          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
         },
         {
           "size": 65,
@@ -1832,7 +2838,14 @@
           "ids": {
             "bestbuy": "6625625",
             "walmart": "15941352037"
-          }
+          },
+          "widthIn": 57.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 45,
+            "depthIn": 14.3
+          },
+          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
         },
         {
           "size": 75,
@@ -1841,7 +2854,15 @@
           "ids": {
             "bestbuy": "6625619",
             "walmart": "15942813183"
-          }
+          },
+          "widthIn": 66,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 61,
+            "depthIn": 15.4,
+            "altSpanIn": 45
+          },
+          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
         }
       ]
     },
@@ -1873,12 +2894,16 @@
         {
           "size": 43,
           "model": "VQM43C-10",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 37.74,
+          "standSource": "https://www.vizio.com/en/tv/mini-led/VQM43C-1001"
         },
         {
           "size": 50,
           "model": "VQM50C-10",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 43.73,
+          "standSource": "https://www.vizio.com/en/tv/mini-led/VQM50C-1010"
         },
         {
           "size": 55,
@@ -1886,7 +2911,14 @@
           "msrp": null,
           "ids": {
             "walmart": "7751017286"
-          }
+          },
+          "widthIn": 48.26,
+          "stand": {
+            "type": "feet",
+            "spanIn": null,
+            "depthIn": 10.47
+          },
+          "standSource": "https://www.vizio.com/en/tv/mini-led/VQM55C-1004"
         },
         {
           "size": 65,
@@ -1894,7 +2926,14 @@
           "msrp": 398,
           "ids": {
             "walmart": "7771502259"
-          }
+          },
+          "widthIn": 56.89,
+          "stand": {
+            "type": "feet",
+            "spanIn": 49.9,
+            "depthIn": 12.53
+          },
+          "standSource": "https://www.rtings.com/tv/reviews/vizio/mini-led-quantum-4k"
         },
         {
           "size": 75,
@@ -1902,12 +2941,26 @@
           "msrp": null,
           "ids": {
             "walmart": "7775113614"
-          }
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": null,
+            "depthIn": 13.14
+          },
+          "standSource": "https://www.vizio.com/en/tv/mini-led/VQM75C-1004"
         },
         {
           "size": 85,
           "model": "VQM85C-10",
-          "msrp": null
+          "msrp": null,
+          "widthIn": 74.46,
+          "stand": {
+            "type": "feet",
+            "spanIn": null,
+            "depthIn": 15.14
+          },
+          "standSource": "https://www.vizio.com/en/tv/mini-led/VQM85C-1010"
         }
       ]
     },
@@ -1940,7 +2993,14 @@
           "msrp": 479,
           "ids": {
             "amazon": "B0DD24KM9Y"
-          }
+          },
+          "widthIn": 43.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 43.27,
+            "depthIn": 11.11
+          },
+          "standSource": "https://www.amazon.com/dp/B0DD24KM9Y"
         },
         {
           "size": 55,
@@ -1948,7 +3008,14 @@
           "msrp": 589,
           "ids": {
             "amazon": "B0DD2F6VXT"
-          }
+          },
+          "widthIn": 48.26,
+          "stand": {
+            "type": "feet",
+            "spanIn": 42.54,
+            "depthIn": 11.8
+          },
+          "standSource": "https://www.amazon.com/dp/B0DD2F6VXT"
         },
         {
           "size": 65,
@@ -1956,7 +3023,14 @@
           "msrp": 849,
           "ids": {
             "amazon": "B0DD2P7YVW"
-          }
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "feet",
+            "spanIn": 50.07,
+            "depthIn": 13.57
+          },
+          "standSource": "https://www.amazon.com/dp/B0DD2P7YVW"
         },
         {
           "size": 75,
@@ -1964,7 +3038,14 @@
           "msrp": 1199,
           "ids": {
             "amazon": "B0DD28FS3D"
-          }
+          },
+          "widthIn": 65.64,
+          "stand": {
+            "type": "feet",
+            "spanIn": 59.33,
+            "depthIn": 16.13
+          },
+          "standSource": "https://www.amazon.com/dp/B0DD28FS3D"
         }
       ]
     }
