@@ -9,7 +9,7 @@ import {
   isWalmartBlocked,
   bestBuyCardsToListings,
 } from '../src/parse';
-import { nextRun, zonedToUtc } from '../src/schedule';
+import { nextRun, nextRunOf, zonedToUtc } from '../src/schedule';
 import type { Listing, Target } from '../src/types';
 
 const target: Target = {
@@ -232,6 +232,15 @@ describe('schedule', () => {
     expect(nextRun(before, '06:15', 'America/New_York', 0).toISOString()).toBe('2026-12-01T11:15:00.000Z');
     const after = new Date('2026-12-01T12:00:00Z'); // 07:00 NY
     expect(nextRun(after, '06:15', 'America/New_York', 0).toISOString()).toBe('2026-12-02T11:15:00.000Z');
+  });
+
+  it('picks the next of several daily times', () => {
+    const t = '06:15,12:15,18:15';
+    // 07:00 NY → 12:15 NY today
+    expect(nextRunOf(new Date('2026-12-01T12:00:00Z'), t, 'America/New_York', 0).toISOString()).toBe('2026-12-01T17:15:00.000Z');
+    // 19:00 NY → 06:15 NY tomorrow
+    expect(nextRunOf(new Date('2026-12-02T00:00:00Z'), t, 'America/New_York', 0).toISOString()).toBe('2026-12-02T11:15:00.000Z');
+    expect(() => nextRunOf(new Date(), 'soon', 'America/New_York')).toThrow();
   });
 
   it('adds jitter', () => {

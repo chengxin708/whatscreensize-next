@@ -1,12 +1,12 @@
 # 每日抓价程序（跑在家里 NAS 上）
 
-每天早上（纽约时间 06:15，随机延后 0–40 分钟）检查目录里每台电视在 Best Buy、Amazon、Walmart 的价格，
+每天 3 次（纽约时间 06:15 / 12:15 / 18:15，各随机延后 0–40 分钟，可用 `RUN_AT` 修改）检查目录里每台电视、显示器、支架在 Best Buy、Amazon、Walmart 的价格，
 写进仓库的 `data/prices/`，提交并推送到 GitHub。Vercel 发现新提交后自动重新部署，网站价格就更新了。
 
 ```
 NAS 容器 ──git push──▶ GitHub (main) ──自动部署──▶ Vercel 静态网站
    ▲                                           
-   └── 每天读 data/catalog/tvs.json 决定查哪些型号
+   └── 每次读 data/catalog/{tvs,monitors,accessories}.json 决定查哪些商品
 ```
 
 ## 各商店怎么拿价格

@@ -36,7 +36,7 @@ export function homeFaq(lang: Lang): QA[] {
         },
         {
           q: '你们怎么挑推荐的电视？',
-          a: '评分只根据公开规格和实验室测量（面板类型、背光分区、峰值亮度、刷新率、HDMI 2.1 接口），再按用途加权。价格每天早上从 Best Buy、Amazon、Walmart 查一次。不接受付费排位。',
+          a: '评分只根据公开规格和实验室测量（面板类型、背光分区、峰值亮度、刷新率、HDMI 2.1 接口），再按用途加权。价格每天从 Best Buy、Amazon、Walmart 查 3 次。不接受付费排位。',
         },
       ]
     : [
@@ -55,7 +55,7 @@ export function homeFaq(lang: Lang): QA[] {
         },
         {
           q: 'How do you choose which TVs to recommend?',
-          a: 'Scores come only from published specs and lab measurements (panel type, dimming zones, peak brightness, refresh rate, HDMI 2.1 ports), weighted by what you watch. Prices come from Best Buy, Amazon and Walmart every morning. Nobody can pay for a spot.',
+          a: 'Scores come only from published specs and lab measurements (panel type, dimming zones, peak brightness, refresh rate, HDMI 2.1 ports), weighted by what you watch. Prices come from Best Buy, Amazon and Walmart three times a day. Nobody can pay for a spot.',
         },
       ];
 }

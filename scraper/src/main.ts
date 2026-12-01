@@ -1,13 +1,13 @@
 /**
  * Entry point.
- *   tsx src/main.ts                 → stay running, check prices every day at RUN_AT (America/New_York)
+ *   tsx src/main.ts                 → stay running, check prices at each RUN_AT time (America/New_York)
  *   tsx src/main.ts --once          → one pass now, then exit
  *   tsx src/main.ts --once --dry-run --limit=3 --only=amazon
  *   tsx src/main.ts --once --no-git      → update ../data in this checkout, no commit (local testing)
  *   tsx src/main.ts --once --kind=monitor,accessory   → only some product kinds
  */
 import { runOnce } from './run';
-import { nextRun } from './schedule';
+import { nextRunOf } from './schedule';
 import { amazon } from './retailers/amazon';
 import { walmart } from './retailers/walmart';
 import { bestbuy } from './retailers/bestbuy';
@@ -29,7 +29,7 @@ function env(name: string, fallback?: string): string {
 const noGit = flag('no-git') || flag('dry-run');
 const repoDir = env('REPO_DIR', noGit ? '..' : '/data/repo');
 const gitCfg = noGit ? null : { dir: repoDir, remote: env('GIT_REMOTE'), branch: env('GIT_BRANCH', 'main') };
-const runAt = env('RUN_AT', '06:15');
+const runAt = env('RUN_AT', '06:15,12:15,18:15');
 const timeZone = env('RUN_TZ', 'America/New_York');
 const jitter = Number(env('RUN_JITTER_MINUTES', '40'));
 
@@ -60,9 +60,9 @@ async function main() {
     process.exit(s.ok === 0 && s.targets > 0 ? 2 : 0);
   }
 
-  console.log(`price scraper started — daily at ${runAt} ${timeZone} (+0–${jitter} min), retailers: ${enabled.join(', ')}`);
+  console.log(`price scraper started — every day at ${runAt} ${timeZone} (+0–${jitter} min), retailers: ${enabled.join(', ')}`);
   for (;;) {
-    const at = nextRun(new Date(), runAt, timeZone, jitter);
+    const at = nextRunOf(new Date(), runAt, timeZone, jitter);
     console.log(`next run at ${at.toISOString()}`);
     await new Promise((r) => setTimeout(r, at.getTime() - Date.now()));
     try {

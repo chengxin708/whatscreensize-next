@@ -87,7 +87,7 @@ const en = {
     checked: (t: string) => `Checked ${t}`,
     viewAt: (r: string) => `View at ${r}`,
     history: 'Price history',
-    historyEmpty: 'We started tracking this price recently. The chart fills in as we check each morning.',
+    historyEmpty: 'We started tracking this price recently. The chart fills in as we check it three times a day.',
     allRetailers: 'Prices by store',
   },
 
@@ -206,7 +206,7 @@ const en = {
     methodText:
       'TV sizes follow the SMPTE and THX viewing-angle guidance; monitor sharpness follows 20/20 vision at your distance. TVs and monitors are ranked from published specs and lab measurements, never from paid placement.',
     prices: (t: string) => `Prices last checked ${t}.`,
-    pricesNever: 'Prices are checked every morning.',
+    pricesNever: 'Prices are checked three times a day.',
     disclosure:
       'Some store links are affiliate links. If you buy through them we may earn a commission, at no extra cost to you. It never changes our ranking.',
   },
@@ -435,7 +435,7 @@ const zh: Copy = {
     checked: (t) => `查价时间 ${t}`,
     viewAt: (r) => `去 ${r} 看看`,
     history: '价格走势',
-    historyEmpty: '这款刚开始记录价格，每天早上查一次，走势会慢慢画出来。',
+    historyEmpty: '这款刚开始记录价格，每天查 3 次，走势会慢慢画出来。',
     allRetailers: '各商店价格',
   },
 
@@ -553,7 +553,7 @@ const zh: Copy = {
     method: '我们怎么挑',
     methodText: '电视尺寸依据 SMPTE 和 THX 的视角标准；显示器清晰度按正常视力在你的距离下能分辨的像素计算。排名来自公开规格和实验室测量，不接受付费排位。',
     prices: (t) => `价格最近一次检查：${t}。`,
-    pricesNever: '价格每天早上检查一次。',
+    pricesNever: '价格每天检查 3 次。',
     disclosure: '部分商店链接是联盟链接，你通过它购买，我们可能获得佣金，你不用多付钱，也不影响排名。',
   },
 

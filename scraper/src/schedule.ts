@@ -44,3 +44,15 @@ export function nextRun(now: Date, hhmm: string, timeZone: string, jitterMinutes
   }
   return new Date(at.getTime() + Math.floor(rand() * jitterMinutes * 60_000));
 }
+
+/** Earliest upcoming run among several daily times, e.g. "06:15,12:15,18:15". */
+export function nextRunOf(now: Date, times: string, timeZone: string, jitterMinutes = 0, rand = Math.random): Date {
+  const list = times
+    .split(',')
+    .map((t) => t.trim())
+    .filter((t) => /^\d{1,2}:\d{2}$/.test(t));
+  if (list.length === 0) throw new Error(`RUN_AT has no valid HH:MM times: "${times}"`);
+  const candidates = list.map((t) => nextRun(now, t, timeZone, 0));
+  const soonest = candidates.reduce((a, b) => (b < a ? b : a));
+  return new Date(soonest.getTime() + Math.floor(rand() * jitterMinutes * 60_000));
+}

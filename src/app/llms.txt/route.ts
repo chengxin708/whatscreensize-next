@@ -14,11 +14,11 @@ export function GET() {
   const lines: string[] = [
     `# ${BRAND}`,
     '',
-    '> Tells you what size TV to buy for how far you sit, then which TVs are worth buying at that size, with prices from Best Buy, Amazon and Walmart checked every morning (US market).',
+    '> Tells you what size TV to buy for how far you sit, then which TVs are worth buying at that size, with prices from Best Buy, Amazon and Walmart checked three times a day (US market).',
     '',
     'How sizes are chosen: the screen should fill about 30° of your horizontal view for TV and movies (SMPTE guideline); about 36° feels like a cinema (close to THX). Sizes are rounded up to sizes stores sell.',
     'How TVs are ranked: scores from published specs and lab measurements (panel type, dimming zones, peak HDR brightness, refresh rate, HDMI 2.1 ports), weighted by use: everyday, movies at night, bright rooms, gaming, sports. No paid placement.',
-    updated ? `Prices last checked: ${updated.toISOString()}` : 'Prices are checked every morning.',
+    updated ? `Prices last checked: ${updated.toISOString()}` : 'Prices are checked three times a day.',
     '',
     '## TV size by distance',
     `- [TV size by viewing distance chart](${absolute('/tv-size')})`,
