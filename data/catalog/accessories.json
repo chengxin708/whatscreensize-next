@@ -1,1 +1,555 @@
-{ "items": [] }
+{
+  "items": [
+    {
+      "slug": "amazon-basics-gas-spring-arm",
+      "kind": "arm",
+      "tier": "good",
+      "brand": "Amazon Basics",
+      "model": null,
+      "name": "Amazon Basics Gas Spring Arm",
+      "monitors": 1,
+      "minWeightLb": 4.4,
+      "maxWeightLb": 15.4,
+      "maxScreenIn": 27,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp+grommet",
+      "spring": "gas",
+      "heightRangeIn": null,
+      "warrantyYears": null,
+      "msrp": 35.99,
+      "image": null,
+      "notes": "Amazon house-brand gas arm for 15-27\" monitors up to 15.4 lb; cheap and widely available, but lightest load rating of the arms here and no published warranty term (the old Ergotron-built Amazon Basics Premium arm B00MIBN16O is currently unavailable).",
+      "sources": [
+        "https://www.amazon.com/dp/B0CQXMT3QC",
+        "https://www.amazon.com/dp/B00MIBN16O"
+      ],
+      "ids": {
+        "amazon": "B0CQXMT3QC"
+      }
+    },
+    {
+      "slug": "vivo-stand-v001o",
+      "kind": "arm",
+      "tier": "good",
+      "brand": "VIVO",
+      "model": "STAND-V001O",
+      "name": "VIVO STAND-V001O Arm",
+      "monitors": 1,
+      "minWeightLb": 4.4,
+      "maxWeightLb": 19.8,
+      "maxScreenIn": 32,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp+grommet",
+      "spring": "mechanical",
+      "heightRangeIn": 9.75,
+      "warrantyYears": 3,
+      "msrp": 39.99,
+      "image": {
+        "file": "vivo-stand-v001o.webp",
+        "credit": "VIVO",
+        "source": "https://www.vivo-us.com/products/stand-v001o"
+      },
+      "notes": "Budget counterbalanced arm from the best-known mount brand for 17-32\" screens up to 19.8 lb; mechanical spring needs no gas strut, but height travel is short (6.25\"-16\" center height) and warranty only 3 years.",
+      "sources": [
+        "https://www.vivo-us.com/products/stand-v001o",
+        "https://www.amazon.com/dp/B01NH0HTM5"
+      ],
+      "ids": {
+        "amazon": "B01NH0HTM5"
+      }
+    },
+    {
+      "slug": "huanuo-hnss6",
+      "kind": "arm",
+      "tier": "good",
+      "brand": "HUANUO",
+      "model": "HNSS6",
+      "name": "HUANUO HNSS6 Gas Spring Arm",
+      "monitors": 1,
+      "minWeightLb": 4.4,
+      "maxWeightLb": 19.8,
+      "maxScreenIn": 32,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp+grommet",
+      "spring": "gas",
+      "heightRangeIn": null,
+      "warrantyYears": null,
+      "msrp": 49.99,
+      "image": {
+        "file": "huanuo-hnss6.webp",
+        "credit": "HUANUO",
+        "source": "https://www.huanuo.com/products/single-monitor-arm-mount-ss6"
+      },
+      "notes": "Best cheap gas-spring arm for 24-32\" monitors up to ~20 lb (PCWorld best under $50, 16k+ Amazon ratings); lighter-duty budget build, HUANUO only promises an \"up to 5-year\" warranty, and it is sold out on huanuo.com (in stock on Amazon).",
+      "sources": [
+        "https://www.huanuo.com/products/single-monitor-arm-mount-ss6",
+        "https://www.huanuo.com/products/huanuo-hnss6-single-monitor-mount-for-13-to-32-inch-screens-bundle",
+        "https://www.amazon.com/dp/B07T3KCQ94",
+        "https://www.pcworld.com/article/2000722/best-monitor-arms.html"
+      ],
+      "ids": {
+        "amazon": "B07T3KCQ94"
+      }
+    },
+    {
+      "slug": "mountup-mu0004",
+      "kind": "arm",
+      "tier": "good",
+      "brand": "MOUNTUP",
+      "model": "MU0004",
+      "name": "MOUNTUP MU0004 Gas Spring Arm",
+      "monitors": 1,
+      "minWeightLb": 4.4,
+      "maxWeightLb": 17.6,
+      "maxScreenIn": 32,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp+grommet",
+      "spring": "gas",
+      "heightRangeIn": null,
+      "warrantyYears": 3,
+      "msrp": 59.99,
+      "image": {
+        "file": "mountup-mu0004.webp",
+        "credit": "MOUNTUP",
+        "source": "https://mountup.com/products/mp0004-mountup-single-monitor-mount"
+      },
+      "notes": "Cheapest of the group on Amazon (~$28 street, 15k+ ratings) for light 24-27\" monitors; lowest weight rating here (mountup.com says 4.4-17.6 lb, while the Amazon listing now claims 19.8 lb).",
+      "sources": [
+        "https://mountup.com/products/mp0004-mountup-single-monitor-mount",
+        "https://www.amazon.com/dp/B07Z7ZGHD5",
+        "https://www.pcworld.com/article/2000722/best-monitor-arms.html"
+      ],
+      "ids": {
+        "amazon": "B07Z7ZGHD5"
+      }
+    },
+    {
+      "slug": "kensington-smartfit-one-touch",
+      "kind": "arm",
+      "tier": "premium",
+      "brand": "Kensington",
+      "model": "K59600WW",
+      "name": "Kensington SmartFit One-Touch Arm",
+      "monitors": 1,
+      "minWeightLb": null,
+      "maxWeightLb": 19.8,
+      "maxScreenIn": 34,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp+grommet",
+      "spring": "gas",
+      "heightRangeIn": 13.2,
+      "warrantyYears": 2,
+      "msrp": 114.99,
+      "image": {
+        "file": "kensington-smartfit-one-touch.webp",
+        "credit": "Kensington",
+        "source": "https://www.kensington.com/p/products/ergonomic-desk-accessories/smartfit-monitor-arms/smartfit-one-touch-height-adjustable-single-monitor-arm5-3/"
+      },
+      "notes": "Office-catalog gas arm with a SmartFit color height chart and quick-release VESA plate for 13-34\" screens up to 19.8 lb; cheapest premium pick but only a 2-year warranty.",
+      "sources": [
+        "https://www.kensington.com/p/products/ergonomic-desk-accessories/smartfit-monitor-arms/smartfit-one-touch-height-adjustable-single-monitor-arm5-3/",
+        "https://www.kensington.com/c/products/ergonomic-desk-accessories/smartfit-monitor-arms/",
+        "https://www.amazon.com/dp/B08B69YLKN"
+      ],
+      "ids": {
+        "amazon": "B08B69YLKN"
+      }
+    },
+    {
+      "slug": "fully-jarvis",
+      "kind": "arm",
+      "tier": "premium",
+      "brand": "Fully",
+      "model": null,
+      "name": "Fully Jarvis Monitor Arm",
+      "monitors": 1,
+      "minWeightLb": null,
+      "maxWeightLb": 19,
+      "maxScreenIn": 32,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp+grommet",
+      "spring": null,
+      "heightRangeIn": 13.2,
+      "warrantyYears": 10,
+      "msrp": 195,
+      "image": {
+        "file": "fully-jarvis.webp",
+        "credit": "Herman Miller",
+        "source": "https://store.hermanmiller.com/home-desk-accessories/jarvis-single-monitor-arm/2548325-1.html?lang=en_US"
+      },
+      "notes": "Longtime Wirecutter-pick arm (formerly Fully Jarvis) with 13.2\" of height travel for 13-32\" monitors; only sold via the Herman Miller store now (backordered at the time of research) and HM lists the load as 19-20 lb, below the LX.",
+      "sources": [
+        "https://store.hermanmiller.com/home-desk-accessories/jarvis-single-monitor-arm/2548325-1.html?lang=en_US",
+        "https://store.hermanmiller.com/monitor-arms?lang=en_US"
+      ]
+    },
+    {
+      "slug": "ergotron-lx-pro",
+      "kind": "arm",
+      "tier": "premium",
+      "brand": "Ergotron",
+      "model": "45-682-292",
+      "name": "Ergotron LX Pro Arm",
+      "monitors": 1,
+      "minWeightLb": 4,
+      "maxWeightLb": 22,
+      "maxScreenIn": 34,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp",
+      "spring": "mechanical",
+      "heightRangeIn": 13,
+      "warrantyYears": 10,
+      "msrp": 199,
+      "image": {
+        "file": "ergotron-lx-pro.webp",
+        "credit": "Ergotron",
+        "source": "https://www.ergotron.com/en-us/products/product-details/45-682"
+      },
+      "notes": "Updated LX (PCWorld best single arm 2026) with tension indicator, rotation stop and a 4 lb minimum so it suits lighter monitors too; max load drops to 22 lb vs the LX's 25 lb, and the grommet mount is a separate SKU option (box ships with the clamp).",
+      "sources": [
+        "https://www.ergotron.com/en-us/products/product-details/45-682",
+        "https://www.amazon.com/dp/B0DSJJMRFL",
+        "https://www.pcworld.com/article/2000722/best-monitor-arms.html"
+      ],
+      "ids": {
+        "amazon": "B0DSJJMRFL"
+      }
+    },
+    {
+      "slug": "ergotron-lx",
+      "kind": "arm",
+      "tier": "premium",
+      "brand": "Ergotron",
+      "model": "45-241-224",
+      "name": "Ergotron LX Arm",
+      "monitors": 1,
+      "minWeightLb": 7,
+      "maxWeightLb": 25,
+      "maxScreenIn": 34,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp+grommet",
+      "spring": "mechanical",
+      "heightRangeIn": 13,
+      "warrantyYears": 10,
+      "msrp": 219,
+      "image": {
+        "file": "ergotron-lx.webp",
+        "credit": "Ergotron",
+        "source": "https://www.ergotron.com/en-us/products/product-details/45-241"
+      },
+      "notes": "The default \"buy it once\" arm for 27-34\" monitors up to 25 lb with 13\" of lift and a 10-year warranty; needs a 7 lb minimum, so very light screens will not balance, and lift shrinks to 8.5\" above 20 lb. Polished-aluminum version is 45-241-026 (Amazon B00358RIRC).",
+      "sources": [
+        "https://www.ergotron.com/en-us/products/product-details/45-241",
+        "https://www.amazon.com/dp/B07Q8TJ2KL",
+        "https://www.amazon.com/dp/B00358RIRC",
+        "https://www.bechtle.com/de-en/campaign/ergotron-workplace-design"
+      ],
+      "ids": {
+        "amazon": "B07Q8TJ2KL"
+      }
+    },
+    {
+      "slug": "herman-miller-flo",
+      "kind": "arm",
+      "tier": "ultimate",
+      "brand": "Herman Miller",
+      "model": "Y291171R.CM0I",
+      "name": "Herman Miller Flo Arm",
+      "monitors": 1,
+      "minWeightLb": 4.4,
+      "maxWeightLb": 15.4,
+      "maxScreenIn": 34,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "clamp",
+      "spring": "mechanical",
+      "heightRangeIn": null,
+      "warrantyYears": 12,
+      "msrp": 305,
+      "image": {
+        "file": "herman-miller-flo.webp",
+        "credit": "Herman Miller",
+        "source": "https://store.hermanmiller.com/home-desk-accessories/flo-monitor-support/4545.html?lang=en_US"
+      },
+      "notes": "Design-led arm with dual-rate spring and fingertip-light motion for normal-weight monitors up to 34\"; low load ceiling (2025 Flo spec sheet: 4.4-15.4 lb, while the US store copy still says 7-20 lb) and premium price for what it carries.",
+      "sources": [
+        "https://store.hermanmiller.com/home-desk-accessories/flo-monitor-support/4545.html?lang=en_US",
+        "https://www.hermanmiller.com/content/dam/hermanmiller/documents/product_literature/product_sheets/flo_monitor_arm_product_sheet.pdf",
+        "https://www.hermanmiller.com/products/accessories/technology-support/flo-single/",
+        "https://eustore.hermanmiller.com/products/flo-monitor-arm"
+      ]
+    },
+    {
+      "slug": "ergotron-hx",
+      "kind": "arm",
+      "tier": "ultimate",
+      "brand": "Ergotron",
+      "model": "45-475-224",
+      "name": "Ergotron HX Arm",
+      "monitors": 1,
+      "minWeightLb": 20,
+      "maxWeightLb": 42,
+      "maxScreenIn": 49,
+      "vesa": [
+        "75x75",
+        "100x100",
+        "200x100",
+        "200x200"
+      ],
+      "mount": "clamp+grommet",
+      "spring": "mechanical",
+      "heightRangeIn": 11.5,
+      "warrantyYears": 10,
+      "msrp": 329,
+      "image": {
+        "file": "ergotron-hx.webp",
+        "credit": "Ergotron",
+        "source": "https://www.ergotron.com/en-us/products/product-details/45-475"
+      },
+      "notes": "The go-to arm for heavy 34-49\" ultrawides (20-42 lb, VESA up to 200x200); needs at least 20 lb so it will not balance normal monitors, deep curved screens over 28 lb need the HD pivot (98-540-216), and the 57\" Odyssey G9 needs the separate HX VHD version (45-693, $409).",
+      "sources": [
+        "https://www.ergotron.com/en-us/products/product-details/45-475",
+        "https://www.ergotron.com/en-us/products/product-details/45-693",
+        "https://www.amazon.com/dp/B08RD4FJ3Q",
+        "https://www.pcworld.com/article/2000722/best-monitor-arms.html"
+      ],
+      "ids": {
+        "amazon": "B08RD4FJ3Q"
+      }
+    },
+    {
+      "slug": "humanscale-m2-pro",
+      "kind": "arm",
+      "tier": "ultimate",
+      "brand": "Humanscale",
+      "model": "M21BBTBC",
+      "name": "Humanscale M2 Pro Arm",
+      "monitors": 1,
+      "minWeightLb": 5,
+      "maxWeightLb": 22,
+      "maxScreenIn": null,
+      "vesa": [
+        "100x100"
+      ],
+      "mount": "clamp",
+      "spring": "mechanical",
+      "heightRangeIn": 9.9,
+      "warrantyYears": 15,
+      "msrp": 434,
+      "image": {
+        "file": "humanscale-m2-pro.webp",
+        "credit": "Humanscale",
+        "source": "https://www.humanscale.com/products/monitor-arm-configurator.cfm?configuration=M21BTSC"
+      },
+      "notes": "Successor to the office-standard M2.1 (renamed M/Class in 2026): weight-compensating spring arm with a 15-year warranty for monitors 5-22 lb (max width 44\"); expensive for a 22 lb arm and height travel is only ~10\" (7.6-17.5\").",
+      "sources": [
+        "https://shop.humanscale.com/products/m2-pro-single-monitor-arm",
+        "https://www.humanscale.com/products/monitor-arm-configurator.cfm?configuration=M21BTSC",
+        "https://www.humanscale.com/products/monitor-arms-upgrade.cfm"
+      ]
+    },
+    {
+      "slug": "humanscale-m8-pro",
+      "kind": "arm",
+      "tier": "ultimate",
+      "brand": "Humanscale",
+      "model": "M81BBTBC",
+      "name": "Humanscale M8 Pro Arm",
+      "monitors": 1,
+      "minWeightLb": 9,
+      "maxWeightLb": 50,
+      "maxScreenIn": null,
+      "vesa": [
+        "100x100"
+      ],
+      "mount": "clamp",
+      "spring": "mechanical",
+      "heightRangeIn": 9.9,
+      "warrantyYears": 15,
+      "msrp": 642,
+      "image": {
+        "file": "humanscale-m8-pro.webp",
+        "credit": "Humanscale",
+        "source": "https://www.humanscale.com/products/monitor-arm-configurator.cfm?configuration=M81BTSC"
+      },
+      "notes": "Replaces both the M8.1 and the heavy-duty M10 (discontinued Q1 2026): holds 9-50 lb single screens (max width 60\") for big ultrawides with a 15-year warranty; the most expensive arm here and 200x200 VESA needs an optional plate.",
+      "sources": [
+        "https://shop.humanscale.com/products/m8-pro-single-monitor-arm",
+        "https://www.humanscale.com/products/monitor-arm-configurator.cfm?configuration=M81BTSC",
+        "https://www.humanscale.com/products/monitor-arms-upgrade.cfm"
+      ]
+    },
+    {
+      "slug": "huanuo-hnll3",
+      "kind": "stand",
+      "tier": null,
+      "brand": "HUANUO",
+      "model": "HNLL3",
+      "name": "HUANUO HNLL3 Monitor Riser",
+      "monitors": null,
+      "minWeightLb": null,
+      "maxWeightLb": 44,
+      "maxScreenIn": null,
+      "vesa": null,
+      "mount": "none",
+      "spring": null,
+      "heightRangeIn": 5.51,
+      "warrantyYears": null,
+      "msrp": 19.99,
+      "image": {
+        "file": "huanuo-hnll3.webp",
+        "credit": "HUANUO",
+        "source": "https://www.huanuo.com/products/3-level-adjustable-monitor-riser"
+      },
+      "notes": "Best-selling vented steel riser (19k+ Amazon ratings) with three leg heights (3.94/4.72/5.51\") for a single monitor or laptop; small ~14.6\" x 9.3\" platform, and the 44 lb rating comes from the HUANUO Amazon listing only.",
+      "sources": [
+        "https://www.huanuo.com/products/3-level-adjustable-monitor-riser",
+        "https://www.amazon.com/dp/B07H4DMLVH"
+      ],
+      "ids": {
+        "amazon": "B07H4DMLVH"
+      }
+    },
+    {
+      "slug": "amazon-basics-monitor-riser",
+      "kind": "stand",
+      "tier": null,
+      "brand": "Amazon Basics",
+      "model": null,
+      "name": "Amazon Basics Monitor Riser",
+      "monitors": null,
+      "minWeightLb": null,
+      "maxWeightLb": 22,
+      "maxScreenIn": null,
+      "vesa": null,
+      "mount": "none",
+      "spring": null,
+      "heightRangeIn": 4.8,
+      "warrantyYears": null,
+      "msrp": 21.59,
+      "image": null,
+      "notes": "Cheap plastic riser with stackable legs (2.87/4.2/4.8\") and 25k+ Amazon ratings; fine for one light monitor or laptop but ABS build, 22 lb limit and an 11.6\" x 11\" tapered top.",
+      "sources": [
+        "https://www.amazon.com/dp/B00X4SCCFG"
+      ],
+      "ids": {
+        "amazon": "B00X4SCCFG"
+      }
+    },
+    {
+      "slug": "vivo-stand-v001h",
+      "kind": "stand",
+      "tier": null,
+      "brand": "VIVO",
+      "model": "STAND-V001H",
+      "name": "VIVO STAND-V001H Freestanding Stand",
+      "monitors": 1,
+      "minWeightLb": null,
+      "maxWeightLb": 22,
+      "maxScreenIn": 32,
+      "vesa": [
+        "75x75",
+        "100x100"
+      ],
+      "mount": "freestanding",
+      "spring": "none",
+      "heightRangeIn": null,
+      "warrantyYears": 3,
+      "msrp": 34.99,
+      "image": {
+        "file": "vivo-stand-v001h.webp",
+        "credit": "VIVO",
+        "source": "https://www.vivo-us.com/products/stand-v001h"
+      },
+      "notes": "Weighted-base VESA pole stand for desks that cannot take a clamp; holds 13-32\" (ultrawide to 38\") up to 22 lb, height set manually along an 18\" pole (no spring), and the 15.5\" x 11\" base eats desk space.",
+      "sources": [
+        "https://www.vivo-us.com/products/stand-v001h",
+        "https://www.amazon.com/dp/B01FE2BCR8"
+      ],
+      "ids": {
+        "amazon": "B01FE2BCR8"
+      }
+    },
+    {
+      "slug": "oakywood-desk-shelf",
+      "kind": "stand",
+      "tier": null,
+      "brand": "Oakywood",
+      "model": "1302OAKS",
+      "name": "Oakywood Desk Shelf",
+      "monitors": null,
+      "minWeightLb": null,
+      "maxWeightLb": 220,
+      "maxScreenIn": null,
+      "vesa": null,
+      "mount": "none",
+      "spring": null,
+      "heightRangeIn": 4.3,
+      "warrantyYears": 5,
+      "msrp": 219,
+      "image": {
+        "file": "oakywood-desk-shelf.webp",
+        "credit": "Oakywood",
+        "source": "https://oakywood.shop/products/desk-shelf-dual-monitor-stand"
+      },
+      "notes": "Solid-oak shelf riser (41\" x 9\", 4.3\" tall) wide enough for two monitors or one ultrawide, rated to 220 lb with a 5-year warranty; fixed height and ships from Poland.",
+      "sources": [
+        "https://oakywood.shop/products/desk-shelf-dual-monitor-stand"
+      ]
+    },
+    {
+      "slug": "grovemade-desk-shelf",
+      "kind": "stand",
+      "tier": null,
+      "brand": "Grovemade",
+      "model": "FG-DESKSHELF-PLY-LG-MAP",
+      "name": "Grovemade Desk Shelf",
+      "monitors": null,
+      "minWeightLb": null,
+      "maxWeightLb": 50,
+      "maxScreenIn": null,
+      "vesa": null,
+      "mount": "none",
+      "spring": null,
+      "heightRangeIn": 4.5,
+      "warrantyYears": null,
+      "msrp": 290,
+      "image": {
+        "file": "grovemade-desk-shelf.webp",
+        "credit": "Grovemade",
+        "source": "https://grovemade.com/product/wood-desk-shelf/?initial=341"
+      },
+      "notes": "The desk-setup-icon wooden shelf (made in Portland) that lifts one or two monitors 4.5\" and stores keyboard underneath; fixed height and pricey ($290 list; 18.5\"/31.5\"/46\"/58\" widths and walnut/oak/matte options vary price).",
+      "sources": [
+        "https://grovemade.com/product/wood-desk-shelf/?initial=341",
+        "https://grovemade.com/desk-shelf-system/"
+      ]
+    }
+  ]
+}
