@@ -20,9 +20,11 @@ interface Props {
   /** label used when the outline is smaller than the TV and drawn over the screen */
   compareLabel?: string;
   sizeLabel: string;
+  /** the visitor's real stand width; default is a stand a bit wider than the TV */
+  consoleWidthM?: number;
 }
 
-export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, compareLabel, sizeLabel }: Props) {
+export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, compareLabel, sizeLabel, consoleWidthM }: Props) {
   const d = Math.max(0.6, distanceM);
   const sx = (x: number) => W / 2 + (F * x) / d;
   const sy = (y: number) => HORIZON - (F * (y - EYE)) / d;
@@ -30,7 +32,7 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, com
 
   const tvW = size * DIAG_TO_W;
   const tvH = (tvW * 9) / 16;
-  const consoleW = Math.max(1.8, tvW + 0.3);
+  const consoleW = consoleWidthM ?? Math.max(1.8, tvW + 0.3);
   const consoleH = 0.5;
   const feet = 0.07;
   const tvBottom = consoleH + feet;

@@ -1,0 +1,84 @@
+'use client';
+
+import { useId } from 'react';
+import type { Copy } from '@/lib/i18n/copy';
+import type { UnitType } from '@/types/calculator';
+
+const MIN_IN = 24;
+const MAX_IN = 120;
+export const DEFAULT_STAND_IN = 60;
+
+/** "On the wall / On a stand", and the stand's width when it's on a stand. */
+export function StandPicker({
+  t,
+  unit,
+  standIn,
+  onChange,
+}: {
+  t: Copy;
+  unit: UnitType;
+  standIn: number | null;
+  onChange: (v: number | null) => void;
+}) {
+  const id = useId();
+  const metric = unit === 'metric';
+  const shown = standIn == null ? '' : metric ? String(Math.round(standIn * 2.54)) : String(Math.round(standIn));
+  const step = metric ? 5 / 2.54 : 1;
+  const clamp = (v: number) => Math.min(MAX_IN, Math.max(MIN_IN, v));
+
+  return (
+    <div>
+      <p className="text-[15px] text-ink-2 mb-2">{t.stand.label}</p>
+      <div className="seg" role="group" aria-label={t.stand.label}>
+        <button type="button" aria-pressed={standIn == null} onClick={() => onChange(null)}>
+          {t.stand.wall}
+        </button>
+        <button type="button" aria-pressed={standIn != null} onClick={() => onChange(standIn ?? DEFAULT_STAND_IN)}>
+          {t.stand.onStand}
+        </button>
+      </div>
+      {standIn != null && (
+        <div className="mt-3 flex items-center gap-2">
+          <label htmlFor={id} className="text-[15px] text-ink-2 mr-1">
+            {t.stand.width}
+          </label>
+          <button
+            type="button"
+            aria-label={t.stand.less}
+            onClick={() => onChange(clamp(standIn - step))}
+            className="w-10 h-10 rounded-full text-[20px] leading-none shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-[#f1f3f5]"
+          >
+            −
+          </button>
+          <span className="relative">
+            <input
+              id={id}
+              type="number"
+              inputMode="numeric"
+              min={metric ? Math.round(MIN_IN * 2.54) : MIN_IN}
+              max={metric ? Math.round(MAX_IN * 2.54) : MAX_IN}
+              value={shown}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                if (!Number.isFinite(v) || v <= 0) return;
+                onChange(clamp(metric ? v / 2.54 : v));
+              }}
+              className="w-[6.5rem] h-10 rounded-full pl-4 pr-10 num font-semibold text-[17px] shadow-[inset_0_0_0_1px_var(--color-line-strong)] focus:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-painter)]"
+            />
+            <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[14px] text-ink-3 pointer-events-none">
+              {metric ? 'cm' : 'in'}
+            </span>
+          </span>
+          <button
+            type="button"
+            aria-label={t.stand.more}
+            onClick={() => onChange(clamp(standIn + step))}
+            className="w-10 h-10 rounded-full text-[20px] leading-none shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-[#f1f3f5]"
+          >
+            +
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

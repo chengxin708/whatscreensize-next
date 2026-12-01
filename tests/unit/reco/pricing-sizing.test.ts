@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computePriceStats, dailyLowest, dayString, formatUsd } from '@/lib/pricing/stats';
-import { tvSizeGuide, sizeFit, fovForDiagonal, diagonalForFov, idealDistanceRange } from '@/lib/calculators';
+import { tvSizeGuide, sizeFit, fovForDiagonal, diagonalForFov, idealDistanceRange, tvWidthIn, largestSizeWithin } from '@/lib/calculators';
 
 function series(start: string, prices: number[]) {
   const d0 = Date.parse(start + 'T00:00:00Z');
@@ -96,5 +96,18 @@ describe('tv sizing', () => {
     const r = idealDistanceRange(75);
     expect(r.min).toBeLessThan(3);
     expect(r.max).toBeGreaterThan(3);
+  });
+});
+
+describe('tv stand width', () => {
+  it('estimates TV body width from the diagonal', () => {
+    expect(tvWidthIn(65)).toBe(57.3);
+    expect(tvWidthIn(75)).toBe(66);
+  });
+
+  it('finds the largest size that stays within a stand', () => {
+    expect(largestSizeWithin(60)).toBe(65);
+    expect(largestSizeWithin(70)).toBe(77);
+    expect(largestSizeWithin(20)).toBeNull();
   });
 });

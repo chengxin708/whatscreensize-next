@@ -87,3 +87,16 @@ test('nav: one section highlighted, and "Best TVs" returns to the size you worke
   await page.getByRole('navigation', { name: 'Screen size' }).getByRole('link', { name: '75"' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The best 75-inch TVs');
 });
+
+test('TV stand width: warns when the TV is wider than the stand', async ({ page }) => {
+  await page.goto('/?d=3.05');
+  await expect(page.getByText('75-inch TV', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'On a TV stand' }).click();
+  const width = page.getByLabel('Stand width');
+  await width.fill('60');
+  await expect(page.getByText(/6 in wider than your stand/)).toBeVisible();
+  await expect(page.getByText(/65" is the largest size that stays within the stand/)).toBeVisible();
+  await width.fill('70');
+  await expect(page.getByText(/sits within your 70 in stand/)).toBeVisible();
+  await expect(page).toHaveURL(/stand=70/);
+});

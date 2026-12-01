@@ -6,9 +6,10 @@ import { TapeMeasure } from '@/components/measure/TapeMeasure';
 import { RoomScene } from '@/components/measure/RoomScene';
 import { PicksPanel } from '@/components/tv/PicksPanel';
 import { rememberSize } from '@/components/site/NavLinks';
-import { copyFor, formatDistance, type Lang } from '@/lib/i18n/copy';
+import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
+import { StandPicker } from './StandPicker';
 import { tvSizePath } from '@/lib/i18n/paths';
-import { DEFAULT_DISTANCE_M, fovForDiagonal, tvSizeGuide } from '@/lib/calculators';
+import { DEFAULT_DISTANCE_M, fovForDiagonal, largestSizeWithin, tvSizeGuide, tvWidthIn } from '@/lib/calculators';
 import type { CompactTV } from '@/lib/reco/recommend';
 import { isUseCase, type UseCase } from '@/lib/reco/scoring';
 import type { UnitType } from '@/types/calculator';
@@ -31,6 +32,7 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
   const [choice, setChoice] = useState<'recommended' | 'immersive'>('recommended');
   const [use, setUse] = useState<UseCase>('everyday');
   const [budget, setBudget] = useState<number | null>(null);
+  const [standIn, setStandIn] = useState<number | null>(null);
   const [data, setData] = useState<Record<number, CompactTV[]>>({ [initial.size]: initial.tvs });
   const [loading, setLoading] = useState(false);
 
@@ -46,6 +48,8 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
     if (isUseCase(use)) setUse(use);
     const b = Number(q.get('budget'));
     if (b > 0) setBudget(b);
+    const st = Number(q.get('stand'));
+    if (st >= 24 && st <= 120) setStandIn(st);
     hydrated.current = true;
   }, []);
   useEffect(() => {
@@ -56,16 +60,28 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
       q.set('u', unit);
       if (use !== 'everyday') q.set('use', use);
       if (budget) q.set('budget', String(budget));
+      if (standIn != null) q.set('stand', String(Math.round(standIn)));
       window.history.replaceState(null, '', `?${q.toString()}`);
     }, 300);
     return () => clearTimeout(id);
-  }, [meters, unit, use, budget]);
+  }, [meters, unit, use, budget, standIn]);
 
   const guide = useMemo(() => tvSizeGuide(meters), [meters]);
   const wanted = choice === 'immersive' ? guide.immersive : guide.recommended;
   const size = nearestAvailable(wanted, sizes) ?? wanted;
   const fov = Math.round(fovForDiagonal(meters, wanted));
   const distLabel = formatDistance(meters, unit, lang);
+
+  // does the TV sit within the stand?
+  const tvW = tvWidthIn(wanted);
+  const standNote = (() => {
+    if (standIn == null) return null;
+    const len = (v: number) => formatLength(v, unit, lang);
+    const largest = largestSizeWithin(standIn);
+    if (tvW <= standIn) return { ok: true, text: t.stand.fits(wanted, len(tvW), len(standIn)) };
+    const extra = largest ? ` ${t.stand.largest(largest)}` : ` ${t.stand.noneFits}`;
+    return { ok: false, text: t.stand.over(wanted, len(tvW), len(tvW - standIn)) + extra };
+  })();
 
   useEffect(() => {
     if (data[size] || !sizes.includes(size)) return;
@@ -120,6 +136,15 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
               </div>
               {choice === 'recommended' && <p className="mt-3 text-[15px] text-ink-3">{t.home.goBigger(guide.immersive)}</p>}
             </div>
+            <div className="mt-6">
+              <StandPicker t={t} unit={unit} standIn={standIn} onChange={setStandIn} />
+              {standNote && (
+                <p className="mt-3 flex gap-2 text-[15px] max-w-[44ch]">
+                  <span aria-hidden="true" className={`mt-[6px] h-2.5 w-2.5 shrink-0 rounded-[2px] ${standNote.ok ? 'bg-deal' : 'bg-high'}`} />
+                  <span>{standNote.text}</span>
+                </p>
+              )}
+            </div>
           </div>
           <RoomScene
             distanceM={meters}
@@ -128,6 +153,7 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
             sizeLabel={`${wanted}"`}
             tapedLabel={t.scene.taped(choice === 'recommended' ? guide.immersive : guide.recommended)}
             compareLabel={t.scene.compare(choice === 'recommended' ? guide.immersive : guide.recommended)}
+            consoleWidthM={standIn != null ? standIn * 0.0254 : undefined}
             caption={t.scene.caption(distLabel)}
           />
         </div>

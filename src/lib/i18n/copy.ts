@@ -283,6 +283,20 @@ const en = {
     none: 'None',
   },
 
+  stand: {
+    label: 'Where will it go?',
+    wall: 'On the wall, or not sure',
+    onStand: 'On a TV stand',
+    width: 'Stand width',
+    fits: (n: number, tvW: string, standW: string) => `A ${n}" TV is about ${tvW} wide, so it sits within your ${standW} stand.`,
+    over: (n: number, tvW: string, over: string) =>
+      `A ${n}" TV is about ${tvW} wide, ${over} wider than your stand. That works if its feet fit on the stand, but it can look top-heavy.`,
+    largest: (n: number) => `${n}" is the largest size that stays within the stand.`,
+    noneFits: 'Even a 32" TV is wider than this stand. Consider mounting it on the wall.',
+    less: 'Narrower',
+    more: 'Wider',
+  },
+
   notFound: {
     title: 'This page is not here',
     body: 'The link may be old. Measure your room from the home page instead.',
@@ -565,6 +579,19 @@ const zh: Copy = {
     none: '无',
   },
 
+  stand: {
+    label: '电视放在哪里？',
+    wall: '挂墙上，或不确定',
+    onStand: '放在电视柜上',
+    width: '电视柜宽度',
+    fits: (n, tvW, standW) => `${n} 寸电视宽约 ${tvW}，放在 ${standW} 宽的柜子上不会超出。`,
+    over: (n, tvW, over) => `${n} 寸电视宽约 ${tvW}，比柜子宽 ${over}。只要支脚放得下也可以，但看起来会头重脚轻。`,
+    largest: (n) => `不超出柜子的最大尺寸是 ${n} 寸。`,
+    noneFits: '这个柜子连 32 寸都放不下，建议挂墙。',
+    less: '窄一点',
+    more: '宽一点',
+  },
+
   notFound: {
     title: '这个页面不存在',
     body: '链接可能过期了。回首页量一下你的房间吧。',
@@ -614,4 +641,14 @@ export function monthLabel(lang: Lang, d = new Date()): string {
     year: 'numeric',
     month: 'long',
   }).format(d);
+}
+
+/** Inches as "57.3 in" or centimetres as "146 cm" (Chinese: 英寸 / 厘米). */
+export function formatLength(inches: number, unit: 'imperial' | 'metric', lang: Lang): string {
+  if (unit === 'metric') {
+    const cm = Math.round(inches * 2.54);
+    return lang === 'zh' ? `${cm} 厘米` : `${cm} cm`;
+  }
+  const v = Math.round(inches * 10) / 10;
+  return lang === 'zh' ? `${v} 英寸` : `${v} in`;
 }

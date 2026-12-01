@@ -60,6 +60,19 @@ export function sizeFit(diagonalIn: number, distanceMeters: number): SizeFit {
   return 'too-big';
 }
 
+/** Approximate overall width of a 16:9 TV in inches: screen width plus a thin bezel. */
+export function tvWidthIn(diagonalIn: number): number {
+  return Math.round((diagonalIn * 0.8716 + 0.6) * 10) / 10;
+}
+
+const STAND_CHECK_SIZES = [32, 43, 50, 55, 65, 75, 77, 83, 85, 98, 100, 115];
+
+/** Largest common TV size whose body is no wider than the stand. */
+export function largestSizeWithin(standWidthIn: number): number | null {
+  const fits = STAND_CHECK_SIZES.filter((s) => tvWidthIn(s) <= standWidthIn);
+  return fits.length ? fits[fits.length - 1] : null;
+}
+
 /** Distance range (meters) where a given size feels ideal (28°–36°). */
 export function idealDistanceRange(diagonalIn: number): { min: number; max: number } {
   const width = diagonalIn / DIAG_PER_WIDTH_16_9;
