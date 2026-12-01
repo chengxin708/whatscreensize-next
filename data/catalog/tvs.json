@@ -1,6 +1,1121 @@
 {
   "families": [
     {
+      "slug": "amazon-omni-qled",
+      "brand": "Amazon",
+      "family": "Omni QLED",
+      "name": "Amazon Fire TV Omni QLED",
+      "year": 2025,
+      "tier": "budget",
+      "panel": "LED",
+      "panelDetail": "QLED with full-array local dimming on 55-inch and up (Tom's Guide says not Mini-LED; the 50-inch has no local dimming); zone counts not published; panel type not confirmed",
+      "refreshHz": 60,
+      "hdmi21": null,
+      "peakNits": 598,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Fire TV",
+      "notes": "Amazon's current mid-tier Fire TV (launched Nov 2025, renamed Ember QLED in 2026) with Alexa+ and hands-free voice. Weaknesses: 60Hz, modest HDR brightness, poor glare handling, pricey versus TCL/Hisense Mini-LEDs. HDMI listed as 3x HDMI 2.0 + 1x HDMI 2.1 eARC, but there is no 4K@120 support, so hdmi21_ports is left null. Peak = Tom's Guide 10% window on the 65-inch (55-inch Ember QLED measured only 251). Amazon does not publish model numbers in retail listings found; ASINs are from AFTVnews' launch links.",
+      "sources": [
+        "https://www.tomsguide.com/tvs/qled-tvs/amazon-omni-qled-tv-2025-review",
+        "https://www.tomsguide.com/tvs/qled-tvs/amazon-ember-qled-review",
+        "https://www.aftvnews.com/amazon-announces-new-fire-tv-omni-qled-4-series-and-2-series-smart-tvs/"
+      ],
+      "skus": [
+        {
+          "size": 50,
+          "model": null,
+          "msrp": 479,
+          "ids": {
+            "amazon": "B0DD24KM9Y"
+          },
+          "widthIn": 43.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 43.27,
+            "depthIn": 11.11
+          },
+          "standSource": "https://www.amazon.com/dp/B0DD24KM9Y"
+        },
+        {
+          "size": 55,
+          "model": null,
+          "msrp": 589,
+          "ids": {
+            "amazon": "B0DD2F6VXT"
+          },
+          "widthIn": 48.26,
+          "stand": {
+            "type": "feet",
+            "spanIn": 42.54,
+            "depthIn": 11.8
+          },
+          "standSource": "https://www.amazon.com/dp/B0DD2F6VXT"
+        },
+        {
+          "size": 65,
+          "model": null,
+          "msrp": 849,
+          "ids": {
+            "amazon": "B0DD2P7YVW"
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "feet",
+            "spanIn": 50.07,
+            "depthIn": 13.57
+          },
+          "standSource": "https://www.amazon.com/dp/B0DD2P7YVW"
+        },
+        {
+          "size": 75,
+          "model": null,
+          "msrp": 1199,
+          "ids": {
+            "amazon": "B0DD28FS3D"
+          },
+          "widthIn": 65.64,
+          "stand": {
+            "type": "feet",
+            "spanIn": 59.33,
+            "depthIn": 16.13
+          },
+          "standSource": "https://www.amazon.com/dp/B0DD28FS3D"
+        }
+      ]
+    },
+    {
+      "slug": "hisense-qd7qf",
+      "brand": "Hisense",
+      "family": "QD7QF",
+      "name": "Hisense QD7 (QD7QF) Mini-LED QLED",
+      "year": 2025,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, Mini-LED full-array local dimming, QLED; 50-65 inch are 60Hz with 4x HDMI 2.0, while 75/85/100-inch are 144Hz with 2x HDMI 2.1 (RTINGS: larger sizes have different specs/performance); zone counts not published",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": 659,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Fire TV",
+      "notes": "Hisense's budget line (sub-$500 65-inch): accurate, pleasing color and local dimming for the price. Weaknesses: 60Hz and no HDMI 2.1 on 65-inch and smaller, middling brightness, sluggish Fire TV UI. Refresh/HDMI values are for the 65-inch. Peak = Tom's Guide 10% window, 65-inch. Only the 65-inch list price ($499.99) was confirmed.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/qd7qf",
+        "https://www.tomsguide.com/tvs/qled-tvs/hisense-qd7-qled-tv-review",
+        "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65qd7qf/"
+      ],
+      "skus": [
+        {
+          "size": 50,
+          "model": "50QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621484"
+          },
+          "widthIn": 43.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 32.0,
+            "depthIn": 9.7
+          },
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 55,
+          "model": "55QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621483"
+          },
+          "widthIn": 48.3,
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 65,
+          "model": "65QD7QF",
+          "msrp": 499.99,
+          "ids": {
+            "bestbuy": "6621486"
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "feet",
+            "spanIn": 44.6,
+            "depthIn": 11.7
+          },
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 75,
+          "model": "75QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621482"
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 49.8,
+            "depthIn": 14.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 85,
+          "model": "85QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621485"
+          },
+          "widthIn": 74.5,
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 100,
+          "model": "100QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621488"
+          },
+          "widthIn": 87.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 68.3,
+            "depthIn": 18.9
+          },
+          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-qd7qf.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/qd7-series/65-class-miniled-4k-fire-tv"
+        }
+      ]
+    },
+    {
+      "slug": "hisense-u6sf-pro",
+      "brand": "Hisense",
+      "family": "U6SF Pro",
+      "name": "Hisense U6 Pro (U6SF Pro) Mini-LED",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, Hi-QLED Mini-LED full-array local dimming, matte anti-glare coating; zone counts not published",
+      "refreshHz": 144,
+      "hdmi21": 2,
+      "peakNits": 1265,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Fire TV",
+      "notes": "RTINGS' 2026 'Best Budget' pick (U6-class): bright enough for sunny rooms, excellent contrast, great reflection handling, 144Hz (240Hz at 1080p), built-in subwoofer. Weaknesses: very blurry motion (high CAD), uniformity issues, only 2 of 4 HDMI ports are 2.1, Fire TV is less polished than Google TV. Peak = Tom's Guide 10% window, 65-inch; Hisense rates it up to 1,200 nits. Model numbers use Best Buy's 'NNU6SF-PRO' form; Hisense writes '65U6SF Pro'.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/u6sf-pro",
+        "https://www.tomsguide.com/tvs/qled-tvs/hisense-u6sf-pro-review",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u6sf-pro/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55U6SF-PRO",
+          "msrp": 849,
+          "ids": {
+            "bestbuy": "6673623"
+          },
+          "widthIn": 48.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 38.7,
+            "depthIn": 11.7
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 65,
+          "model": "65U6SF-PRO",
+          "msrp": 1099,
+          "ids": {
+            "bestbuy": "6673625"
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 49.1,
+            "depthIn": 11.7,
+            "altSpanIn": 15.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 75,
+          "model": "75U6SF-PRO",
+          "msrp": 1399,
+          "ids": {
+            "bestbuy": "6673624"
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 54.3,
+            "depthIn": 11.7,
+            "altSpanIn": 16.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 85,
+          "model": "85U6SF-PRO",
+          "msrp": 1999,
+          "ids": {
+            "bestbuy": "6673621"
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 58.5,
+            "depthIn": 16.9,
+            "altSpanIn": 24.0
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 100,
+          "model": "100U6SF-PRO",
+          "msrp": 3499,
+          "widthIn": 87.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 68.3,
+            "depthIn": 18.9,
+            "altSpanIn": 35.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-u6sf-pro.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u6-pro-series/hisense-65-class-u6-pro-series-uled-miniled-4k-fire-tv-65u6sf-pro"
+        }
+      ]
+    },
+    {
+      "slug": "hisense-u7sg",
+      "brand": "Hisense",
+      "family": "U7SG",
+      "name": "Hisense U7 (U7SG) Mini-LED Pro",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, Mini-LED Pro full-array local dimming, matte anti-glare low-reflection coating; zone counts not published. Also sold as U7SF with Fire TV; 116-inch size exists but is out of scope",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": 2867,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Hisense's 2026 mid-range lead ULED (replaces U75QG; U8 not refreshed in the US for 2026); excellent HDR brightness, matte screen nearly eliminates reflections, 4x HDMI 2.1, 165Hz (330Hz at 1080p), strong 2.1.2 audio. Weaknesses: blurry motion from slow pixel response, distracting dirty-screen effect, cold HDR color temperature. Peak = Tom's Guide/TechRadar 10% window, Filmmaker, 65-inch; Hisense claims up to 3,000 nits. 100-inch launch price not confirmed. 116-inch: Actual diagonal 115.5 in. Differs from the smaller U7SG sizes: 3 x HDMI 2.1 (family entry says 4) plus a USB-C DisplayPort input, and 6.2.2-channel 110 W audio. Weighs 215.6 lb without stand (222.2 lb with); shipping 372.6 lb, carton 114.2 x 68.9 x 11.2 in. VESA 800x600. MSRP is Best Buy's regular price / comp. value; Hisense has not published a US price on its page. Replaces the 2025 116U75QG (same published dimensions and weight). Image is the main product-gallery image on Hisense's 116U7SG page (no alt text; angle not verified).",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/u7sg",
+        "https://www.tomsguide.com/tvs/4k-tvs/hisense-u7sg-uled-miniled-google-tv-review",
+        "https://www.techradar.com/televisions/hisense-u7sg-review",
+        "https://www.techradar.com/televisions/hisenses-2026-mid-range-mini-led-tv-comes-in-sizes-up-to-116-inches-because-why-not-and-you-can-choose-to-have-google-tv-or-not",
+        "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u7sg/",
+        "https://www.hisense.com/us/en/tv/u7-series/hisense-116-class-u7-series-uled-miniled-4k-google-tv-116u7sg",
+        "https://static.pcrichard.com/docs/116U7SG_Specifications-Sheet_01.pdf",
+        "https://www.bestbuy.com/product/hisense-116-class-u7-miniled-qled-uhd-4k-hdr-ultra-low-reflection-smart-google-tv-with-gemini-2026/J3Z9Z42WYS"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55U7SG",
+          "msrp": 1299.99,
+          "ids": {
+            "bestbuy": "6672764"
+          },
+          "widthIn": 48.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.8,
+            "depthIn": 10.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 65,
+          "model": "65U7SG",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6672762"
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.6,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 75,
+          "model": "75U7SG",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6672760"
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.8,
+            "depthIn": 12.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 85,
+          "model": "85U7SG",
+          "msrp": 2499.99,
+          "ids": {
+            "bestbuy": "6672761"
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.9,
+            "depthIn": 14.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 100,
+          "model": "100U7SG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6672763"
+          },
+          "widthIn": 87.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 68.3,
+            "depthIn": 18.9,
+            "altSpanIn": 35.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/100U7SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 116,
+          "model": "116U7SG",
+          "msrp": 19999.99,
+          "ids": {
+            "bestbuy": "6672759"
+          },
+          "widthIn": 102.0,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 78.0,
+            "depthIn": 19.2,
+            "altSpanIn": 32.6
+          },
+          "standIncluded": true,
+          "standSource": "https://www.hisense.com/us/en/tv/u7-series/hisense-116-class-u7-series-uled-miniled-4k-google-tv-116u7sg"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-u7sg__55-85.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u7-series/hisense-65-class-u7-series-uled-miniled-4k-google-tv-65u7sg",
+          "sizes": [
+            55,
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "hisense-u7sg__100.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u7-series/hisense-100-class-u7-series-uled-miniled-4k-google-tv-100u7sg",
+          "sizes": [
+            100
+          ]
+        },
+        {
+          "file": "hisense-u7sg__116.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u7-series/hisense-116-class-u7-series-uled-miniled-4k-google-tv-116u7sg",
+          "sizes": [
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hisense-u8qg",
+      "brand": "Hisense",
+      "family": "U8QG",
+      "name": "Hisense U8 (U8QG) Mini-LED Pro",
+      "year": 2025,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "VA on 65-inch (some sizes use IPS-ADS per Notebookcheck), Mini-LED Pro full-array local dimming, anti-glare low-reflection panel; Hisense quotes 'up to 5,000' zones (largest size); 65-inch count not published",
+      "refreshHz": 165,
+      "hdmi21": 3,
+      "peakNits": 3916,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "2025 U8 still widely sold at steep discounts; exceptionally bright in HDR and SDR, deep blacks, 4.1.2 audio, USB-C DisplayPort input, 165Hz (288Hz at 1080p). Weaknesses: overbrightens HDR, dirty-screen effect, blurry fast motion; RTINGS notes the 100-inch uses a different, weaker panel. Peak = Tom's Guide 10% window, 65-inch; Hisense claims up to 5,000 nits. Launch prices vary by source; only 55 ($1,499.99) and 85 ($3,499.99) agree across sources.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/u8qg",
+        "https://www.tomsguide.com/tvs/4k-tvs/hisense-u8qg-mini-led-tv-review",
+        "https://www.notebookcheck.net/Hisense-U8QG-Mini-LED-TV-now-available-in-the-US.999833.0.html",
+        "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u8qg/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55U8QG",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6620383"
+          },
+          "widthIn": 48.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.7,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 65,
+          "model": "65U8QG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621215"
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.7,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 75,
+          "model": "75U8QG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621214"
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.7,
+            "depthIn": 13.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 85,
+          "model": "85U8QG",
+          "msrp": 3499.99,
+          "ids": {
+            "bestbuy": "6621197"
+          },
+          "widthIn": 74.6,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 17.3,
+            "depthIn": 15.7
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 100,
+          "model": "100U8QG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621198"
+          },
+          "widthIn": 87.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 68.3,
+            "depthIn": 18.9
+          },
+          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-u8qg__55-85.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u8-series/hisense-65-class-u8-series-miniled-uled-4k-google-tv-65u8qg",
+          "sizes": [
+            55,
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "hisense-u8qg__100.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/u8-series/hisense-100-class-u8-series-miniled-uled-4k-google-tv-100u8qg",
+          "sizes": [
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hisense-ur8",
+      "brand": "Hisense",
+      "family": "UR8",
+      "name": "Hisense UR8 (UR8SG) RGB MiniLED",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, RGB Mini LED backlight with RGB local dimming, Obsidian ultra-low-reflection panel; zone counts not published",
+      "refreshHz": 180,
+      "hdmi21": 4,
+      "peakNits": 3543,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Most affordable Hisense RGB Mini-LED (U8-class for 2026); very bright with huge color volume, 4x HDMI 2.1 up to 4K@180Hz, Devialet-tuned audio. Weaknesses: poor out-of-box color accuracy, visible haloing, reflections in dark scenes. Peak = Tom's Guide 10% window on the 75-inch. Launch MSRPs conflict: 55-inch $1,299.99 is consistent; launch coverage lists 65/75/85/100 at $1,799/$2,199/$3,199/$5,999 but Tom's Guide cites $2,499.99 for 75 and Best Buy listed 85 at $3,799.99, so those are left null.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/ur8sg",
+        "https://www.tomsguide.com/tvs/4k-tvs/hisense-75ur8sg-review",
+        "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf",
+        "https://www.androidheadlines.com/2026/06/hisenses-rgb-miniled-ur8-tvs-are-available-now-starting-at-1299.html",
+        "https://digitaltrends.com/home-theater/hisense-ur8-review",
+        "https://www.bestbuy.com/product/hisense-65-class-ur8-rgb-miniled-uhd-4k-hdr-smart-google-tv-with-gemini-and-anti-reflection-screen-2026/J3Z9Z42KXF/sku/6673609"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55UR8SG",
+          "msrp": 1299.99,
+          "widthIn": 48.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.8,
+            "depthIn": 10.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 65,
+          "model": "65UR8SG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6673609"
+          },
+          "widthIn": 56.9,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.6,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 75,
+          "model": "75UR8SG",
+          "msrp": null,
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.8,
+            "depthIn": 12.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 85,
+          "model": "85UR8SG",
+          "msrp": null,
+          "widthIn": 74.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.9,
+            "depthIn": 14.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 100,
+          "model": "100UR8SG",
+          "msrp": null,
+          "widthIn": 87.7,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 78.1,
+            "depthIn": 18.9,
+            "altSpanIn": 29.6
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-ur8__55-85.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ur8-series/hisense-65-ur8-series-rgb-miniled-google-tv-65ur8sg",
+          "sizes": [
+            55,
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "hisense-ur8__100.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ur8-series/hisense-100-ur8-series-rgb-miniled-google-tv-100ur8sg",
+          "sizes": [
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hisense-ur9",
+      "brand": "Hisense",
+      "family": "UR9",
+      "name": "Hisense UR9 (UR9SG) RGB MiniLED",
+      "year": 2026,
+      "tier": "flagship",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, RGB Mini LED backlight, Obsidian anti-reflection coating; 1,056 local dimming zones on 65-inch (980 on 75, 1,320 on 85, 1,920 on 100 per Hisense spec sheets)",
+      "refreshHz": 180,
+      "hdmi21": 3,
+      "peakNits": 4370,
+      "zones": 1056,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Hisense's 2026 RGB Mini-LED flagship (U9-class); outstanding brightness and color volume, fantastic blacks, 180Hz (330Hz at 1080p), plus USB-C DisplayPort input. Weaknesses: reflections in dark scenes, narrow viewing angle, software issues reported by RTINGS and Tom's Guide (both received replacement units). Peak = Tom's Guide 10% window on a replacement 65-inch (original unit measured 3,327); Hisense claims up to 5,000 nits.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/ur9sg",
+        "https://www.tomsguide.com/tvs/qled-tvs/hisense-ur9-rgb-mini-led-tv-review",
+        "https://static.pcrichard.com/docs/65UR9SG_Specifications-Sheet_01.pdf",
+        "https://static.pcrichard.com/docs/100UR9SG_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65ur9sg/"
+      ],
+      "skus": [
+        {
+          "size": 65,
+          "model": "65UR9SG",
+          "msrp": 3499.99,
+          "ids": {
+            "bestbuy": "6673154"
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.6,
+            "depthIn": 11.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/65UR9SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 75,
+          "model": "75UR9SG",
+          "msrp": 4999.99,
+          "ids": {
+            "bestbuy": "6673153"
+          },
+          "widthIn": 65.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.0,
+            "depthIn": 13.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/75UR9SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 85,
+          "model": "85UR9SG",
+          "msrp": 5999.99,
+          "ids": {
+            "bestbuy": "6673158"
+          },
+          "widthIn": 74.6,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 19.2,
+            "depthIn": 14.2
+          },
+          "standSource": "https://static.pcrichard.com/docs/85UR9SG_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 100,
+          "model": "100UR9SG",
+          "msrp": 8999.99,
+          "ids": {
+            "bestbuy": "6673157"
+          },
+          "widthIn": 88.1,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 65.8,
+            "depthIn": 19.7,
+            "altSpanIn": 28.5
+          },
+          "standSource": "https://static.pcrichard.com/docs/100UR9SG_Specifications-Sheet_01.pdf"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-ur9__65-85.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ur9-series/hisense-65-class-ur9-series-rgb-miniled-4k-google-tv-65ur9sg",
+          "sizes": [
+            65,
+            75,
+            85
+          ]
+        },
+        {
+          "file": "hisense-ur9__100.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ur9-series/hisense-100-class-ur9-series-rgb-miniled-4k-google-tv-100ur9sg",
+          "sizes": [
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hisense-ux",
+      "brand": "Hisense",
+      "family": "UX",
+      "name": "Hisense UX (116UX) RGB-MiniLED",
+      "year": 2025,
+      "tier": "flagship",
+      "panel": "Mini-LED",
+      "panelDetail": "RGB-MiniLED local dimming (red/green/blue LEDs; Hisense quotes '20,000+ color control units', not a zone count), Anti-Reflection Pro low-reflection coating, ultra-wide viewing angle; Hisense does not state VA/IPS. (RGB Mini-LED)",
+      "refreshHz": 165,
+      "hdmi21": 3,
+      "peakNits": 5441,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "2025 model kept because its 2026 successor (116UXS, CES 2026) is not sold in the US: it is not on Hisense US, Best Buy or Amazon, and PC Richard's 116UXS page returns 404. Actual diagonal 115.5 in. Width 103.6 in per Hisense spec sheet and Best Buy; Hisense's web spec table says 103.4 in. Weighs 224.9 lb without stand (239.2 lb with); shipping 371.5 lb. VESA 800x600. 3 x HDMI 2.1 plus USB-C DisplayPort. Peak = TechRadar 5,441 nits HDR, Filmmaker Mode, 10% window, measured at a Hisense-hosted session (1,090 nits full screen); Hisense claims up to 8,000 nits for the 116-in. MSRP $29,999.99 (TechRadar list price; Best Buy comp. value). Image is the page's og:image (main product image); angle not verified.",
+      "sources": [
+        "https://www.hisense.com/us/en/tv/ux-series/116-class-rgb-miniled-4k-google-tv-116ux",
+        "https://static.pcrichard.com/docs/116UX_Specifications-Sheet_01.pdf",
+        "https://www.bestbuy.com/product/hisense-116-class-ux-series-rgb-miniled-4k-uhd-hdr-smart-google-tv-2025/J3Z9Z4269H",
+        "https://www.techradar.com/televisions/hisense-116ux-review"
+      ],
+      "skus": [
+        {
+          "size": 116,
+          "model": "116UX",
+          "msrp": 29999.99,
+          "ids": {
+            "bestbuy": "6633208"
+          },
+          "widthIn": 103.6,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 78.0,
+            "depthIn": 19.2,
+            "altSpanIn": 32.6
+          },
+          "standIncluded": true,
+          "standSource": "https://www.hisense.com/us/en/tv/ux-series/116-class-rgb-miniled-4k-google-tv-116ux"
+        }
+      ],
+      "images": [
+        {
+          "file": "hisense-ux.webp",
+          "credit": "Hisense",
+          "source": "https://www.hisense.com/us/en/tv/ux-series/116-class-rgb-miniled-4k-google-tv-116ux"
+        }
+      ]
+    },
+    {
+      "slug": "lg-b6",
+      "brand": "LG",
+      "family": "B6",
+      "name": "LG B6 OLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "OLED",
+      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as Samsung S85H / Sony Bravia 6 per RTINGS); 48 in is a Best Buy exclusive",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": 695,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "Cheapest LG OLED: same inky blacks, Dolby Vision and 4x HDMI 2.1 (120Hz) as the C6 but much dimmer HDR. B6E variant (OLED55/65/77B6EUA) is the same TV with a simpler remote. RTINGS lists an OLED55B6GUA but LG.com does not sell a 55-in B6, so it is omitted. Launch MSRP for 48 in not found. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/b6-oled-2026",
+        "https://www.rtings.com/tv/reviews/lg/b6e-oled",
+        "https://www.tomsguide.com/tvs/4k-tvs/lg-b6-oled-tv-review"
+      ],
+      "skus": [
+        {
+          "size": 48,
+          "model": "OLED48B6GUA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6679051"
+          },
+          "widthIn": 42.1,
+          "stand": {
+            "type": "feet",
+            "spanIn": 37.2,
+            "depthIn": 8.6
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled48b6gua-oled-4k-tv"
+        },
+        {
+          "size": 65,
+          "model": "OLED65B6GUA",
+          "msrp": 1999,
+          "ids": {
+            "bestbuy": "6673135",
+            "walmart": "19645622225"
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 42.1,
+            "depthIn": 8.6
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv"
+        },
+        {
+          "size": 77,
+          "model": "OLED77B6GUA",
+          "msrp": 2799,
+          "ids": {
+            "bestbuy": "6673117"
+          },
+          "widthIn": 67.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 54.7,
+            "depthIn": 10.6
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled77b6gua-oled-4k-tv"
+        },
+        {
+          "size": 83,
+          "model": "OLED83B6GUA",
+          "msrp": 4499,
+          "ids": {
+            "bestbuy": "1334205"
+          },
+          "widthIn": 72.5,
+          "stand": {
+            "type": "feet",
+            "spanIn": 58.1,
+            "depthIn": 11.8
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled83b6gua-oled-4k-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "lg-b6.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv"
+        }
+      ]
+    },
+    {
+      "slug": "lg-c6",
+      "brand": "LG",
+      "family": "C6",
+      "name": "LG C6 OLED evo",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "OLED",
+      "panelDetail": "WOLED (OLED EX, non-tandem) on 42/55/65; 48 in uses an RGB tandem panel; 42 in lacks Brightness Booster (dimmer). 77/83 in are sold as the separate C6H.",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": 1355,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "The default mid/high OLED pick: near-perfect contrast, Dolby Vision, 4x HDMI 2.1 @165Hz, great for gaming; only a small step over the C5 and glossy screen shows reflections. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://www.lg.com/us/press-release/lg-announces-pricing-and-availability-for-2026-flagship-tv-models",
+        "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/c6-oled-2026",
+        "https://www.tomsguide.com/tvs/oled-tvs/lg-c6-oled-review"
+      ],
+      "skus": [
+        {
+          "size": 42,
+          "model": "OLED42C6PUA",
+          "msrp": 1399,
+          "ids": {
+            "bestbuy": "6673131"
+          },
+          "widthIn": 36.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 28.3,
+            "depthIn": 6.7
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled42c6pua-oled-4k-tv"
+        },
+        {
+          "size": 48,
+          "model": "OLED48C6PUA",
+          "msrp": 1599,
+          "ids": {
+            "bestbuy": "6673113"
+          },
+          "widthIn": 42.2,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.5,
+            "depthIn": 9.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled48c6pua-oled-4k-tv"
+        },
+        {
+          "size": 55,
+          "model": "OLED55C6PUA",
+          "msrp": 1999,
+          "ids": {
+            "bestbuy": "6673121"
+          },
+          "widthIn": 48.1,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.5,
+            "depthIn": 9.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled55c6pua-oled-4k-tv"
+        },
+        {
+          "size": 65,
+          "model": "OLED65C6PUA",
+          "msrp": 2699,
+          "ids": {
+            "bestbuy": "6673112"
+          },
+          "widthIn": 56.7,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.5,
+            "depthIn": 9.1
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "lg-c6__42.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled42c6pua-oled-4k-tv",
+          "sizes": [
+            42
+          ]
+        },
+        {
+          "file": "lg-c6__48-65.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
+          "sizes": [
+            48,
+            55,
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lg-c6h",
+      "brand": "LG",
+      "family": "C6H",
+      "name": "LG C6H OLED evo",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "OLED",
+      "panelDetail": "WOLED, Primary RGB Tandem 2.0 ('Hyper Radiant') panel - same panel tech as G6; 77/83 in only",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "Large-size C-series with the newer tandem panel: brighter and more colorful than the 42-65 in C6, G6-class picture without the flush-mount design. LG's March press release listed these sizes as OLED77C6PUA/OLED83C6PUA; LG.com, RTINGS and Best Buy use C6HUP. No 10%-window measurement found.",
+      "sources": [
+        "https://www.lg.com/us/press-release/lg-announces-pricing-and-availability-for-2026-flagship-tv-models",
+        "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/c6h-oled"
+      ],
+      "skus": [
+        {
+          "size": 77,
+          "model": "OLED77C6HUP",
+          "msrp": 3699,
+          "ids": {
+            "bestbuy": "6673142"
+          },
+          "widthIn": 67.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 20.5,
+            "depthIn": 10.5
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled77c6hup-oled-4k-tv"
+        },
+        {
+          "size": 83,
+          "model": "OLED83C6HUP",
+          "msrp": 5299,
+          "ids": {
+            "bestbuy": "6673139"
+          },
+          "widthIn": 72.5,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 18.1,
+            "depthIn": 11.7
+          },
+          "standSource": "https://www.lg.com/us/tvs/lg-oled83c6hup-oled-4k-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "lg-c6h.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-oled77c6hup-oled-4k-tv"
+        }
+      ]
+    },
+    {
       "slug": "lg-g6",
       "brand": "LG",
       "family": "G6",
@@ -177,268 +1292,6 @@
       ]
     },
     {
-      "slug": "lg-c6",
-      "brand": "LG",
-      "family": "C6",
-      "name": "LG C6 OLED evo",
-      "year": 2026,
-      "tier": "premium",
-      "panel": "OLED",
-      "panelDetail": "WOLED (OLED EX, non-tandem) on 42/55/65; 48 in uses an RGB tandem panel; 42 in lacks Brightness Booster (dimmer). 77/83 in are sold as the separate C6H.",
-      "refreshHz": 165,
-      "hdmi21": 4,
-      "peakNits": 1355,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": false,
-      "os": "webOS 26",
-      "notes": "The default mid/high OLED pick: near-perfect contrast, Dolby Vision, 4x HDMI 2.1 @165Hz, great for gaming; only a small step over the C5 and glossy screen shows reflections. Peak = Tom's Guide 65-in, 10% window.",
-      "sources": [
-        "https://www.lg.com/us/press-release/lg-announces-pricing-and-availability-for-2026-flagship-tv-models",
-        "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
-        "https://www.rtings.com/tv/reviews/lg/c6-oled-2026",
-        "https://www.tomsguide.com/tvs/oled-tvs/lg-c6-oled-review"
-      ],
-      "skus": [
-        {
-          "size": 42,
-          "model": "OLED42C6PUA",
-          "msrp": 1399,
-          "ids": {
-            "bestbuy": "6673131"
-          },
-          "widthIn": 36.7,
-          "stand": {
-            "type": "feet",
-            "spanIn": 28.3,
-            "depthIn": 6.7
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled42c6pua-oled-4k-tv"
-        },
-        {
-          "size": 48,
-          "model": "OLED48C6PUA",
-          "msrp": 1599,
-          "ids": {
-            "bestbuy": "6673113"
-          },
-          "widthIn": 42.2,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 18.5,
-            "depthIn": 9.1
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled48c6pua-oled-4k-tv"
-        },
-        {
-          "size": 55,
-          "model": "OLED55C6PUA",
-          "msrp": 1999,
-          "ids": {
-            "bestbuy": "6673121"
-          },
-          "widthIn": 48.1,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 18.5,
-            "depthIn": 9.1
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled55c6pua-oled-4k-tv"
-        },
-        {
-          "size": 65,
-          "model": "OLED65C6PUA",
-          "msrp": 2699,
-          "ids": {
-            "bestbuy": "6673112"
-          },
-          "widthIn": 56.7,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 18.5,
-            "depthIn": 9.1
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv"
-        }
-      ],
-      "images": [
-        {
-          "file": "lg-c6__42.webp",
-          "credit": "LG Electronics",
-          "source": "https://www.lg.com/us/tvs/lg-oled42c6pua-oled-4k-tv",
-          "sizes": [
-            42
-          ]
-        },
-        {
-          "file": "lg-c6__48-65.webp",
-          "credit": "LG Electronics",
-          "source": "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
-          "sizes": [
-            48,
-            55,
-            65
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "lg-c6h",
-      "brand": "LG",
-      "family": "C6H",
-      "name": "LG C6H OLED evo",
-      "year": 2026,
-      "tier": "premium",
-      "panel": "OLED",
-      "panelDetail": "WOLED, Primary RGB Tandem 2.0 ('Hyper Radiant') panel - same panel tech as G6; 77/83 in only",
-      "refreshHz": 165,
-      "hdmi21": 4,
-      "peakNits": null,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": false,
-      "os": "webOS 26",
-      "notes": "Large-size C-series with the newer tandem panel: brighter and more colorful than the 42-65 in C6, G6-class picture without the flush-mount design. LG's March press release listed these sizes as OLED77C6PUA/OLED83C6PUA; LG.com, RTINGS and Best Buy use C6HUP. No 10%-window measurement found.",
-      "sources": [
-        "https://www.lg.com/us/press-release/lg-announces-pricing-and-availability-for-2026-flagship-tv-models",
-        "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
-        "https://www.rtings.com/tv/reviews/lg/c6h-oled"
-      ],
-      "skus": [
-        {
-          "size": 77,
-          "model": "OLED77C6HUP",
-          "msrp": 3699,
-          "ids": {
-            "bestbuy": "6673142"
-          },
-          "widthIn": 67.4,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 20.5,
-            "depthIn": 10.5
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled77c6hup-oled-4k-tv"
-        },
-        {
-          "size": 83,
-          "model": "OLED83C6HUP",
-          "msrp": 5299,
-          "ids": {
-            "bestbuy": "6673139"
-          },
-          "widthIn": 72.5,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 18.1,
-            "depthIn": 11.7
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled83c6hup-oled-4k-tv"
-        }
-      ],
-      "images": [
-        {
-          "file": "lg-c6h.webp",
-          "credit": "LG Electronics",
-          "source": "https://www.lg.com/us/tvs/lg-oled77c6hup-oled-4k-tv"
-        }
-      ]
-    },
-    {
-      "slug": "lg-b6",
-      "brand": "LG",
-      "family": "B6",
-      "name": "LG B6 OLED",
-      "year": 2026,
-      "tier": "mid",
-      "panel": "OLED",
-      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as Samsung S85H / Sony Bravia 6 per RTINGS); 48 in is a Best Buy exclusive",
-      "refreshHz": 120,
-      "hdmi21": 4,
-      "peakNits": 695,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": false,
-      "os": "webOS 26",
-      "notes": "Cheapest LG OLED: same inky blacks, Dolby Vision and 4x HDMI 2.1 (120Hz) as the C6 but much dimmer HDR. B6E variant (OLED55/65/77B6EUA) is the same TV with a simpler remote. RTINGS lists an OLED55B6GUA but LG.com does not sell a 55-in B6, so it is omitted. Launch MSRP for 48 in not found. Peak = Tom's Guide 65-in, 10% window.",
-      "sources": [
-        "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv",
-        "https://www.rtings.com/tv/reviews/lg/b6-oled-2026",
-        "https://www.rtings.com/tv/reviews/lg/b6e-oled",
-        "https://www.tomsguide.com/tvs/4k-tvs/lg-b6-oled-tv-review"
-      ],
-      "skus": [
-        {
-          "size": 48,
-          "model": "OLED48B6GUA",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6679051"
-          },
-          "widthIn": 42.1,
-          "stand": {
-            "type": "feet",
-            "spanIn": 37.2,
-            "depthIn": 8.6
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled48b6gua-oled-4k-tv"
-        },
-        {
-          "size": 65,
-          "model": "OLED65B6GUA",
-          "msrp": 1999,
-          "ids": {
-            "bestbuy": "6673135",
-            "walmart": "19645622225"
-          },
-          "widthIn": 57.0,
-          "stand": {
-            "type": "feet",
-            "spanIn": 42.1,
-            "depthIn": 8.6
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv"
-        },
-        {
-          "size": 77,
-          "model": "OLED77B6GUA",
-          "msrp": 2799,
-          "ids": {
-            "bestbuy": "6673117"
-          },
-          "widthIn": 67.7,
-          "stand": {
-            "type": "feet",
-            "spanIn": 54.7,
-            "depthIn": 10.6
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled77b6gua-oled-4k-tv"
-        },
-        {
-          "size": 83,
-          "model": "OLED83B6GUA",
-          "msrp": 4499,
-          "ids": {
-            "bestbuy": "1334205"
-          },
-          "widthIn": 72.5,
-          "stand": {
-            "type": "feet",
-            "spanIn": 58.1,
-            "depthIn": 11.8
-          },
-          "standSource": "https://www.lg.com/us/tvs/lg-oled83b6gua-oled-4k-tv"
-        }
-      ],
-      "images": [
-        {
-          "file": "lg-b6.webp",
-          "credit": "LG Electronics",
-          "source": "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv"
-        }
-      ]
-    },
-    {
       "slug": "lg-qned75b",
       "brand": "LG",
       "family": "QNED75",
@@ -560,93 +1413,653 @@
       ]
     },
     {
-      "slug": "samsung-s95h",
-      "brand": "Samsung",
-      "family": "S95H",
-      "name": "Samsung S95H OLED",
+      "slug": "lg-qned92b",
+      "brand": "LG",
+      "family": "QNED92B",
+      "name": "LG QNED evo AI QNED92B Mini LED",
       "year": 2026,
-      "tier": "flagship",
-      "panel": "QD-OLED",
-      "panelDetail": "QD-OLED on 55/65/77 in; 83 in (QN83S95HAEXZA) is an RGB tandem WOLED; matte Glare Free screen; FloatLayer flush-mount metal-bezel design",
-      "refreshHz": 165,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "4K QNED Mini LED with 'Dynamic QNED Color Pro' and 'Precision Dimming Ultra'; alpha8 AI Processor 4K Gen3. LG publishes no zone count, nit rating or panel type. In the US the QNED92B is sold only in 115 in (actual diagonal 115.7 in).",
+      "refreshHz": 120,
       "hdmi21": 4,
-      "peakNits": 2721,
+      "peakNits": null,
       "zones": null,
-      "dolbyVision": false,
-      "hdr10Plus": true,
-      "os": "Tizen (One UI Tizen)",
-      "notes": "Samsung's best TV of 2026 and one of the brightest OLEDs tested; superb in bright rooms thanks to the matte coating. Inputs are now on the TV (4x HDMI 2.1); optional Wireless One Connect box adds 4 more. No Dolby Vision. Peak = Tom's Guide 65-in, 10% window.",
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "Refresh is 120 Hz native, VRR up to 165 Hz. All 4 HDMI support 4K 120 Hz, VRR and ALLM (eARC on HDMI 2). HDR: Dolby Vision / HDR10 / HLG (no HDR10+). 2.2-channel down-firing speakers. Weighs 205.7 lb without stand (211.6 lb with); shipping 444.2 lb, box 113.8 x 73.2 x 14.0 in. VESA 1000x700 / 1000x500. Best Buy listing is a Marketplace item sold and shipped by Electronic Express, with an 8-digit SKU (13035098), not a 7-digit Best Buy SKU. The Amazon listing is sold by MODIA, a third-party seller. No professional review found. Image: LG's main gallery image; its alt text mentions CNET / 'Most Reliable' badges, so it may carry badge overlays. LG has no other front-on gallery shot for this model.",
       "sources": [
-        "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/",
-        "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s95h-sku-qn65s95hafxza/",
-        "https://www.rtings.com/tv/reviews/samsung/s95h-oled",
-        "https://www.tomsguide.com/tvs/oled-tvs/samsung-s95h-oled-tv-review"
+        "https://www.lg.com/us/tvs/lg-115qned92bu-qned-4k-tv",
+        "https://content.abt.com/documents/181898/lg-mini-led-smart-tv-115QNED92BU-spec-sheet.pdf",
+        "https://www.bestbuy.com/product/lg-115-class-92b-series-qned-ai-mini-led-4k-smart-webos-tv-2026/JJ8VPZZSH7",
+        "https://www.amazon.com/dp/B0GTWZV1XB"
       ],
       "skus": [
         {
-          "size": 55,
-          "model": "QN55S95HAFXZA",
-          "msrp": 2499.99,
+          "size": 115,
+          "model": "115QNED92BU",
+          "msrp": 12999.99,
           "ids": {
-            "bestbuy": "6671661"
+            "bestbuy": "13035098",
+            "amazon": "B0GTWZV1XB"
           },
-          "widthIn": 50.81,
+          "widthIn": 101.0,
           "stand": {
             "type": "feet",
-            "spanIn": 35.68,
-            "depthIn": 8.58
+            "spanIn": 74.0,
+            "depthIn": 18.3
           },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s95h-sku-qn55s95hafxza/"
-        },
-        {
-          "size": 65,
-          "model": "QN65S95HAFXZA",
-          "msrp": 3399.99,
-          "ids": {
-            "bestbuy": "6671662"
-          },
-          "widthIn": 59.43,
-          "stand": {
-            "type": "feet",
-            "spanIn": 43.08,
-            "depthIn": 10.11
-          },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s95h-sku-qn65s95hafxza/"
-        },
-        {
-          "size": 77,
-          "model": "QN77S95HAFXZA",
-          "msrp": 4499.99,
-          "ids": {
-            "bestbuy": "6671658"
-          },
-          "widthIn": 70.18,
-          "stand": {
-            "type": "feet",
-            "spanIn": 49.89,
-            "depthIn": 12.6
-          },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/77-inch-oled-4k-tv-s95h-sku-qn77s95hafxza/"
-        },
-        {
-          "size": 83,
-          "model": "QN83S95HAEXZA",
-          "msrp": 6499.99,
-          "ids": {
-            "bestbuy": "6671663"
-          },
-          "widthIn": 75.2,
-          "stand": {
-            "type": "feet",
-            "spanIn": 49.89,
-            "depthIn": 14.53
-          },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s95h-sku-qn83s95haexza/"
+          "standIncluded": true,
+          "standSource": "https://www.lg.com/us/tvs/lg-115qned92bu-qned-4k-tv"
         }
       ],
       "images": [
         {
-          "file": "samsung-s95h.webp",
+          "file": "lg-qned92b.webp",
+          "credit": "LG Electronics",
+          "source": "https://www.lg.com/us/tvs/lg-115qned92bu-qned-4k-tv"
+        }
+      ]
+    },
+    {
+      "slug": "roku-pro-series",
+      "brand": "Roku",
+      "family": "Pro Series",
+      "name": "Roku Pro Series",
+      "year": 2025,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, QLED with Mini-LED full-array local dimming; 720 zones on 65-inch (per a CNET review syndicated on AOL; Roku does not publish counts)",
+      "refreshHz": 120,
+      "hdmi21": 2,
+      "peakNits": 821,
+      "zones": 720,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Roku TV",
+      "notes": "Roku's own top TV: excellent SDR brightness, good zone precision with little haloing, 2x HDMI 2.1 for 4K@120 VRR, flush-mount shadow-box design, backlit remote. Weaknesses: poor HDR accuracy/EOTF, poor direct-reflection handling, narrow viewing angle, only 55/65/75. Peak = TechRadar 10% window, Filmmaker mode at default settings, 65-inch (1,752 nits with the Brightest setting).",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/roku/pro-series-2025",
+        "https://www.techradar.com/televisions/roku-pro-series-2025-review",
+        "https://www.aol.com/articles/roku-pro-series-2025-tv-110000632.html",
+        "https://www.hdtvmagazine.com/equipment/tvs/roku/65r8c5/",
+        "https://www.walmart.com/ip/65-Roku-Pro-Series/15941352037"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55R8C5",
+          "msrp": 899.99,
+          "ids": {
+            "bestbuy": "6625616",
+            "walmart": "15938762038"
+          },
+          "widthIn": 48.6,
+          "stand": {
+            "type": "feet",
+            "spanIn": 45,
+            "depthIn": 11.5
+          },
+          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
+        },
+        {
+          "size": 65,
+          "model": "65R8C5",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6625625",
+            "walmart": "15941352037"
+          },
+          "widthIn": 57.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 45,
+            "depthIn": 14.3
+          },
+          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
+        },
+        {
+          "size": 75,
+          "model": "75R8C5",
+          "msrp": 1699.99,
+          "ids": {
+            "bestbuy": "6625619",
+            "walmart": "15942813183"
+          },
+          "widthIn": 66,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 61,
+            "depthIn": 15.4,
+            "altSpanIn": 45
+          },
+          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
+        }
+      ],
+      "images": [
+        {
+          "file": "roku-pro-series.webp",
+          "credit": "Roku",
+          "source": "https://web.archive.org/web/20250912200636/https://www.roku.com/products/roku-tv/roku-made-tvs/pro-series"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-qn70h",
+      "brand": "Samsung",
+      "family": "QN70H",
+      "name": "Samsung QN70H Neo QLED",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "Quantum Mini LED (Neo QLED entry model), VA LCD; DLG 1080p@120Hz on 55 in and up only; 3 HDMI 2.0 ports",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Stands in for Samsung's old Q-series QLED (no Q7/Q8 QLED in the 2026 US lineup): quantum-dot color at a low price but 60Hz, no HDMI 2.1/VRR, no Dolby Vision; RTINGS calls it unremarkable for the money. 43/50 in likely dimmer. No 10%-window measurement found.",
+      "sources": [
+        "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/",
+        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/",
+        "https://www.rtings.com/tv/reviews/samsung/qn70h"
+      ],
+      "skus": [
+        {
+          "size": 43,
+          "model": "QN43QN70HAFXZA",
+          "msrp": 599.99,
+          "ids": {
+            "bestbuy": "6671350"
+          },
+          "widthIn": 38.01,
+          "stand": {
+            "type": "feet",
+            "spanIn": 27.17,
+            "depthIn": 7.81
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/43-inch-neo-qled-4k-qn70h-sku-qn43qn70hafxza/"
+        },
+        {
+          "size": 50,
+          "model": "QN50QN70HAFXZA",
+          "msrp": 749.99,
+          "ids": {
+            "bestbuy": "6671349"
+          },
+          "widthIn": 44.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 29.9,
+            "depthIn": 9.4
+          },
+          "standSource": "https://static.pcrichard.com/docs/QN75QN70H_Specifications-Sheet_01.pdf"
+        },
+        {
+          "size": 55,
+          "model": "QN55QN70HAFXZA",
+          "msrp": 899.99,
+          "widthIn": 48.5,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 35.83,
+            "depthIn": 9.39,
+            "altSpanIn": 10.16
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/"
+        },
+        {
+          "size": 65,
+          "model": "QN65QN70HAFXZA",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6671353"
+          },
+          "widthIn": 57.1,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 41.33,
+            "depthIn": 10.65,
+            "altSpanIn": 12.14
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/"
+        },
+        {
+          "size": 75,
+          "model": "QN75QN70HAFXZA",
+          "msrp": 1499.99,
+          "widthIn": 66.0,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 49.35,
+            "depthIn": 12.9,
+            "altSpanIn": 13.76
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-qn70h-sku-qn75qn70hafxza/"
+        },
+        {
+          "size": 85,
+          "model": "QN85QN70HAFXZA",
+          "msrp": 2299.99,
+          "widthIn": 74.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.91,
+            "depthIn": 14.4,
+            "altSpanIn": 14.57
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-qn70h-sku-qn85qn70hafxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-qn70h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-qn80h",
+      "brand": "Samsung",
+      "family": "QN80H",
+      "name": "Samsung QN80H Neo QLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "Quantum Mini LED full array (Neo QLED), VA LCD, glossy; 85/100 in add Supersize Picture Enhancer; DLG 240Hz at reduced resolution",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": 1149,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Mainstream Samsung Mini-LED: bright, punchy color and full HDMI 2.1 gaming (4K@144Hz on all 4 ports) up to 100 in; HDR highlights only decent, mediocre glare handling and viewing angles, no Dolby Vision. Peak = TechRadar 55-in, 10% window, Filmmaker Mode (1,204 nits in Standard).",
+      "sources": [
+        "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/",
+        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn80h-sku-qn65qn80hafxza/",
+        "https://www.rtings.com/tv/reviews/samsung/qn80h",
+        "https://www.techradar.com/televisions/its-not-an-oled-killer-yet-i-tested-hisenses-affordable-rgb-tv-and-while-i-like-its-picture-quality-and-performance-it-surprisingly-falls-short-in-the-area-i-had-the-highest-hopes-for"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "QN55QN80HAFXZA",
+          "msrp": 1299.99,
+          "ids": {
+            "bestbuy": "6671358"
+          },
+          "widthIn": 48.19,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 40.73,
+            "depthIn": 8.58,
+            "altSpanIn": 9.84
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-tv-qn80h-sku-qn55qn80hafxza/"
+        },
+        {
+          "size": 65,
+          "model": "QN65QN80HAFXZA",
+          "msrp": 1599.99,
+          "ids": {
+            "bestbuy": "6671346"
+          },
+          "widthIn": 56.81,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 47.62,
+            "depthIn": 10.11,
+            "altSpanIn": 11.82
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn80h-sku-qn65qn80hafxza/"
+        },
+        {
+          "size": 75,
+          "model": "QN75QN80HAFXZA",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6671355"
+          },
+          "widthIn": 65.61,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.24,
+            "depthIn": 12.59,
+            "altSpanIn": 13.41
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-tv-qn80h-sku-qn75qn80hafxza/"
+        },
+        {
+          "size": 85,
+          "model": "QN85QN80HAFXZA",
+          "msrp": 3299.99,
+          "ids": {
+            "bestbuy": "6671359"
+          },
+          "widthIn": 74.36,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 63.98,
+            "depthIn": 14.53,
+            "altSpanIn": 14.2
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-tv-qn80h-sku-qn85qn80hafxza/"
+        },
+        {
+          "size": 100,
+          "model": "QN100QN80HFXZA",
+          "msrp": 5499.99,
+          "ids": {
+            "bestbuy": "6671351"
+          },
+          "widthIn": 87.79,
+          "stand": {
+            "type": "feet",
+            "spanIn": 67.83,
+            "depthIn": 16.35
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/100-inch-neo-qled-4k-tv-qn80h-sku-qn100qn80hfxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-qn80h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-qn90f",
+      "brand": "Samsung",
+      "family": "QN90F",
+      "name": "Samsung QN90F Neo QLED",
+      "year": 2025,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "Neo QLED 'Quantum Mini LED Pro' backlight, 'Glare Free' anti-reflection, NQ8 AI Gen3 processor, 'Ultimate UHD Dimming'; Samsung publishes no zone count or panel type for the 115-in.",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen",
+      "notes": "2025 model kept because Samsung has no 2026 115-in Neo QLED: Samsung US's 98-in-and-up page lists only the 2025 QN90F and the 2025 Micro RGB R95F at 115 in. Refresh is 120 Hz native, up to 144 Hz; all 4 HDMI accept 4K 144 Hz. No Dolby Vision. Weighs 184.6 lb without stand (189.6 lb with); shipping 294.6 lb. VESA 1000x600. Samsung shows 'was $26,999.99'. The Amazon listing (ASIN B09X12GMCH, $19,997.99) is sold by a third-party seller (Walts TV), not Amazon. RTINGS' QN90F review covers 43-98 in only. Image alt text: 'front Black'.",
+      "sources": [
+        "https://www.samsung.com/us/tvs/neo-qled/115-class-neo-qled-4k-tv-qn90f-sku-qn115qn90ffxza/",
+        "https://www.samsung.com/us/tvs/98-inch-tvs/",
+        "https://www.bestbuy.com/product/samsung-115-class-qn90f-series-neo-qled-mini-led-4k-uhd-samsungvision-ai-smart-tizen-tv-2025/J3ZYGXC65Q",
+        "https://www.amazon.com/dp/B09X12GMCH",
+        "https://www.rtings.com/tv/reviews/samsung/qn90f"
+      ],
+      "skus": [
+        {
+          "size": 115,
+          "model": "QN115QN90FFXZA",
+          "msrp": 26999.99,
+          "ids": {
+            "bestbuy": "6639130",
+            "amazon": "B09X12GMCH"
+          },
+          "widthIn": 101.0,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 80.2,
+            "depthIn": 18.4,
+            "altSpanIn": 26.8
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/neo-qled/115-class-neo-qled-4k-tv-qn90f-sku-qn115qn90ffxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-qn90f.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/neo-qled/115-class-neo-qled-4k-tv-qn90f-sku-qn115qn90ffxza/"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-qn90h",
+      "brand": "Samsung",
+      "family": "QN90H",
+      "name": "Samsung QN90H Neo QLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "Quantum Mini LED full array (Neo QLED), Glare Free matte screen, NQ4 AI Gen2 processor; DLG up to 240Hz at reduced resolution",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Late-2026 (Nov) US release, 65/75/85 in only; adds Glare Free to the QN80H formula. Oddly listed below QN80H pricing on Samsung.com. msrp_usd = Samsung.com list price on 2026-12-01 (no launch press release found). Not yet reviewed - no brightness data. Samsung spec: all 4 HDMI ports accept 4K@144Hz.",
+      "sources": [
+        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
+      ],
+      "skus": [
+        {
+          "size": 65,
+          "model": "QN65QN90HAFXZA",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6688406"
+          },
+          "widthIn": 56.77,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 47.64,
+            "depthIn": 10.1,
+            "altSpanIn": 11.83
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
+        },
+        {
+          "size": 75,
+          "model": "QN75QN90HAFXZA",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6688402"
+          },
+          "widthIn": 65.63,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.24,
+            "depthIn": 12.59,
+            "altSpanIn": 13.41
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-qn90h-sku-qn75qn90hafxza/"
+        },
+        {
+          "size": 85,
+          "model": "QN85QN90HAFXZA",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6688399"
+          },
+          "widthIn": 74.33,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 64.02,
+            "depthIn": 14.53,
+            "altSpanIn": 14.21
+          },
+          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-qn90h-sku-qn85qn90hafxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-qn90h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-r95f",
+      "brand": "Samsung",
+      "family": "R95F",
+      "name": "Samsung Micro RGB R95F",
+      "year": 2025,
+      "tier": "flagship",
+      "panel": "Mini-LED",
+      "panelDetail": "Samsung 'Micro RGB' RGB-LED backlit LCD, 'Micro RGB Precision Color', 'Glare Free' anti-reflection, 'Ultimate UHD Dimming Pro'; Samsung publishes no zone count, nit rating or panel type. (RGB Mini-LED)",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen",
+      "notes": "2025 model kept because the 2026 R95H stops at 85 in and the R85H at 100 in in the US; Samsung US's Micro RGB page lists the 115-in R95F (2025) at $29,999.99. Refresh is 120 Hz native, up to 144 Hz; all 4 HDMI accept 4K 144 Hz. No Dolby Vision. Weighs 194.0 lb without stand (199.6 lb with); shipping 308.7 lb, box 108.9 x 65.0 x 9.8 in. VESA 1000x600. No lab brightness measurement of the 115-in found. Not found on Amazon. Image alt text: 'front Silver'.",
+      "sources": [
+        "https://www.samsung.com/us/tvs/micro-rgb/115-inch-class-micro-rgb-4k-tv-sku-mrn115mr95fxza/",
+        "https://www.samsung.com/us/tvs/micro-rgb/",
+        "https://www.bestbuy.com/product/samsung-115-class-micro-rgb-4k-r95-samsungvision-ai-smart-tv-2025/JJGRF3ST46"
+      ],
+      "skus": [
+        {
+          "size": 115,
+          "model": "MRN115MR95FXZA",
+          "msrp": 29999.99,
+          "ids": {
+            "bestbuy": "6639114"
+          },
+          "widthIn": 101.2,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 80.4,
+            "depthIn": 18.4,
+            "altSpanIn": 27.0
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/115-inch-class-micro-rgb-4k-tv-sku-mrn115mr95fxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-r95f.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/micro-rgb/115-inch-class-micro-rgb-4k-tv-sku-mrn115mr95fxza/"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-s85h",
+      "brand": "Samsung",
+      "family": "S85H",
+      "name": "Samsung S85H OLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "OLED",
+      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as LG B6 / Sony Bravia 6 per RTINGS); glossy screen",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": 771,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Samsung's entry OLED: OLED blacks and 4x HDMI 2.1 (4K@120Hz) at a lower price, but dim HDR, weaker reflection handling and older NQ4 Gen2 processor; no Dolby Vision. New 48-in size. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/",
+        "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s85h-sku-qn65s85haexza/",
+        "https://www.rtings.com/tv/reviews/samsung/s85h-oled",
+        "https://www.tomsguide.com/tvs/oled-tvs/samsung-s90h-oled-tv-review"
+      ],
+      "skus": [
+        {
+          "size": 48,
+          "model": "QN48S85HAEXZA",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6671361"
+          },
+          "widthIn": 42.1,
+          "stand": {
+            "type": "feet",
+            "spanIn": 21.02,
+            "depthIn": 8.25
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/48-inch-oled-4k-tv-s85h-sku-qn48s85haexza/"
+        },
+        {
+          "size": 55,
+          "model": "QN55S85HAEXZA",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6671360"
+          },
+          "widthIn": 48.26,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 35.31,
+            "depthIn": 9.26,
+            "altSpanIn": 10.22
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s85h-sku-qn55s85haexza/"
+        },
+        {
+          "size": 65,
+          "model": "QN65S85HAEXZA",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6671348"
+          },
+          "widthIn": 56.95,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 37.52,
+            "depthIn": 10.37,
+            "altSpanIn": 12.19
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s85h-sku-qn65s85haexza/"
+        },
+        {
+          "size": 77,
+          "model": "QN77S85HAEXZA",
+          "msrp": 2799.99,
+          "ids": {
+            "bestbuy": "6671347"
+          },
+          "widthIn": 67.77,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 45.35,
+            "depthIn": 13.0,
+            "altSpanIn": 13.94
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/77-inch-oled-4k-tv-s85h-sku-qn77s85haexza/"
+        },
+        {
+          "size": 83,
+          "model": "QN83S85HAEXZA",
+          "msrp": 4499.99,
+          "ids": {
+            "bestbuy": "6671356"
+          },
+          "widthIn": 72.8,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 49.37,
+            "depthIn": 13.73,
+            "altSpanIn": 14.72
+          },
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s85h-sku-qn83s85haexza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-s85h.webp",
           "credit": "Samsung Electronics",
           "source": "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/"
         }
@@ -792,421 +2205,95 @@
       ]
     },
     {
-      "slug": "samsung-s85h",
+      "slug": "samsung-s95h",
       "brand": "Samsung",
-      "family": "S85H",
-      "name": "Samsung S85H OLED",
+      "family": "S95H",
+      "name": "Samsung S95H OLED",
       "year": 2026,
-      "tier": "mid",
-      "panel": "OLED",
-      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as LG B6 / Sony Bravia 6 per RTINGS); glossy screen",
-      "refreshHz": 120,
+      "tier": "flagship",
+      "panel": "QD-OLED",
+      "panelDetail": "QD-OLED on 55/65/77 in; 83 in (QN83S95HAEXZA) is an RGB tandem WOLED; matte Glare Free screen; FloatLayer flush-mount metal-bezel design",
+      "refreshHz": 165,
       "hdmi21": 4,
-      "peakNits": 771,
+      "peakNits": 2721,
       "zones": null,
       "dolbyVision": false,
       "hdr10Plus": true,
       "os": "Tizen (One UI Tizen)",
-      "notes": "Samsung's entry OLED: OLED blacks and 4x HDMI 2.1 (4K@120Hz) at a lower price, but dim HDR, weaker reflection handling and older NQ4 Gen2 processor; no Dolby Vision. New 48-in size. Peak = Tom's Guide 65-in, 10% window.",
+      "notes": "Samsung's best TV of 2026 and one of the brightest OLEDs tested; superb in bright rooms thanks to the matte coating. Inputs are now on the TV (4x HDMI 2.1); optional Wireless One Connect box adds 4 more. No Dolby Vision. Peak = Tom's Guide 65-in, 10% window.",
       "sources": [
         "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/",
-        "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s85h-sku-qn65s85haexza/",
-        "https://www.rtings.com/tv/reviews/samsung/s85h-oled",
-        "https://www.tomsguide.com/tvs/oled-tvs/samsung-s90h-oled-tv-review"
+        "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s95h-sku-qn65s95hafxza/",
+        "https://www.rtings.com/tv/reviews/samsung/s95h-oled",
+        "https://www.tomsguide.com/tvs/oled-tvs/samsung-s95h-oled-tv-review"
       ],
       "skus": [
         {
-          "size": 48,
-          "model": "QN48S85HAEXZA",
-          "msrp": 1199.99,
+          "size": 55,
+          "model": "QN55S95HAFXZA",
+          "msrp": 2499.99,
           "ids": {
-            "bestbuy": "6671361"
+            "bestbuy": "6671661"
           },
-          "widthIn": 42.1,
+          "widthIn": 50.81,
           "stand": {
             "type": "feet",
-            "spanIn": 21.02,
-            "depthIn": 8.25
+            "spanIn": 35.68,
+            "depthIn": 8.58
           },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/48-inch-oled-4k-tv-s85h-sku-qn48s85haexza/"
-        },
-        {
-          "size": 55,
-          "model": "QN55S85HAEXZA",
-          "msrp": 1499.99,
-          "ids": {
-            "bestbuy": "6671360"
-          },
-          "widthIn": 48.26,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 35.31,
-            "depthIn": 9.26,
-            "altSpanIn": 10.22
-          },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s85h-sku-qn55s85haexza/"
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s95h-sku-qn55s95hafxza/"
         },
         {
           "size": 65,
-          "model": "QN65S85HAEXZA",
-          "msrp": 1999.99,
+          "model": "QN65S95HAFXZA",
+          "msrp": 3399.99,
           "ids": {
-            "bestbuy": "6671348"
+            "bestbuy": "6671662"
           },
-          "widthIn": 56.95,
+          "widthIn": 59.43,
           "stand": {
-            "type": "adjustable",
-            "spanIn": 37.52,
-            "depthIn": 10.37,
-            "altSpanIn": 12.19
+            "type": "feet",
+            "spanIn": 43.08,
+            "depthIn": 10.11
           },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s85h-sku-qn65s85haexza/"
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s95h-sku-qn65s95hafxza/"
         },
         {
           "size": 77,
-          "model": "QN77S85HAEXZA",
-          "msrp": 2799.99,
+          "model": "QN77S95HAFXZA",
+          "msrp": 4499.99,
           "ids": {
-            "bestbuy": "6671347"
+            "bestbuy": "6671658"
           },
-          "widthIn": 67.77,
+          "widthIn": 70.18,
           "stand": {
-            "type": "adjustable",
-            "spanIn": 45.35,
-            "depthIn": 13.0,
-            "altSpanIn": 13.94
+            "type": "feet",
+            "spanIn": 49.89,
+            "depthIn": 12.6
           },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/77-inch-oled-4k-tv-s85h-sku-qn77s85haexza/"
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/77-inch-oled-4k-tv-s95h-sku-qn77s95hafxza/"
         },
         {
           "size": 83,
-          "model": "QN83S85HAEXZA",
-          "msrp": 4499.99,
+          "model": "QN83S95HAEXZA",
+          "msrp": 6499.99,
           "ids": {
-            "bestbuy": "6671356"
+            "bestbuy": "6671663"
           },
-          "widthIn": 72.8,
+          "widthIn": 75.2,
           "stand": {
-            "type": "adjustable",
-            "spanIn": 49.37,
-            "depthIn": 13.73,
-            "altSpanIn": 14.72
+            "type": "feet",
+            "spanIn": 49.89,
+            "depthIn": 14.53
           },
-          "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s85h-sku-qn83s85haexza/"
+          "standSource": "https://www.samsung.com/us/tvs/oled-tv/83-inch-oled-4k-tv-s95h-sku-qn83s95haexza/"
         }
       ],
       "images": [
         {
-          "file": "samsung-s85h.webp",
+          "file": "samsung-s95h.webp",
           "credit": "Samsung Electronics",
           "source": "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/"
-        }
-      ]
-    },
-    {
-      "slug": "samsung-qn90h",
-      "brand": "Samsung",
-      "family": "QN90H",
-      "name": "Samsung QN90H Neo QLED",
-      "year": 2026,
-      "tier": "mid",
-      "panel": "Mini-LED",
-      "panelDetail": "Quantum Mini LED full array (Neo QLED), Glare Free matte screen, NQ4 AI Gen2 processor; DLG up to 240Hz at reduced resolution",
-      "refreshHz": 144,
-      "hdmi21": 4,
-      "peakNits": null,
-      "zones": null,
-      "dolbyVision": false,
-      "hdr10Plus": true,
-      "os": "Tizen (One UI Tizen)",
-      "notes": "Late-2026 (Nov) US release, 65/75/85 in only; adds Glare Free to the QN80H formula. Oddly listed below QN80H pricing on Samsung.com. msrp_usd = Samsung.com list price on 2026-12-01 (no launch press release found). Not yet reviewed - no brightness data. Samsung spec: all 4 HDMI ports accept 4K@144Hz.",
-      "sources": [
-        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
-      ],
-      "skus": [
-        {
-          "size": 65,
-          "model": "QN65QN90HAFXZA",
-          "msrp": 1199.99,
-          "ids": {
-            "bestbuy": "6688406"
-          },
-          "widthIn": 56.77,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 47.64,
-            "depthIn": 10.1,
-            "altSpanIn": 11.83
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
-        },
-        {
-          "size": 75,
-          "model": "QN75QN90HAFXZA",
-          "msrp": 1499.99,
-          "ids": {
-            "bestbuy": "6688402"
-          },
-          "widthIn": 65.63,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 55.24,
-            "depthIn": 12.59,
-            "altSpanIn": 13.41
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-qn90h-sku-qn75qn90hafxza/"
-        },
-        {
-          "size": 85,
-          "model": "QN85QN90HAFXZA",
-          "msrp": 1999.99,
-          "ids": {
-            "bestbuy": "6688399"
-          },
-          "widthIn": 74.33,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 64.02,
-            "depthIn": 14.53,
-            "altSpanIn": 14.21
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-qn90h-sku-qn85qn90hafxza/"
-        }
-      ],
-      "images": [
-        {
-          "file": "samsung-qn90h.webp",
-          "credit": "Samsung Electronics",
-          "source": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
-        }
-      ]
-    },
-    {
-      "slug": "samsung-qn80h",
-      "brand": "Samsung",
-      "family": "QN80H",
-      "name": "Samsung QN80H Neo QLED",
-      "year": 2026,
-      "tier": "mid",
-      "panel": "Mini-LED",
-      "panelDetail": "Quantum Mini LED full array (Neo QLED), VA LCD, glossy; 85/100 in add Supersize Picture Enhancer; DLG 240Hz at reduced resolution",
-      "refreshHz": 144,
-      "hdmi21": 4,
-      "peakNits": 1149,
-      "zones": null,
-      "dolbyVision": false,
-      "hdr10Plus": true,
-      "os": "Tizen (One UI Tizen)",
-      "notes": "Mainstream Samsung Mini-LED: bright, punchy color and full HDMI 2.1 gaming (4K@144Hz on all 4 ports) up to 100 in; HDR highlights only decent, mediocre glare handling and viewing angles, no Dolby Vision. Peak = TechRadar 55-in, 10% window, Filmmaker Mode (1,204 nits in Standard).",
-      "sources": [
-        "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/",
-        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn80h-sku-qn65qn80hafxza/",
-        "https://www.rtings.com/tv/reviews/samsung/qn80h",
-        "https://www.techradar.com/televisions/its-not-an-oled-killer-yet-i-tested-hisenses-affordable-rgb-tv-and-while-i-like-its-picture-quality-and-performance-it-surprisingly-falls-short-in-the-area-i-had-the-highest-hopes-for"
-      ],
-      "skus": [
-        {
-          "size": 55,
-          "model": "QN55QN80HAFXZA",
-          "msrp": 1299.99,
-          "ids": {
-            "bestbuy": "6671358"
-          },
-          "widthIn": 48.19,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 40.73,
-            "depthIn": 8.58,
-            "altSpanIn": 9.84
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-tv-qn80h-sku-qn55qn80hafxza/"
-        },
-        {
-          "size": 65,
-          "model": "QN65QN80HAFXZA",
-          "msrp": 1599.99,
-          "ids": {
-            "bestbuy": "6671346"
-          },
-          "widthIn": 56.81,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 47.62,
-            "depthIn": 10.11,
-            "altSpanIn": 11.82
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn80h-sku-qn65qn80hafxza/"
-        },
-        {
-          "size": 75,
-          "model": "QN75QN80HAFXZA",
-          "msrp": 1999.99,
-          "ids": {
-            "bestbuy": "6671355"
-          },
-          "widthIn": 65.61,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 55.24,
-            "depthIn": 12.59,
-            "altSpanIn": 13.41
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-tv-qn80h-sku-qn75qn80hafxza/"
-        },
-        {
-          "size": 85,
-          "model": "QN85QN80HAFXZA",
-          "msrp": 3299.99,
-          "ids": {
-            "bestbuy": "6671359"
-          },
-          "widthIn": 74.36,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 63.98,
-            "depthIn": 14.53,
-            "altSpanIn": 14.2
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-tv-qn80h-sku-qn85qn80hafxza/"
-        },
-        {
-          "size": 100,
-          "model": "QN100QN80HFXZA",
-          "msrp": 5499.99,
-          "ids": {
-            "bestbuy": "6671351"
-          },
-          "widthIn": 87.79,
-          "stand": {
-            "type": "feet",
-            "spanIn": 67.83,
-            "depthIn": 16.35
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/100-inch-neo-qled-4k-tv-qn80h-sku-qn100qn80hfxza/"
-        }
-      ],
-      "images": [
-        {
-          "file": "samsung-qn80h.webp",
-          "credit": "Samsung Electronics",
-          "source": "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/"
-        }
-      ]
-    },
-    {
-      "slug": "samsung-qn70h",
-      "brand": "Samsung",
-      "family": "QN70H",
-      "name": "Samsung QN70H Neo QLED",
-      "year": 2026,
-      "tier": "budget",
-      "panel": "Mini-LED",
-      "panelDetail": "Quantum Mini LED (Neo QLED entry model), VA LCD; DLG 1080p@120Hz on 55 in and up only; 3 HDMI 2.0 ports",
-      "refreshHz": 60,
-      "hdmi21": 0,
-      "peakNits": null,
-      "zones": null,
-      "dolbyVision": false,
-      "hdr10Plus": true,
-      "os": "Tizen (One UI Tizen)",
-      "notes": "Stands in for Samsung's old Q-series QLED (no Q7/Q8 QLED in the 2026 US lineup): quantum-dot color at a low price but 60Hz, no HDMI 2.1/VRR, no Dolby Vision; RTINGS calls it unremarkable for the money. 43/50 in likely dimmer. No 10%-window measurement found.",
-      "sources": [
-        "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/",
-        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/",
-        "https://www.rtings.com/tv/reviews/samsung/qn70h"
-      ],
-      "skus": [
-        {
-          "size": 43,
-          "model": "QN43QN70HAFXZA",
-          "msrp": 599.99,
-          "ids": {
-            "bestbuy": "6671350"
-          },
-          "widthIn": 38.01,
-          "stand": {
-            "type": "feet",
-            "spanIn": 27.17,
-            "depthIn": 7.81
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/43-inch-neo-qled-4k-qn70h-sku-qn43qn70hafxza/"
-        },
-        {
-          "size": 50,
-          "model": "QN50QN70HAFXZA",
-          "msrp": 749.99,
-          "ids": {
-            "bestbuy": "6671349"
-          },
-          "widthIn": 44.0,
-          "stand": {
-            "type": "feet",
-            "spanIn": 29.9,
-            "depthIn": 9.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/QN75QN70H_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 55,
-          "model": "QN55QN70HAFXZA",
-          "msrp": 899.99,
-          "widthIn": 48.5,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 35.83,
-            "depthIn": 9.39,
-            "altSpanIn": 10.16
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/55-inch-neo-qled-4k-qn70h-sku-qn55qn70hafxza/"
-        },
-        {
-          "size": 65,
-          "model": "QN65QN70HAFXZA",
-          "msrp": 1199.99,
-          "ids": {
-            "bestbuy": "6671353"
-          },
-          "widthIn": 57.1,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 41.33,
-            "depthIn": 10.65,
-            "altSpanIn": 12.14
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/"
-        },
-        {
-          "size": 75,
-          "model": "QN75QN70HAFXZA",
-          "msrp": 1499.99,
-          "widthIn": 66.0,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 49.35,
-            "depthIn": 12.9,
-            "altSpanIn": 13.76
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/75-inch-neo-qled-4k-qn70h-sku-qn75qn70hafxza/"
-        },
-        {
-          "size": 85,
-          "model": "QN85QN70HAFXZA",
-          "msrp": 2299.99,
-          "widthIn": 74.8,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 55.91,
-            "depthIn": 14.4,
-            "altSpanIn": 14.57
-          },
-          "standSource": "https://www.samsung.com/us/tvs/qled-tv/85-inch-neo-qled-4k-qn70h-sku-qn85qn70hafxza/"
-        }
-      ],
-      "images": [
-        {
-          "file": "samsung-qn70h.webp",
-          "credit": "Samsung Electronics",
-          "source": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/"
         }
       ]
     },
@@ -1343,135 +2430,312 @@
       ]
     },
     {
-      "slug": "sony-bravia-9-ii",
+      "slug": "sony-bravia-2-ii",
       "brand": "Sony",
-      "family": "BRAVIA 9 II",
-      "name": "Sony BRAVIA 9 II (True RGB)",
-      "year": 2026,
-      "tier": "flagship",
-      "panel": "Mini-LED",
-      "panelDetail": "RGB Mini LED ('True RGB'), VA LCD, matte anti-glare coating on 65-85 in (115 in, $30,999.99, excluded); Sony does not publish zone counts",
-      "refreshHz": 120,
-      "hdmi21": 2,
-      "peakNits": 3903,
+      "family": "BRAVIA 2 II",
+      "name": "Sony BRAVIA 2 II",
+      "year": 2025,
+      "tier": "budget",
+      "panel": "LED",
+      "panelDetail": "Direct-lit LED, IPS (tested 65 in), no local dimming; 4K Processor X1; HDMI 2.0 only",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": null,
       "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": false,
+      "dolbyVision": false,
+      "hdr10Plus": null,
       "os": "Google TV",
-      "notes": "RTINGS: better picture than any other LED TV it has tested; Tom's Guide: best non-OLED for bright rooms. OLED-like blacks with minimal blooming, huge HDR brightness, great anti-glare screen and Sony processing; only 2 of 4 HDMI ports are HDMI 2.1 and tops out at 120Hz. Peak = Tom's Guide 65-in production unit, 10% window.",
+      "notes": "Sony's entry 4K set (still sold, listed as 2025 on Sony.com): Google TV and Sony upscaling, but 60Hz, no HDMI 2.1/VRR, no local dimming and no Dolby Vision. 43/50 in launch MSRPs not found (Sony.com list on 2026-12-01: $399.99 / $499.99).",
       "sources": [
-        "https://sony.mediaroom.com/2026-05-27-The-Future-of-Color-and-Sound-is-Here-Sony-Electronics-Introduces-BRAVIA-R-9-II-and-BRAVIA-7-II-RGB-TVs-and-the-BRAVIA-Theater-Trio",
-        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2",
-        "https://www.rtings.com/tv/reviews/sony/bravia-9-ii",
-        "https://www.tomsguide.com/tvs/4k-tvs/sony-bravia-9-ii-true-rgb-tv-review"
+        "https://www.ecoustics.com/products/sony-bravia-tv-2025-prices",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-2-ii"
       ],
       "skus": [
         {
-          "size": 65,
-          "model": "K-65XR90M2",
-          "msrp": 3599.99,
-          "ids": {
-            "bestbuy": "6674085"
-          },
-          "widthIn": 56.9,
+          "size": 43,
+          "model": "K-43S20M2",
+          "msrp": null,
+          "widthIn": 37.7,
           "stand": {
-            "type": "pedestal",
-            "spanIn": 13.5,
-            "depthIn": 13.4
+            "type": "feet",
+            "spanIn": 30.7,
+            "depthIn": 10.0
           },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k43s20m2"
+        },
+        {
+          "size": 50,
+          "model": "K-50S20M2",
+          "msrp": null,
+          "widthIn": 43.7,
+          "stand": {
+            "type": "feet",
+            "spanIn": 34.9,
+            "depthIn": 10.0
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k50s20m2"
+        },
+        {
+          "size": 55,
+          "model": "K-55S20M2",
+          "msrp": 699.99,
+          "widthIn": 48.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 40.1,
+            "depthIn": 11.3
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55s20m2"
+        },
+        {
+          "size": 65,
+          "model": "K-65S20M2",
+          "msrp": 799.99,
+          "ids": {
+            "bestbuy": "6623764"
+          },
+          "widthIn": 57.0,
+          "stand": {
+            "type": "feet",
+            "spanIn": 46.9,
+            "depthIn": 12.9
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2"
         },
         {
           "size": 75,
-          "model": "K-75XR90M2",
-          "msrp": 4599.99,
+          "model": "K-75S20M2",
+          "msrp": 1099.99,
           "widthIn": 65.7,
           "stand": {
-            "type": "pedestal",
-            "spanIn": 13.5,
-            "depthIn": 15.2
+            "type": "feet",
+            "spanIn": 56.7,
+            "depthIn": 15.5
           },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75xr90m2"
-        },
-        {
-          "size": 85,
-          "model": "K-85XR90M2",
-          "msrp": 6499.99,
-          "widthIn": 74.5,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 17.4,
-            "depthIn": 17.4
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k85xr90m2"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75s20m2"
         }
       ],
       "images": [
         {
-          "file": "sony-bravia-9-ii.webp",
+          "file": "sony-bravia-2-ii.webp",
           "credit": "Sony Electronics",
-          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2"
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2"
         }
       ]
     },
     {
-      "slug": "sony-bravia-8-ii",
+      "slug": "sony-bravia-3-ii",
       "brand": "Sony",
-      "family": "BRAVIA 8 II",
-      "name": "Sony BRAVIA 8 II QD-OLED",
-      "year": 2025,
-      "tier": "flagship",
-      "panel": "QD-OLED",
-      "panelDetail": "QD-OLED (same panel generation as Samsung S95F), glossy; 55/65 in only",
+      "family": "BRAVIA 3 II",
+      "name": "Sony BRAVIA 3 II",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "LED",
+      "panelDetail": "Direct-lit LED, no local dimming; 65 in is IPS, 50 in is VA, other sizes unconfirmed; matte coating on 65/75 in only; MediaTek-based",
       "refreshHz": 120,
-      "hdmi21": 2,
-      "peakNits": 1633,
+      "hdmi21": 4,
+      "peakNits": 520,
       "zones": null,
       "dolbyVision": true,
-      "hdr10Plus": false,
+      "hdr10Plus": null,
       "os": "Google TV",
-      "notes": "Sony's top OLED (still current in 2026): superb processing, color and sound, Dolby Vision + DTS; dimmer than rival flagship OLEDs, conservative SDR brightness, only 2 HDMI 2.1 ports (one shared with eARC). Peak = Tom's Guide 65-in review, 10% window (a later TG table lists 1,584).",
+      "notes": "Sony processing and Dolby Vision/DTS at a mid-range price, plus 4K@120Hz on all four HDMI 2.1 ports (more than Sony's flagships); weak blacks without local dimming make it a daytime/living-room TV rather than a home-theater set. Peak = Tom's Guide 65-in, 10% window.",
       "sources": [
-        "https://www.notebookcheck.net/Sony-announces-higher-than-expected-prices-of-new-Bravia-TVs.997209.0.html",
-        "https://www.ecoustics.com/products/sony-bravia-tv-2025-prices",
-        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2",
-        "https://www.rtings.com/tv/reviews/sony/bravia-8-ii-oled",
-        "https://www.tomsguide.com/tvs/oled-tvs/sony-bravia-8-ii-review"
+        "https://www.notebookcheck.net/Sony-announces-prices-for-six-new-Bravia-TVs.1259637.0.html",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-3-ii",
+        "https://www.tomsguide.com/tvs/4k-tvs/sony-bravia-3-ii-review"
       ],
       "skus": [
         {
-          "size": 55,
-          "model": "K-55XR80M2",
-          "msrp": 3499.99,
-          "widthIn": 48.2,
+          "size": 43,
+          "model": "K-43XR30M2",
+          "msrp": 599.99,
+          "widthIn": 37.75,
           "stand": {
             "type": "feet",
-            "spanIn": 48.1,
-            "depthIn": 10.8
+            "spanIn": 31.88,
+            "depthIn": 9.69
           },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55xr80m2"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k43xr30m2"
+        },
+        {
+          "size": 50,
+          "model": "K-50XR30M2",
+          "msrp": 699.99,
+          "widthIn": 43.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 36.25,
+            "depthIn": 9.69
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k50xr30m2"
+        },
+        {
+          "size": 55,
+          "model": "K-55XR30M2",
+          "msrp": 799.99,
+          "widthIn": 48.25,
+          "stand": {
+            "type": "feet",
+            "spanIn": 40.62,
+            "depthIn": 10.25
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55xr30m2"
         },
         {
           "size": 65,
-          "model": "K-65XR80M2",
-          "msrp": 3999.99,
+          "model": "K-65XR30M2",
+          "msrp": 899.99,
           "ids": {
-            "bestbuy": "6626032"
+            "bestbuy": "6672938"
           },
-          "widthIn": 56.8,
+          "widthIn": 57.0,
           "stand": {
             "type": "feet",
-            "spanIn": 56.8,
-            "depthIn": 13.3
+            "spanIn": 49.44,
+            "depthIn": 11.44
           },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2"
+        },
+        {
+          "size": 75,
+          "model": "K-75XR30M2",
+          "msrp": 1199.99,
+          "widthIn": 65.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 58.69,
+            "depthIn": 13.69
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75xr30m2"
+        },
+        {
+          "size": 85,
+          "model": "K-85XR30M2",
+          "msrp": 1599.99,
+          "widthIn": 74.5,
+          "stand": {
+            "type": "feet",
+            "spanIn": 66.25,
+            "depthIn": 17.75
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k85xr30m2"
+        },
+        {
+          "size": 100,
+          "model": "K-100XR30M2",
+          "msrp": 3099.99,
+          "widthIn": 87.75,
+          "stand": {
+            "type": "feet",
+            "spanIn": 79.56,
+            "depthIn": 19.44
+          },
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k100xr30m2"
         }
       ],
       "images": [
         {
-          "file": "sony-bravia-8-ii.webp",
+          "file": "sony-bravia-3-ii.webp",
           "credit": "Sony Electronics",
-          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2"
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2"
+        }
+      ]
+    },
+    {
+      "slug": "sony-bravia-6",
+      "brand": "Sony",
+      "family": "BRAVIA 6",
+      "name": "Sony BRAVIA 6 OLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "OLED",
+      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as LG B6 / Samsung S85H per RTINGS)",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "Google TV",
+      "notes": "Sony's first budget OLED (launched Aug 2026): Dolby Vision + DTS and Sony's first OLED with four HDMI 2.1 ports; RTINGS finds it slightly worse and often pricier than the LG B6 / Samsung S85H, with low peak brightness and weak reflection handling. No 10%-window measurement found.",
+      "sources": [
+        "https://www.cepro.com/type-products/sony-adds-bravia-6-to-u-s-canadian-lineup/628303/",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65a60",
+        "https://www.rtings.com/tv/reviews/sony/bravia-6-oled"
+      ],
+      "skus": [
+        {
+          "size": 48,
+          "model": "K-48A60",
+          "msrp": 1299.99,
+          "widthIn": 42.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.3,
+            "depthIn": 10.8
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
+        },
+        {
+          "size": 55,
+          "model": "K-55A60",
+          "msrp": 1499.99,
+          "widthIn": 48.2,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.7,
+            "depthIn": 11.0
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
+        },
+        {
+          "size": 65,
+          "model": "K-65A60",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6684102"
+          },
+          "widthIn": 56.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.7,
+            "depthIn": 11.9
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
+        },
+        {
+          "size": 77,
+          "model": "K-77A60",
+          "msrp": 2999.99,
+          "widthIn": 67.5,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.7,
+            "depthIn": 14.1
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
+        },
+        {
+          "size": 83,
+          "model": "K-83A60",
+          "msrp": 3999.99,
+          "widthIn": 72.6,
+          "stand": {
+            "type": "feet",
+            "spanIn": 31.8,
+            "depthIn": 15.7
+          },
+          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
+        }
+      ],
+      "images": [
+        {
+          "file": "sony-bravia-6.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65a60"
         }
       ]
     },
@@ -1599,602 +2863,270 @@
       ]
     },
     {
-      "slug": "sony-bravia-6",
+      "slug": "sony-bravia-8-ii",
       "brand": "Sony",
-      "family": "BRAVIA 6",
-      "name": "Sony BRAVIA 6 OLED",
-      "year": 2026,
-      "tier": "mid",
-      "panel": "OLED",
-      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as LG B6 / Samsung S85H per RTINGS)",
+      "family": "BRAVIA 8 II",
+      "name": "Sony BRAVIA 8 II QD-OLED",
+      "year": 2025,
+      "tier": "flagship",
+      "panel": "QD-OLED",
+      "panelDetail": "QD-OLED (same panel generation as Samsung S95F), glossy; 55/65 in only",
       "refreshHz": 120,
-      "hdmi21": 4,
-      "peakNits": null,
+      "hdmi21": 2,
+      "peakNits": 1633,
       "zones": null,
       "dolbyVision": true,
       "hdr10Plus": false,
       "os": "Google TV",
-      "notes": "Sony's first budget OLED (launched Aug 2026): Dolby Vision + DTS and Sony's first OLED with four HDMI 2.1 ports; RTINGS finds it slightly worse and often pricier than the LG B6 / Samsung S85H, with low peak brightness and weak reflection handling. No 10%-window measurement found.",
+      "notes": "Sony's top OLED (still current in 2026): superb processing, color and sound, Dolby Vision + DTS; dimmer than rival flagship OLEDs, conservative SDR brightness, only 2 HDMI 2.1 ports (one shared with eARC). Peak = Tom's Guide 65-in review, 10% window (a later TG table lists 1,584).",
       "sources": [
-        "https://www.cepro.com/type-products/sony-adds-bravia-6-to-u-s-canadian-lineup/628303/",
-        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65a60",
-        "https://www.rtings.com/tv/reviews/sony/bravia-6-oled"
+        "https://www.notebookcheck.net/Sony-announces-higher-than-expected-prices-of-new-Bravia-TVs.997209.0.html",
+        "https://www.ecoustics.com/products/sony-bravia-tv-2025-prices",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-8-ii-oled",
+        "https://www.tomsguide.com/tvs/oled-tvs/sony-bravia-8-ii-review"
       ],
       "skus": [
         {
-          "size": 48,
-          "model": "K-48A60",
-          "msrp": 1299.99,
-          "widthIn": 42.2,
-          "stand": {
-            "type": "feet",
-            "spanIn": 31.3,
-            "depthIn": 10.8
-          },
-          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
-        },
-        {
           "size": 55,
-          "model": "K-55A60",
-          "msrp": 1499.99,
+          "model": "K-55XR80M2",
+          "msrp": 3499.99,
           "widthIn": 48.2,
           "stand": {
             "type": "feet",
-            "spanIn": 31.7,
-            "depthIn": 11.0
+            "spanIn": 48.1,
+            "depthIn": 10.8
           },
-          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55xr80m2"
         },
         {
           "size": 65,
-          "model": "K-65A60",
-          "msrp": 1999.99,
+          "model": "K-65XR80M2",
+          "msrp": 3999.99,
           "ids": {
-            "bestbuy": "6684102"
+            "bestbuy": "6626032"
           },
           "widthIn": 56.8,
           "stand": {
             "type": "feet",
-            "spanIn": 31.7,
-            "depthIn": 11.9
+            "spanIn": 56.8,
+            "depthIn": 13.3
           },
-          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
-        },
-        {
-          "size": 77,
-          "model": "K-77A60",
-          "msrp": 2999.99,
-          "widthIn": 67.5,
-          "stand": {
-            "type": "feet",
-            "spanIn": 31.7,
-            "depthIn": 14.1
-          },
-          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
-        },
-        {
-          "size": 83,
-          "model": "K-83A60",
-          "msrp": 3999.99,
-          "widthIn": 72.6,
-          "stand": {
-            "type": "feet",
-            "spanIn": 31.8,
-            "depthIn": 15.7
-          },
-          "standSource": "https://www.sony.com.au/bravia/products/bravia-6/spec"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2"
         }
       ],
       "images": [
         {
-          "file": "sony-bravia-6.webp",
+          "file": "sony-bravia-8-ii.webp",
           "credit": "Sony Electronics",
-          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65a60"
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2"
         }
       ]
     },
     {
-      "slug": "sony-bravia-3-ii",
+      "slug": "sony-bravia-9-ii",
       "brand": "Sony",
-      "family": "BRAVIA 3 II",
-      "name": "Sony BRAVIA 3 II",
-      "year": 2026,
-      "tier": "budget",
-      "panel": "LED",
-      "panelDetail": "Direct-lit LED, no local dimming; 65 in is IPS, 50 in is VA, other sizes unconfirmed; matte coating on 65/75 in only; MediaTek-based",
-      "refreshHz": 120,
-      "hdmi21": 4,
-      "peakNits": 520,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": null,
-      "os": "Google TV",
-      "notes": "Sony processing and Dolby Vision/DTS at a mid-range price, plus 4K@120Hz on all four HDMI 2.1 ports (more than Sony's flagships); weak blacks without local dimming make it a daytime/living-room TV rather than a home-theater set. Peak = Tom's Guide 65-in, 10% window.",
-      "sources": [
-        "https://www.notebookcheck.net/Sony-announces-prices-for-six-new-Bravia-TVs.1259637.0.html",
-        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2",
-        "https://www.rtings.com/tv/reviews/sony/bravia-3-ii",
-        "https://www.tomsguide.com/tvs/4k-tvs/sony-bravia-3-ii-review"
-      ],
-      "skus": [
-        {
-          "size": 43,
-          "model": "K-43XR30M2",
-          "msrp": 599.99,
-          "widthIn": 37.75,
-          "stand": {
-            "type": "feet",
-            "spanIn": 31.88,
-            "depthIn": 9.69
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k43xr30m2"
-        },
-        {
-          "size": 50,
-          "model": "K-50XR30M2",
-          "msrp": 699.99,
-          "widthIn": 43.75,
-          "stand": {
-            "type": "feet",
-            "spanIn": 36.25,
-            "depthIn": 9.69
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k50xr30m2"
-        },
-        {
-          "size": 55,
-          "model": "K-55XR30M2",
-          "msrp": 799.99,
-          "widthIn": 48.25,
-          "stand": {
-            "type": "feet",
-            "spanIn": 40.62,
-            "depthIn": 10.25
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55xr30m2"
-        },
-        {
-          "size": 65,
-          "model": "K-65XR30M2",
-          "msrp": 899.99,
-          "ids": {
-            "bestbuy": "6672938"
-          },
-          "widthIn": 57.0,
-          "stand": {
-            "type": "feet",
-            "spanIn": 49.44,
-            "depthIn": 11.44
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2"
-        },
-        {
-          "size": 75,
-          "model": "K-75XR30M2",
-          "msrp": 1199.99,
-          "widthIn": 65.75,
-          "stand": {
-            "type": "feet",
-            "spanIn": 58.69,
-            "depthIn": 13.69
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75xr30m2"
-        },
-        {
-          "size": 85,
-          "model": "K-85XR30M2",
-          "msrp": 1599.99,
-          "widthIn": 74.5,
-          "stand": {
-            "type": "feet",
-            "spanIn": 66.25,
-            "depthIn": 17.75
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k85xr30m2"
-        },
-        {
-          "size": 100,
-          "model": "K-100XR30M2",
-          "msrp": 3099.99,
-          "widthIn": 87.75,
-          "stand": {
-            "type": "feet",
-            "spanIn": 79.56,
-            "depthIn": 19.44
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k100xr30m2"
-        }
-      ],
-      "images": [
-        {
-          "file": "sony-bravia-3-ii.webp",
-          "credit": "Sony Electronics",
-          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2"
-        }
-      ]
-    },
-    {
-      "slug": "sony-bravia-2-ii",
-      "brand": "Sony",
-      "family": "BRAVIA 2 II",
-      "name": "Sony BRAVIA 2 II",
-      "year": 2025,
-      "tier": "budget",
-      "panel": "LED",
-      "panelDetail": "Direct-lit LED, IPS (tested 65 in), no local dimming; 4K Processor X1; HDMI 2.0 only",
-      "refreshHz": 60,
-      "hdmi21": 0,
-      "peakNits": null,
-      "zones": null,
-      "dolbyVision": false,
-      "hdr10Plus": null,
-      "os": "Google TV",
-      "notes": "Sony's entry 4K set (still sold, listed as 2025 on Sony.com): Google TV and Sony upscaling, but 60Hz, no HDMI 2.1/VRR, no local dimming and no Dolby Vision. 43/50 in launch MSRPs not found (Sony.com list on 2026-12-01: $399.99 / $499.99).",
-      "sources": [
-        "https://www.ecoustics.com/products/sony-bravia-tv-2025-prices",
-        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2",
-        "https://www.rtings.com/tv/reviews/sony/bravia-2-ii"
-      ],
-      "skus": [
-        {
-          "size": 43,
-          "model": "K-43S20M2",
-          "msrp": null,
-          "widthIn": 37.7,
-          "stand": {
-            "type": "feet",
-            "spanIn": 30.7,
-            "depthIn": 10.0
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k43s20m2"
-        },
-        {
-          "size": 50,
-          "model": "K-50S20M2",
-          "msrp": null,
-          "widthIn": 43.7,
-          "stand": {
-            "type": "feet",
-            "spanIn": 34.9,
-            "depthIn": 10.0
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k50s20m2"
-        },
-        {
-          "size": 55,
-          "model": "K-55S20M2",
-          "msrp": 699.99,
-          "widthIn": 48.3,
-          "stand": {
-            "type": "feet",
-            "spanIn": 40.1,
-            "depthIn": 11.3
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55s20m2"
-        },
-        {
-          "size": 65,
-          "model": "K-65S20M2",
-          "msrp": 799.99,
-          "ids": {
-            "bestbuy": "6623764"
-          },
-          "widthIn": 57.0,
-          "stand": {
-            "type": "feet",
-            "spanIn": 46.9,
-            "depthIn": 12.9
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2"
-        },
-        {
-          "size": 75,
-          "model": "K-75S20M2",
-          "msrp": 1099.99,
-          "widthIn": 65.7,
-          "stand": {
-            "type": "feet",
-            "spanIn": 56.7,
-            "depthIn": 15.5
-          },
-          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75s20m2"
-        }
-      ],
-      "images": [
-        {
-          "file": "sony-bravia-2-ii.webp",
-          "credit": "Sony Electronics",
-          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2"
-        }
-      ]
-    },
-    {
-      "slug": "tcl-x11l",
-      "brand": "TCL",
-      "family": "X11L",
-      "name": "TCL X11L SQD-Mini LED",
+      "family": "BRAVIA 9 II",
+      "name": "Sony BRAVIA 9 II (True RGB)",
       "year": 2026,
       "tier": "flagship",
       "panel": "Mini-LED",
-      "panelDetail": "VA-type WHVA 2.0 Ultra panel, SQD (Super Quantum Dot) Mini LED, full-array local dimming; TCL quotes 'up to 20,000-level' zones (20,736 on the 98-inch); no 65-inch size and US per-size counts for 75/85 not published",
-      "refreshHz": 144,
-      "hdmi21": 4,
-      "peakNits": 2679,
+      "panelDetail": "RGB Mini LED ('True RGB'), VA LCD, matte anti-glare coating on 65-85 in (115 in, $30,999.99, excluded); Sony does not publish zone counts",
+      "refreshHz": 120,
+      "hdmi21": 2,
+      "peakNits": 3903,
       "zones": null,
       "dolbyVision": true,
-      "hdr10Plus": true,
+      "hdr10Plus": false,
       "os": "Google TV",
-      "notes": "TCL's 2026 flagship (QM9-class successor; 75/85/98 only). Extremely bright, superb color volume, near-zero haloing, ATSC 3.0 and B&O-tuned built-in soundbar; weak points are mediocre built-in sound quality per RTINGS, blurry motion in Game Mode and an HDR calibration bug. Peak = Tom's Guide 10% window on the 85-inch; TCL claims up to 10,000 nits. Launch MSRPs per Tom's Guide; TCL's site now shows a $5,999.99 regular price for the 75-inch.",
+      "notes": "RTINGS: better picture than any other LED TV it has tested; Tom's Guide: best non-OLED for bright rooms. OLED-like blacks with minimal blooming, huge HDR brightness, great anti-glare screen and Sony processing; only 2 of 4 HDMI ports are HDMI 2.1 and tops out at 120Hz. Peak = Tom's Guide 65-in production unit, 10% window. 115-inch: AVAILABILITY: listed but not yet buyable. Sony's store says Out Of Stock / 'Email me when available', Best Buy says Coming Soon, and Sony's May 27, 2026 launch release said 'available this fall'. Drop it if the site only lists TVs you can buy now. Sony's store writes the model as K115XR90M2. Per Sony's release, the 115-in lacks the Immersive Black Screen Pro anti-glare treatment and the up-firing beam tweeters of the smaller sizes, and uses a different stand. 4 HDMI, but 4K120 only on HDMI 3 and 4. Width 2565 mm = 101 in. Weighs 235.3 lb without stand (246.3 lb with); carton 110.25 x 71.6 x 14.6 in, 389.9 lb. Image is the first image in Sony's product gallery (alt text is just the model number; angle not verified).",
       "sources": [
-        "https://www.rtings.com/tv/reviews/tcl/x11l",
-        "https://www.tomsguide.com/tvs/4k-tvs/tcl-x11l-sqd-mini-led-tv-review",
-        "https://us.tcl.com/pages/qm7l-vs-qm8l-vs-x11l",
-        "https://static.pcrichard.com/docs/98X11L_Specifications-Sheet_01.pdf",
-        "https://www.hdtvmagazine.com/equipment/tvs/tcl/75x11l/"
-      ],
-      "skus": [
-        {
-          "size": 75,
-          "model": "75X11L",
-          "msrp": 6999,
-          "ids": {
-            "bestbuy": "6668234"
-          },
-          "widthIn": 65.2,
-          "stand": {
-            "type": "feet",
-            "spanIn": 58.9,
-            "depthIn": 15.0
-          },
-          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
-        },
-        {
-          "size": 85,
-          "model": "85X11L",
-          "msrp": 7999,
-          "ids": {
-            "bestbuy": "6668232"
-          },
-          "widthIn": 74.0,
-          "stand": {
-            "type": "feet",
-            "spanIn": 67.6,
-            "depthIn": 15.0
-          },
-          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
-        },
-        {
-          "size": 98,
-          "model": "98X11L",
-          "msrp": 9999,
-          "ids": {
-            "bestbuy": "6668233"
-          },
-          "widthIn": 85.3,
-          "stand": {
-            "type": "feet",
-            "spanIn": 78.9,
-            "depthIn": 16.5
-          },
-          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
-        }
-      ],
-      "images": [
-        {
-          "file": "tcl-x11l.webp",
-          "credit": "TCL",
-          "source": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
-        }
-      ]
-    },
-    {
-      "slug": "tcl-qm8l",
-      "brand": "TCL",
-      "family": "QM8L",
-      "name": "TCL QM8L SQD-Mini LED",
-      "year": 2026,
-      "tier": "premium",
-      "panel": "Mini-LED",
-      "panelDetail": "VA-type WHVA 2.0 Ultra panel, SQD-Mini LED, full-array local dimming; TCL quotes 'up to 4,000+' zones (largest size); Tom's Guide reports 2,584 zones on the 75-inch; 65-inch count not published",
-      "refreshHz": 144,
-      "hdmi21": 4,
-      "peakNits": 3719,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Google TV",
-      "notes": "Replaces the QM8K; the best-value premium TCL for bright rooms: very bright, deep blacks, minimal haloing, 4x HDMI 2.1 at 4K@144Hz, ATSC 3.0, B&O audio. Weaknesses: poor HDR accuracy/EOTF tracking, narrow viewing angles. Peak = Tom's Guide/TechRadar 10% window, Filmmaker mode, 75-inch (Digital Trends saw ~5,000 nits on the 85-inch in brighter modes); TCL claims up to 6,000 nits.",
-      "sources": [
-        "https://us.tcl.com/blogs/press-releases/tcl-turns-up-the-color-expanding-its-groundbreaking-sqd-mini-led-lineup",
-        "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l",
-        "https://www.rtings.com/tv/reviews/tcl/qm8l",
-        "https://www.tomsguide.com/tvs/qled-tvs/tcl-sqd-mini-led-qm8l-75-inch-tv-review",
-        "https://www.digitaltrends.com/home-theater/qm8l-review/",
-        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm8l/"
+        "https://sony.mediaroom.com/2026-05-27-The-Future-of-Color-and-Sound-is-Here-Sony-Electronics-Introduces-BRAVIA-R-9-II-and-BRAVIA-7-II-RGB-TVs-and-the-BRAVIA-Theater-Trio",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-9-ii",
+        "https://www.tomsguide.com/tvs/4k-tvs/sony-bravia-9-ii-true-rgb-tv-review",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k115xr90m2",
+        "https://www.bestbuy.com/product/sony-115-class-bravia-9-ii-true-rgb-4k-hdr-google-tv-with-gemini/J7XSRH54Q4"
       ],
       "skus": [
         {
           "size": 65,
-          "model": "65QM8L",
-          "msrp": 2499.99,
+          "model": "K-65XR90M2",
+          "msrp": 3599.99,
           "ids": {
-            "bestbuy": "6672675"
+            "bestbuy": "6674085"
           },
-          "widthIn": 56.5,
+          "widthIn": 56.9,
           "stand": {
             "type": "pedestal",
-            "spanIn": 15.3,
-            "depthIn": 14.5
+            "spanIn": 13.5,
+            "depthIn": 13.4
           },
-          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2"
         },
         {
           "size": 75,
-          "model": "75QM8L",
-          "msrp": 2999.99,
-          "ids": {
-            "bestbuy": "6672672"
-          },
-          "widthIn": 65.3,
+          "model": "K-75XR90M2",
+          "msrp": 4599.99,
+          "widthIn": 65.7,
           "stand": {
             "type": "pedestal",
-            "spanIn": 15.3,
-            "depthIn": 14.5
+            "spanIn": 13.5,
+            "depthIn": 15.2
           },
-          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k75xr90m2"
         },
         {
           "size": 85,
-          "model": "85QM8L",
-          "msrp": 3999.99,
-          "ids": {
-            "bestbuy": "6672677"
-          },
-          "widthIn": 74.0,
+          "model": "K-85XR90M2",
+          "msrp": 6499.99,
+          "widthIn": 74.5,
           "stand": {
             "type": "pedestal",
-            "spanIn": 16.1,
-            "depthIn": 14.9
+            "spanIn": 17.4,
+            "depthIn": 17.4
           },
-          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k85xr90m2"
         },
         {
-          "size": 98,
-          "model": "98QM8L",
-          "msrp": 5999.99,
+          "size": 115,
+          "model": "K-115XR90M2",
+          "msrp": 30999.99,
           "ids": {
-            "bestbuy": "6672679"
+            "bestbuy": "6674080"
           },
-          "widthIn": 85.3,
+          "widthIn": 101.0,
           "stand": {
             "type": "feet",
-            "spanIn": 73.0,
-            "depthIn": 16.5
+            "spanIn": 74.25,
+            "depthIn": 21.38
           },
-          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+          "standIncluded": true,
+          "standSource": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k115xr90m2"
         }
       ],
       "images": [
         {
-          "file": "tcl-qm8l__65-85.webp",
-          "credit": "TCL",
-          "source": "https://us.tcl.com/products/qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv",
+          "file": "sony-bravia-9-ii.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2"
+        },
+        {
+          "file": "sony-bravia-9-ii__115.webp",
+          "credit": "Sony Electronics",
+          "source": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k115xr90m2",
           "sizes": [
-            65,
-            75,
-            85
+            115
           ]
         }
       ]
     },
     {
-      "slug": "tcl-qm7l",
+      "slug": "tcl-qm5k",
       "brand": "TCL",
-      "family": "QM7L",
-      "name": "TCL QM7L SQD-Mini LED",
-      "year": 2026,
-      "tier": "mid",
+      "family": "QM5K",
+      "name": "TCL QM5K QD-Mini LED",
+      "year": 2025,
+      "tier": "budget",
       "panel": "Mini-LED",
-      "panelDetail": "VA-type HVA 2.0 Pro panel, SQD-Mini LED, full-array local dimming; TCL quotes 'up to 2,100+' zones on the largest size and does not publish per-size counts",
-      "refreshHz": 144,
-      "hdmi21": 2,
-      "peakNits": 2270,
+      "panelDetail": "VA (HVA) panel, QD-Mini LED, full-array local dimming; zone count unresolved (Notebookcheck: up to 314 depending on size; TCL: 'up to LD300'; a Best Buy listing claims up to 500)",
+      "refreshHz": 60,
+      "hdmi21": 1,
+      "peakNits": null,
       "zones": null,
       "dolbyVision": true,
       "hdr10Plus": true,
       "os": "Google TV",
-      "notes": "Replaces the QM7K; strong mid-range value with bright HDR, wide color and low input lag. Has 4 HDMI inputs but only HDMI 1-2 run 4K@144Hz (HDMI 3-4 are 4K@60Hz). Weaknesses: inaccurate HDR, narrow viewing angles. Peak = Tom's Guide/TechRadar 10% window, Filmmaker mode (Tom's Guide tested the 75-inch); TCL claims up to 3,000 nits.",
+      "notes": "Best Buy-exclusive budget Mini-LED below the QM6K; 60Hz at 4K but up to 144Hz at 1080p/1440p (55-inch and up), VRR, very low input lag, good PQ tracking. Weaknesses: dim HDR highlights, noticeable haloing, narrow viewing angle. No published measured or manufacturer peak-brightness figure found. 85-inch MSRP not found.",
       "sources": [
-        "https://us.tcl.com/blogs/press-releases/tcl-turns-up-the-color-expanding-its-groundbreaking-sqd-mini-led-lineup",
-        "https://www.rtings.com/tv/reviews/tcl/qm7l",
-        "https://www.tomsguide.com/tvs/qled-tvs/tcl-qm7l-review",
-        "https://www.techradar.com/televisions/an-almost-premium-tv-at-mid-range-prices-tcls-qm7l-mini-led-screen-is-one-of-the-best-affordable-sets-ive-tested-thanks-to-its-vibrant-colors-bright-highlights-and-great-gaming-features",
-        "https://static.pcrichard.com/docs/65QM7L_Specifications-Sheet_01.pdf",
-        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm7l/"
+        "https://www.rtings.com/tv/reviews/tcl/qm5k",
+        "https://www.notebookcheck.net/New-TCL-QM5K-4K-QD-Mini-LED-TV-launches-with-up-to-400-off.1032010.0.html",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm5k/"
       ],
       "skus": [
         {
-          "size": 55,
-          "model": "55QM7L",
-          "msrp": 1199.99,
+          "size": 50,
+          "model": "50QM5K",
+          "msrp": 649.99,
           "ids": {
-            "bestbuy": "6673190"
+            "bestbuy": "6625833"
           },
-          "widthIn": 48.3,
+          "widthIn": 43.7,
           "stand": {
-            "type": "pedestal",
-            "spanIn": 12.4,
-            "depthIn": 10.6
+            "type": "feet",
+            "spanIn": 33.5,
+            "depthIn": 11.1
           },
-          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+          "standSource": "https://web.archive.org/web/20251011112023/https://www.tcl.com/us/en/products/home-theater/qm5k/50-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-50qm5k"
+        },
+        {
+          "size": 55,
+          "model": "55QM5K",
+          "msrp": 699.99,
+          "ids": {
+            "bestbuy": "6625835"
+          },
+          "widthIn": 48.4,
+          "stand": {
+            "type": "feet",
+            "spanIn": 39.3,
+            "depthIn": 11.0
+          },
+          "standSource": "https://web.archive.org/web/20251011111710/https://www.tcl.com/us/en/products/home-theater/qm5k/55-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-55qm5k"
         },
         {
           "size": 65,
-          "model": "65QM7L",
-          "msrp": 1499.99,
+          "model": "65QM5K",
+          "msrp": 899.99,
           "ids": {
-            "bestbuy": "6673185"
+            "bestbuy": "6625874"
           },
-          "widthIn": 56.8,
+          "widthIn": 56.9,
           "stand": {
-            "type": "pedestal",
-            "spanIn": 15.2,
-            "depthIn": 14.5
+            "type": "adjustable",
+            "spanIn": 46.7,
+            "depthIn": 12.7,
+            "altSpanIn": 23.7
           },
-          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+          "standSource": "https://web.archive.org/web/20251011111623/https://www.tcl.com/us/en/products/home-theater/qm5k/65-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-65qm5k"
         },
         {
           "size": 75,
-          "model": "75QM7L",
-          "msrp": 1999.99,
+          "model": "75QM5K",
+          "msrp": 1199.99,
           "ids": {
-            "bestbuy": "6672674"
+            "bestbuy": "6625834"
           },
-          "widthIn": 65.6,
+          "widthIn": 65.8,
           "stand": {
-            "type": "pedestal",
-            "spanIn": 15.2,
-            "depthIn": 14.5
+            "type": "adjustable",
+            "spanIn": 55.6,
+            "depthIn": 13.4,
+            "altSpanIn": 29.1
           },
-          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+          "standSource": "https://web.archive.org/web/20250616230026/https://www.tcl.com/us/en/products/home-theater/qm5k/75-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-75qm5k"
         },
         {
           "size": 85,
-          "model": "85QM7L",
-          "msrp": 2499.99,
+          "model": "85QM5K",
+          "msrp": null,
           "ids": {
-            "bestbuy": "6672676"
+            "bestbuy": "6643446"
           },
           "widthIn": 74.4,
           "stand": {
-            "type": "pedestal",
-            "spanIn": 16.0,
-            "depthIn": 14.9
+            "type": "adjustable",
+            "spanIn": 64.8,
+            "depthIn": 14.6
           },
-          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
-        },
-        {
-          "size": 98,
-          "model": "98QM7L",
-          "msrp": 3999.99,
-          "ids": {
-            "bestbuy": "6672673"
-          },
-          "widthIn": 85.8,
-          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+          "standSource": "https://web.archive.org/web/20251011111659/https://www.tcl.com/us/en/products/home-theater/qm5k/85-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-85qm5k"
         }
       ],
       "images": [
         {
-          "file": "tcl-qm7l__55-85.webp",
+          "file": "tcl-qm5k.webp",
           "credit": "TCL",
-          "source": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv",
-          "sizes": [
-            55,
-            65,
-            75,
-            85
-          ]
+          "source": "https://www.tcl.com/us/en/products/home-theater/qm5k/65-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-65qm5k"
         }
       ]
     },
@@ -2311,884 +3243,393 @@
       ]
     },
     {
-      "slug": "tcl-qm5k",
+      "slug": "tcl-qm7k",
       "brand": "TCL",
-      "family": "QM5K",
-      "name": "TCL QM5K QD-Mini LED",
+      "family": "QM7K",
+      "name": "TCL QM7K QD-Mini LED",
       "year": 2025,
-      "tier": "budget",
+      "tier": "mid",
       "panel": "Mini-LED",
-      "panelDetail": "VA (HVA) panel, QD-Mini LED, full-array local dimming; zone count unresolved (Notebookcheck: up to 314 depending on size; TCL: 'up to LD300'; a Best Buy listing claims up to 500)",
-      "refreshHz": 60,
-      "hdmi21": 1,
+      "panelDetail": "QD-Mini LED, CrystGlow HVA panel, 'Precise Dimming L2'. TCL's series sheet says 'up to 2,500' zones and HDR 3,000 nits for the QM7K line, with no 115-in-specific zone count. The 115-in uses an Onkyo 4.2.2 (100 W) speaker system instead of the Bang & Olufsen audio on 55-98 in.",
+      "refreshHz": 144,
+      "hdmi21": null,
       "peakNits": null,
       "zones": null,
       "dolbyVision": true,
       "hdr10Plus": true,
       "os": "Google TV",
-      "notes": "Best Buy-exclusive budget Mini-LED below the QM6K; 60Hz at 4K but up to 144Hz at 1080p/1440p (55-inch and up), VRR, very low input lag, good PQ tracking. Weaknesses: dim HDR highlights, noticeable haloing, narrow viewing angle. No published measured or manufacturer peak-brightness figure found. 85-inch MSRP not found.",
+      "notes": "2025 model kept because TCL's 2026 QM7L/QM8L/X11L stop at 98 in; still in stock at TCL US, Best Buy and Amazon. Spec sheet width is 101.02 in. Weighs 216.7 lb without stand (220.0 lb with); shipping weight 505.5 lb. VESA 1000x600. TCL lists '4 HDMI (1 eARC)' without saying how many are HDMI 2.1, and RTINGS' QM7K review covers 55-98 in only, so the 2.1 count is unconfirmed. MSRP = TCL store compare-at price. Image is TCL US's QM7K front render (55-in file); TCL US has no 115-in-specific image. Walmart page blocked by bot check.",
       "sources": [
-        "https://www.rtings.com/tv/reviews/tcl/qm5k",
-        "https://www.notebookcheck.net/New-TCL-QM5K-4K-QD-Mini-LED-TV-launches-with-up-to-400-off.1032010.0.html",
-        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm5k/"
+        "https://us.tcl.com/products/qm7k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv",
+        "https://static.pcrichard.com/docs/115QM7K_Specifications-Sheet_01.pdf",
+        "https://www.bestbuy.com/product/tcl-115-qm7k-series-4k-uhd-qd-mini-led-smart-tv-with-google-tv-2025/J36QYTQQLR",
+        "https://www.amazon.com/dp/B0DVX9GCC4",
+        "https://www.rtings.com/tv/reviews/tcl/qm7k"
       ],
       "skus": [
         {
-          "size": 50,
-          "model": "50QM5K",
-          "msrp": 649.99,
+          "size": 115,
+          "model": "115QM7K",
+          "msrp": 19999.99,
           "ids": {
-            "bestbuy": "6625833"
+            "bestbuy": "6621473",
+            "amazon": "B0DVX9GCC4"
           },
-          "widthIn": 43.7,
+          "widthIn": 101.0,
           "stand": {
             "type": "feet",
-            "spanIn": 33.5,
-            "depthIn": 11.1
+            "spanIn": 81.3,
+            "depthIn": 17.5
           },
-          "standSource": "https://web.archive.org/web/20251011112023/https://www.tcl.com/us/en/products/home-theater/qm5k/50-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-50qm5k"
-        },
-        {
-          "size": 55,
-          "model": "55QM5K",
-          "msrp": 699.99,
-          "ids": {
-            "bestbuy": "6625835"
-          },
-          "widthIn": 48.4,
-          "stand": {
-            "type": "feet",
-            "spanIn": 39.3,
-            "depthIn": 11.0
-          },
-          "standSource": "https://web.archive.org/web/20251011111710/https://www.tcl.com/us/en/products/home-theater/qm5k/55-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-55qm5k"
-        },
-        {
-          "size": 65,
-          "model": "65QM5K",
-          "msrp": 899.99,
-          "ids": {
-            "bestbuy": "6625874"
-          },
-          "widthIn": 56.9,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 46.7,
-            "depthIn": 12.7,
-            "altSpanIn": 23.7
-          },
-          "standSource": "https://web.archive.org/web/20251011111623/https://www.tcl.com/us/en/products/home-theater/qm5k/65-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-65qm5k"
-        },
-        {
-          "size": 75,
-          "model": "75QM5K",
-          "msrp": 1199.99,
-          "ids": {
-            "bestbuy": "6625834"
-          },
-          "widthIn": 65.8,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 55.6,
-            "depthIn": 13.4,
-            "altSpanIn": 29.1
-          },
-          "standSource": "https://web.archive.org/web/20250616230026/https://www.tcl.com/us/en/products/home-theater/qm5k/75-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-75qm5k"
-        },
-        {
-          "size": 85,
-          "model": "85QM5K",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6643446"
-          },
-          "widthIn": 74.4,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 64.8,
-            "depthIn": 14.6
-          },
-          "standSource": "https://web.archive.org/web/20251011111659/https://www.tcl.com/us/en/products/home-theater/qm5k/85-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-85qm5k"
+          "standIncluded": true,
+          "standSource": "https://us.tcl.com/products/qm7k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv"
         }
       ],
       "images": [
         {
-          "file": "tcl-qm5k.webp",
+          "file": "tcl-qm7k.webp",
           "credit": "TCL",
-          "source": "https://www.tcl.com/us/en/products/home-theater/qm5k/65-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-65qm5k"
+          "source": "https://us.tcl.com/products/qm7k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv"
         }
       ]
     },
     {
-      "slug": "hisense-ur9",
-      "brand": "Hisense",
-      "family": "UR9",
-      "name": "Hisense UR9 (UR9SG) RGB MiniLED",
+      "slug": "tcl-qm7l",
+      "brand": "TCL",
+      "family": "QM7L",
+      "name": "TCL QM7L SQD-Mini LED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "VA-type HVA 2.0 Pro panel, SQD-Mini LED, full-array local dimming; TCL quotes 'up to 2,100+' zones on the largest size and does not publish per-size counts",
+      "refreshHz": 144,
+      "hdmi21": 2,
+      "peakNits": 2270,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Replaces the QM7K; strong mid-range value with bright HDR, wide color and low input lag. Has 4 HDMI inputs but only HDMI 1-2 run 4K@144Hz (HDMI 3-4 are 4K@60Hz). Weaknesses: inaccurate HDR, narrow viewing angles. Peak = Tom's Guide/TechRadar 10% window, Filmmaker mode (Tom's Guide tested the 75-inch); TCL claims up to 3,000 nits.",
+      "sources": [
+        "https://us.tcl.com/blogs/press-releases/tcl-turns-up-the-color-expanding-its-groundbreaking-sqd-mini-led-lineup",
+        "https://www.rtings.com/tv/reviews/tcl/qm7l",
+        "https://www.tomsguide.com/tvs/qled-tvs/tcl-qm7l-review",
+        "https://www.techradar.com/televisions/an-almost-premium-tv-at-mid-range-prices-tcls-qm7l-mini-led-screen-is-one-of-the-best-affordable-sets-ive-tested-thanks-to-its-vibrant-colors-bright-highlights-and-great-gaming-features",
+        "https://static.pcrichard.com/docs/65QM7L_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm7l/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55QM7L",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6673190"
+          },
+          "widthIn": 48.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 12.4,
+            "depthIn": 10.6
+          },
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+        },
+        {
+          "size": 65,
+          "model": "65QM7L",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6673185"
+          },
+          "widthIn": 56.8,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.2,
+            "depthIn": 14.5
+          },
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+        },
+        {
+          "size": 75,
+          "model": "75QM7L",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6672674"
+          },
+          "widthIn": 65.6,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.2,
+            "depthIn": 14.5
+          },
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+        },
+        {
+          "size": 85,
+          "model": "85QM7L",
+          "msrp": 2499.99,
+          "ids": {
+            "bestbuy": "6672676"
+          },
+          "widthIn": 74.4,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.0,
+            "depthIn": 14.9
+          },
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+        },
+        {
+          "size": 98,
+          "model": "98QM7L",
+          "msrp": 3999.99,
+          "ids": {
+            "bestbuy": "6672673"
+          },
+          "widthIn": 85.8,
+          "standSource": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv"
+        }
+      ],
+      "images": [
+        {
+          "file": "tcl-qm7l__55-85.webp",
+          "credit": "TCL",
+          "source": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv",
+          "sizes": [
+            55,
+            65,
+            75,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tcl-qm8l",
+      "brand": "TCL",
+      "family": "QM8L",
+      "name": "TCL QM8L SQD-Mini LED",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "VA-type WHVA 2.0 Ultra panel, SQD-Mini LED, full-array local dimming; TCL quotes 'up to 4,000+' zones (largest size); Tom's Guide reports 2,584 zones on the 75-inch; 65-inch count not published",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": 3719,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Replaces the QM8K; the best-value premium TCL for bright rooms: very bright, deep blacks, minimal haloing, 4x HDMI 2.1 at 4K@144Hz, ATSC 3.0, B&O audio. Weaknesses: poor HDR accuracy/EOTF tracking, narrow viewing angles. Peak = Tom's Guide/TechRadar 10% window, Filmmaker mode, 75-inch (Digital Trends saw ~5,000 nits on the 85-inch in brighter modes); TCL claims up to 6,000 nits.",
+      "sources": [
+        "https://us.tcl.com/blogs/press-releases/tcl-turns-up-the-color-expanding-its-groundbreaking-sqd-mini-led-lineup",
+        "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l",
+        "https://www.rtings.com/tv/reviews/tcl/qm8l",
+        "https://www.tomsguide.com/tvs/qled-tvs/tcl-sqd-mini-led-qm8l-75-inch-tv-review",
+        "https://www.digitaltrends.com/home-theater/qm8l-review/",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm8l/"
+      ],
+      "skus": [
+        {
+          "size": 65,
+          "model": "65QM8L",
+          "msrp": 2499.99,
+          "ids": {
+            "bestbuy": "6672675"
+          },
+          "widthIn": 56.5,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.3,
+            "depthIn": 14.5
+          },
+          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+        },
+        {
+          "size": 75,
+          "model": "75QM8L",
+          "msrp": 2999.99,
+          "ids": {
+            "bestbuy": "6672672"
+          },
+          "widthIn": 65.3,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 15.3,
+            "depthIn": 14.5
+          },
+          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+        },
+        {
+          "size": 85,
+          "model": "85QM8L",
+          "msrp": 3999.99,
+          "ids": {
+            "bestbuy": "6672677"
+          },
+          "widthIn": 74.0,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 16.1,
+            "depthIn": 14.9
+          },
+          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+        },
+        {
+          "size": 98,
+          "model": "98QM8L",
+          "msrp": 5999.99,
+          "ids": {
+            "bestbuy": "6672679"
+          },
+          "widthIn": 85.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 73.0,
+            "depthIn": 16.5
+          },
+          "standSource": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l"
+        }
+      ],
+      "images": [
+        {
+          "file": "tcl-qm8l__65-85.webp",
+          "credit": "TCL",
+          "source": "https://us.tcl.com/products/qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv",
+          "sizes": [
+            65,
+            75,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tcl-rm9l",
+      "brand": "TCL",
+      "family": "RM9L",
+      "name": "TCL RM9L RGB-Mini LED",
       "year": 2026,
       "tier": "flagship",
       "panel": "Mini-LED",
-      "panelDetail": "VA, RGB Mini LED backlight, Obsidian anti-reflection coating; 1,056 local dimming zones on 65-inch (980 on 75, 1,320 on 85, 1,920 on 100 per Hisense spec sheets)",
-      "refreshHz": 180,
-      "hdmi21": 3,
-      "peakNits": 4370,
-      "zones": 1056,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Google TV",
-      "notes": "Hisense's 2026 RGB Mini-LED flagship (U9-class); outstanding brightness and color volume, fantastic blacks, 180Hz (330Hz at 1080p), plus USB-C DisplayPort input. Weaknesses: reflections in dark scenes, narrow viewing angle, software issues reported by RTINGS and Tom's Guide (both received replacement units). Peak = Tom's Guide 10% window on a replacement 65-inch (original unit measured 3,327); Hisense claims up to 5,000 nits.",
-      "sources": [
-        "https://www.rtings.com/tv/reviews/hisense/ur9sg",
-        "https://www.tomsguide.com/tvs/qled-tvs/hisense-ur9-rgb-mini-led-tv-review",
-        "https://static.pcrichard.com/docs/65UR9SG_Specifications-Sheet_01.pdf",
-        "https://static.pcrichard.com/docs/100UR9SG_Specifications-Sheet_01.pdf",
-        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65ur9sg/"
-      ],
-      "skus": [
-        {
-          "size": 65,
-          "model": "65UR9SG",
-          "msrp": 3499.99,
-          "ids": {
-            "bestbuy": "6673154"
-          },
-          "widthIn": 57.0,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 16.6,
-            "depthIn": 11.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/65UR9SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 75,
-          "model": "75UR9SG",
-          "msrp": 4999.99,
-          "ids": {
-            "bestbuy": "6673153"
-          },
-          "widthIn": 65.7,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 18.0,
-            "depthIn": 13.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/75UR9SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 85,
-          "model": "85UR9SG",
-          "msrp": 5999.99,
-          "ids": {
-            "bestbuy": "6673158"
-          },
-          "widthIn": 74.6,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 19.2,
-            "depthIn": 14.2
-          },
-          "standSource": "https://static.pcrichard.com/docs/85UR9SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 100,
-          "model": "100UR9SG",
-          "msrp": 8999.99,
-          "ids": {
-            "bestbuy": "6673157"
-          },
-          "widthIn": 88.1,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 65.8,
-            "depthIn": 19.7,
-            "altSpanIn": 28.5
-          },
-          "standSource": "https://static.pcrichard.com/docs/100UR9SG_Specifications-Sheet_01.pdf"
-        }
-      ],
-      "images": [
-        {
-          "file": "hisense-ur9__65-85.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/ur9-series/hisense-65-class-ur9-series-rgb-miniled-4k-google-tv-65ur9sg",
-          "sizes": [
-            65,
-            75,
-            85
-          ]
-        },
-        {
-          "file": "hisense-ur9__100.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/ur9-series/hisense-100-class-ur9-series-rgb-miniled-4k-google-tv-100ur9sg",
-          "sizes": [
-            100
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "hisense-ur8",
-      "brand": "Hisense",
-      "family": "UR8",
-      "name": "Hisense UR8 (UR8SG) RGB MiniLED",
-      "year": 2026,
-      "tier": "premium",
-      "panel": "Mini-LED",
-      "panelDetail": "VA, RGB Mini LED backlight with RGB local dimming, Obsidian ultra-low-reflection panel; zone counts not published",
-      "refreshHz": 180,
-      "hdmi21": 4,
-      "peakNits": 3543,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Google TV",
-      "notes": "Most affordable Hisense RGB Mini-LED (U8-class for 2026); very bright with huge color volume, 4x HDMI 2.1 up to 4K@180Hz, Devialet-tuned audio. Weaknesses: poor out-of-box color accuracy, visible haloing, reflections in dark scenes. Peak = Tom's Guide 10% window on the 75-inch. Launch MSRPs conflict: 55-inch $1,299.99 is consistent; launch coverage lists 65/75/85/100 at $1,799/$2,199/$3,199/$5,999 but Tom's Guide cites $2,499.99 for 75 and Best Buy listed 85 at $3,799.99, so those are left null.",
-      "sources": [
-        "https://www.rtings.com/tv/reviews/hisense/ur8sg",
-        "https://www.tomsguide.com/tvs/4k-tvs/hisense-75ur8sg-review",
-        "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf",
-        "https://www.androidheadlines.com/2026/06/hisenses-rgb-miniled-ur8-tvs-are-available-now-starting-at-1299.html",
-        "https://digitaltrends.com/home-theater/hisense-ur8-review",
-        "https://www.bestbuy.com/product/hisense-65-class-ur8-rgb-miniled-uhd-4k-hdr-smart-google-tv-with-gemini-and-anti-reflection-screen-2026/J3Z9Z42KXF/sku/6673609"
-      ],
-      "skus": [
-        {
-          "size": 55,
-          "model": "55UR8SG",
-          "msrp": 1299.99,
-          "widthIn": 48.3,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 14.8,
-            "depthIn": 10.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 65,
-          "model": "65UR8SG",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6673609"
-          },
-          "widthIn": 56.9,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 15.6,
-            "depthIn": 11.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 75,
-          "model": "75UR8SG",
-          "msrp": null,
-          "widthIn": 65.7,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 16.8,
-            "depthIn": 12.2
-          },
-          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 85,
-          "model": "85UR8SG",
-          "msrp": null,
-          "widthIn": 74.4,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 16.9,
-            "depthIn": 14.2
-          },
-          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 100,
-          "model": "100UR8SG",
-          "msrp": null,
-          "widthIn": 87.7,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 78.1,
-            "depthIn": 18.9,
-            "altSpanIn": 29.6
-          },
-          "standSource": "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf"
-        }
-      ],
-      "images": [
-        {
-          "file": "hisense-ur8__55-85.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/ur8-series/hisense-65-ur8-series-rgb-miniled-google-tv-65ur8sg",
-          "sizes": [
-            55,
-            65,
-            75,
-            85
-          ]
-        },
-        {
-          "file": "hisense-ur8__100.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/ur8-series/hisense-100-ur8-series-rgb-miniled-google-tv-100ur8sg",
-          "sizes": [
-            100
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "hisense-u8qg",
-      "brand": "Hisense",
-      "family": "U8QG",
-      "name": "Hisense U8 (U8QG) Mini-LED Pro",
-      "year": 2025,
-      "tier": "premium",
-      "panel": "Mini-LED",
-      "panelDetail": "VA on 65-inch (some sizes use IPS-ADS per Notebookcheck), Mini-LED Pro full-array local dimming, anti-glare low-reflection panel; Hisense quotes 'up to 5,000' zones (largest size); 65-inch count not published",
-      "refreshHz": 165,
-      "hdmi21": 3,
-      "peakNits": 3916,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Google TV",
-      "notes": "2025 U8 still widely sold at steep discounts; exceptionally bright in HDR and SDR, deep blacks, 4.1.2 audio, USB-C DisplayPort input, 165Hz (288Hz at 1080p). Weaknesses: overbrightens HDR, dirty-screen effect, blurry fast motion; RTINGS notes the 100-inch uses a different, weaker panel. Peak = Tom's Guide 10% window, 65-inch; Hisense claims up to 5,000 nits. Launch prices vary by source; only 55 ($1,499.99) and 85 ($3,499.99) agree across sources.",
-      "sources": [
-        "https://www.rtings.com/tv/reviews/hisense/u8qg",
-        "https://www.tomsguide.com/tvs/4k-tvs/hisense-u8qg-mini-led-tv-review",
-        "https://www.notebookcheck.net/Hisense-U8QG-Mini-LED-TV-now-available-in-the-US.999833.0.html",
-        "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf",
-        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u8qg/"
-      ],
-      "skus": [
-        {
-          "size": 55,
-          "model": "55U8QG",
-          "msrp": 1499.99,
-          "ids": {
-            "bestbuy": "6620383"
-          },
-          "widthIn": 48.4,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 15.7,
-            "depthIn": 11.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 65,
-          "model": "65U8QG",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6621215"
-          },
-          "widthIn": 57.0,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 15.7,
-            "depthIn": 11.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 75,
-          "model": "75U8QG",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6621214"
-          },
-          "widthIn": 65.7,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 15.7,
-            "depthIn": 13.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 85,
-          "model": "85U8QG",
-          "msrp": 3499.99,
-          "ids": {
-            "bestbuy": "6621197"
-          },
-          "widthIn": 74.6,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 17.3,
-            "depthIn": 15.7
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 100,
-          "model": "100U8QG",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6621198"
-          },
-          "widthIn": 87.8,
-          "stand": {
-            "type": "feet",
-            "spanIn": 68.3,
-            "depthIn": 18.9
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf"
-        }
-      ],
-      "images": [
-        {
-          "file": "hisense-u8qg__55-85.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/u8-series/hisense-65-class-u8-series-miniled-uled-4k-google-tv-65u8qg",
-          "sizes": [
-            55,
-            65,
-            75,
-            85
-          ]
-        },
-        {
-          "file": "hisense-u8qg__100.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/u8-series/hisense-100-class-u8-series-miniled-uled-4k-google-tv-100u8qg",
-          "sizes": [
-            100
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "hisense-u7sg",
-      "brand": "Hisense",
-      "family": "U7SG",
-      "name": "Hisense U7 (U7SG) Mini-LED Pro",
-      "year": 2026,
-      "tier": "mid",
-      "panel": "Mini-LED",
-      "panelDetail": "VA, Mini-LED Pro full-array local dimming, matte anti-glare low-reflection coating; zone counts not published. Also sold as U7SF with Fire TV; 116-inch size exists but is out of scope",
-      "refreshHz": 165,
-      "hdmi21": 4,
-      "peakNits": 2867,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Google TV",
-      "notes": "Hisense's 2026 mid-range lead ULED (replaces U75QG; U8 not refreshed in the US for 2026); excellent HDR brightness, matte screen nearly eliminates reflections, 4x HDMI 2.1, 165Hz (330Hz at 1080p), strong 2.1.2 audio. Weaknesses: blurry motion from slow pixel response, distracting dirty-screen effect, cold HDR color temperature. Peak = Tom's Guide/TechRadar 10% window, Filmmaker, 65-inch; Hisense claims up to 3,000 nits. 100-inch launch price not confirmed.",
-      "sources": [
-        "https://www.rtings.com/tv/reviews/hisense/u7sg",
-        "https://www.tomsguide.com/tvs/4k-tvs/hisense-u7sg-uled-miniled-google-tv-review",
-        "https://www.techradar.com/televisions/hisense-u7sg-review",
-        "https://www.techradar.com/televisions/hisenses-2026-mid-range-mini-led-tv-comes-in-sizes-up-to-116-inches-because-why-not-and-you-can-choose-to-have-google-tv-or-not",
-        "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf",
-        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u7sg/"
-      ],
-      "skus": [
-        {
-          "size": 55,
-          "model": "55U7SG",
-          "msrp": 1299.99,
-          "ids": {
-            "bestbuy": "6672764"
-          },
-          "widthIn": 48.3,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 14.8,
-            "depthIn": 10.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 65,
-          "model": "65U7SG",
-          "msrp": 1499.99,
-          "ids": {
-            "bestbuy": "6672762"
-          },
-          "widthIn": 56.9,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 15.6,
-            "depthIn": 11.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 75,
-          "model": "75U7SG",
-          "msrp": 1999.99,
-          "ids": {
-            "bestbuy": "6672760"
-          },
-          "widthIn": 65.7,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 16.8,
-            "depthIn": 12.2
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 85,
-          "model": "85U7SG",
-          "msrp": 2499.99,
-          "ids": {
-            "bestbuy": "6672761"
-          },
-          "widthIn": 74.4,
-          "stand": {
-            "type": "pedestal",
-            "spanIn": 16.9,
-            "depthIn": 14.2
-          },
-          "standSource": "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 100,
-          "model": "100U7SG",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6672763"
-          },
-          "widthIn": 87.8,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 68.3,
-            "depthIn": 18.9,
-            "altSpanIn": 35.2
-          },
-          "standSource": "https://static.pcrichard.com/docs/100U7SG_Specifications-Sheet_01.pdf"
-        }
-      ],
-      "images": [
-        {
-          "file": "hisense-u7sg__55-85.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/u7-series/hisense-65-class-u7-series-uled-miniled-4k-google-tv-65u7sg",
-          "sizes": [
-            55,
-            65,
-            75,
-            85
-          ]
-        },
-        {
-          "file": "hisense-u7sg__100.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/u7-series/hisense-100-class-u7-series-uled-miniled-4k-google-tv-100u7sg",
-          "sizes": [
-            100
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "hisense-u6sf-pro",
-      "brand": "Hisense",
-      "family": "U6SF Pro",
-      "name": "Hisense U6 Pro (U6SF Pro) Mini-LED",
-      "year": 2026,
-      "tier": "budget",
-      "panel": "Mini-LED",
-      "panelDetail": "VA, Hi-QLED Mini-LED full-array local dimming, matte anti-glare coating; zone counts not published",
+      "panelDetail": "RGB-Mini LED backlight on a WHVA 2.0 Ultra (VA) panel (TCL spec sheet; RTINGS lists VA, glossy on the 85-in). TCL advertises 'up to 5,600+ discrete dimming zones (16,000+ color zones)' and 'up to 9,000 peak nits' for the series; RTINGS says the 85/98/115 sizes differ in advertised zones and peak brightness, so no 115-in-specific counts are published. The 115RM9L is a 2.2-in-deep chassis (85/98 are 1.4 in). (RGB Mini-LED)",
       "refreshHz": 144,
-      "hdmi21": 2,
-      "peakNits": 1265,
+      "hdmi21": 4,
+      "peakNits": null,
       "zones": null,
       "dolbyVision": true,
       "hdr10Plus": true,
-      "os": "Fire TV",
-      "notes": "RTINGS' 2026 'Best Budget' pick (U6-class): bright enough for sunny rooms, excellent contrast, great reflection handling, 144Hz (240Hz at 1080p), built-in subwoofer. Weaknesses: very blurry motion (high CAD), uniformity issues, only 2 of 4 HDMI ports are 2.1, Fire TV is less polished than Google TV. Peak = Tom's Guide 10% window, 65-inch; Hisense rates it up to 1,200 nits. Model numbers use Best Buy's 'NNU6SF-PRO' form; Hisense writes '65U6SF Pro'.",
+      "os": "Google TV",
+      "notes": "Weighs 216.7 lb without stand (220 lb with); shipping box 114 x 72.4 x 14 in, 505.5 lb, so plan delivery path and at least 2-3 people. VESA 1000x600. Peak-nits and zone claims are series 'up to' figures (launch press release said 3,800+ zones / 6,000 nits; current spec page says 5,600+ / 9,000); RTINGS' review is valid only for the 85-in. MSRP $29,999.99 per TCL's launch release; TCL store and Best Buy both list $24,999.99. Image is TCL US's only front render (labelled 85-98RM9L); TCL US has no 115-in-specific image, and the 115-in is a thicker chassis whose published dimensions and weight match the 115QM7K exactly. Not found on Amazon; Walmart pages blocked by bot check.",
       "sources": [
-        "https://www.rtings.com/tv/reviews/hisense/u6sf-pro",
-        "https://www.tomsguide.com/tvs/qled-tvs/hisense-u6sf-pro-review",
-        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u6sf-pro/"
+        "https://us.tcl.com/products/rm9l-series-4k-uhd-hdr-rgb-mini-led-smart-tv-with-google-tv",
+        "https://static.pcrichard.com/docs/115RM9L_Specifications-Sheet_01.pdf",
+        "https://us.tcl.com/blogs/press-releases/tcl-s-first-rgb-mini-led-tv-is-about-to-be-the-industry-s-best-rgb-mini-led-tv",
+        "https://www.bestbuy.com/product/tcl-115-class-rm9l-series-4k-uhd-hdr-rgb-mini-led-smart-tv-with-google-tv-2026/J36QYTH3KK",
+        "https://www.rtings.com/tv/reviews/tcl/rm9l"
       ],
       "skus": [
         {
-          "size": 55,
-          "model": "55U6SF-PRO",
-          "msrp": 849,
+          "size": 115,
+          "model": "115RM9L",
+          "msrp": 29999.99,
           "ids": {
-            "bestbuy": "6673623"
+            "bestbuy": "6673201"
           },
-          "widthIn": 48.3,
+          "widthIn": 101.0,
           "stand": {
             "type": "feet",
-            "spanIn": 38.7,
-            "depthIn": 11.7
+            "spanIn": 80.9,
+            "depthIn": 17.5
           },
-          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 65,
-          "model": "65U6SF-PRO",
-          "msrp": 1099,
-          "ids": {
-            "bestbuy": "6673625"
-          },
-          "widthIn": 56.9,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 49.1,
-            "depthIn": 11.7,
-            "altSpanIn": 15.2
-          },
-          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 75,
-          "model": "75U6SF-PRO",
-          "msrp": 1399,
-          "ids": {
-            "bestbuy": "6673624"
-          },
-          "widthIn": 65.7,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 54.3,
-            "depthIn": 11.7,
-            "altSpanIn": 16.4
-          },
-          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 85,
-          "model": "85U6SF-PRO",
-          "msrp": 1999,
-          "ids": {
-            "bestbuy": "6673621"
-          },
-          "widthIn": 74.4,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 58.5,
-            "depthIn": 16.9,
-            "altSpanIn": 24.0
-          },
-          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 100,
-          "model": "100U6SF-PRO",
-          "msrp": 3499,
-          "widthIn": 87.8,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 68.3,
-            "depthIn": 18.9,
-            "altSpanIn": 35.2
-          },
-          "standSource": "https://static.pcrichard.com/docs/85U6SFPRO_Specifications-Sheet_01.pdf"
+          "standIncluded": true,
+          "standSource": "https://us.tcl.com/products/rm9l-series-4k-uhd-hdr-rgb-mini-led-smart-tv-with-google-tv"
         }
       ],
       "images": [
         {
-          "file": "hisense-u6sf-pro.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/u6-pro-series/hisense-65-class-u6-pro-series-uled-miniled-4k-fire-tv-65u6sf-pro"
+          "file": "tcl-rm9l.webp",
+          "credit": "TCL",
+          "source": "https://us.tcl.com/products/rm9l-series-4k-uhd-hdr-rgb-mini-led-smart-tv-with-google-tv"
         }
       ]
     },
     {
-      "slug": "hisense-qd7qf",
-      "brand": "Hisense",
-      "family": "QD7QF",
-      "name": "Hisense QD7 (QD7QF) Mini-LED QLED",
-      "year": 2025,
-      "tier": "budget",
+      "slug": "tcl-x11l",
+      "brand": "TCL",
+      "family": "X11L",
+      "name": "TCL X11L SQD-Mini LED",
+      "year": 2026,
+      "tier": "flagship",
       "panel": "Mini-LED",
-      "panelDetail": "VA, Mini-LED full-array local dimming, QLED; 50-65 inch are 60Hz with 4x HDMI 2.0, while 75/85/100-inch are 144Hz with 2x HDMI 2.1 (RTINGS: larger sizes have different specs/performance); zone counts not published",
-      "refreshHz": 60,
-      "hdmi21": 0,
-      "peakNits": 659,
+      "panelDetail": "VA-type WHVA 2.0 Ultra panel, SQD (Super Quantum Dot) Mini LED, full-array local dimming; TCL quotes 'up to 20,000-level' zones (20,736 on the 98-inch); no 65-inch size and US per-size counts for 75/85 not published",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": 2679,
       "zones": null,
       "dolbyVision": true,
       "hdr10Plus": true,
-      "os": "Fire TV",
-      "notes": "Hisense's budget line (sub-$500 65-inch): accurate, pleasing color and local dimming for the price. Weaknesses: 60Hz and no HDMI 2.1 on 65-inch and smaller, middling brightness, sluggish Fire TV UI. Refresh/HDMI values are for the 65-inch. Peak = Tom's Guide 10% window, 65-inch. Only the 65-inch list price ($499.99) was confirmed.",
+      "os": "Google TV",
+      "notes": "TCL's 2026 flagship (QM9-class successor; 75/85/98 only). Extremely bright, superb color volume, near-zero haloing, ATSC 3.0 and B&O-tuned built-in soundbar; weak points are mediocre built-in sound quality per RTINGS, blurry motion in Game Mode and an HDR calibration bug. Peak = Tom's Guide 10% window on the 85-inch; TCL claims up to 10,000 nits. Launch MSRPs per Tom's Guide; TCL's site now shows a $5,999.99 regular price for the 75-inch.",
       "sources": [
-        "https://www.rtings.com/tv/reviews/hisense/qd7qf",
-        "https://www.tomsguide.com/tvs/qled-tvs/hisense-qd7-qled-tv-review",
-        "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf",
-        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65qd7qf/"
+        "https://www.rtings.com/tv/reviews/tcl/x11l",
+        "https://www.tomsguide.com/tvs/4k-tvs/tcl-x11l-sqd-mini-led-tv-review",
+        "https://us.tcl.com/pages/qm7l-vs-qm8l-vs-x11l",
+        "https://static.pcrichard.com/docs/98X11L_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/75x11l/"
       ],
       "skus": [
         {
-          "size": 50,
-          "model": "50QD7QF",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6621484"
-          },
-          "widthIn": 43.7,
-          "stand": {
-            "type": "feet",
-            "spanIn": 32.0,
-            "depthIn": 9.7
-          },
-          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 55,
-          "model": "55QD7QF",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6621483"
-          },
-          "widthIn": 48.3,
-          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 65,
-          "model": "65QD7QF",
-          "msrp": 499.99,
-          "ids": {
-            "bestbuy": "6621486"
-          },
-          "widthIn": 56.9,
-          "stand": {
-            "type": "feet",
-            "spanIn": 44.6,
-            "depthIn": 11.7
-          },
-          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
-        },
-        {
           "size": 75,
-          "model": "75QD7QF",
-          "msrp": null,
+          "model": "75X11L",
+          "msrp": 6999,
           "ids": {
-            "bestbuy": "6621482"
+            "bestbuy": "6668234"
           },
-          "widthIn": 65.7,
+          "widthIn": 65.2,
           "stand": {
             "type": "feet",
-            "spanIn": 49.8,
-            "depthIn": 14.2
+            "spanIn": 58.9,
+            "depthIn": 15.0
           },
-          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
+          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
         },
         {
           "size": 85,
-          "model": "85QD7QF",
-          "msrp": null,
+          "model": "85X11L",
+          "msrp": 7999,
           "ids": {
-            "bestbuy": "6621485"
+            "bestbuy": "6668232"
           },
-          "widthIn": 74.5,
-          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
-        },
-        {
-          "size": 100,
-          "model": "100QD7QF",
-          "msrp": null,
-          "ids": {
-            "bestbuy": "6621488"
-          },
-          "widthIn": 87.8,
+          "widthIn": 74.0,
           "stand": {
             "type": "feet",
-            "spanIn": 68.3,
-            "depthIn": 18.9
+            "spanIn": 67.6,
+            "depthIn": 15.0
           },
-          "standSource": "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf"
+          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
+        },
+        {
+          "size": 98,
+          "model": "98X11L",
+          "msrp": 9999,
+          "ids": {
+            "bestbuy": "6668233"
+          },
+          "widthIn": 85.3,
+          "stand": {
+            "type": "feet",
+            "spanIn": 78.9,
+            "depthIn": 16.5
+          },
+          "standSource": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
         }
       ],
       "images": [
         {
-          "file": "hisense-qd7qf.webp",
-          "credit": "Hisense",
-          "source": "https://www.hisense.com/us/en/tv/qd7-series/65-class-miniled-4k-fire-tv"
-        }
-      ]
-    },
-    {
-      "slug": "roku-pro-series",
-      "brand": "Roku",
-      "family": "Pro Series",
-      "name": "Roku Pro Series",
-      "year": 2025,
-      "tier": "mid",
-      "panel": "Mini-LED",
-      "panelDetail": "VA, QLED with Mini-LED full-array local dimming; 720 zones on 65-inch (per a CNET review syndicated on AOL; Roku does not publish counts)",
-      "refreshHz": 120,
-      "hdmi21": 2,
-      "peakNits": 821,
-      "zones": 720,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Roku TV",
-      "notes": "Roku's own top TV: excellent SDR brightness, good zone precision with little haloing, 2x HDMI 2.1 for 4K@120 VRR, flush-mount shadow-box design, backlit remote. Weaknesses: poor HDR accuracy/EOTF, poor direct-reflection handling, narrow viewing angle, only 55/65/75. Peak = TechRadar 10% window, Filmmaker mode at default settings, 65-inch (1,752 nits with the Brightest setting).",
-      "sources": [
-        "https://www.rtings.com/tv/reviews/roku/pro-series-2025",
-        "https://www.techradar.com/televisions/roku-pro-series-2025-review",
-        "https://www.aol.com/articles/roku-pro-series-2025-tv-110000632.html",
-        "https://www.hdtvmagazine.com/equipment/tvs/roku/65r8c5/",
-        "https://www.walmart.com/ip/65-Roku-Pro-Series/15941352037"
-      ],
-      "skus": [
-        {
-          "size": 55,
-          "model": "55R8C5",
-          "msrp": 899.99,
-          "ids": {
-            "bestbuy": "6625616",
-            "walmart": "15938762038"
-          },
-          "widthIn": 48.6,
-          "stand": {
-            "type": "feet",
-            "spanIn": 45,
-            "depthIn": 11.5
-          },
-          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
-        },
-        {
-          "size": 65,
-          "model": "65R8C5",
-          "msrp": 1199.99,
-          "ids": {
-            "bestbuy": "6625625",
-            "walmart": "15941352037"
-          },
-          "widthIn": 57.2,
-          "stand": {
-            "type": "feet",
-            "spanIn": 45,
-            "depthIn": 14.3
-          },
-          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
-        },
-        {
-          "size": 75,
-          "model": "75R8C5",
-          "msrp": 1699.99,
-          "ids": {
-            "bestbuy": "6625619",
-            "walmart": "15942813183"
-          },
-          "widthIn": 66,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 61,
-            "depthIn": 15.4,
-            "altSpanIn": 45
-          },
-          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
-        }
-      ],
-      "images": [
-        {
-          "file": "roku-pro-series.webp",
-          "credit": "Roku",
-          "source": "https://web.archive.org/web/20250912200636/https://www.roku.com/products/roku-tv/roku-made-tvs/pro-series"
+          "file": "tcl-x11l.webp",
+          "credit": "TCL",
+          "source": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv"
         }
       ]
     },
@@ -3294,91 +3735,6 @@
           "file": "vizio-quantum-mini-led.webp",
           "credit": "VIZIO",
           "source": "https://www.vizio.com/en/tv/mini-led/VQM65C-1004"
-        }
-      ]
-    },
-    {
-      "slug": "amazon-omni-qled",
-      "brand": "Amazon",
-      "family": "Omni QLED",
-      "name": "Amazon Fire TV Omni QLED",
-      "year": 2025,
-      "tier": "budget",
-      "panel": "LED",
-      "panelDetail": "QLED with full-array local dimming on 55-inch and up (Tom's Guide says not Mini-LED; the 50-inch has no local dimming); zone counts not published; panel type not confirmed",
-      "refreshHz": 60,
-      "hdmi21": null,
-      "peakNits": 598,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Fire TV",
-      "notes": "Amazon's current mid-tier Fire TV (launched Nov 2025, renamed Ember QLED in 2026) with Alexa+ and hands-free voice. Weaknesses: 60Hz, modest HDR brightness, poor glare handling, pricey versus TCL/Hisense Mini-LEDs. HDMI listed as 3x HDMI 2.0 + 1x HDMI 2.1 eARC, but there is no 4K@120 support, so hdmi21_ports is left null. Peak = Tom's Guide 10% window on the 65-inch (55-inch Ember QLED measured only 251). Amazon does not publish model numbers in retail listings found; ASINs are from AFTVnews' launch links.",
-      "sources": [
-        "https://www.tomsguide.com/tvs/qled-tvs/amazon-omni-qled-tv-2025-review",
-        "https://www.tomsguide.com/tvs/qled-tvs/amazon-ember-qled-review",
-        "https://www.aftvnews.com/amazon-announces-new-fire-tv-omni-qled-4-series-and-2-series-smart-tvs/"
-      ],
-      "skus": [
-        {
-          "size": 50,
-          "model": null,
-          "msrp": 479,
-          "ids": {
-            "amazon": "B0DD24KM9Y"
-          },
-          "widthIn": 43.75,
-          "stand": {
-            "type": "feet",
-            "spanIn": 43.27,
-            "depthIn": 11.11
-          },
-          "standSource": "https://www.amazon.com/dp/B0DD24KM9Y"
-        },
-        {
-          "size": 55,
-          "model": null,
-          "msrp": 589,
-          "ids": {
-            "amazon": "B0DD2F6VXT"
-          },
-          "widthIn": 48.26,
-          "stand": {
-            "type": "feet",
-            "spanIn": 42.54,
-            "depthIn": 11.8
-          },
-          "standSource": "https://www.amazon.com/dp/B0DD2F6VXT"
-        },
-        {
-          "size": 65,
-          "model": null,
-          "msrp": 849,
-          "ids": {
-            "amazon": "B0DD2P7YVW"
-          },
-          "widthIn": 56.9,
-          "stand": {
-            "type": "feet",
-            "spanIn": 50.07,
-            "depthIn": 13.57
-          },
-          "standSource": "https://www.amazon.com/dp/B0DD2P7YVW"
-        },
-        {
-          "size": 75,
-          "model": null,
-          "msrp": 1199,
-          "ids": {
-            "amazon": "B0DD28FS3D"
-          },
-          "widthIn": 65.64,
-          "stand": {
-            "type": "feet",
-            "spanIn": 59.33,
-            "depthIn": 16.13
-          },
-          "standSource": "https://www.amazon.com/dp/B0DD28FS3D"
         }
       ]
     }
