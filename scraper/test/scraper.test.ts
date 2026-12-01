@@ -66,6 +66,9 @@ describe('match helpers', () => {
     expect(priceIsPlausible(500000, 269999)).toBe(false);
     expect(priceIsPlausible(129999, 269999)).toBe(true);
     expect(priceIsPlausible(129999, null)).toBe(true);
+    // no MSRP: a $90 "TV" at 65 inches is a wall mount
+    expect(priceIsPlausible(8999, null, 65)).toBe(false);
+    expect(priceIsPlausible(22999, null, 43)).toBe(true);
   });
 
   it('matches by model number or by family + size', () => {

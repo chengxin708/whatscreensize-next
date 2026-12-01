@@ -20,7 +20,7 @@ export const walmart: RetailerAdapter = {
     const knownId = target.offers.find((o) => o.retailer === 'walmart' && o.retailerItemId)?.retailerItemId;
     const known = knownId ? listings.find((l) => l.itemId === knownId) : undefined;
     const picked =
-      known && matchStrength(known, target) && priceIsPlausible(known.priceCents, target.msrpCents)
+      known && matchStrength(known, target) && priceIsPlausible(known.priceCents, target.msrpCents, target.sizeInches)
         ? known
         : pickListing(listings, target);
 

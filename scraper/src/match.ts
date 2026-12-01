@@ -71,10 +71,14 @@ export function matchStrength(listing: Listing, target: Target): MatchStrength {
   return null;
 }
 
-/** Reject prices that are clearly a different product (an accessory, or a bigger size). */
-export function priceIsPlausible(priceCents: number | null, msrpCents: number | null): boolean {
+/**
+ * Reject prices that are clearly a different product (an accessory, or a bigger size).
+ * Without an MSRP, a screen still can't cost less than ~$3 per diagonal inch (a wall mount can).
+ */
+export function priceIsPlausible(priceCents: number | null, msrpCents: number | null, sizeInches = 0): boolean {
   if (priceCents == null) return false;
-  if (priceCents < 50_00) return false;
+  const floor = Math.max(50_00, sizeInches * 3_00);
+  if (priceCents < floor) return false;
   if (msrpCents == null) return true;
   return priceCents >= msrpCents * 0.2 && priceCents <= msrpCents * 1.6;
 }
@@ -86,7 +90,7 @@ export function priceIsPlausible(priceCents: number | null, msrpCents: number | 
 export function pickListing(listings: Listing[], target: Target): Listing | null {
   const scored = listings
     .map((l, index) => ({ l, index, strength: matchStrength(l, target) }))
-    .filter((x) => x.strength && priceIsPlausible(x.l.priceCents, target.msrpCents));
+    .filter((x) => x.strength && priceIsPlausible(x.l.priceCents, target.msrpCents, target.sizeInches));
   if (scored.length === 0) return null;
   scored.sort(
     (a, b) =>

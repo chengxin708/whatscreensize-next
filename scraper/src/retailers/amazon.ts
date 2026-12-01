@@ -30,7 +30,7 @@ async function checkProduct(target: Target, asin: string): Promise<Listing | nul
   // an accessory's ASIN comes from our own catalog, so the page is the product; only reject used/refurb
   const trusted = target.kind === 'accessory' && target.offers.some((o) => o.retailer === 'amazon' && o.retailerItemId === asin);
   if (!trusted && !matchStrength(listing, target)) return null;
-  if (!priceIsPlausible(listing.priceCents, target.msrpCents)) return null;
+  if (!priceIsPlausible(listing.priceCents, target.msrpCents, target.sizeInches)) return null;
   return listing;
 }
 

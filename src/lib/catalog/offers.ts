@@ -53,6 +53,12 @@ export function priceFields(
     })
     .sort((a, b) => (a.priceCents ?? Infinity) - (b.priceCents ?? Infinity));
 
+  // defense in depth: a price under half of another store's is almost always a mismatched listing
+  const prices = offers.filter((o) => o.fresh && o.priceCents != null).map((o) => o.priceCents!);
+  const highest = prices.length > 1 ? Math.max(...prices) : null;
+  for (const o of offers) {
+    if (highest != null && o.priceCents != null && o.priceCents < highest * 0.5) o.fresh = false;
+  }
   const bestOffer = offers.find((o) => o.fresh && o.priceCents != null && o.inStock !== false) ?? null;
   const msrpCents = msrpUsd != null ? Math.round(msrpUsd * 100) : null;
   const hist = (history[slug] ?? []).map(([day, cents]) => ({ day, cents }));
