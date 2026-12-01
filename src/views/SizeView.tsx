@@ -51,7 +51,7 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
       />
       <RememberSize size={size} />
       <SizeAsk lang={lang} size={size} brands={brands}>
-        <div className="band pt-px">
+        <div className="band pt-px max-md:hidden">
           <StepBar lang={lang} step={2} size={size} />
           <section className="pt-8">
             <SizeTabs lang={lang} sizes={availableSizes(2).map((x) => x.size)} current={size} label={t.sizePage.sizesLabel} />
@@ -68,7 +68,7 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
           </section>
         </div>
 
-        <SizeBrowser lang={lang} size={size} tvs={compact} />
+        <SizeBrowser lang={lang} size={size} tvs={compact} sizes={availableSizes(2).map((x) => x.size)} />
 
         <Faq title={t.faqTitle} items={faq} />
       </SizeAsk>

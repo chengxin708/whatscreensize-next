@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MonitorBuyNotes } from '@/components/monitor/MonitorBuyNotes';
 import { MonitorStepBar } from '@/components/flow/MonitorStepBar';
+import { AppBar } from '@/components/app/AppBar';
+import { BuyBar } from '@/components/app/Picks';
 import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { copyFor, type Lang } from '@/lib/i18n/copy';
@@ -49,7 +51,10 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
     [t.mon.specs.brightness, m.peakNits ? `${m.peakNits.toLocaleString()} nits` : u],
     [t.mon.specs.hdr, m.hdrCert ?? t.mon.none],
     [t.mon.specs.color, m.p3 != null ? `${m.p3}%` : u],
-    [t.mon.specs.usbc, m.usbcW == null ? t.mon.none : m.usbcW === 0 ? (lang === 'zh' ? '有接口，不供电' : 'Yes, no charging') : `${m.usbcW} W`],
+    [
+      t.mon.specs.usbc,
+      m.usbcW == null ? t.mon.none : m.usbcW === 0 ? (lang === 'zh' ? '有接口，不供电' : 'Yes, no charging') : `${m.usbcW} W`,
+    ],
     [t.mon.specs.dp, m.dp ?? u],
     [t.mon.specs.hdmi21, yesNo(m.hdmi21)],
     [t.mon.specs.kvm, yesNo(m.kvm)],
@@ -108,7 +113,16 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
           ]),
         ]}
       />
-      <MonitorStepBar lang={lang} step={3} modelName={m.name} />
+      {/* phones: the flow's top bar (back to the picks) and a pinned buy bar */}
+      <AppBar
+        lang={lang}
+        title={m.name}
+        back={{ label: t.wiz.back, href: hrefFor(lang, '/monitor/best') }}
+        className="app-mode md:hidden"
+      />
+      <div className="max-md:hidden">
+        <MonitorStepBar lang={lang} step={3} modelName={m.name} />
+      </div>
 
       <section className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <div className="min-w-0">
@@ -117,7 +131,7 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
           <p className="mt-2 text-[16px] text-ink-2">{t.mon.sharpFrom(sharpCm, Math.round(sharpCm / 2.54))}</p>
           <MonitorBuyNotes lang={lang} m={compact} arms={arms.map((x) => x.a)} />
         </div>
-        <aside className="lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8">
+        <aside id="prices" className="scroll-mt-20 lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8">
           <h2 className="text-[19px] font-semibold">{t.notes.priceTitle}</h2>
           <p className="mt-1 mb-4 text-[15px] text-ink-2">{verdict}</p>
           <OffersPanel lang={lang} p={l} />
@@ -144,7 +158,9 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
             <tbody>
               {MONITOR_USES.map((use) => (
                 <tr key={use} className="border-b border-line">
-                  <th scope="row" className="py-2 text-left font-normal text-ink-2">{t.mon.use[use]}</th>
+                  <th scope="row" className="py-2 text-left font-normal text-ink-2">
+                    {t.mon.use[use]}
+                  </th>
                   <td className="py-2 text-right num font-semibold">{monitorOverall(scores, use, m.panel).toFixed(1)}</td>
                 </tr>
               ))}
@@ -166,7 +182,9 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
       </section>
       {arms.length > 0 && mount.weightLb != null && (
         <section className="mt-16" aria-labelledby="arms-title">
-          <h2 id="arms-title" className="cond text-[32px] font-[800] leading-none">{t.acc.armsForThis}</h2>
+          <h2 id="arms-title" className="cond text-[32px] font-[800] leading-none">
+            {t.acc.armsForThis}
+          </h2>
           <p className="mt-2 text-[15px] text-ink-2">
             {m.vesa === 'none'
               ? t.acc.noVesaNote(m.name)
@@ -186,7 +204,9 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
                       <span>
                         <span className="text-[13px] font-semibold text-ink-3 mr-2">{t.acc.tiers[tier]}</span>
                         <span className="font-semibold">{a.name}</span>
-                        {a.maxWeightLb != null && <span className="ml-2 text-[14px] text-ink-2">{t.acc.holds(a.minWeightLb, a.maxWeightLb)}</span>}
+                        {a.maxWeightLb != null && (
+                          <span className="ml-2 text-[14px] text-ink-2">{t.acc.holds(a.minWeightLb, a.maxWeightLb)}</span>
+                        )}
                       </span>
                       <span className="flex items-center gap-3">
                         <span className="cond num text-[22px] font-[800]">{formatUsd(a.priceCents)}</span>
@@ -197,12 +217,21 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
                         )}
                       </span>
                     </li>
-                  ))
+                  )),
               )}
             </ul>
           )}
         </section>
       )}
+      <BuyBar
+        priceCents={l.priceCents}
+        sub={l.bestOffer ? `${t.app.lowest} · ${l.bestOffer.retailerName}` : t.app.listPrice}
+        action={
+          l.bestOffer?.url
+            ? { label: t.app.buyAt(l.bestOffer.retailerName), href: l.bestOffer.url, external: true }
+            : { label: t.app.seeStores, href: '#prices', external: false }
+        }
+      />
     </>
   );
 }

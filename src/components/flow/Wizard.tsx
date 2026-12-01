@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { AppBar } from '@/components/app/AppBar';
+import type { Lang } from '@/lib/i18n/copy';
 
 /*
- * Phones walk the TV flow as a wizard: one question per screen, the room preview pinned
- * above it, the next step pinned at the bottom. Screens live in the URL hash (#size,
- * #place, #use, #refine) so the phone's back button steps back through them.
+ * Phones walk the buying flows as a full-screen wizard: the flow's own top bar, a large
+ * preview pinned under it, one question, and the next step pinned at the bottom.
+ * Screens live in the URL hash (#size, #place, #use, #refine…) so the phone's back
+ * button steps back through them.
  */
 
 const EVENT = 'wss-wizard';
@@ -43,27 +46,20 @@ export function useWizardStep<T extends string>(steps: readonly T[], fallback: T
 
 type Action = { label: string; onClick?: () => void; href?: string };
 
-function Chevron({ dir }: { dir: 'left' | 'right' }) {
+function Chevron() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d={dir === 'left' ? 'M10 3.5 5.5 8 10 12.5' : 'M6 3.5 10.5 8 6 12.5'}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function ActionButton({ a, primary }: { a: Action; primary: boolean }) {
-  const cls = primary ? 'btn flex-1 !min-h-[52px] !text-[17px]' : 'btn btn-quiet !min-h-[52px] !bg-white !px-5';
+  const cls = primary ? 'btn flex-1 !min-h-[54px] !text-[17px]' : 'btn btn-quiet !min-h-[54px] !bg-white !px-5';
   const body = (
     <>
       {a.label}
-      {primary && <Chevron dir="right" />}
+      {primary && <Chevron />}
     </>
   );
   return a.href ? (
@@ -77,11 +73,12 @@ function ActionButton({ a, primary }: { a: Action; primary: boolean }) {
   );
 }
 
-/** One wizard screen. Phones only: the caller hides it from md up. */
+/** One full-screen wizard screen. Phones only: the caller hides it from md up. */
 export function WizardFrame({
+  lang,
+  flowTitle,
   index,
-  labels,
-  progressText,
+  total,
   backLabel,
   onBack,
   preview,
@@ -91,11 +88,12 @@ export function WizardFrame({
   primary,
   secondary,
 }: {
-  /** 1-based screen number */
+  lang: Lang;
+  /** "Choose a TV": the top bar's title */
+  flowTitle: string;
+  /** 1-based screen number, and how many screens the flow has */
   index: number;
-  /** one short label per screen, for the progress segments */
-  labels: string[];
-  progressText: string;
+  total: number;
   backLabel: string;
   onBack?: () => void;
   preview?: React.ReactNode;
@@ -105,57 +103,30 @@ export function WizardFrame({
   primary: Action;
   secondary?: Action;
 }) {
-  // a new screen starts at its top (the pinned preview and the question)
-  const top = useRef<HTMLDivElement>(null);
+  // a new screen starts at the top
   const first = useRef(true);
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
-    const el = top.current;
-    if (!el) return;
-    const y = el.getBoundingClientRect().top + window.scrollY;
-    if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y });
+    window.scrollTo({ top: 0 });
   }, [index]);
 
   return (
-    <div ref={top} className="band flex min-h-[100dvh] flex-col">
-      <div className="sticky top-0 z-20 -mx-5 bg-[var(--color-panel)] px-5 pt-3 pb-3">
-        <div className="flex items-center gap-3">
-          {onBack ? (
-            <button
-              type="button"
-              onClick={onBack}
-              aria-label={backLabel}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-line)]"
-            >
-              <Chevron dir="left" />
-            </button>
-          ) : (
-            <span className="h-9 w-9 shrink-0" aria-hidden="true" />
-          )}
-          <div className="min-w-0 flex-1">
-            <ol className="flex gap-1" aria-hidden="true">
-              {labels.map((l, i) => (
-                <li key={l} className={`h-1.5 flex-1 rounded-full ${i + 1 < index ? 'bg-ink' : i + 1 === index ? 'bg-tape' : 'bg-[#d5dbe2]'}`} />
-              ))}
-            </ol>
-            <p className="mt-1.5 text-[13px] font-medium text-ink-2">{progressText}</p>
-          </div>
-        </div>
-        {preview && <div className="mt-3 overflow-hidden rounded-[14px] shadow-[0_0_0_1px_var(--color-line)]">{preview}</div>}
-      </div>
+    <div className="app-mode band flex min-h-[100dvh] flex-col">
+      <AppBar lang={lang} title={flowTitle} step={{ index, total }} back={onBack ? { label: backLabel, onClick: onBack } : undefined} />
+      {preview && <div className="sticky top-[68px] z-20 -mx-5 border-y border-line bg-white">{preview}</div>}
 
-      <div className="flex-1 pb-6">
-        <p role="heading" aria-level={1} className="mt-3 cond text-[32px] font-[820] leading-[1.02]">
+      <div className="flex-1 pt-5 pb-6">
+        <p role="heading" aria-level={1} className="cond text-[30px] font-[820] leading-[1.04]">
           {title}
         </p>
-        {sub && <p className="mt-2 text-[16px] text-ink-2">{sub}</p>}
+        {sub && <p className="mt-1.5 text-[15px] text-ink-2">{sub}</p>}
         <div className="mt-5">{children}</div>
       </div>
 
-      <div className="sticky bottom-0 z-20 -mx-5 border-t border-line bg-[var(--color-panel)] px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 z-20 -mx-5 bg-[var(--color-panel)] px-5 pt-2 pb-[max(14px,env(safe-area-inset-bottom))]">
         <div className="flex gap-3">
           {secondary && <ActionButton a={secondary} primary={false} />}
           <ActionButton a={primary} primary />
@@ -171,21 +142,37 @@ export function WizardOption({
   onSelect,
   title,
   hint,
+  compact = false,
 }: {
   selected: boolean;
   onSelect: () => void;
   title: React.ReactNode;
   hint?: string;
+  /** tiles in a two-column grid: no radio dot, text stacked */
+  compact?: boolean;
 }) {
+  const ring = selected ? 'shadow-[inset_0_0_0_2px_var(--color-ink)]' : 'shadow-[inset_0_0_0_1px_var(--color-line)]';
+  if (compact) {
+    return (
+      <button
+        type="button"
+        role="radio"
+        aria-checked={selected}
+        onClick={onSelect}
+        className={`flex h-full w-full flex-col items-start rounded-[14px] bg-white px-3.5 py-3 text-left ${ring}`}
+      >
+        <span className="text-[16px] font-semibold leading-snug">{title}</span>
+        {hint && <span className="mt-1 text-[13px] leading-snug text-ink-2">{hint}</span>}
+      </button>
+    );
+  }
   return (
     <button
       type="button"
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      className={`flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-left transition-shadow ${
-        selected ? 'bg-white shadow-[inset_0_0_0_2px_var(--color-ink)]' : 'bg-white shadow-[inset_0_0_0_1px_var(--color-line)]'
-      }`}
+      className={`flex w-full items-center gap-3 rounded-[14px] bg-white px-4 py-3.5 text-left ${ring}`}
     >
       <span
         aria-hidden="true"

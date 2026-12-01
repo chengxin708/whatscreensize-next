@@ -31,7 +31,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
   await expect(steps.locator('[aria-current="step"]')).toContainText('Best TVs');
   await expect(page.getByText(/From 9 ft: right size, on a 55 in stand/)).toBeVisible();
   await page.getByRole('button', { name: 'Games' }).click();
-  await expect(page.locator('article').first()).toContainText(/for games/i);
+  await expect(page.locator('article').filter({ visible: true }).first()).toContainText(/for games/i);
 
   // budget filter narrows the picks
   await page.getByRole('button', { name: 'Up to $1,000' }).click();
@@ -40,7 +40,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
   }
 
   // step ③
-  await page.locator('article').first().getByRole('link', { name: 'Choose this TV' }).click();
+  await page.locator('article').filter({ visible: true }).first().getByRole('link', { name: 'Choose this TV' }).click();
   await expect(steps.locator('[aria-current="step"]')).toContainText('Before you buy');
   await expect(page.getByRole('heading', { name: 'Before you buy' })).toBeVisible();
   await expect(page.getByText(/is the right size from 9 ft/)).toBeVisible();
@@ -52,7 +52,8 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
   await expect(page.getByLabel('TV stand width')).toHaveValue('55');
 });
 
-test('size page lists every TV and links to step ③', async ({ page }) => {
+test('size page lists every TV and links to step ③', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'phones: covered by the wizard test');
   await page.goto('/tv/65');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The best 65-inch TVs');
   await expect(page.getByRole('link', { name: 'Not sure about the size? Start with step 1' })).toBeVisible();
@@ -63,13 +64,24 @@ test('size page lists every TV and links to step ③', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Specs and scores' })).toBeVisible();
 });
 
-test('language switch keeps you on the same page', async ({ page }) => {
+test('language switch keeps you on the same page', async ({ page, isMobile }) => {
   await page.goto('/tv/65');
-  await page.getByRole('link', { name: 'Switch to Chinese' }).click();
+  // phones run the flow full screen; the language sits in the app bar's menu
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: '中文' }).click();
+  } else {
+    await page.getByRole('link', { name: 'Switch to Chinese' }).click();
+  }
   await expect(page).toHaveURL(/\/zh\/tv\/65$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('65 寸电视怎么选');
+  await expect(page.getByRole('heading', { level: 1 }).filter({ visible: true })).toHaveText(isMobile ? '65 寸电视推荐' : '65 寸电视怎么选');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  await page.getByRole('link', { name: '切换到英文' }).click();
+  if (isMobile) {
+    await page.getByRole('button', { name: '菜单' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: 'English' }).click();
+  } else {
+    await page.getByRole('link', { name: '切换到英文' }).click();
+  }
   await expect(page).toHaveURL(/\/tv\/65$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
@@ -87,7 +99,7 @@ test('monitor steps: distance → picks → before you buy, with arms that fit',
   const steps = page.getByRole('navigation', { name: 'Buying steps' });
   await expect(steps.locator('[aria-current="step"]')).toContainText('Best monitors');
   await expect(page.getByText(/you need about 125 PPI/)).toBeVisible();
-  const first = page.locator('article').first();
+  const first = page.locator('article').filter({ visible: true }).first();
   await expect(first).toContainText(/27"|26\.5"/);
   await expect(first).toContainText(/Hz/);
   await expect(page.getByRole('heading', { name: 'Monitor arms and stands' })).toBeVisible();
@@ -167,23 +179,25 @@ test('phones: the size and model questions come one screen at a time', async ({ 
   await page.goto('/?d=2.74');
   const heading = page.locator('[role="heading"][aria-level="1"]').filter({ visible: true });
   await expect(heading).toHaveText(/How far is your couch/);
-  await expect(page.getByText('Step 1 of 5: Distance')).toBeVisible();
+  await expect(page.getByText('1/5')).toBeVisible();
 
-  // ① distance: 9 ft → 10 ft
+  // ① distance: 9 ft → 10 ft on the ruler
   await page.getByRole('slider').focus();
   for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
   await page.getByRole('button', { name: 'Next', exact: true }).click();
 
   // ② size
-  await expect(page.getByText('Step 2 of 5: Size')).toBeVisible();
+  await expect(page.getByText('2/5')).toBeVisible();
   await expect(heading).toHaveText('From 10 ft, how big?');
-  await page.getByRole('radio', { name: /85-inch TV/ }).click();
+  await page.getByRole('radio', { name: /85"/ }).click();
   await page.getByRole('button', { name: 'Next', exact: true }).click();
 
   // ③ placement
   await expect(heading).toHaveText('Where will it go?');
-  await page.getByRole('button', { name: 'On a TV stand' }).click();
-  await page.getByRole('spinbutton', { name: 'TV stand width' }).fill('80');
+  await page.getByRole('radio', { name: /On a TV stand/ }).click();
+  const stand = page.getByRole('slider', { name: 'TV stand width' });
+  await stand.focus();
+  for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowRight'); // 71 → 80 in
   await expect(page.getByText(/almost as wide as your 80 in TV stand/).filter({ visible: true })).toBeVisible();
   await page.getByRole('link', { name: 'See the best 85" TVs' }).click();
 
@@ -197,7 +211,7 @@ test('phones: the size and model questions come one screen at a time', async ({ 
 
   // the picks, with the answers and a way back to them
   await expect(page.getByText('Games, any budget, all brands')).toBeVisible();
-  await expect(page.locator('article').first()).toContainText(/for games/i);
+  await expect(page.locator('article').filter({ visible: true }).first()).toContainText(/for games/i);
   await page.goBack();
   await expect(heading).toHaveText('Any budget or brand in mind?');
 });
@@ -207,7 +221,7 @@ test('phones: the monitor questions come one screen at a time', async ({ page, i
   await page.goto('/monitor?cm=70');
   const heading = page.locator('[role="heading"][aria-level="1"]').filter({ visible: true });
   await expect(heading).toHaveText('How far are your eyes from the monitor?');
-  await expect(page.getByText('Step 1 of 4: Distance')).toBeVisible();
+  await expect(page.getByText('1/4')).toBeVisible();
   await expect(page.getByText('125 PPI', { exact: true }).filter({ visible: true })).toBeVisible();
   await page.getByRole('button', { name: 'Next', exact: true }).click();
 
@@ -227,5 +241,5 @@ test('phones: the monitor questions come one screen at a time', async ({ page, i
   await page.getByRole('button', { name: 'Show my picks' }).click();
 
   await expect(page.getByText('Work and coding, About 27", any budget, all brands')).toBeVisible();
-  await expect(page.locator('article').first()).toContainText(/27"|26\.5"/);
+  await expect(page.locator('article').filter({ visible: true }).first()).toContainText(/27"|26\.5"/);
 });

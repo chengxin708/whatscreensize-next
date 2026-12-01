@@ -16,7 +16,6 @@ export function SizeAsk({ lang, size, brands, children }: { lang: Lang; size: nu
   const t = copyFor(lang);
   const { flow, update } = useTvFlow();
   const screen = useWizardStep(['use', 'refine'] as const, null);
-  const labels = [...t.wiz.labels];
   const index = screen === 'refine' ? 5 : 4;
   const meters = flow.d ?? DEFAULT_DISTANCE_M;
   const brand = flow.brand && brands.includes(flow.brand) ? flow.brand : null;
@@ -33,9 +32,10 @@ export function SizeAsk({ lang, size, brands, children }: { lang: Lang; size: nu
     />
   );
   const common = {
+    lang,
+    flowTitle: t.app.tvFlow,
     index,
-    labels,
-    progressText: t.wiz.progress(index, labels.length, labels[index - 1]),
+    total: t.wiz.labels.length,
     backLabel: t.wiz.back,
     onBack: () => window.history.back(),
     preview,
@@ -49,9 +49,16 @@ export function SizeAsk({ lang, size, brands, children }: { lang: Lang; size: nu
         <div className="md:hidden">
           {screen === 'use' ? (
             <WizardFrame {...common} title={t.wiz.useTitle} primary={{ label: t.wiz.next, onClick: () => goWizard('refine') }}>
-              <div role="radiogroup" aria-label={t.wiz.useTitle} className="grid gap-2.5">
+              <div role="radiogroup" aria-label={t.wiz.useTitle} className="grid grid-cols-2 gap-2.5">
                 {USE_CASES.map((u) => (
-                  <WizardOption key={u} selected={flow.use === u} onSelect={() => update({ use: u })} title={t.use[u]} hint={t.wiz.useHint[u]} />
+                  <WizardOption
+                    key={u}
+                    compact
+                    selected={flow.use === u}
+                    onSelect={() => update({ use: u })}
+                    title={t.use[u]}
+                    hint={t.wiz.useHint[u]}
+                  />
                 ))}
               </div>
             </WizardFrame>

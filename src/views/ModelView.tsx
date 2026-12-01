@@ -4,6 +4,8 @@ import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
 import { BuyNotes } from '@/components/tv/BuyNotes';
 import { SizeStrip } from '@/components/tv/SizeStrip';
 import { StepBar } from '@/components/flow/StepBar';
+import { AppBar } from '@/components/app/AppBar';
+import { BuyBar } from '@/components/app/Picks';
 import { RememberSize } from '@/components/site/RememberSize';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { copyFor, type Copy, type Lang } from '@/lib/i18n/copy';
@@ -51,7 +53,9 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
     [t.model.refresh, f.refreshHz ? `${f.refreshHz} Hz` : unknown],
     [t.model.hdmi, f.hdmi21 != null ? String(f.hdmi21) : unknown],
     [t.model.brightness, f.peakNits ? `${f.peakNits.toLocaleString()} nits` : unknown],
-    ...(f.panel === 'Mini-LED' || f.panel === 'LED' ? [[t.model.zones, f.zones ? f.zones.toLocaleString() : unknown] as [string, string]] : []),
+    ...(f.panel === 'Mini-LED' || f.panel === 'LED'
+      ? [[t.model.zones, f.zones ? f.zones.toLocaleString() : unknown] as [string, string]]
+      : []),
     [t.model.hdrFormats, hdrFormats],
     ['Dolby Vision', f.dolbyVision == null ? unknown : f.dolbyVision ? yes : no],
     [t.model.os, f.os ?? unknown],
@@ -93,7 +97,16 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
         ]}
       />
       <RememberSize size={size} />
-      <StepBar lang={lang} step={3} size={size} modelName={`${f.brand} ${f.family}`} />
+      {/* phones: the flow's top bar (back to the picks) and a pinned buy bar */}
+      <AppBar
+        lang={lang}
+        title={`${f.brand} ${f.family} ${size}"`}
+        back={{ label: t.wiz.back, href: tvSizePath(lang, size) }}
+        className="app-mode md:hidden"
+      />
+      <div className="max-md:hidden">
+        <StepBar lang={lang} step={3} size={size} modelName={`${f.brand} ${f.family}`} />
+      </div>
 
       <section className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <div className="min-w-0">
@@ -104,13 +117,15 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
           {l.image && (
             <figure className="mt-6 m-0">
               <img src={l.image.src} alt={`${f.name} ${size}"`} className="w-full max-w-[460px] h-auto object-contain" />
-              <figcaption className="mt-1 text-[13px] text-ink-3">{lang === 'zh' ? `图片：${l.image.credit}` : `Image: ${l.image.credit}`}</figcaption>
+              <figcaption className="mt-1 text-[13px] text-ink-3">
+                {lang === 'zh' ? `图片：${l.image.credit}` : `Image: ${l.image.credit}`}
+              </figcaption>
             </figure>
           )}
           <BuyNotes lang={lang} tv={toCompact(l)} />
         </div>
 
-        <aside className="lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8">
+        <aside id="prices" className="scroll-mt-20 lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8">
           <h2 className="text-[19px] font-semibold">{t.notes.priceTitle}</h2>
           <p className="mt-1 mb-4 text-[15px] text-ink-2">{verdictSentence(t, l)}</p>
           <OffersPanel lang={lang} p={l} />
@@ -120,7 +135,9 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
       <PriceHistory lang={lang} p={l} />
 
       <section className="mt-16" aria-labelledby="details-title">
-        <h2 id="details-title" className="cond text-[32px] font-[800] leading-none">{t.notes.detailsTitle}</h2>
+        <h2 id="details-title" className="cond text-[32px] font-[800] leading-none">
+          {t.notes.detailsTitle}
+        </h2>
         <div className="mt-6 grid gap-12 lg:grid-cols-2">
           <div>
             <ScoreBars t={t} scores={l.scores} />
@@ -128,7 +145,9 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
               <tbody>
                 {USE_CASES.map((u) => (
                   <tr key={u} className="border-b border-line">
-                    <th scope="row" className="py-2 text-left font-normal text-ink-2">{t.use[u]}</th>
+                    <th scope="row" className="py-2 text-left font-normal text-ink-2">
+                      {t.use[u]}
+                    </th>
                     <td className="py-2 text-right num font-semibold">{overallScore(l.scores, u).toFixed(1)}</td>
                   </tr>
                 ))}
@@ -149,7 +168,9 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
 
       {siblings.length > 1 && (
         <section className="mt-16" aria-labelledby="sizes-title">
-          <h2 id="sizes-title" className="cond text-[28px] font-[800] leading-none">{t.model.sizes}</h2>
+          <h2 id="sizes-title" className="cond text-[28px] font-[800] leading-none">
+            {t.model.sizes}
+          </h2>
           <div className="mt-6">
             <SizeStrip
               sizes={siblings.map((s) => ({ size: s.sizeInches, count: 1 }))}
@@ -160,6 +181,15 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
           </div>
         </section>
       )}
+      <BuyBar
+        priceCents={l.priceCents}
+        sub={l.bestOffer ? `${t.app.lowest} · ${l.bestOffer.retailerName}` : t.app.listPrice}
+        action={
+          l.bestOffer?.url
+            ? { label: t.app.buyAt(l.bestOffer.retailerName), href: l.bestOffer.url, external: true }
+            : { label: t.app.seeStores, href: '#prices', external: false }
+        }
+      />
     </>
   );
 }

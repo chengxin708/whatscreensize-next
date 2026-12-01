@@ -15,7 +15,7 @@ export function Header({ lang, t }: { lang: Lang; t: Copy }) {
   const guides = navGuides(lang, t);
   const label = lang === 'zh' ? '主导航' : 'Main';
   return (
-    <header className="border-b border-line">
+    <header className="site-header border-b border-line">
       <div className="mx-auto max-w-[1200px] px-5 md:px-8">
         <div className="flex items-stretch justify-between gap-4 h-16">
           <div className="flex items-stretch gap-6 md:gap-10">

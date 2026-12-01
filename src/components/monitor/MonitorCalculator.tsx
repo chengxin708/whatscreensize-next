@@ -13,7 +13,8 @@ import { MONITOR_USES } from '@/lib/reco/monitorScoring';
 import { SCREEN_CLASSES, type ScreenClass, type SharpGrade } from '@/lib/reco/monitorPicks';
 import type { CategoryKey, ProcessedMonitor } from '@/types/calculator';
 import { WizardFrame, WizardOption, goWizard, useWizardStep } from '@/components/flow/Wizard';
-import { NeedCard, classHint, inClass } from './NeedCard';
+import { NeedCard, classHint, deskDistance, inClass } from './NeedCard';
+import { RulerPicker } from '@/components/measure/RulerPicker';
 
 const PPI_MIN = 60;
 const PPI_MAX = 290;
@@ -57,12 +58,14 @@ export function MonitorCalculator({ lang }: { lang: Lang }) {
 
   // phones: distance and screen here; use and budget follow on the picks page
   const screen = useWizardStep(['screen'] as const, null);
-  const labels = [...t.mwiz.labels];
   const index = screen === 'screen' ? 2 : 1;
+  const metric = flow.u === 'metric';
+  const dist = deskDistance(cm, flow.u, lang);
   const common = {
+    lang,
+    flowTitle: t.app.monitorFlow,
     index,
-    labels,
-    progressText: t.wiz.progress(index, labels.length, labels[index - 1]),
+    total: t.mwiz.labels.length,
     backLabel: t.wiz.back,
     onBack: index > 1 ? () => window.history.back() : undefined,
     preview: <NeedCard t={t} lang={lang} cm={cm} unit={flow.u} screen={flow.screen} />,
@@ -93,7 +96,51 @@ export function MonitorCalculator({ lang }: { lang: Lang }) {
         sub={t.mwiz.distanceSub}
         primary={{ label: t.wiz.next, onClick: () => goWizard('screen') }}
       >
-        {tape}
+        <div className="flex items-end justify-between gap-3">
+          <p aria-live="polite" className="flex items-baseline gap-2.5">
+            <span className="cond num text-[52px] font-[840] leading-none">{dist}</span>
+            <span className="num text-[15px] text-ink-3">{deskDistance(cm, metric ? 'imperial' : 'metric', lang)}</span>
+          </p>
+          <div className="seg" role="group" aria-label="Units">
+            <button type="button" aria-pressed={!metric} onClick={() => update({ u: 'imperial' })}>
+              {t.tape.unitImperialShort}
+            </button>
+            <button type="button" aria-pressed={metric} onClick={() => update({ u: 'metric' })}>
+              {t.tape.unitMetricShort}
+            </button>
+          </div>
+        </div>
+        <div className="mt-3">
+          {metric ? (
+            <RulerPicker
+              min={40}
+              max={150}
+              step={5}
+              tickPx={14}
+              value={Math.round(cm / 5) * 5}
+              onChange={(v) => update({ cm: v })}
+              major={(v) => v % 20 === 0}
+              mid={(v) => v % 10 === 0}
+              label={(v) => String(v)}
+              ariaLabel={t.tape.label}
+              valueText={dist}
+            />
+          ) : (
+            <RulerPicker
+              min={16}
+              max={60}
+              step={1}
+              tickPx={16}
+              value={Math.round(cm / 2.54)}
+              onChange={(v) => update({ cm: Math.round(v * 2.54) })}
+              major={(v) => v % 6 === 0}
+              mid={(v) => v % 3 === 0}
+              label={(v) => String(v)}
+              ariaLabel={t.tape.label}
+              valueText={dist}
+            />
+          )}
+        </div>
       </WizardFrame>
     );
 

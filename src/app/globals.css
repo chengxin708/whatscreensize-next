@@ -90,8 +90,11 @@ p {
   text-wrap: pretty;
 }
 
-a {
-  color: inherit;
+/* in the base layer, so a colour utility on a link (text-white on a dark chip) still wins */
+@layer base {
+  a {
+    color: inherit;
+  }
 }
 
 :focus-visible {
@@ -148,6 +151,23 @@ a {
   background: var(--color-panel);
   box-shadow: 0 0 0 100vmax var(--color-panel);
   clip-path: inset(0 -100vmax);
+}
+
+/*
+ * Phones: the buying flow runs full screen, like an app. A page that renders an
+ * .app-mode block (wizard, results, model) hides the site header; its own top bar
+ * carries back, the step and a menu with the site sections.
+ */
+@media (max-width: 767px) {
+  html:has(.app-mode) .site-header {
+    display: none;
+  }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Segmented choice (use case, units, sizes) */
