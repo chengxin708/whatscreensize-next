@@ -3,6 +3,15 @@ import { applyToRepo, DATA_FILES, loadTargets, nyDay } from './store';
 import { commitAndPush, redact, syncRepo, type GitConfig } from './git';
 import { BlockedError, type PriceResult, type RetailerAdapter, type Target } from './types';
 
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 export interface RunOptions {
   repoDir: string;
   /** null = work on repoDir as-is and don't commit (local testing) */
@@ -11,6 +20,7 @@ export interface RunOptions {
   dryRun?: boolean;
   limit?: number;
   slugs?: string[];
+  kinds?: Array<'tv' | 'monitor' | 'accessory'>;
   log?: (msg: string) => void;
 }
 
@@ -36,6 +46,9 @@ export async function runOnce(opts: RunOptions): Promise<RunSummary> {
 
   let targets: Target[] = loadTargets(opts.repoDir);
   if (opts.slugs?.length) targets = targets.filter((t) => opts.slugs!.includes(t.slug));
+  if (opts.kinds?.length) targets = targets.filter((t) => opts.kinds!.includes(t.kind ?? 'tv'));
+  // a different order every day, so if a store cuts us off mid-run it isn't always the same SKUs that miss out
+  targets = shuffle(targets);
   if (opts.limit) targets = targets.slice(0, opts.limit);
   log(`${targets.length} SKUs × ${opts.adapters.map((a) => a.name).join(', ')}`);
 
@@ -65,7 +78,7 @@ export async function runOnce(opts: RunOptions): Promise<RunSummary> {
           }
           record({ slug: t.slug, retailer: adapter.name, ok: false, error: String((e as Error).message ?? e).slice(0, 300) });
         }
-        if (i < targets.length - 1) await politePause();
+        if (i < targets.length - 1) await politePause(...(adapter.pause ?? [6, 15]));
       }
     })
   );

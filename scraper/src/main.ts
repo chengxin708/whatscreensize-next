@@ -4,6 +4,7 @@
  *   tsx src/main.ts --once          → one pass now, then exit
  *   tsx src/main.ts --once --dry-run --limit=3 --only=amazon
  *   tsx src/main.ts --once --no-git      → update ../data in this checkout, no commit (local testing)
+ *   tsx src/main.ts --once --kind=monitor,accessory   → only some product kinds
  */
 import { runOnce } from './run';
 import { nextRun } from './schedule';
@@ -50,6 +51,7 @@ const runOpts = {
   dryRun: flag('dry-run'),
   limit: opt('limit') ? Number(opt('limit')) : undefined,
   slugs: opt('slug')?.split(','),
+  kinds: opt('kind')?.split(',') as Array<'tv' | 'monitor' | 'accessory'> | undefined,
 };
 
 async function main() {

@@ -81,7 +81,18 @@ async function checkViaBrowser(target: Target): Promise<PriceResult> {
       .catch(() => {});
     const title = await page.title();
     if (/access denied|captcha/i.test(title)) throw new BlockedError('bestbuy', title);
-    const listings = bestBuyCardsToListings(await page.evaluate(extractCards));
+    const cards = await page.evaluate(extractCards);
+    if (cards.length === 0) {
+      // a real "no results" page says so; an empty page without that text is a soft block
+      const noResults = await page
+        .getByText(/didn.t find anything|no results|0 items/i)
+        .first()
+        .isVisible()
+        .catch(() => false);
+      if (!noResults) throw new BlockedError('bestbuy', 'page rendered no products (likely a soft block)');
+      return { slug: target.slug, retailer: 'bestbuy', ok: false, error: 'not sold at Best Buy' };
+    }
+    const listings = bestBuyCardsToListings(cards);
     const picked = pickListing(listings, target);
     if (!picked) return { slug: target.slug, retailer: 'bestbuy', ok: false, error: 'no matching listing' };
     return toResult(target, picked);
@@ -93,6 +104,8 @@ async function checkViaBrowser(target: Target): Promise<PriceResult> {
 export function bestbuy(apiKey?: string): RetailerAdapter {
   return {
     name: 'bestbuy',
+    // the browser path is watched closely by Best Buy; the API has its own rate limits
+    pause: apiKey ? [1, 2] : [15, 30],
     check: (target) => (apiKey ? checkViaApi(target, apiKey) : checkViaBrowser(target)),
   };
 }

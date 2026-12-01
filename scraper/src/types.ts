@@ -42,6 +42,8 @@ export interface PriceResult {
 
 export interface RetailerAdapter {
   name: Retailer;
+  /** seconds to wait between requests to this retailer [min, max] */
+  pause?: [number, number];
   check(target: Target): Promise<PriceResult>;
   close?(): Promise<void>;
 }
