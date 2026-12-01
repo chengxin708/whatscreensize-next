@@ -3,6 +3,7 @@
  * Plain words, sentence case, one job per string.
  */
 import type { UseCase } from '@/lib/reco/scoring';
+import type { MonitorUse } from '@/lib/reco/monitorScoring';
 import type { PriceVerdict } from '@/lib/pricing/stats';
 import type { SizeFit } from '@/lib/calculators';
 
@@ -429,6 +430,25 @@ const en = {
     edit: 'Change',
     anyBudget: 'any budget',
     allBrands: 'all brands',
+  },
+  mwiz: {
+    labels: ['Distance', 'Screen', 'Use', 'Budget'],
+    distanceSub: 'Measure from your eyes to the screen. Drag the tape, or use − and +.',
+    need: (dist: string) => `From ${dist} you need about`,
+    screenTitle: 'Which screen size?',
+    anyHint: 'Show every size.',
+    sharpWith: (list: string) => `Sharp from here: ${list}`,
+    closeWith: (list: string) => `close enough: ${list}`,
+    allSoft: 'Every common resolution looks a little soft from here.',
+    useTitle: 'What will you use it for most?',
+    useHint: {
+      everyday: 'Browsing, video, a bit of everything',
+      esports: 'Competitive games where every frame counts',
+      immersive: 'Big story games and movies',
+      work: 'Documents, code and spreadsheets',
+      creative: 'Photo and video editing, accurate color',
+    } satisfies Record<MonitorUse, string>,
+    seePicks: 'See monitors for your desk',
   },
   mflow: {
     steps: ['Monitor size', 'Best monitors', 'Before you buy'] as [string, string, string],
@@ -875,6 +895,25 @@ const zh: Copy = {
     edit: '修改',
     anyBudget: '预算不限',
     allBrands: '品牌不限',
+  },
+  mwiz: {
+    labels: ['距离', '尺寸', '用途', '预算'],
+    distanceSub: '从眼睛量到屏幕。拖动卷尺，也可以点 − 和 +。',
+    need: (dist) => `从 ${dist} 看，需要约`,
+    screenTitle: '想要多大的屏幕？',
+    anyHint: '所有尺寸都看看。',
+    sharpWith: (list) => `从这里看清楚：${list}`,
+    closeWith: (list) => `接近：${list}`,
+    allSoft: '常见分辨率从这里看都会稍微有点糊。',
+    useTitle: '主要用来做什么？',
+    useHint: {
+      everyday: '上网、看视频，什么都做一点',
+      esports: '竞技游戏，每一帧都重要',
+      immersive: '单机大作和电影',
+      work: '文档、代码、表格',
+      creative: '修图剪片，颜色要准',
+    },
+    seePicks: '看适合的显示器',
   },
   mflow: {
     steps: ['显示器尺寸', '显示器推荐', '注意与价格'],

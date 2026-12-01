@@ -12,6 +12,8 @@ import { useMonitorFlow } from '@/lib/useMonitorFlow';
 import { MONITOR_USES } from '@/lib/reco/monitorScoring';
 import { SCREEN_CLASSES, type ScreenClass, type SharpGrade } from '@/lib/reco/monitorPicks';
 import type { CategoryKey, ProcessedMonitor } from '@/types/calculator';
+import { WizardFrame, WizardOption, goWizard, useWizardStep } from '@/components/flow/Wizard';
+import { NeedCard, classHint, inClass } from './NeedCard';
 
 const PPI_MIN = 60;
 const PPI_MAX = 290;
@@ -22,14 +24,6 @@ const GRADE_TONE: Record<SharpGrade, string> = {
   fine: 'bg-[#f1f3f5] text-ink-2',
   soft: 'bg-high-soft text-high',
 };
-
-/** which common combos belong to each screen choice */
-function inClass(m: ProcessedMonitor, cat: CategoryKey, sc: ScreenClass): boolean {
-  if (sc === 'any') return true;
-  if (sc === 'wide') return cat !== 'standard';
-  if (cat !== 'standard') return false;
-  return sc === '24' ? m.size < 25.5 : sc === '27' ? m.size >= 25.5 && m.size < 30 : m.size >= 30 && m.size < 34;
-}
 
 /** Monitor step ①: desk distance → the pixel density you need, then screen size and use. */
 export function MonitorCalculator({ lang }: { lang: Lang }) {
@@ -47,67 +41,120 @@ export function MonitorCalculator({ lang }: { lang: Lang }) {
     cats.some(([key]) => combos.categories[key].monitors.some((m) => inClass(m, key, sc) && m.isAcceptable));
   const gradeLabel: Record<SharpGrade, string> = { sharp: t.monitor.sharp, fine: t.monitor.fine, soft: t.monitor.soft };
 
+  const tape = (
+    <TapeMeasure
+      meters={cm / 100}
+      onChange={(m) => update({ cm: Math.round(m * 100) })}
+      unit={flow.u}
+      onUnitChange={(u) => update({ u })}
+      t={t}
+      lang={lang}
+      range={{ imperial: { min: 16, max: 60, step: 1 }, metric: { min: 40, max: 150, step: 5 } }}
+      format={(m, u) => (u === 'imperial' ? `${Math.round(m * 39.3701)} in` : `${Math.round(m * 100)} cm`)}
+    />
+  );
+  const q = monitorFlowQuery({ ...flow, cm });
+
+  // phones: distance and screen here; use and budget follow on the picks page
+  const screen = useWizardStep(['screen'] as const, null);
+  const labels = [...t.mwiz.labels];
+  const index = screen === 'screen' ? 2 : 1;
+  const common = {
+    index,
+    labels,
+    progressText: t.wiz.progress(index, labels.length, labels[index - 1]),
+    backLabel: t.wiz.back,
+    onBack: index > 1 ? () => window.history.back() : undefined,
+    preview: <NeedCard t={t} lang={lang} cm={cm} unit={flow.u} screen={flow.screen} />,
+  };
+  const wizard =
+    screen === 'screen' ? (
+      <WizardFrame
+        {...common}
+        title={t.mwiz.screenTitle}
+        primary={{ label: t.mwiz.seePicks, href: `${hrefFor(lang, '/monitor/best')}${q}#use` }}
+      >
+        <div role="radiogroup" aria-label={t.mon.screenLabel} className="grid gap-2.5">
+          {SCREEN_CLASSES.map((s) => (
+            <WizardOption
+              key={s}
+              selected={flow.screen === s}
+              onSelect={() => update({ screen: s })}
+              title={t.mon.screen[s]}
+              hint={classHint(t, lang, cm, s)}
+            />
+          ))}
+        </div>
+      </WizardFrame>
+    ) : (
+      <WizardFrame
+        {...common}
+        title={t.monitor.title}
+        sub={t.mwiz.distanceSub}
+        primary={{ label: t.wiz.next, onClick: () => goWizard('screen') }}
+      >
+        {tape}
+      </WizardFrame>
+    );
+
   return (
     <div>
-      <MonitorStepBar lang={lang} step={1} />
-      <section className="pt-8 md:pt-10">
-        <h1 className="cond text-[44px] md:text-[72px] font-[820] leading-[0.98] max-w-[17ch]">{t.monitor.title}</h1>
-        <p className="mt-4 max-w-[60ch] text-[18px] text-ink-2">{t.monitor.lede}</p>
-        <div className="mt-8">
-          <TapeMeasure
-            meters={cm / 100}
-            onChange={(m) => update({ cm: Math.round(m * 100) })}
-            unit={flow.u}
-            onUnitChange={(u) => update({ u })}
-            t={t}
-            lang={lang}
-            range={{ imperial: { min: 16, max: 60, step: 1 }, metric: { min: 40, max: 150, step: 5 } }}
-            format={(m, u) => (u === 'imperial' ? `${Math.round(m * 39.3701)} in` : `${Math.round(m * 100)} cm`)}
-          />
-        </div>
-        <p className="mt-8 cond text-[40px] md:text-[56px] font-[820] leading-[1.02] max-w-[22ch]" aria-live="polite">
-          {t.monitor.needs(ideal)}
-        </p>
+      {/* phones: one question per screen */}
+      <div className="md:hidden">{wizard}</div>
 
-        <div className="mt-8 grid gap-5">
-          <div>
-            <p className="text-[15px] text-ink-2 mb-2">{t.mflow.screenLede}</p>
-            <div className="seg" role="group" aria-label={t.mon.screenLabel}>
-              {SCREEN_CLASSES.map((s) => (
-                <button key={s} type="button" aria-pressed={flow.screen === s} onClick={() => update({ screen: s })}>
-                  {t.mon.screen[s]}
-                  {s !== 'any' && sharpClass(s) && (
-                    <span className="ml-2 inline-block h-2 w-2 rounded-full bg-deal" role="img" aria-label={t.mflow.sharpHere} />
-                  )}
-                </button>
-              ))}
+      {/* desktop: everything on one screen, on the tinted tool band */}
+      <div className="band max-md:hidden pb-14">
+        <MonitorStepBar lang={lang} step={1} />
+        <section className="pt-10">
+          <h1 className="cond text-[72px] font-[820] leading-[0.98] max-w-[17ch]">{t.monitor.title}</h1>
+          <p className="mt-4 max-w-[60ch] text-[18px] text-ink-2">{t.monitor.lede}</p>
+          <div className="mt-8">{tape}</div>
+          <p className="mt-8 cond text-[40px] md:text-[56px] font-[820] leading-[1.02] max-w-[22ch]" aria-live="polite">
+            {t.monitor.needs(ideal)}
+          </p>
+
+          <div className="mt-8 grid gap-5">
+            <div>
+              <p className="text-[15px] text-ink-2 mb-2">{t.mflow.screenLede}</p>
+              <div className="seg" role="group" aria-label={t.mon.screenLabel}>
+                {SCREEN_CLASSES.map((s) => (
+                  <button key={s} type="button" aria-pressed={flow.screen === s} onClick={() => update({ screen: s })}>
+                    {t.mon.screen[s]}
+                    {s !== 'any' && sharpClass(s) && (
+                      <span className="ml-2 inline-block h-2 w-2 rounded-full bg-deal" role="img" aria-label={t.mflow.sharpHere} />
+                    )}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 flex items-center gap-2 text-[13px] text-ink-3">
+                <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-deal" />
+                {t.mflow.sharpHere}
+              </p>
             </div>
-            <p className="mt-2 flex items-center gap-2 text-[13px] text-ink-3">
-              <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-deal" />
-              {t.mflow.sharpHere}
-            </p>
-          </div>
-          <div>
-            <p className="text-[15px] text-ink-2 mb-2">{t.mon.useLabel}</p>
-            <div className="seg" role="group" aria-label={t.mon.useLabel}>
-              {MONITOR_USES.map((u) => (
-                <button key={u} type="button" aria-pressed={flow.use === u} onClick={() => update({ use: u })}>
-                  {t.mon.use[u]}
-                </button>
-              ))}
+            <div>
+              <p className="text-[15px] text-ink-2 mb-2">{t.mon.useLabel}</p>
+              <div className="seg" role="group" aria-label={t.mon.useLabel}>
+                {MONITOR_USES.map((u) => (
+                  <button key={u} type="button" aria-pressed={flow.use === u} onClick={() => update({ use: u })}>
+                    {t.mon.use[u]}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
-        <p className="mt-8">
-          <Link href={`${hrefFor(lang, '/monitor/best')}${monitorFlowQuery({ ...flow, cm })}`} className="btn !min-h-[52px] !px-6 !text-[17px]">
-            {t.mflow.next}
-          </Link>
-        </p>
-      </section>
+          <p className="mt-8">
+            <Link href={`${hrefFor(lang, '/monitor/best')}${q}`} className="btn !min-h-[52px] !px-6 !text-[17px]">
+              {t.mflow.next}
+            </Link>
+          </p>
+        </section>
+      </div>
 
       <section className="mt-20" aria-labelledby="combos-title">
-        <h2 id="combos-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">{t.mon.combosTitle}</h2>
+        <h2 id="combos-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">
+          {t.mon.combosTitle}
+        </h2>
         <p className="mt-2 text-[15px] text-ink-3 max-w-[64ch]">{t.mon.combosLede}</p>
         <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[14px] text-ink-2">
           {(['sharp', 'fine', 'soft'] as SharpGrade[]).map((g) => (
@@ -124,7 +171,10 @@ export function MonitorCalculator({ lang }: { lang: Lang }) {
               {combos.categories[key].monitors.map((m) => {
                 const g = gradeOf(m);
                 return (
-                  <li key={m.displayName} className="grid gap-x-6 gap-y-1 py-3 border-b border-line md:grid-cols-[11rem_minmax(0,1fr)_7rem] md:items-center">
+                  <li
+                    key={m.displayName}
+                    className="grid gap-x-6 gap-y-1 py-3 border-b border-line md:grid-cols-[11rem_minmax(0,1fr)_7rem] md:items-center"
+                  >
                     <div>
                       <p className="cond text-[22px] font-[800] leading-none num">
                         {m.size}&quot; {m.res}

@@ -74,7 +74,8 @@ test('language switch keeps you on the same page', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('monitor steps: distance → picks → before you buy, with arms that fit', async ({ page }) => {
+test('monitor steps: distance → picks → before you buy, with arms that fit', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'phones walk the monitor wizard');
   await page.goto('/monitor?cm=70');
   await expect(page.getByText(/You need about 125 pixels per inch/)).toBeVisible();
   await page.getByRole('button', { name: 'About 27"' }).click();
@@ -199,4 +200,32 @@ test('phones: the size and model questions come one screen at a time', async ({ 
   await expect(page.locator('article').first()).toContainText(/for games/i);
   await page.goBack();
   await expect(heading).toHaveText('Any budget or brand in mind?');
+});
+
+test('phones: the monitor questions come one screen at a time', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'desktop shows each step on one screen');
+  await page.goto('/monitor?cm=70');
+  const heading = page.locator('[role="heading"][aria-level="1"]').filter({ visible: true });
+  await expect(heading).toHaveText('How far are your eyes from the monitor?');
+  await expect(page.getByText('Step 1 of 4: Distance')).toBeVisible();
+  await expect(page.getByText('125 PPI', { exact: true }).filter({ visible: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // screen size, each option saying what looks sharp from here
+  await expect(heading).toHaveText('Which screen size?');
+  const r27 = page.getByRole('radio', { name: /About 27"/ });
+  await expect(r27).toContainText(/Sharp from here: .*4K/);
+  await r27.click();
+  await page.getByRole('link', { name: 'See monitors for your desk' }).click();
+
+  // use, then budget and brand, on the picks page
+  await expect(page).toHaveURL(/\/monitor\/best\?.*#use$/);
+  await expect(heading).toHaveText('What will you use it for most?');
+  await page.getByRole('radio', { name: /Work and coding/ }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(heading).toHaveText('Any budget or brand in mind?');
+  await page.getByRole('button', { name: 'Show my picks' }).click();
+
+  await expect(page.getByText('Work and coding, About 27", any budget, all brands')).toBeVisible();
+  await expect(page.locator('article').first()).toContainText(/27"|26\.5"/);
 });
