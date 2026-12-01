@@ -1,21 +1,76 @@
 import type { TVResult, MonitorResult, MonitorSpec } from '@/types/calculator';
 
-const AVAILABLE_TV_SIZES = [42, 48, 55, 65, 75, 77, 83, 85, 98, 100, 115];
+/** 9 ft — a typical living-room seat, used before the visitor moves the tape. */
+export const DEFAULT_DISTANCE_M = 108 / 39.3701;
 
+/** Sizes most brands sell; used to snap a computed diagonal to something you can buy. */
+export const COMMON_TV_SIZES = [32, 43, 50, 55, 65, 75, 85, 98, 100, 115] as const;
+
+const DIAG_PER_WIDTH_16_9 = 1 / 0.8716; // diagonal / width for 16:9
+const M_TO_IN = 39.3701;
+
+/** Field of view thresholds (horizontal degrees). SMPTE ≈ 30°, THX ≈ 36–40°. */
+export const FOV = { min: 20, comfort: 30, immersive: 36, max: 42 } as const;
+
+export function diagonalForFov(distanceMeters: number, fovDeg: number): number {
+  const width = 2 * distanceMeters * M_TO_IN * Math.tan((fovDeg * Math.PI) / 360);
+  return width * DIAG_PER_WIDTH_16_9;
+}
+
+export function fovForDiagonal(distanceMeters: number, diagonalIn: number): number {
+  const width = diagonalIn / DIAG_PER_WIDTH_16_9;
+  return (2 * Math.atan(width / 2 / (distanceMeters * M_TO_IN)) * 180) / Math.PI;
+}
+
+/** Snap up: people rarely regret a slightly bigger TV, often regret a smaller one. */
+function snapSize(target: number, sizes: readonly number[] = COMMON_TV_SIZES): number {
+  return sizes.find((s) => s >= target * 0.92) ?? sizes[sizes.length - 1];
+}
+
+export interface TVSizeGuide {
+  distanceMeters: number;
+  /** recommended size (≈30°, SMPTE) */
+  recommended: number;
+  /** bigger, cinema-like option (≈36°, THX) */
+  immersive: number;
+  /** exact diagonals for the comfort→immersive band, in inches */
+  comfortDiagonal: number;
+  immersiveDiagonal: number;
+}
+
+export function tvSizeGuide(distanceMeters: number): TVSizeGuide {
+  const comfortDiagonal = diagonalForFov(distanceMeters, FOV.comfort);
+  const immersiveDiagonal = diagonalForFov(distanceMeters, FOV.immersive);
+  const recommended = snapSize(comfortDiagonal);
+  let immersive = snapSize(immersiveDiagonal);
+  if (immersive <= recommended) {
+    immersive = COMMON_TV_SIZES.find((s) => s > recommended) ?? recommended;
+  }
+  return { distanceMeters, recommended, immersive, comfortDiagonal, immersiveDiagonal };
+}
+
+export type SizeFit = 'small' | 'slightly-small' | 'ideal' | 'immersive' | 'too-big';
+
+export function sizeFit(diagonalIn: number, distanceMeters: number): SizeFit {
+  const fov = fovForDiagonal(distanceMeters, diagonalIn);
+  if (fov < 24) return 'small';
+  if (fov < 28) return 'slightly-small';
+  if (fov <= FOV.immersive) return 'ideal';
+  if (fov <= FOV.max) return 'immersive';
+  return 'too-big';
+}
+
+/** Distance range (meters) where a given size feels ideal (28°–36°). */
+export function idealDistanceRange(diagonalIn: number): { min: number; max: number } {
+  const width = diagonalIn / DIAG_PER_WIDTH_16_9;
+  const d = (fov: number) => width / 2 / Math.tan((fov * Math.PI) / 360) / M_TO_IN;
+  return { min: d(FOV.immersive), max: d(28) };
+}
+
+/** @deprecated kept for older callers; prefer tvSizeGuide */
 export function calculateTVSize(distanceMeters: number): TVResult {
-  const distanceInches = distanceMeters * 39.3701;
-  const goodDiagonal = (distanceInches * 0.5) / 0.8717;
-  const bestDiagonal = (distanceInches * 0.6) / 0.8717;
-
-  const goodSize = AVAILABLE_TV_SIZES.reduce((prev, curr) =>
-    Math.abs(curr - goodDiagonal) < Math.abs(prev - goodDiagonal) ? curr : prev
-  );
-
-  const bestSize = AVAILABLE_TV_SIZES.reduce((prev, curr) =>
-    Math.abs(curr - bestDiagonal) < Math.abs(prev - bestDiagonal) ? curr : prev
-  );
-
-  return { best: bestSize, good: goodSize };
+  const g = tvSizeGuide(distanceMeters);
+  return { best: g.immersive, good: g.recommended };
 }
 
 const monitorDatabase: Record<string, MonitorSpec[]> = {
@@ -86,4 +141,3 @@ export function calculateMonitorSpecs(distanceCm: number): MonitorResult {
   };
 }
 
-export { AVAILABLE_TV_SIZES };

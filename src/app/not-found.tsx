@@ -1,27 +1,18 @@
 import Link from 'next/link';
+import { SiteShell } from '@/components/site/SiteShell';
+import { copyFor } from '@/lib/i18n/copy';
 
-export default function NotFoundPage() {
+export default function NotFound() {
+  const t = copyFor('en');
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
-      <h1
-        className="text-7xl font-heading font-bold mb-4"
-        style={{ color: 'var(--text-dim)' }}
-      >
-        404
-      </h1>
-      <p
-        className="text-xl font-medium mb-8"
-        style={{ color: 'var(--text-muted)' }}
-      >
-        Page not found
-      </p>
-      <Link
-        href="/"
-        className="px-6 py-3 rounded-xl font-medium text-white transition-opacity duration-200 hover:opacity-90"
-        style={{ background: 'var(--color-primary)' }}
-      >
-        Go Home
-      </Link>
-    </div>
+    <SiteShell lang="en">
+      <section className="pt-16 pb-10">
+        <h1 className="cond text-[48px] md:text-[72px] font-[820] leading-none">{t.notFound.title}</h1>
+        <p className="mt-4 text-[18px] text-ink-2 max-w-[50ch]">{t.notFound.body}</p>
+        <p className="mt-8">
+          <Link href="/" className="btn">{t.notFound.home}</Link>
+        </p>
+      </section>
+    </SiteShell>
   );
 }

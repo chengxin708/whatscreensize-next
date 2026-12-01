@@ -1,0 +1,497 @@
+/**
+ * All user-facing copy for the public site, English and Simplified Chinese.
+ * Plain words, sentence case, one job per string.
+ */
+import type { UseCase } from '@/lib/reco/scoring';
+import type { PriceVerdict } from '@/lib/pricing/stats';
+import type { SizeFit } from '@/lib/calculators';
+
+export type Lang = 'en' | 'zh';
+
+const en = {
+  siteName: 'My Screen Size Calculator',
+  nav: { tv: 'TV sizes', deals: 'Price drops', monitor: 'Monitors', guides: 'Guides' },
+  langSwitch: '中文',
+  langSwitchLabel: 'Switch to Chinese',
+
+  home: {
+    title: 'How far is your couch from the TV?',
+    lede: 'Drag the tape to your seat. We will work out the size, then show you which TVs are worth buying at that size today.',
+    answerPrefix: 'Get a',
+    answerInch: (n: number) => `${n}-inch TV`,
+    why: (dist: string, deg: number) => `From ${dist}, it fills about ${deg}° of your view — the comfortable range for TV and movies.`,
+    goBigger: (n: number) => `Want it to feel like a cinema? Go ${n}".`,
+    showSize: (n: number) => `${n}"`,
+    sizeChoice: 'Size',
+    useLabel: 'What will you watch most?',
+    budgetLabel: 'Budget',
+    budgetAny: 'Any',
+    budgetUpTo: (s: string) => `Up to ${s}`,
+    picksTitle: (n: number) => `${n}-inch TVs worth buying`,
+    picksEmpty: 'No TV at this size fits that budget. Raise the budget or pick a smaller size.',
+    picksNoData: 'We are still adding TVs at this size. Try the size next to it.',
+    seeAll: (n: number) => `See all ${n}-inch TVs`,
+    dealsTitle: 'Price drops today',
+    dealsLede: 'TVs selling below their usual price over the last 90 days.',
+    dealsEmpty: 'No TV is noticeably cheaper than usual today. We check every morning.',
+    sizesTitle: 'Every size, drawn to scale',
+    sizesLede: 'Bottoms lined up on the same TV stand. Tap a size to see the TVs we recommend.',
+    guidesTitle: 'Before you buy',
+  },
+
+  tape: {
+    label: 'Distance from your eyes to the screen',
+    unitImperial: 'ft / in',
+    unitMetric: 'meters',
+    less: 'Closer',
+    more: 'Farther',
+  },
+
+  scene: {
+    caption: (dist: string) => `How it looks from your seat, ${dist} away`,
+    taped: (n: number) => `${n}" taped on the wall`,
+  },
+
+  use: {
+    everyday: 'A bit of everything',
+    movies: 'Movies at night',
+    bright: 'Daytime, bright room',
+    gaming: 'Games',
+    sports: 'Sports',
+  } satisfies Record<UseCase, string>,
+
+  pick: {
+    best: 'Best picture',
+    value: 'Best value',
+    budget: 'Spend less',
+    bestWhy: 'Highest score for how you watch.',
+    valueWhy: 'Within a point of the best, for less money.',
+    budgetWhy: 'Good enough for most rooms, for a lot less.',
+    details: 'Details',
+    meta: (panel: string, year: number) => `${panel} panel, ${year} model`,
+    scoreFor: (use: string, score: string) => `Scores ${score} out of 10 for ${use.toLowerCase()}`,
+  },
+
+  price: {
+    at: (r: string) => `at ${r}`,
+    listOnly: 'List price — not checked yet',
+    lowest: 'Lowest in 90 days',
+    good: (pct: number) => `${pct}% below usual`,
+    normal: 'Usual price',
+    high: (pct: number) => `${pct}% above usual`,
+    newTracking: 'Tracking just started',
+    low90: (s: string) => `90-day low ${s}`,
+    wasList: (s: string) => `List ${s}`,
+    outOfStock: 'Out of stock',
+    checked: (t: string) => `Checked ${t}`,
+    viewAt: (r: string) => `View at ${r}`,
+    history: 'Price history',
+    historyEmpty: 'We started tracking this TV recently. The chart fills in as we check each morning.',
+    allRetailers: 'Prices by store',
+  },
+
+  verdictShort: {
+    lowest: 'Lowest in 90 days',
+    good: 'Below usual',
+    normal: 'Usual price',
+    high: 'Above usual',
+    new: 'New',
+  } satisfies Record<PriceVerdict, string>,
+
+  scores: {
+    title: 'How it scores',
+    overall: 'Score',
+    contrast: 'Contrast',
+    brightness: 'Brightness',
+    motion: 'Motion & gaming',
+    hdr: 'HDR formats',
+    processing: 'Processing',
+    outOf: 'out of 10',
+    method: 'Scores come from published specs and lab measurements: panel type, dimming zones, peak brightness, refresh rate and HDMI 2.1 ports. They are weighted by what you watch.',
+  },
+
+  pros: 'Good',
+  cons: 'Watch out',
+
+  fit: {
+    small: 'Small from your seat',
+    'slightly-small': 'A bit small',
+    ideal: 'Right size',
+    immersive: 'Cinema feel',
+    'too-big': 'Too big for the room',
+  } satisfies Record<SizeFit, string>,
+
+  sizePage: {
+    title: (n: number) => `The best ${n}-inch TVs`,
+    lede: (n: number, range: string) => `A ${n}" TV feels right when you sit ${range} away. Here is what we would buy, ranked for how you watch, with today's prices.`,
+    month: (m: string) => `Updated ${m}`,
+    fromSeat: (dist: string, fit: string) => `From your seat (${dist}): ${fit}.`,
+    allTitle: (n: number, c: number) => `All ${c} ${n}-inch TVs we track`,
+    colTv: 'TV',
+    colScore: 'Score',
+    colPrice: 'Today',
+    colTrend: '90 days',
+    otherSizes: 'Other sizes',
+    empty: 'We have not added TVs at this size yet.',
+  },
+
+  model: {
+    sizes: 'Other sizes of this TV',
+    fits: (range: string) => `Fits a seat ${range} from the screen.`,
+    specs: 'Specs',
+    panel: 'Panel',
+    refresh: 'Refresh rate',
+    hdmi: 'HDMI 2.1 ports',
+    brightness: 'Peak brightness (HDR)',
+    zones: 'Dimming zones',
+    hdrFormats: 'HDR formats',
+    os: 'Smart TV system',
+    year: 'Model year',
+    modelNumber: 'Model number',
+    msrp: 'Launch price',
+    unknown: 'Not published',
+    compare: 'Compare with similar TVs',
+  },
+
+  crowd: {
+    title: 'Which would you buy?',
+    lede: 'Pick one. You will see what other shoppers looking at this size chose.',
+    yourPick: 'Your pick',
+    votes: (n: number) => (n === 1 ? '1 vote' : `${n.toLocaleString()} votes`),
+    first: 'You are one of the first to vote at this size.',
+    change: 'Tap another TV to change your vote.',
+  },
+
+  deals: {
+    title: 'TV price drops',
+    lede: 'Every TV below its usual price, compared with what it sold for over the last 90 days. Checked each morning at Best Buy, Amazon and Walmart.',
+  },
+
+  monitor: {
+    title: 'How far are your eyes from the monitor?',
+    lede: 'Text looks sharp when pixels are too small to see from where you sit. Set your distance and we will show which size and resolution get there.',
+    needs: (ppi: number) => `You need about ${ppi} pixels per inch to stop seeing pixels.`,
+    sharp: 'Sharp',
+    fine: 'Fine',
+    soft: 'Soft',
+    sharpHelp: 'Pixels invisible from your seat',
+    fineHelp: 'Within 15% — most people will not notice',
+    softHelp: 'You may see jagged text',
+    standard: 'Standard 16:9',
+    ultrawide: 'Ultrawide 21:9',
+    superwide: 'Super ultrawide 32:9',
+    all: 'All',
+    gaming: 'Gaming',
+    work: 'Work',
+    ppi: 'PPI',
+    showSoft: 'Show soft options',
+    hideSoft: 'Hide soft options',
+  },
+
+  guides: {
+    title: 'Guides',
+    lede: 'Short answers to the questions people ask before buying a screen.',
+    minutes: (n: number) => `${n} min read`,
+    back: 'All guides',
+  },
+
+  footer: {
+    method: 'How we pick',
+    methodText:
+      'Sizes follow the SMPTE and THX viewing-angle guidance. TVs are ranked from published specs and lab measurements, never from paid placement.',
+    prices: (t: string) => `Prices last checked ${t}.`,
+    pricesNever: 'Prices are checked every morning.',
+    disclosure:
+      'Some store links are affiliate links. If you buy through them we may earn a commission, at no extra cost to you. It never changes our ranking.',
+  },
+
+  faqTitle: 'Common questions',
+
+  distance: {
+    hubTitle: 'TV size by viewing distance',
+    hubLede: 'How far you sit decides how big a TV should be. Find your distance, see the size, and jump to the TVs worth buying at that size.',
+    crumb: 'TV size by distance',
+    colDistance: 'Distance',
+    colRecommended: 'Right size',
+    colImmersive: 'Cinema feel',
+    everySize: (dist: string) => `Every size from ${dist}`,
+    colSize: 'Size',
+    colLooks: 'How it looks',
+    colAngle: 'View angle',
+    useCalculator: 'Measure your exact distance',
+    others: 'Other distances',
+    picksTitle: (n: number) => `${n}-inch TVs worth buying`,
+  },
+
+  notFound: {
+    title: 'This page is not here',
+    body: 'The link may be old. Measure your room from the home page instead.',
+    home: 'Go to the home page',
+  },
+};
+
+export type Copy = typeof en;
+
+const zh: Copy = {
+  siteName: 'My Screen Size Calculator',
+  nav: { tv: '电视尺寸', deals: '降价', monitor: '显示器', guides: '选购指南' },
+  langSwitch: 'English',
+  langSwitchLabel: '切换到英文',
+
+  home: {
+    title: '你的沙发离电视有多远？',
+    lede: '把卷尺拉到你坐的位置。我们算出该买多大，再告诉你这个尺寸今天哪几台最值得买。',
+    answerPrefix: '买',
+    answerInch: (n) => `${n} 英寸`,
+    why: (dist, deg) => `在 ${dist} 外，它大约占你视野的 ${deg}°，看节目、看电影都舒服。`,
+    goBigger: (n) => `想要影院感？可以上 ${n} 寸。`,
+    showSize: (n) => `${n} 寸`,
+    sizeChoice: '尺寸',
+    useLabel: '平时主要看什么？',
+    budgetLabel: '预算',
+    budgetAny: '不限',
+    budgetUpTo: (s) => `${s} 以内`,
+    picksTitle: (n) => `值得买的 ${n} 寸电视`,
+    picksEmpty: '这个预算买不到这个尺寸。提高预算，或者换小一号。',
+    picksNoData: '这个尺寸的电视还在整理中，先看看相邻尺寸。',
+    seeAll: (n) => `查看全部 ${n} 寸电视`,
+    dealsTitle: '今天降价的',
+    dealsLede: '比过去 90 天常见价格便宜的电视。',
+    dealsEmpty: '今天没有明显比平时便宜的电视。我们每天早上都会重新查。',
+    sizesTitle: '各尺寸按真实比例',
+    sizesLede: '都放在同一个电视柜上比较。点一个尺寸，看我们推荐哪几台。',
+    guidesTitle: '买之前看看',
+  },
+
+  tape: {
+    label: '眼睛到屏幕的距离',
+    unitImperial: '英尺',
+    unitMetric: '米',
+    less: '近一点',
+    more: '远一点',
+  },
+
+  scene: {
+    caption: (dist) => `从你的座位（${dist}）看过去的样子`,
+    taped: (n) => `墙上胶带贴出的 ${n} 寸`,
+  },
+
+  use: {
+    everyday: '什么都看',
+    movies: '晚上看电影',
+    bright: '白天、客厅很亮',
+    gaming: '打游戏',
+    sports: '看体育',
+  },
+
+  pick: {
+    best: '画质最好',
+    value: '最划算',
+    budget: '省钱之选',
+    bestWhy: '按你的用途得分最高。',
+    valueWhy: '分数和最好的那台只差 1 分以内，价格更低。',
+    budgetWhy: '大多数客厅够用，价格低很多。',
+    details: '详情',
+    meta: (panel, year) => `${panel} 面板，${year} 款`,
+    scoreFor: (use, score) => `用途「${use}」得分 ${score}（满分 10）`,
+  },
+
+  price: {
+    at: (r) => `${r}`,
+    listOnly: '官方定价，尚未查到实时价格',
+    lowest: '90 天最低价',
+    good: (pct) => `比平时便宜 ${pct}%`,
+    normal: '正常价格',
+    high: (pct) => `比平时贵 ${pct}%`,
+    newTracking: '刚开始记录价格',
+    low90: (s) => `90 天最低 ${s}`,
+    wasList: (s) => `原价 ${s}`,
+    outOfStock: '缺货',
+    checked: (t) => `查价时间 ${t}`,
+    viewAt: (r) => `去 ${r} 看看`,
+    history: '价格走势',
+    historyEmpty: '这台电视刚开始记录价格，每天早上查一次，走势会慢慢画出来。',
+    allRetailers: '各商店价格',
+  },
+
+  verdictShort: {
+    lowest: '90 天最低',
+    good: '低于平时',
+    normal: '正常价',
+    high: '高于平时',
+    new: '新记录',
+  },
+
+  scores: {
+    title: '评分',
+    overall: '得分',
+    contrast: '对比度',
+    brightness: '亮度',
+    motion: '流畅度与游戏',
+    hdr: 'HDR 格式',
+    processing: '画面处理',
+    outOf: '满分 10',
+    method: '评分依据公开规格和实验室测量：面板类型、背光分区、峰值亮度、刷新率和 HDMI 2.1 接口数，再按你的用途加权。',
+  },
+
+  pros: '优点',
+  cons: '注意',
+
+  fit: {
+    small: '从你的位置看偏小',
+    'slightly-small': '稍微小一点',
+    ideal: '大小正合适',
+    immersive: '有影院感',
+    'too-big': '对这个房间太大了',
+  },
+
+  sizePage: {
+    title: (n) => `${n} 寸电视怎么选`,
+    lede: (n, range) => `坐在 ${range} 外看 ${n} 寸最合适。下面是我们会买的几台，按你的用途排序，附今天的价格。`,
+    month: (m) => `更新于 ${m}`,
+    fromSeat: (dist, fit) => `从你的位置（${dist}）看：${fit}。`,
+    allTitle: (n, c) => `我们跟踪的 ${c} 台 ${n} 寸电视`,
+    colTv: '电视',
+    colScore: '得分',
+    colPrice: '今日价格',
+    colTrend: '90 天',
+    otherSizes: '其他尺寸',
+    empty: '这个尺寸还没有收录电视。',
+  },
+
+  model: {
+    sizes: '这款的其他尺寸',
+    fits: (range) => `适合离屏幕 ${range} 的座位。`,
+    specs: '规格',
+    panel: '面板',
+    refresh: '刷新率',
+    hdmi: 'HDMI 2.1 接口',
+    brightness: '峰值亮度（HDR）',
+    zones: '背光分区',
+    hdrFormats: 'HDR 格式',
+    os: '系统',
+    year: '型号年份',
+    modelNumber: '型号',
+    msrp: '首发价',
+    unknown: '未公布',
+    compare: '和同类电视比较',
+  },
+
+  crowd: {
+    title: '你会买哪台？',
+    lede: '选一台，看看其他在看这个尺寸的人选了什么。',
+    yourPick: '你的选择',
+    votes: (n) => `${n.toLocaleString()} 票`,
+    first: '你是这个尺寸最早投票的人之一。',
+    change: '点另一台可以改选。',
+  },
+
+  deals: {
+    title: '电视降价',
+    lede: '所有低于平时价格的电视，和过去 90 天的售价比较。每天早上查 Best Buy、Amazon 和 Walmart。',
+  },
+
+  monitor: {
+    title: '你的眼睛离显示器多远？',
+    lede: '像素小到在你的位置看不出来，文字才清楚。设好距离，我们告诉你哪些尺寸和分辨率能做到。',
+    needs: (ppi) => `你需要大约 ${ppi} PPI（每英寸像素）才看不出像素点。`,
+    sharp: '清晰',
+    fine: '够用',
+    soft: '偏糊',
+    sharpHelp: '在你的位置看不出像素',
+    fineHelp: '差距在 15% 以内，多数人察觉不到',
+    softHelp: '文字边缘可能有锯齿',
+    standard: '标准 16:9',
+    ultrawide: '带鱼屏 21:9',
+    superwide: '超宽带鱼屏 32:9',
+    all: '全部',
+    gaming: '游戏',
+    work: '办公',
+    ppi: 'PPI',
+    showSoft: '显示偏糊的选项',
+    hideSoft: '隐藏偏糊的选项',
+  },
+
+  guides: {
+    title: '选购指南',
+    lede: '买屏幕之前大家最常问的问题，简短回答。',
+    minutes: (n) => `${n} 分钟读完`,
+    back: '全部指南',
+  },
+
+  footer: {
+    method: '我们怎么挑',
+    methodText: '尺寸建议依据 SMPTE 和 THX 的视角标准。电视排名来自公开规格和实验室测量，不接受付费排位。',
+    prices: (t) => `价格最近一次检查：${t}。`,
+    pricesNever: '价格每天早上检查一次。',
+    disclosure: '部分商店链接是联盟链接，你通过它购买，我们可能获得佣金，你不用多付钱，也不影响排名。',
+  },
+
+  faqTitle: '常见问题',
+
+  distance: {
+    hubTitle: '按观看距离选电视尺寸',
+    hubLede: '坐多远决定电视该多大。找到你的距离，看推荐尺寸，再去看这个尺寸值得买的电视。',
+    crumb: '按距离选尺寸',
+    colDistance: '距离',
+    colRecommended: '合适尺寸',
+    colImmersive: '影院感',
+    everySize: (dist) => `从 ${dist} 看各个尺寸`,
+    colSize: '尺寸',
+    colLooks: '看起来',
+    colAngle: '视角',
+    useCalculator: '量一下你的准确距离',
+    others: '其他距离',
+    picksTitle: (n) => `值得买的 ${n} 寸电视`,
+  },
+
+  notFound: {
+    title: '这个页面不存在',
+    body: '链接可能过期了。回首页量一下你的房间吧。',
+    home: '回到首页',
+  },
+};
+
+export const COPY: Record<Lang, Copy> = { en, zh };
+
+export function copyFor(lang: Lang): Copy {
+  return COPY[lang];
+}
+
+/* ------------------------------ formatting ------------------------------ */
+
+export function formatDistance(meters: number, unit: 'imperial' | 'metric', lang: Lang): string {
+  if (unit === 'metric') return lang === 'zh' ? `${meters.toFixed(1)} 米` : `${meters.toFixed(1)} m`;
+  const totalIn = Math.round(meters * 39.3701);
+  const ft = Math.floor(totalIn / 12);
+  const inch = totalIn % 12;
+  if (lang === 'zh') return inch ? `${ft} 英尺 ${inch} 英寸` : `${ft} 英尺`;
+  return inch ? `${ft} ft ${inch} in` : `${ft} ft`;
+}
+
+export function formatDistanceRange(min: number, max: number, lang: Lang): string {
+  const ft = (m: number) => Math.round(m * 3.28084 * 2) / 2; // nearest half foot
+  const m = (v: number) => v.toFixed(1);
+  return lang === 'zh'
+    ? `${m(min)}–${m(max)} 米（${ft(min)}–${ft(max)} 英尺）`
+    : `${ft(min)}–${ft(max)} ft (${m(min)}–${m(max)} m)`;
+}
+
+export function formatCheckedAt(d: Date | null, lang: Lang): string | null {
+  if (!d) return null;
+  return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
+    timeZone: 'America/New_York',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(d) + (lang === 'zh' ? '（美东）' : ' ET');
+}
+
+export function monthLabel(lang: Lang, d = new Date()): string {
+  return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: 'long',
+  }).format(d);
+}

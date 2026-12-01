@@ -1,57 +1,44 @@
-import type { Metadata } from 'next';
-import { Sora, IBM_Plex_Sans } from 'next/font/google';
-import { ThemeProvider } from '@/components/providers/ThemeProvider';
-import { LanguageProvider } from '@/components/providers/LanguageProvider';
-import { LayoutShell } from '@/components/layout/LayoutShell';
+import type { Metadata, Viewport } from 'next';
+import { Archivo } from 'next/font/google';
+import { BRAND, SITE_URL } from '@/lib/seo';
 import './globals.css';
 
-const sora = Sora({
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-heading',
-  display: 'swap',
-});
-
-const ibmPlex = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-body',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'WhatScreenSize - Screen Size Calculator',
-  description: 'Find the perfect TV size and monitor resolution for your viewing distance. Expert recommendations backed by SMPTE and THX standards.',
-  openGraph: {
-    title: 'WhatScreenSize - Screen Size Calculator',
-    description: 'Find the perfect TV size and monitor resolution for your viewing distance.',
-    images: ['/assets/og-image.png'],
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: BRAND, template: `%s | ${BRAND}` },
+  applicationName: BRAND,
+  icons: { icon: '/icon.svg' },
+  twitter: { card: 'summary_large_image' },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const ga = process.env.NEXT_PUBLIC_GA_ID;
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
-        {/* Google Analytics */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
-            `,
-          }}
-        />
+        {ga && (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(ga)});`,
+              }}
+            />
+          </>
+        )}
       </head>
-      <body className={`${sora.variable} ${ibmPlex.variable} font-body antialiased`}>
-        <ThemeProvider>
-          <LanguageProvider>
-            <LayoutShell>{children}</LayoutShell>
-          </LanguageProvider>
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

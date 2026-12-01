@@ -37,3 +37,12 @@ drizzle/meta/
 
 # brainstorm scratch
 .superpowers/
+
+# price scraper secrets
+scraper/.env
+scraper/node_modules/
+
+# local test output
+test-results/
+playwright-report/
+.playwright-mcp/

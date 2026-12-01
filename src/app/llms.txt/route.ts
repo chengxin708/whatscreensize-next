@@ -1,0 +1,52 @@
+import { availableSizes, listingsForSize, pricesUpdatedAt } from '@/lib/catalog/data';
+import { listGuides } from '@/lib/guides';
+import { DISTANCE_FEET, distanceSlug } from '@/lib/faq';
+import { tvSizeGuide } from '@/lib/calculators';
+import { picksFor, toCompact } from '@/lib/reco/recommend';
+import { formatUsd } from '@/lib/pricing/stats';
+import { absolute, BRAND } from '@/lib/seo';
+
+/** /llms.txt — a plain-text map of the site for AI assistants and answer engines. */
+export const dynamic = 'force-static';
+
+export function GET() {
+  const updated = pricesUpdatedAt();
+  const lines: string[] = [
+    `# ${BRAND}`,
+    '',
+    '> Tells you what size TV to buy for how far you sit, then which TVs are worth buying at that size, with prices from Best Buy, Amazon and Walmart checked every morning (US market).',
+    '',
+    'How sizes are chosen: the screen should fill about 30° of your horizontal view for TV and movies (SMPTE guideline); about 36° feels like a cinema (close to THX). Sizes are rounded up to sizes stores sell.',
+    'How TVs are ranked: scores from published specs and lab measurements (panel type, dimming zones, peak HDR brightness, refresh rate, HDMI 2.1 ports), weighted by use: everyday, movies at night, bright rooms, gaming, sports. No paid placement.',
+    updated ? `Prices last checked: ${updated.toISOString()}` : 'Prices are checked every morning.',
+    '',
+    '## TV size by distance',
+    `- [TV size by viewing distance chart](${absolute('/tv-size')})`,
+    ...DISTANCE_FEET.map((ft) => {
+      const g = tvSizeGuide(ft * 0.3048);
+      return `- [What size TV for ${ft} feet](${absolute(`/tv-size/${distanceSlug(ft)}`)}): ${g.recommended} inches (${g.immersive} inches for a cinema feel)`;
+    }),
+    '',
+    '## Best TVs by size (all-round ranking)',
+  ];
+  for (const { size, count } of availableSizes(3)) {
+    const p = picksFor(listingsForSize(size).map(toCompact), 'everyday');
+    const fmt = (k: 'best' | 'value' | 'budget', label: string) =>
+      p[k] ? `${label}: ${p[k]!.name} (${p[k]!.priceIsMsrp ? 'launch price ' : ''}${formatUsd(p[k]!.priceCents)})` : null;
+    const picks = [fmt('best', 'best picture'), fmt('value', 'best value'), fmt('budget', 'spend less')].filter(Boolean).join('; ');
+    lines.push(`- [Best ${size}-inch TVs](${absolute(`/tv/${size}`)}), ${count} TVs tracked. ${picks}`);
+  }
+  lines.push(
+    '',
+    '## Other tools',
+    `- [TV price drops today](${absolute('/deals')})`,
+    `- [Monitor size and resolution calculator](${absolute('/monitor')})`,
+    '',
+    '## Guides',
+    ...listGuides().map((g) => `- [${g.title}](${absolute(`/guides/${g.slug}`)}): ${g.description}`),
+    '',
+    `Chinese (Simplified) version of every page: ${absolute('/zh')}`,
+    ''
+  );
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

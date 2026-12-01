@@ -1,0 +1,149 @@
+/**
+ * The wall as seen from the couch, in perspective. Everything is placed in
+ * metres and projected, so moving the seat back really does shrink the TV.
+ */
+
+const W = 960;
+const H = 420;
+const F = W / 2 / Math.tan((38 * Math.PI) / 180); // ~76° horizontal field of view
+const HORIZON = 150;
+const EYE = 1.05; // seated eye height, metres
+
+const DIAG_TO_W = 0.8716 * 0.0254; // 16:9 width per diagonal inch, metres
+
+interface Props {
+  distanceM: number;
+  size: number;
+  tapedSize?: number | null;
+  caption: string;
+  tapedLabel?: string;
+  sizeLabel: string;
+}
+
+export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, sizeLabel }: Props) {
+  const d = Math.max(0.6, distanceM);
+  const sx = (x: number) => W / 2 + (F * x) / d;
+  const sy = (y: number) => HORIZON - (F * (y - EYE)) / d;
+  const px = (m: number) => (F * m) / d;
+
+  const tvW = size * DIAG_TO_W;
+  const tvH = (tvW * 9) / 16;
+  const consoleW = Math.max(1.8, tvW + 0.3);
+  const consoleH = 0.5;
+  const feet = 0.07;
+  const tvBottom = consoleH + feet;
+
+  const floorY = sy(0);
+  const tvRect = { x: sx(-tvW / 2), y: sy(tvBottom + tvH), w: px(tvW), h: px(tvH) };
+
+  const taped = tapedSize && tapedSize !== size ? tapedSize * DIAG_TO_W : null;
+  const tapeW = Math.max(2, px(0.048));
+  const tapedRect = taped
+    ? { x: sx(-taped / 2), y: sy(tvBottom + (taped * 9) / 16), w: px(taped), h: px((taped * 9) / 16) }
+    : null;
+
+  const lampX = -(consoleW / 2 + 0.55);
+
+  return (
+    <figure className="m-0">
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full h-auto rounded-[6px]" role="img" aria-label={caption}>
+        <defs>
+          <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#222b38" />
+            <stop offset="0.55" stopColor="#11151c" />
+            <stop offset="1" stopColor="#0b0e13" />
+          </linearGradient>
+          <linearGradient id="glare" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff" stopOpacity="0.07" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <clipPath id="room">
+            <rect width={W} height={H} rx="6" />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#room)">
+          {/* wall + floor */}
+          <rect width={W} height={H} fill="var(--color-wall)" />
+          {floorY < H && <rect x={0} y={floorY} width={W} height={H - floorY} fill="var(--color-floor)" />}
+          {floorY < H && <rect x={0} y={floorY - px(0.09)} width={W} height={px(0.09)} fill="#f6f6f3" />}
+
+          {/* floor lamp for scale */}
+          <g fill="#9aa1a9">
+            <rect x={sx(lampX) - px(0.012)} y={sy(1.45)} width={px(0.024)} height={px(1.45)} />
+            <path
+              d={`M${sx(lampX - 0.18)} ${sy(1.45)} L${sx(lampX + 0.18)} ${sy(1.45)} L${sx(lampX + 0.12)} ${sy(1.75)} L${sx(lampX - 0.12)} ${sy(1.75)} Z`}
+              fill="#c5cad0"
+            />
+            <ellipse cx={sx(lampX)} cy={sy(0)} rx={px(0.16)} ry={px(0.025)} />
+          </g>
+
+          {/* media console */}
+          <rect x={sx(-consoleW / 2)} y={sy(consoleH)} width={px(consoleW)} height={px(consoleH)} fill="#cfc6b8" />
+          <rect x={sx(-consoleW / 2)} y={sy(consoleH)} width={px(consoleW)} height={px(0.03)} fill="#b9ae9d" />
+          <line
+            x1={sx(0)}
+            x2={sx(0)}
+            y1={sy(consoleH - 0.06)}
+            y2={sy(0.06)}
+            stroke="#b9ae9d"
+            strokeWidth={Math.max(1, px(0.008))}
+          />
+
+          {/* painter's tape outline of the alternative size */}
+          {tapedRect && (
+            <g>
+              <rect
+                x={tapedRect.x}
+                y={tapedRect.y}
+                width={tapedRect.w}
+                height={tapedRect.h}
+                fill="none"
+                stroke="var(--color-painter)"
+                strokeOpacity="0.82"
+                strokeWidth={tapeW}
+              />
+              {tapedLabel && (
+                <text
+                  x={tapedRect.x + tapeW}
+                  y={tapedRect.y - tapeW - 4}
+                  fill="var(--color-painter)"
+                  fontSize="17"
+                  fontWeight="700"
+                  style={{ fontVariationSettings: '"wdth" 80' }}
+                >
+                  {tapedLabel}
+                </text>
+              )}
+            </g>
+          )}
+
+          {/* the TV */}
+          <rect x={sx(-tvW * 0.32)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} fill="#2b3038" />
+          <rect x={sx(tvW * 0.32) - px(0.05)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} fill="#2b3038" />
+          <rect x={tvRect.x} y={tvRect.y} width={tvRect.w} height={tvRect.h} rx={Math.max(1.5, px(0.008))} fill="#05070a" />
+          <rect
+            x={tvRect.x + px(0.008)}
+            y={tvRect.y + px(0.008)}
+            width={Math.max(0, tvRect.w - px(0.016))}
+            height={Math.max(0, tvRect.h - px(0.016))}
+            fill="url(#screen)"
+          />
+          <rect x={tvRect.x + tvRect.w * 0.15} y={tvRect.y} width={tvRect.w * 0.3} height={tvRect.h} fill="url(#glare)" />
+          <text
+            x={tvRect.x + Math.max(8, px(0.04))}
+            y={tvRect.y + tvRect.h - Math.max(8, px(0.04))}
+            fill="#fff"
+            fillOpacity="0.7"
+            fontSize={Math.min(34, Math.max(14, px(0.09)))}
+            fontWeight="800"
+            style={{ fontVariationSettings: '"wdth" 66' }}
+          >
+            {sizeLabel}
+          </text>
+        </g>
+      </svg>
+      <figcaption className="mt-2 text-[14px] text-ink-3">{caption}</figcaption>
+    </figure>
+  );
+}

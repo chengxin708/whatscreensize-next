@@ -1,0 +1,69 @@
+/**
+ * Shapes of the JSON files under /data. The catalog is edited by hand;
+ * the price files are written every morning by the NAS scraper.
+ */
+
+export type RetailerId = 'bestbuy' | 'amazon' | 'walmart';
+
+export const RETAILER_NAMES: Record<RetailerId, string> = {
+  bestbuy: 'Best Buy',
+  amazon: 'Amazon',
+  walmart: 'Walmart',
+};
+
+export interface CatalogSku {
+  size: number;
+  /** manufacturer model number, e.g. OLED65C5PUA; null when only a retailer id is known */
+  model: string | null;
+  /** launch list price in USD */
+  msrp: number | null;
+  ids?: Partial<Record<RetailerId, string | null>>;
+}
+
+export interface CatalogFamily {
+  slug: string; // lg-c5
+  brand: string;
+  family: string; // C5
+  name: string; // LG C5 OLED evo
+  year: number;
+  tier: 'flagship' | 'premium' | 'mid' | 'budget';
+  panel: 'OLED' | 'QD-OLED' | 'Mini-LED' | 'LED';
+  panelDetail?: string | null;
+  refreshHz: number | null;
+  hdmi21: number | null;
+  peakNits: number | null;
+  zones: number | null;
+  dolbyVision: boolean | null;
+  hdr10Plus: boolean | null;
+  os: string | null;
+  notes?: string | null;
+  sources?: string[];
+  skus: CatalogSku[];
+}
+
+export interface Catalog {
+  families: CatalogFamily[];
+}
+
+export interface OfferRecord {
+  itemId?: string;
+  url?: string;
+  priceCents?: number;
+  listPriceCents?: number;
+  inStock?: boolean;
+  checkedAt?: string; // ISO
+  lastSuccessAt?: string; // ISO
+  error?: string;
+}
+
+export interface OffersFile {
+  updatedAt: string | null;
+  offers: Record<string, Partial<Record<RetailerId, OfferRecord>>>;
+}
+
+/** sku slug → [day, lowest in-stock cents] sorted by day */
+export type HistoryFile = Record<string, Array<[string, number]>>;
+
+export function skuSlug(familySlug: string, size: number): string {
+  return `${familySlug}-${size}`;
+}

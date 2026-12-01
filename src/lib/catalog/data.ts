@@ -1,0 +1,71 @@
+import 'server-only';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { buildListings, type TVListing } from './listings';
+import type { Catalog, HistoryFile, OffersFile } from './types';
+
+const DATA_DIR = path.join(process.cwd(), 'data');
+
+function readJson<T>(rel: string, fallback: T): T {
+  try {
+    return JSON.parse(readFileSync(path.join(DATA_DIR, rel), 'utf8')) as T;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return fallback;
+    throw e;
+  }
+}
+
+let cache: { listings: TVListing[]; updatedAt: Date | null } | null = null;
+
+/** Everything is read once per build (the site is static). */
+function load() {
+  if (cache) return cache;
+  const catalog = readJson<Catalog>('catalog/tvs.json', { families: [] });
+  const offers = readJson<OffersFile>('prices/offers.json', { updatedAt: null, offers: {} });
+  const history = readJson<HistoryFile>('prices/history.json', {});
+  cache = {
+    listings: buildListings(catalog, offers, history),
+    updatedAt: offers.updatedAt ? new Date(offers.updatedAt) : null,
+  };
+  return cache;
+}
+
+export function allListings(): TVListing[] {
+  return load().listings;
+}
+
+export function pricesUpdatedAt(): Date | null {
+  return load().updatedAt;
+}
+
+export function listingsForSize(size: number): TVListing[] {
+  return allListings().filter((l) => l.sizeInches === size);
+}
+
+export function listingsForFamily(familySlug: string): TVListing[] {
+  return allListings()
+    .filter((l) => l.familySlug === familySlug)
+    .sort((a, b) => a.sizeInches - b.sizeInches);
+}
+
+export function findListing(size: number, familySlug: string): TVListing | null {
+  return allListings().find((l) => l.sizeInches === size && l.familySlug === familySlug) ?? null;
+}
+
+/** Sizes with at least `min` TVs, ascending. */
+export function availableSizes(min = 1): Array<{ size: number; count: number }> {
+  const counts = new Map<number, number>();
+  for (const l of allListings()) counts.set(l.sizeInches, (counts.get(l.sizeInches) ?? 0) + 1);
+  return [...counts.entries()]
+    .filter(([, c]) => c >= min)
+    .sort(([a], [b]) => a - b)
+    .map(([size, count]) => ({ size, count }));
+}
+
+/** TVs at a 90-day low or clearly below their usual price, biggest drop first. */
+export function deals(limit = 12): TVListing[] {
+  return allListings()
+    .filter((l) => l.stats && (l.stats.verdict === 'lowest' || l.stats.verdict === 'good'))
+    .sort((a, b) => a.stats!.vsAvg90 - b.stats!.vsAvg90)
+    .slice(0, limit);
+}

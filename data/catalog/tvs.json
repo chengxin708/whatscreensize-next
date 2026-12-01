@@ -1,0 +1,1972 @@
+{
+  "families": [
+    {
+      "slug": "lg-g6",
+      "brand": "LG",
+      "family": "G6",
+      "name": "LG G6 OLED evo",
+      "year": 2026,
+      "tier": "flagship",
+      "panel": "OLED",
+      "panelDetail": "WOLED, Primary RGB Tandem 2.0 ('Hyper Radiant') panel on 55-83 in; 97 in (OLED97G6WUA, $24,999, excluded) uses the older panel; US units ship with a flush wall mount, not a stand",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": 2932,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "LG's best 2026 OLED: brightest OLED Tom's Guide has measured (Filmmaker Mode), excellent anti-glare coating, 4x HDMI 2.1 / 165Hz; no HDR10+ or Dolby Vision 2. Peak = Tom's Guide lab, 10% window, Filmmaker Mode. LG spec sheet lists '120Hz native (VRR 165Hz)'; 165 = max 4K refresh.",
+      "sources": [
+        "https://www.lg.com/us/press-release/lg-announces-pricing-and-availability-for-2026-flagship-tv-models",
+        "https://www.lg.com/us/tvs/lg-oled65g6wua-oled-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/g6-oled",
+        "https://www.tomsguide.com/computing/macbooks/apples-new-macbook-pro-just-smashed-our-labs-display-brightness-records"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "OLED55G6WUA",
+          "msrp": 2499,
+          "ids": {
+            "bestbuy": "6673125"
+          }
+        },
+        {
+          "size": 65,
+          "model": "OLED65G6WUA",
+          "msrp": 3399,
+          "ids": {
+            "bestbuy": "6673119"
+          }
+        },
+        {
+          "size": 77,
+          "model": "OLED77G6WUA",
+          "msrp": 4499,
+          "ids": {
+            "bestbuy": "6673143"
+          }
+        },
+        {
+          "size": 83,
+          "model": "OLED83G6WUA",
+          "msrp": 6499,
+          "ids": {
+            "bestbuy": "6673110"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lg-mrgb95b",
+      "brand": "LG",
+      "family": "MRGB95",
+      "name": "LG Micro RGB evo MRGB95",
+      "year": 2026,
+      "tier": "flagship",
+      "panel": "Mini-LED",
+      "panelDetail": "Full-array RGB Mini LED ('Micro RGB evo', Micro Dimming Ultra), VA LCD; LG cites 'more than a thousand' dimming zones but no per-size count",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "LG's first RGB Mini LED flagship for big screens (75-100 in): extremely bright, 4x HDMI 2.1 up to 4K@165Hz / 1080p@330Hz, but RTINGS found a poorly tuned RGB backlight with color/temperature issues - worst of the 2026 RGB flagships. No measured 10%-window figure found (RTINGS numbers are member-locked).",
+      "sources": [
+        "https://www.lg.com/us/press-release/micro-rgb-evo-2026",
+        "https://www.lg.com/us/tvs/lg-75mrgb95bua-mrgb-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/mrgb95b",
+        "https://www.ecoustics.com/products/lgs-new-micro-rgb-evo/"
+      ],
+      "skus": [
+        {
+          "size": 75,
+          "model": "75MRGB95BUA",
+          "msrp": 4999.99,
+          "ids": {
+            "bestbuy": "6673111"
+          }
+        },
+        {
+          "size": 86,
+          "model": "86MRGB95BUA",
+          "msrp": 6999.99,
+          "ids": {
+            "bestbuy": "6673134"
+          }
+        },
+        {
+          "size": 100,
+          "model": "100MRGB95BU",
+          "msrp": 7999.99,
+          "ids": {
+            "bestbuy": "6673141"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lg-c6",
+      "brand": "LG",
+      "family": "C6",
+      "name": "LG C6 OLED evo",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "OLED",
+      "panelDetail": "WOLED (OLED EX, non-tandem) on 42/55/65; 48 in uses an RGB tandem panel; 42 in lacks Brightness Booster (dimmer). 77/83 in are sold as the separate C6H.",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": 1355,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "The default mid/high OLED pick: near-perfect contrast, Dolby Vision, 4x HDMI 2.1 @165Hz, great for gaming; only a small step over the C5 and glossy screen shows reflections. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://www.lg.com/us/press-release/lg-announces-pricing-and-availability-for-2026-flagship-tv-models",
+        "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/c6-oled-2026",
+        "https://www.tomsguide.com/tvs/oled-tvs/lg-c6-oled-review"
+      ],
+      "skus": [
+        {
+          "size": 42,
+          "model": "OLED42C6PUA",
+          "msrp": 1399,
+          "ids": {
+            "bestbuy": "6673131"
+          }
+        },
+        {
+          "size": 48,
+          "model": "OLED48C6PUA",
+          "msrp": 1599,
+          "ids": {
+            "bestbuy": "6673113"
+          }
+        },
+        {
+          "size": 55,
+          "model": "OLED55C6PUA",
+          "msrp": 1999,
+          "ids": {
+            "bestbuy": "6673121"
+          }
+        },
+        {
+          "size": 65,
+          "model": "OLED65C6PUA",
+          "msrp": 2699,
+          "ids": {
+            "bestbuy": "6673112"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lg-c6h",
+      "brand": "LG",
+      "family": "C6H",
+      "name": "LG C6H OLED evo",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "OLED",
+      "panelDetail": "WOLED, Primary RGB Tandem 2.0 ('Hyper Radiant') panel - same panel tech as G6; 77/83 in only",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "Large-size C-series with the newer tandem panel: brighter and more colorful than the 42-65 in C6, G6-class picture without the flush-mount design. LG's March press release listed these sizes as OLED77C6PUA/OLED83C6PUA; LG.com, RTINGS and Best Buy use C6HUP. No 10%-window measurement found.",
+      "sources": [
+        "https://www.lg.com/us/press-release/lg-announces-pricing-and-availability-for-2026-flagship-tv-models",
+        "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/c6h-oled"
+      ],
+      "skus": [
+        {
+          "size": 77,
+          "model": "OLED77C6HUP",
+          "msrp": 3699,
+          "ids": {
+            "bestbuy": "6673142"
+          }
+        },
+        {
+          "size": 83,
+          "model": "OLED83C6HUP",
+          "msrp": 5299,
+          "ids": {
+            "bestbuy": "6673139"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lg-b6",
+      "brand": "LG",
+      "family": "B6",
+      "name": "LG B6 OLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "OLED",
+      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as Samsung S85H / Sony Bravia 6 per RTINGS); 48 in is a Best Buy exclusive",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": 695,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "Cheapest LG OLED: same inky blacks, Dolby Vision and 4x HDMI 2.1 (120Hz) as the C6 but much dimmer HDR. B6E variant (OLED55/65/77B6EUA) is the same TV with a simpler remote. RTINGS lists an OLED55B6GUA but LG.com does not sell a 55-in B6, so it is omitted. Launch MSRP for 48 in not found. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/b6-oled-2026",
+        "https://www.rtings.com/tv/reviews/lg/b6e-oled",
+        "https://www.tomsguide.com/tvs/4k-tvs/lg-b6-oled-tv-review"
+      ],
+      "skus": [
+        {
+          "size": 48,
+          "model": "OLED48B6GUA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6679051"
+          }
+        },
+        {
+          "size": 65,
+          "model": "OLED65B6GUA",
+          "msrp": 1999,
+          "ids": {
+            "bestbuy": "6673135",
+            "walmart": "19645622225"
+          }
+        },
+        {
+          "size": 77,
+          "model": "OLED77B6GUA",
+          "msrp": 2799,
+          "ids": {
+            "bestbuy": "6673117"
+          }
+        },
+        {
+          "size": 83,
+          "model": "OLED83B6GUA",
+          "msrp": 4499,
+          "ids": {
+            "bestbuy": "1334205"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lg-qned75b",
+      "brand": "LG",
+      "family": "QNED75",
+      "name": "LG QNED AI QNED75B",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "LED",
+      "panelDetail": "IPS LCD, no local dimming (LG markets it as 'QNED Mini LED'); 3 HDMI inputs (HDMI 2.0)",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": false,
+      "os": "webOS 26",
+      "notes": "LG's entry 2026 LED line: wide viewing angle is its only real strength; low contrast, low brightness, 60Hz, no HDMI 2.1, HDR10/HLG only. RTINGS says rival budget sets (Hisense, Vizio) are better. QNED74B variant has one fewer HDMI port. No official US launch MSRPs found.",
+      "sources": [
+        "https://www.lg.com/us/tvs/lg-65qned75bua-qned-4k-tv",
+        "https://www.rtings.com/tv/reviews/lg/qned75b"
+      ],
+      "skus": [
+        {
+          "size": 43,
+          "model": "43QNED75BUA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6673107"
+          }
+        },
+        {
+          "size": 50,
+          "model": "50QNED75BUA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6673099"
+          }
+        },
+        {
+          "size": 55,
+          "model": "55QNED75BUA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6673096"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65QNED75BUA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6673095"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75QNED75BUA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6673132"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85QNED75BUA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6673106"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "samsung-s95h",
+      "brand": "Samsung",
+      "family": "S95H",
+      "name": "Samsung S95H OLED",
+      "year": 2026,
+      "tier": "flagship",
+      "panel": "QD-OLED",
+      "panelDetail": "QD-OLED on 55/65/77 in; 83 in (QN83S95HAEXZA) is an RGB tandem WOLED; matte Glare Free screen; FloatLayer flush-mount metal-bezel design",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": 2721,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Samsung's best TV of 2026 and one of the brightest OLEDs tested; superb in bright rooms thanks to the matte coating. Inputs are now on the TV (4x HDMI 2.1); optional Wireless One Connect box adds 4 more. No Dolby Vision. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/",
+        "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s95h-sku-qn65s95hafxza/",
+        "https://www.rtings.com/tv/reviews/samsung/s95h-oled",
+        "https://www.tomsguide.com/tvs/oled-tvs/samsung-s95h-oled-tv-review"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "QN55S95HAFXZA",
+          "msrp": 2499.99,
+          "ids": {
+            "bestbuy": "6671661"
+          }
+        },
+        {
+          "size": 65,
+          "model": "QN65S95HAFXZA",
+          "msrp": 3399.99,
+          "ids": {
+            "bestbuy": "6671662"
+          }
+        },
+        {
+          "size": 77,
+          "model": "QN77S95HAFXZA",
+          "msrp": 4499.99,
+          "ids": {
+            "bestbuy": "6671658"
+          }
+        },
+        {
+          "size": 83,
+          "model": "QN83S95HAEXZA",
+          "msrp": 6499.99,
+          "ids": {
+            "bestbuy": "6671663"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "samsung-s90h",
+      "brand": "Samsung",
+      "family": "S90H",
+      "name": "Samsung S90H OLED",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "OLED",
+      "panelDetail": "WOLED in every US size (no QD-OLED in North America for 2026); 48/77 in use an RGB tandem WOLED, 42/55/65/83 standard WOLED; matte Glare Free screen",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": 1497,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "LG C6 rival: excellent bright-room OLED thanks to the matte coating, 4x HDMI 2.1 @165Hz; C6 is brighter in HDR and has Dolby Vision. 42-in likely dimmer and uses FreeSync Premium (not Pro). Peak = Tom's Guide 55-in, 10% window. Warehouse-club variants use 'HD' codes (e.g. QN65S90HDEXZA).",
+      "sources": [
+        "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/",
+        "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s90h-sku-qn65s90haexza/",
+        "https://www.rtings.com/tv/reviews/samsung/s90h-oled",
+        "https://www.rtings.com/tv/reviews/samsung/77s90h-oled",
+        "https://www.tomsguide.com/tvs/oled-tvs/samsung-s90h-oled-tv-review"
+      ],
+      "skus": [
+        {
+          "size": 42,
+          "model": "QN42S90HAEXZA",
+          "msrp": 1399.99,
+          "ids": {
+            "bestbuy": "6671659"
+          }
+        },
+        {
+          "size": 48,
+          "model": "QN48S90HAEXZA",
+          "msrp": 1599.99,
+          "ids": {
+            "bestbuy": "6671660"
+          }
+        },
+        {
+          "size": 55,
+          "model": "QN55S90HAEXZA",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6671591"
+          }
+        },
+        {
+          "size": 65,
+          "model": "QN65S90HAEXZA",
+          "msrp": 2699.99,
+          "ids": {
+            "bestbuy": "6671584"
+          }
+        },
+        {
+          "size": 77,
+          "model": "QN77S90HAEXZA",
+          "msrp": 3699.99,
+          "ids": {
+            "bestbuy": "6671592"
+          }
+        },
+        {
+          "size": 83,
+          "model": "QN83S90HAEXZA",
+          "msrp": 5299.99,
+          "ids": {
+            "bestbuy": "6671589"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "samsung-s85h",
+      "brand": "Samsung",
+      "family": "S85H",
+      "name": "Samsung S85H OLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "OLED",
+      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as LG B6 / Sony Bravia 6 per RTINGS); glossy screen",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": 771,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Samsung's entry OLED: OLED blacks and 4x HDMI 2.1 (4K@120Hz) at a lower price, but dim HDR, weaker reflection handling and older NQ4 Gen2 processor; no Dolby Vision. New 48-in size. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://news.samsung.com/us/samsung-upgrades-2026-oled-tvs-new-designs-expanded-premium-features/",
+        "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s85h-sku-qn65s85haexza/",
+        "https://www.rtings.com/tv/reviews/samsung/s85h-oled",
+        "https://www.tomsguide.com/tvs/oled-tvs/samsung-s90h-oled-tv-review"
+      ],
+      "skus": [
+        {
+          "size": 48,
+          "model": "QN48S85HAEXZA",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6671361"
+          }
+        },
+        {
+          "size": 55,
+          "model": "QN55S85HAEXZA",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6671360"
+          }
+        },
+        {
+          "size": 65,
+          "model": "QN65S85HAEXZA",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6671348"
+          }
+        },
+        {
+          "size": 77,
+          "model": "QN77S85HAEXZA",
+          "msrp": 2799.99,
+          "ids": {
+            "bestbuy": "6671347"
+          }
+        },
+        {
+          "size": 83,
+          "model": "QN83S85HAEXZA",
+          "msrp": 4499.99,
+          "ids": {
+            "bestbuy": "6671356"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "samsung-qn90h",
+      "brand": "Samsung",
+      "family": "QN90H",
+      "name": "Samsung QN90H Neo QLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "Quantum Mini LED full array (Neo QLED), Glare Free matte screen, NQ4 AI Gen2 processor; DLG up to 240Hz at reduced resolution",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Late-2026 (Nov) US release, 65/75/85 in only; adds Glare Free to the QN80H formula. Oddly listed below QN80H pricing on Samsung.com. msrp_usd = Samsung.com list price on 2026-12-01 (no launch press release found). Not yet reviewed - no brightness data. Samsung spec: all 4 HDMI ports accept 4K@144Hz.",
+      "sources": [
+        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
+      ],
+      "skus": [
+        {
+          "size": 65,
+          "model": "QN65QN90HAFXZA",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6688406"
+          }
+        },
+        {
+          "size": 75,
+          "model": "QN75QN90HAFXZA",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6688402"
+          }
+        },
+        {
+          "size": 85,
+          "model": "QN85QN90HAFXZA",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6688399"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "samsung-qn80h",
+      "brand": "Samsung",
+      "family": "QN80H",
+      "name": "Samsung QN80H Neo QLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "Quantum Mini LED full array (Neo QLED), VA LCD, glossy; 85/100 in add Supersize Picture Enhancer; DLG 240Hz at reduced resolution",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": 1149,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Mainstream Samsung Mini-LED: bright, punchy color and full HDMI 2.1 gaming (4K@144Hz on all 4 ports) up to 100 in; HDR highlights only decent, mediocre glare handling and viewing angles, no Dolby Vision. Peak = TechRadar 55-in, 10% window, Filmmaker Mode (1,204 nits in Standard).",
+      "sources": [
+        "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/",
+        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn80h-sku-qn65qn80hafxza/",
+        "https://www.rtings.com/tv/reviews/samsung/qn80h",
+        "https://www.techradar.com/televisions/its-not-an-oled-killer-yet-i-tested-hisenses-affordable-rgb-tv-and-while-i-like-its-picture-quality-and-performance-it-surprisingly-falls-short-in-the-area-i-had-the-highest-hopes-for"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "QN55QN80HAFXZA",
+          "msrp": 1299.99,
+          "ids": {
+            "bestbuy": "6671358"
+          }
+        },
+        {
+          "size": 65,
+          "model": "QN65QN80HAFXZA",
+          "msrp": 1599.99,
+          "ids": {
+            "bestbuy": "6671346"
+          }
+        },
+        {
+          "size": 75,
+          "model": "QN75QN80HAFXZA",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6671355"
+          }
+        },
+        {
+          "size": 85,
+          "model": "QN85QN80HAFXZA",
+          "msrp": 3299.99,
+          "ids": {
+            "bestbuy": "6671359"
+          }
+        },
+        {
+          "size": 100,
+          "model": "QN100QN80HFXZA",
+          "msrp": 5499.99,
+          "ids": {
+            "bestbuy": "6671351"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "samsung-qn70h",
+      "brand": "Samsung",
+      "family": "QN70H",
+      "name": "Samsung QN70H Neo QLED",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "Quantum Mini LED (Neo QLED entry model), VA LCD; DLG 1080p@120Hz on 55 in and up only; 3 HDMI 2.0 ports",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Stands in for Samsung's old Q-series QLED (no Q7/Q8 QLED in the 2026 US lineup): quantum-dot color at a low price but 60Hz, no HDMI 2.1/VRR, no Dolby Vision; RTINGS calls it unremarkable for the money. 43/50 in likely dimmer. No 10%-window measurement found.",
+      "sources": [
+        "https://news.samsung.com/us/samsung-expands-2026-tv-lineup-refreshed-neo-qled-series-new-mini-led-tvs/",
+        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/",
+        "https://www.rtings.com/tv/reviews/samsung/qn70h"
+      ],
+      "skus": [
+        {
+          "size": 43,
+          "model": "QN43QN70HAFXZA",
+          "msrp": 599.99,
+          "ids": {
+            "bestbuy": "6671350"
+          }
+        },
+        {
+          "size": 50,
+          "model": "QN50QN70HAFXZA",
+          "msrp": 749.99,
+          "ids": {
+            "bestbuy": "6671349"
+          }
+        },
+        {
+          "size": 55,
+          "model": "QN55QN70HAFXZA",
+          "msrp": 899.99
+        },
+        {
+          "size": 65,
+          "model": "QN65QN70HAFXZA",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6671353"
+          }
+        },
+        {
+          "size": 75,
+          "model": "QN75QN70HAFXZA",
+          "msrp": 1499.99
+        },
+        {
+          "size": 85,
+          "model": "QN85QN70HAFXZA",
+          "msrp": 2299.99
+        }
+      ]
+    },
+    {
+      "slug": "samsung-u8000h",
+      "brand": "Samsung",
+      "family": "U8000H",
+      "name": "Samsung Crystal UHD U8000H",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "LED",
+      "panelDetail": "VA LCD, no local dimming; HDMI 2.0 only; DLG 1080p@120Hz",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "Samsung's cheapest 4K line (43-85 in incl. 58/70 in): fine for casual viewing, but low brightness, poor color saturation and 60Hz; RTINGS says most people shouldn't buy it. Launch MSRPs not found - Samsung.com list prices on 2026-12-01 were 43\" $249.99, 50\" $299.99, 55\" $299.99, 58\" $379.99, 65\" $379.99, 70\" $399.99, 75\" $599.99, 85\" $899.99. Costco/Sam's variant: U8000HD.",
+      "sources": [
+        "https://www.samsung.com/us/tvs/uhd-4k-tv/65-inch-crystal-uhd-4k-tv-u8000h-sku-un65u8000hfxza/",
+        "https://www.rtings.com/tv/reviews/samsung/u8000h"
+      ],
+      "skus": [
+        {
+          "size": 43,
+          "model": "UN43U8000HFXZA",
+          "msrp": null
+        },
+        {
+          "size": 50,
+          "model": "UN50U8000HFXZA",
+          "msrp": null
+        },
+        {
+          "size": 55,
+          "model": "UN55U8000HFXZA",
+          "msrp": null
+        },
+        {
+          "size": 58,
+          "model": "UN58U8000HFXZA",
+          "msrp": null
+        },
+        {
+          "size": 65,
+          "model": "UN65U8000HFXZA",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6670835"
+          }
+        },
+        {
+          "size": 70,
+          "model": "UN70U8000HFXZA",
+          "msrp": null
+        },
+        {
+          "size": 75,
+          "model": "UN75U8000HFXZA",
+          "msrp": null
+        },
+        {
+          "size": 85,
+          "model": "UN85U8000HFXZA",
+          "msrp": null
+        }
+      ]
+    },
+    {
+      "slug": "sony-bravia-9-ii",
+      "brand": "Sony",
+      "family": "BRAVIA 9 II",
+      "name": "Sony BRAVIA 9 II (True RGB)",
+      "year": 2026,
+      "tier": "flagship",
+      "panel": "Mini-LED",
+      "panelDetail": "RGB Mini LED ('True RGB'), VA LCD, matte anti-glare coating on 65-85 in (115 in, $30,999.99, excluded); Sony does not publish zone counts",
+      "refreshHz": 120,
+      "hdmi21": 2,
+      "peakNits": 3903,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "Google TV",
+      "notes": "RTINGS: better picture than any other LED TV it has tested; Tom's Guide: best non-OLED for bright rooms. OLED-like blacks with minimal blooming, huge HDR brightness, great anti-glare screen and Sony processing; only 2 of 4 HDMI ports are HDMI 2.1 and tops out at 120Hz. Peak = Tom's Guide 65-in production unit, 10% window.",
+      "sources": [
+        "https://sony.mediaroom.com/2026-05-27-The-Future-of-Color-and-Sound-is-Here-Sony-Electronics-Introduces-BRAVIA-R-9-II-and-BRAVIA-7-II-RGB-TVs-and-the-BRAVIA-Theater-Trio",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-9-ii",
+        "https://www.tomsguide.com/tvs/4k-tvs/sony-bravia-9-ii-true-rgb-tv-review"
+      ],
+      "skus": [
+        {
+          "size": 65,
+          "model": "K-65XR90M2",
+          "msrp": 3599.99,
+          "ids": {
+            "bestbuy": "6674085"
+          }
+        },
+        {
+          "size": 75,
+          "model": "K-75XR90M2",
+          "msrp": 4599.99
+        },
+        {
+          "size": 85,
+          "model": "K-85XR90M2",
+          "msrp": 6499.99
+        }
+      ]
+    },
+    {
+      "slug": "sony-bravia-8-ii",
+      "brand": "Sony",
+      "family": "BRAVIA 8 II",
+      "name": "Sony BRAVIA 8 II QD-OLED",
+      "year": 2025,
+      "tier": "flagship",
+      "panel": "QD-OLED",
+      "panelDetail": "QD-OLED (same panel generation as Samsung S95F), glossy; 55/65 in only",
+      "refreshHz": 120,
+      "hdmi21": 2,
+      "peakNits": 1633,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "Google TV",
+      "notes": "Sony's top OLED (still current in 2026): superb processing, color and sound, Dolby Vision + DTS; dimmer than rival flagship OLEDs, conservative SDR brightness, only 2 HDMI 2.1 ports (one shared with eARC). Peak = Tom's Guide 65-in review, 10% window (a later TG table lists 1,584).",
+      "sources": [
+        "https://www.notebookcheck.net/Sony-announces-higher-than-expected-prices-of-new-Bravia-TVs.997209.0.html",
+        "https://www.ecoustics.com/products/sony-bravia-tv-2025-prices",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-8-ii-oled",
+        "https://www.tomsguide.com/tvs/oled-tvs/sony-bravia-8-ii-review"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "K-55XR80M2",
+          "msrp": 3499.99
+        },
+        {
+          "size": 65,
+          "model": "K-65XR80M2",
+          "msrp": 3999.99,
+          "ids": {
+            "bestbuy": "6626032"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sony-bravia-7-ii",
+      "brand": "Sony",
+      "family": "BRAVIA 7 II",
+      "name": "Sony BRAVIA 7 II (True RGB)",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "RGB Mini LED ('True RGB'), VA LCD, glossy; zone count varies by size and is not published",
+      "refreshHz": 120,
+      "hdmi21": 2,
+      "peakNits": 2077,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "Google TV",
+      "notes": "Step-down True RGB set: excellent dark-room contrast, bright HDR and Sony motion/processing; mediocre reflection handling, some color tint in whites, blurry fast motion in game mode, only 2 HDMI 2.1 ports. Big launch-to-street price drops. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://sony.mediaroom.com/2026-05-27-The-Future-of-Color-and-Sound-is-Here-Sony-Electronics-Introduces-BRAVIA-R-9-II-and-BRAVIA-7-II-RGB-TVs-and-the-BRAVIA-Theater-Trio",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr70m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-7-ii",
+        "https://www.tomsguide.com/tvs/oled-tvs/sony-bravia-7-ii-true-rgb-tv-review"
+      ],
+      "skus": [
+        {
+          "size": 50,
+          "model": "K-50XR70M2",
+          "msrp": 1599.99
+        },
+        {
+          "size": 55,
+          "model": "K-55XR70M2",
+          "msrp": 2099.99
+        },
+        {
+          "size": 65,
+          "model": "K-65XR70M2",
+          "msrp": 2599.99,
+          "ids": {
+            "bestbuy": "6674086"
+          }
+        },
+        {
+          "size": 75,
+          "model": "K-75XR70M2",
+          "msrp": 3099.99
+        },
+        {
+          "size": 85,
+          "model": "K-85XR70M2",
+          "msrp": 3999.99
+        },
+        {
+          "size": 98,
+          "model": "K-98XR70M2",
+          "msrp": 8999.99
+        }
+      ]
+    },
+    {
+      "slug": "sony-bravia-6",
+      "brand": "Sony",
+      "family": "BRAVIA 6",
+      "name": "Sony BRAVIA 6 OLED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "OLED",
+      "panelDetail": "WOLED, entry 'OLED SE'-class panel (same family as LG B6 / Samsung S85H per RTINGS)",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": false,
+      "os": "Google TV",
+      "notes": "Sony's first budget OLED (launched Aug 2026): Dolby Vision + DTS and Sony's first OLED with four HDMI 2.1 ports; RTINGS finds it slightly worse and often pricier than the LG B6 / Samsung S85H, with low peak brightness and weak reflection handling. No 10%-window measurement found.",
+      "sources": [
+        "https://www.cepro.com/type-products/sony-adds-bravia-6-to-u-s-canadian-lineup/628303/",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65a60",
+        "https://www.rtings.com/tv/reviews/sony/bravia-6-oled"
+      ],
+      "skus": [
+        {
+          "size": 48,
+          "model": "K-48A60",
+          "msrp": 1299.99
+        },
+        {
+          "size": 55,
+          "model": "K-55A60",
+          "msrp": 1499.99
+        },
+        {
+          "size": 65,
+          "model": "K-65A60",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6684102"
+          }
+        },
+        {
+          "size": 77,
+          "model": "K-77A60",
+          "msrp": 2999.99
+        },
+        {
+          "size": 83,
+          "model": "K-83A60",
+          "msrp": 3999.99
+        }
+      ]
+    },
+    {
+      "slug": "sony-bravia-3-ii",
+      "brand": "Sony",
+      "family": "BRAVIA 3 II",
+      "name": "Sony BRAVIA 3 II",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "LED",
+      "panelDetail": "Direct-lit LED, no local dimming; 65 in is IPS, 50 in is VA, other sizes unconfirmed; matte coating on 65/75 in only; MediaTek-based",
+      "refreshHz": 120,
+      "hdmi21": 4,
+      "peakNits": 520,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": null,
+      "os": "Google TV",
+      "notes": "Sony processing and Dolby Vision/DTS at a mid-range price, plus 4K@120Hz on all four HDMI 2.1 ports (more than Sony's flagships); weak blacks without local dimming make it a daytime/living-room TV rather than a home-theater set. Peak = Tom's Guide 65-in, 10% window.",
+      "sources": [
+        "https://www.notebookcheck.net/Sony-announces-prices-for-six-new-Bravia-TVs.1259637.0.html",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-3-ii",
+        "https://www.tomsguide.com/tvs/4k-tvs/sony-bravia-3-ii-review"
+      ],
+      "skus": [
+        {
+          "size": 43,
+          "model": "K-43XR30M2",
+          "msrp": 599.99
+        },
+        {
+          "size": 50,
+          "model": "K-50XR30M2",
+          "msrp": 699.99
+        },
+        {
+          "size": 55,
+          "model": "K-55XR30M2",
+          "msrp": 799.99
+        },
+        {
+          "size": 65,
+          "model": "K-65XR30M2",
+          "msrp": 899.99,
+          "ids": {
+            "bestbuy": "6672938"
+          }
+        },
+        {
+          "size": 75,
+          "model": "K-75XR30M2",
+          "msrp": 1199.99
+        },
+        {
+          "size": 85,
+          "model": "K-85XR30M2",
+          "msrp": 1599.99
+        },
+        {
+          "size": 100,
+          "model": "K-100XR30M2",
+          "msrp": 3099.99
+        }
+      ]
+    },
+    {
+      "slug": "sony-bravia-2-ii",
+      "brand": "Sony",
+      "family": "BRAVIA 2 II",
+      "name": "Sony BRAVIA 2 II",
+      "year": 2025,
+      "tier": "budget",
+      "panel": "LED",
+      "panelDetail": "Direct-lit LED, IPS (tested 65 in), no local dimming; 4K Processor X1; HDMI 2.0 only",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": null,
+      "os": "Google TV",
+      "notes": "Sony's entry 4K set (still sold, listed as 2025 on Sony.com): Google TV and Sony upscaling, but 60Hz, no HDMI 2.1/VRR, no local dimming and no Dolby Vision. 43/50 in launch MSRPs not found (Sony.com list on 2026-12-01: $399.99 / $499.99).",
+      "sources": [
+        "https://www.ecoustics.com/products/sony-bravia-tv-2025-prices",
+        "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2",
+        "https://www.rtings.com/tv/reviews/sony/bravia-2-ii"
+      ],
+      "skus": [
+        {
+          "size": 43,
+          "model": "K-43S20M2",
+          "msrp": null
+        },
+        {
+          "size": 50,
+          "model": "K-50S20M2",
+          "msrp": null
+        },
+        {
+          "size": 55,
+          "model": "K-55S20M2",
+          "msrp": 699.99
+        },
+        {
+          "size": 65,
+          "model": "K-65S20M2",
+          "msrp": 799.99,
+          "ids": {
+            "bestbuy": "6623764"
+          }
+        },
+        {
+          "size": 75,
+          "model": "K-75S20M2",
+          "msrp": 1099.99
+        }
+      ]
+    },
+    {
+      "slug": "tcl-x11l",
+      "brand": "TCL",
+      "family": "X11L",
+      "name": "TCL X11L SQD-Mini LED",
+      "year": 2026,
+      "tier": "flagship",
+      "panel": "Mini-LED",
+      "panelDetail": "VA-type WHVA 2.0 Ultra panel, SQD (Super Quantum Dot) Mini LED, full-array local dimming; TCL quotes 'up to 20,000-level' zones (20,736 on the 98-inch); no 65-inch size and US per-size counts for 75/85 not published",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": 2679,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "TCL's 2026 flagship (QM9-class successor; 75/85/98 only). Extremely bright, superb color volume, near-zero haloing, ATSC 3.0 and B&O-tuned built-in soundbar; weak points are mediocre built-in sound quality per RTINGS, blurry motion in Game Mode and an HDR calibration bug. Peak = Tom's Guide 10% window on the 85-inch; TCL claims up to 10,000 nits. Launch MSRPs per Tom's Guide; TCL's site now shows a $5,999.99 regular price for the 75-inch.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/tcl/x11l",
+        "https://www.tomsguide.com/tvs/4k-tvs/tcl-x11l-sqd-mini-led-tv-review",
+        "https://us.tcl.com/pages/qm7l-vs-qm8l-vs-x11l",
+        "https://static.pcrichard.com/docs/98X11L_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/75x11l/"
+      ],
+      "skus": [
+        {
+          "size": 75,
+          "model": "75X11L",
+          "msrp": 6999,
+          "ids": {
+            "bestbuy": "6668234"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85X11L",
+          "msrp": 7999,
+          "ids": {
+            "bestbuy": "6668232"
+          }
+        },
+        {
+          "size": 98,
+          "model": "98X11L",
+          "msrp": 9999,
+          "ids": {
+            "bestbuy": "6668233"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tcl-qm8l",
+      "brand": "TCL",
+      "family": "QM8L",
+      "name": "TCL QM8L SQD-Mini LED",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "VA-type WHVA 2.0 Ultra panel, SQD-Mini LED, full-array local dimming; TCL quotes 'up to 4,000+' zones (largest size); Tom's Guide reports 2,584 zones on the 75-inch; 65-inch count not published",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": 3719,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Replaces the QM8K; the best-value premium TCL for bright rooms: very bright, deep blacks, minimal haloing, 4x HDMI 2.1 at 4K@144Hz, ATSC 3.0, B&O audio. Weaknesses: poor HDR accuracy/EOTF tracking, narrow viewing angles. Peak = Tom's Guide/TechRadar 10% window, Filmmaker mode, 75-inch (Digital Trends saw ~5,000 nits on the 85-inch in brighter modes); TCL claims up to 6,000 nits.",
+      "sources": [
+        "https://us.tcl.com/blogs/press-releases/tcl-turns-up-the-color-expanding-its-groundbreaking-sqd-mini-led-lineup",
+        "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l",
+        "https://www.rtings.com/tv/reviews/tcl/qm8l",
+        "https://www.tomsguide.com/tvs/qled-tvs/tcl-sqd-mini-led-qm8l-75-inch-tv-review",
+        "https://www.digitaltrends.com/home-theater/qm8l-review/",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm8l/"
+      ],
+      "skus": [
+        {
+          "size": 65,
+          "model": "65QM8L",
+          "msrp": 2499.99,
+          "ids": {
+            "bestbuy": "6672675"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75QM8L",
+          "msrp": 2999.99,
+          "ids": {
+            "bestbuy": "6672672"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85QM8L",
+          "msrp": 3999.99,
+          "ids": {
+            "bestbuy": "6672677"
+          }
+        },
+        {
+          "size": 98,
+          "model": "98QM8L",
+          "msrp": 5999.99,
+          "ids": {
+            "bestbuy": "6672679"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tcl-qm7l",
+      "brand": "TCL",
+      "family": "QM7L",
+      "name": "TCL QM7L SQD-Mini LED",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "VA-type HVA 2.0 Pro panel, SQD-Mini LED, full-array local dimming; TCL quotes 'up to 2,100+' zones on the largest size and does not publish per-size counts",
+      "refreshHz": 144,
+      "hdmi21": 2,
+      "peakNits": 2270,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Replaces the QM7K; strong mid-range value with bright HDR, wide color and low input lag. Has 4 HDMI inputs but only HDMI 1-2 run 4K@144Hz (HDMI 3-4 are 4K@60Hz). Weaknesses: inaccurate HDR, narrow viewing angles. Peak = Tom's Guide/TechRadar 10% window, Filmmaker mode (Tom's Guide tested the 75-inch); TCL claims up to 3,000 nits.",
+      "sources": [
+        "https://us.tcl.com/blogs/press-releases/tcl-turns-up-the-color-expanding-its-groundbreaking-sqd-mini-led-lineup",
+        "https://www.rtings.com/tv/reviews/tcl/qm7l",
+        "https://www.tomsguide.com/tvs/qled-tvs/tcl-qm7l-review",
+        "https://www.techradar.com/televisions/an-almost-premium-tv-at-mid-range-prices-tcls-qm7l-mini-led-screen-is-one-of-the-best-affordable-sets-ive-tested-thanks-to-its-vibrant-colors-bright-highlights-and-great-gaming-features",
+        "https://static.pcrichard.com/docs/65QM7L_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm7l/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55QM7L",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6673190"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65QM7L",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6673185"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75QM7L",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6672674"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85QM7L",
+          "msrp": 2499.99,
+          "ids": {
+            "bestbuy": "6672676"
+          }
+        },
+        {
+          "size": 98,
+          "model": "98QM7L",
+          "msrp": 3999.99,
+          "ids": {
+            "bestbuy": "6672673"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tcl-qm6k",
+      "brand": "TCL",
+      "family": "QM6K",
+      "name": "TCL QM6K QD-Mini LED",
+      "year": 2025,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "VA (HVA) panel, QD-Mini LED, full-array local dimming; TCL quotes 'up to 500' zones (LD500); per-size counts not published",
+      "refreshHz": 144,
+      "hdmi21": 2,
+      "peakNits": 560,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "2025 entry Mini-LED still widely sold and heavily discounted (~$500-700 for 65-inch); very accurate SDR/HDR, deep blacks, 2x HDMI 2.1 with 4K@144Hz VRR. Weakness: too dim for impactful HDR, some haloing. Peak = TechRadar 10% window, Filmmaker mode, 65-inch (Tom's Guide measured 695 nits on the 55-inch). A 2026 QM6L successor is referenced by RTINGS but not covered here.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/tcl/qm6k",
+        "https://www.techradar.com/televisions/tcl-qm6k-tv-review",
+        "https://www.tomsguide.com/tvs/tcl-qm6k-mini-led-tv-review",
+        "https://www.tcl.com/us/en/products/home-theater/qm6-class/65-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-65qm6k",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm6k/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55QM6K",
+          "msrp": 799.99,
+          "ids": {
+            "bestbuy": "6617496"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65QM6K",
+          "msrp": 999.99,
+          "ids": {
+            "bestbuy": "6617498"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75QM6K",
+          "msrp": 1299.99,
+          "ids": {
+            "bestbuy": "6617497"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85QM6K",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6617500"
+          }
+        },
+        {
+          "size": 98,
+          "model": "98QM6K",
+          "msrp": 2999.99,
+          "ids": {
+            "bestbuy": "6617499"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tcl-qm5k",
+      "brand": "TCL",
+      "family": "QM5K",
+      "name": "TCL QM5K QD-Mini LED",
+      "year": 2025,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "VA (HVA) panel, QD-Mini LED, full-array local dimming; zone count unresolved (Notebookcheck: up to 314 depending on size; TCL: 'up to LD300'; a Best Buy listing claims up to 500)",
+      "refreshHz": 60,
+      "hdmi21": 1,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Best Buy-exclusive budget Mini-LED below the QM6K; 60Hz at 4K but up to 144Hz at 1080p/1440p (55-inch and up), VRR, very low input lag, good PQ tracking. Weaknesses: dim HDR highlights, noticeable haloing, narrow viewing angle. No published measured or manufacturer peak-brightness figure found. 85-inch MSRP not found.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/tcl/qm5k",
+        "https://www.notebookcheck.net/New-TCL-QM5K-4K-QD-Mini-LED-TV-launches-with-up-to-400-off.1032010.0.html",
+        "https://www.hdtvmagazine.com/equipment/tvs/tcl/65qm5k/"
+      ],
+      "skus": [
+        {
+          "size": 50,
+          "model": "50QM5K",
+          "msrp": 649.99,
+          "ids": {
+            "bestbuy": "6625833"
+          }
+        },
+        {
+          "size": 55,
+          "model": "55QM5K",
+          "msrp": 699.99,
+          "ids": {
+            "bestbuy": "6625835"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65QM5K",
+          "msrp": 899.99,
+          "ids": {
+            "bestbuy": "6625874"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75QM5K",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6625834"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85QM5K",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6643446"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hisense-ur9",
+      "brand": "Hisense",
+      "family": "UR9",
+      "name": "Hisense UR9 (UR9SG) RGB MiniLED",
+      "year": 2026,
+      "tier": "flagship",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, RGB Mini LED backlight, Obsidian anti-reflection coating; 1,056 local dimming zones on 65-inch (980 on 75, 1,320 on 85, 1,920 on 100 per Hisense spec sheets)",
+      "refreshHz": 180,
+      "hdmi21": 3,
+      "peakNits": 4370,
+      "zones": 1056,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Hisense's 2026 RGB Mini-LED flagship (U9-class); outstanding brightness and color volume, fantastic blacks, 180Hz (330Hz at 1080p), plus USB-C DisplayPort input. Weaknesses: reflections in dark scenes, narrow viewing angle, software issues reported by RTINGS and Tom's Guide (both received replacement units). Peak = Tom's Guide 10% window on a replacement 65-inch (original unit measured 3,327); Hisense claims up to 5,000 nits.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/ur9sg",
+        "https://www.tomsguide.com/tvs/qled-tvs/hisense-ur9-rgb-mini-led-tv-review",
+        "https://static.pcrichard.com/docs/65UR9SG_Specifications-Sheet_01.pdf",
+        "https://static.pcrichard.com/docs/100UR9SG_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65ur9sg/"
+      ],
+      "skus": [
+        {
+          "size": 65,
+          "model": "65UR9SG",
+          "msrp": 3499.99,
+          "ids": {
+            "bestbuy": "6673154"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75UR9SG",
+          "msrp": 4999.99,
+          "ids": {
+            "bestbuy": "6673153"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85UR9SG",
+          "msrp": 5999.99,
+          "ids": {
+            "bestbuy": "6673158"
+          }
+        },
+        {
+          "size": 100,
+          "model": "100UR9SG",
+          "msrp": 8999.99,
+          "ids": {
+            "bestbuy": "6673157"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hisense-ur8",
+      "brand": "Hisense",
+      "family": "UR8",
+      "name": "Hisense UR8 (UR8SG) RGB MiniLED",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, RGB Mini LED backlight with RGB local dimming, Obsidian ultra-low-reflection panel; zone counts not published",
+      "refreshHz": 180,
+      "hdmi21": 4,
+      "peakNits": 3543,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Most affordable Hisense RGB Mini-LED (U8-class for 2026); very bright with huge color volume, 4x HDMI 2.1 up to 4K@180Hz, Devialet-tuned audio. Weaknesses: poor out-of-box color accuracy, visible haloing, reflections in dark scenes. Peak = Tom's Guide 10% window on the 75-inch. Launch MSRPs conflict: 55-inch $1,299.99 is consistent; launch coverage lists 65/75/85/100 at $1,799/$2,199/$3,199/$5,999 but Tom's Guide cites $2,499.99 for 75 and Best Buy listed 85 at $3,799.99, so those are left null.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/ur8sg",
+        "https://www.tomsguide.com/tvs/4k-tvs/hisense-75ur8sg-review",
+        "https://static.pcrichard.com/docs/65UR8SG_Specifications-Sheet_01.pdf",
+        "https://www.androidheadlines.com/2026/06/hisenses-rgb-miniled-ur8-tvs-are-available-now-starting-at-1299.html",
+        "https://digitaltrends.com/home-theater/hisense-ur8-review",
+        "https://www.bestbuy.com/product/hisense-65-class-ur8-rgb-miniled-uhd-4k-hdr-smart-google-tv-with-gemini-and-anti-reflection-screen-2026/J3Z9Z42KXF/sku/6673609"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55UR8SG",
+          "msrp": 1299.99
+        },
+        {
+          "size": 65,
+          "model": "65UR8SG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6673609"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75UR8SG",
+          "msrp": null
+        },
+        {
+          "size": 85,
+          "model": "85UR8SG",
+          "msrp": null
+        },
+        {
+          "size": 100,
+          "model": "100UR8SG",
+          "msrp": null
+        }
+      ]
+    },
+    {
+      "slug": "hisense-u8qg",
+      "brand": "Hisense",
+      "family": "U8QG",
+      "name": "Hisense U8 (U8QG) Mini-LED Pro",
+      "year": 2025,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "panelDetail": "VA on 65-inch (some sizes use IPS-ADS per Notebookcheck), Mini-LED Pro full-array local dimming, anti-glare low-reflection panel; Hisense quotes 'up to 5,000' zones (largest size); 65-inch count not published",
+      "refreshHz": 165,
+      "hdmi21": 3,
+      "peakNits": 3916,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "2025 U8 still widely sold at steep discounts; exceptionally bright in HDR and SDR, deep blacks, 4.1.2 audio, USB-C DisplayPort input, 165Hz (288Hz at 1080p). Weaknesses: overbrightens HDR, dirty-screen effect, blurry fast motion; RTINGS notes the 100-inch uses a different, weaker panel. Peak = Tom's Guide 10% window, 65-inch; Hisense claims up to 5,000 nits. Launch prices vary by source; only 55 ($1,499.99) and 85 ($3,499.99) agree across sources.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/u8qg",
+        "https://www.tomsguide.com/tvs/4k-tvs/hisense-u8qg-mini-led-tv-review",
+        "https://www.notebookcheck.net/Hisense-U8QG-Mini-LED-TV-now-available-in-the-US.999833.0.html",
+        "https://static.pcrichard.com/docs/65U8QG_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u8qg/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55U8QG",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6620383"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65U8QG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621215"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75U8QG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621214"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85U8QG",
+          "msrp": 3499.99,
+          "ids": {
+            "bestbuy": "6621197"
+          }
+        },
+        {
+          "size": 100,
+          "model": "100U8QG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621198"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hisense-u7sg",
+      "brand": "Hisense",
+      "family": "U7SG",
+      "name": "Hisense U7 (U7SG) Mini-LED Pro",
+      "year": 2026,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, Mini-LED Pro full-array local dimming, matte anti-glare low-reflection coating; zone counts not published. Also sold as U7SF with Fire TV; 116-inch size exists but is out of scope",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": 2867,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Google TV",
+      "notes": "Hisense's 2026 mid-range lead ULED (replaces U75QG; U8 not refreshed in the US for 2026); excellent HDR brightness, matte screen nearly eliminates reflections, 4x HDMI 2.1, 165Hz (330Hz at 1080p), strong 2.1.2 audio. Weaknesses: blurry motion from slow pixel response, distracting dirty-screen effect, cold HDR color temperature. Peak = Tom's Guide/TechRadar 10% window, Filmmaker, 65-inch; Hisense claims up to 3,000 nits. 100-inch launch price not confirmed.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/u7sg",
+        "https://www.tomsguide.com/tvs/4k-tvs/hisense-u7sg-uled-miniled-google-tv-review",
+        "https://www.techradar.com/televisions/hisense-u7sg-review",
+        "https://www.techradar.com/televisions/hisenses-2026-mid-range-mini-led-tv-comes-in-sizes-up-to-116-inches-because-why-not-and-you-can-choose-to-have-google-tv-or-not",
+        "https://static.pcrichard.com/docs/65U7SG_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u7sg/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55U7SG",
+          "msrp": 1299.99,
+          "ids": {
+            "bestbuy": "6672764"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65U7SG",
+          "msrp": 1499.99,
+          "ids": {
+            "bestbuy": "6672762"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75U7SG",
+          "msrp": 1999.99,
+          "ids": {
+            "bestbuy": "6672760"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85U7SG",
+          "msrp": 2499.99,
+          "ids": {
+            "bestbuy": "6672761"
+          }
+        },
+        {
+          "size": 100,
+          "model": "100U7SG",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6672763"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hisense-u6sf-pro",
+      "brand": "Hisense",
+      "family": "U6SF Pro",
+      "name": "Hisense U6 Pro (U6SF Pro) Mini-LED",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, Hi-QLED Mini-LED full-array local dimming, matte anti-glare coating; zone counts not published",
+      "refreshHz": 144,
+      "hdmi21": 2,
+      "peakNits": 1265,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Fire TV",
+      "notes": "RTINGS' 2026 'Best Budget' pick (U6-class): bright enough for sunny rooms, excellent contrast, great reflection handling, 144Hz (240Hz at 1080p), built-in subwoofer. Weaknesses: very blurry motion (high CAD), uniformity issues, only 2 of 4 HDMI ports are 2.1, Fire TV is less polished than Google TV. Peak = Tom's Guide 10% window, 65-inch; Hisense rates it up to 1,200 nits. Model numbers use Best Buy's 'NNU6SF-PRO' form; Hisense writes '65U6SF Pro'.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/u6sf-pro",
+        "https://www.tomsguide.com/tvs/qled-tvs/hisense-u6sf-pro-review",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65u6sf-pro/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55U6SF-PRO",
+          "msrp": 849,
+          "ids": {
+            "bestbuy": "6673623"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65U6SF-PRO",
+          "msrp": 1099,
+          "ids": {
+            "bestbuy": "6673625"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75U6SF-PRO",
+          "msrp": 1399,
+          "ids": {
+            "bestbuy": "6673624"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85U6SF-PRO",
+          "msrp": 1999,
+          "ids": {
+            "bestbuy": "6673621"
+          }
+        },
+        {
+          "size": 100,
+          "model": "100U6SF-PRO",
+          "msrp": 3499
+        }
+      ]
+    },
+    {
+      "slug": "hisense-qd7qf",
+      "brand": "Hisense",
+      "family": "QD7QF",
+      "name": "Hisense QD7 (QD7QF) Mini-LED QLED",
+      "year": 2025,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, Mini-LED full-array local dimming, QLED; 50-65 inch are 60Hz with 4x HDMI 2.0, while 75/85/100-inch are 144Hz with 2x HDMI 2.1 (RTINGS: larger sizes have different specs/performance); zone counts not published",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": 659,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Fire TV",
+      "notes": "Hisense's budget line (sub-$500 65-inch): accurate, pleasing color and local dimming for the price. Weaknesses: 60Hz and no HDMI 2.1 on 65-inch and smaller, middling brightness, sluggish Fire TV UI. Refresh/HDMI values are for the 65-inch. Peak = Tom's Guide 10% window, 65-inch. Only the 65-inch list price ($499.99) was confirmed.",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/hisense/qd7qf",
+        "https://www.tomsguide.com/tvs/qled-tvs/hisense-qd7-qled-tv-review",
+        "https://static.pcrichard.com/docs/65QD7QF_Specifications-Sheet_01.pdf",
+        "https://www.hdtvmagazine.com/equipment/tvs/hisense/65qd7qf/"
+      ],
+      "skus": [
+        {
+          "size": 50,
+          "model": "50QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621484"
+          }
+        },
+        {
+          "size": 55,
+          "model": "55QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621483"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65QD7QF",
+          "msrp": 499.99,
+          "ids": {
+            "bestbuy": "6621486"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621482"
+          }
+        },
+        {
+          "size": 85,
+          "model": "85QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621485"
+          }
+        },
+        {
+          "size": 100,
+          "model": "100QD7QF",
+          "msrp": null,
+          "ids": {
+            "bestbuy": "6621488"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "roku-pro-series",
+      "brand": "Roku",
+      "family": "Pro Series",
+      "name": "Roku Pro Series",
+      "year": 2025,
+      "tier": "mid",
+      "panel": "Mini-LED",
+      "panelDetail": "VA, QLED with Mini-LED full-array local dimming; 720 zones on 65-inch (per a CNET review syndicated on AOL; Roku does not publish counts)",
+      "refreshHz": 120,
+      "hdmi21": 2,
+      "peakNits": 821,
+      "zones": 720,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Roku TV",
+      "notes": "Roku's own top TV: excellent SDR brightness, good zone precision with little haloing, 2x HDMI 2.1 for 4K@120 VRR, flush-mount shadow-box design, backlit remote. Weaknesses: poor HDR accuracy/EOTF, poor direct-reflection handling, narrow viewing angle, only 55/65/75. Peak = TechRadar 10% window, Filmmaker mode at default settings, 65-inch (1,752 nits with the Brightest setting).",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/roku/pro-series-2025",
+        "https://www.techradar.com/televisions/roku-pro-series-2025-review",
+        "https://www.aol.com/articles/roku-pro-series-2025-tv-110000632.html",
+        "https://www.hdtvmagazine.com/equipment/tvs/roku/65r8c5/",
+        "https://www.walmart.com/ip/65-Roku-Pro-Series/15941352037"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "55R8C5",
+          "msrp": 899.99,
+          "ids": {
+            "bestbuy": "6625616",
+            "walmart": "15938762038"
+          }
+        },
+        {
+          "size": 65,
+          "model": "65R8C5",
+          "msrp": 1199.99,
+          "ids": {
+            "bestbuy": "6625625",
+            "walmart": "15941352037"
+          }
+        },
+        {
+          "size": 75,
+          "model": "75R8C5",
+          "msrp": 1699.99,
+          "ids": {
+            "bestbuy": "6625619",
+            "walmart": "15942813183"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "vizio-quantum-mini-led",
+      "brand": "Vizio",
+      "family": "Quantum",
+      "name": "Vizio Quantum Mini LED",
+      "year": 2026,
+      "tier": "budget",
+      "panel": "Mini-LED",
+      "panelDetail": "IPS, QLED with Mini-LED full-array local dimming; 180 zones on 65-inch (Tom's Guide)",
+      "refreshHz": 60,
+      "hdmi21": 0,
+      "peakNits": 781,
+      "zones": 180,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "VIZIO OS",
+      "notes": "One of the cheapest Mini-LED TVs (Walmart/Sam's Club, ~$400 for 65-inch); wide viewing angles (IPS), Dolby Vision + HDR10+, good SDR accuracy. Weaknesses: 60Hz at 4K, no HDMI 2.1 bandwidth (Tom's Guide lists the ports as HDMI 2.1, RTINGS says no 2.1 bandwidth), sub-par contrast and haloing, buggy UI, ATSC 1.0 only. Peak = Tom's Guide 10% window, 65-inch. MSRP only confirmed for 65-inch; 43/50/85 model numbers extrapolated from the -10 pattern (Vizio lists 43-85 inch).",
+      "sources": [
+        "https://www.rtings.com/tv/reviews/vizio/mini-led-quantum-4k",
+        "https://www.tomsguide.com/tvs/4k-tvs/vizio-mini-led-quantum-4k-smart-tv-review",
+        "https://www.walmart.com/ip/7771502259",
+        "https://www.walmart.com/ip/7775113614",
+        "https://www.walmart.com/ip/7751017286"
+      ],
+      "skus": [
+        {
+          "size": 43,
+          "model": "VQM43C-10",
+          "msrp": null
+        },
+        {
+          "size": 50,
+          "model": "VQM50C-10",
+          "msrp": null
+        },
+        {
+          "size": 55,
+          "model": "VQM55C-10",
+          "msrp": null,
+          "ids": {
+            "walmart": "7751017286"
+          }
+        },
+        {
+          "size": 65,
+          "model": "VQM65C-10",
+          "msrp": 398,
+          "ids": {
+            "walmart": "7771502259"
+          }
+        },
+        {
+          "size": 75,
+          "model": "VQM75C-10",
+          "msrp": null,
+          "ids": {
+            "walmart": "7775113614"
+          }
+        },
+        {
+          "size": 85,
+          "model": "VQM85C-10",
+          "msrp": null
+        }
+      ]
+    },
+    {
+      "slug": "amazon-omni-qled",
+      "brand": "Amazon",
+      "family": "Omni QLED",
+      "name": "Amazon Fire TV Omni QLED",
+      "year": 2025,
+      "tier": "budget",
+      "panel": "LED",
+      "panelDetail": "QLED with full-array local dimming on 55-inch and up (Tom's Guide says not Mini-LED; the 50-inch has no local dimming); zone counts not published; panel type not confirmed",
+      "refreshHz": 60,
+      "hdmi21": null,
+      "peakNits": 598,
+      "zones": null,
+      "dolbyVision": true,
+      "hdr10Plus": true,
+      "os": "Fire TV",
+      "notes": "Amazon's current mid-tier Fire TV (launched Nov 2025, renamed Ember QLED in 2026) with Alexa+ and hands-free voice. Weaknesses: 60Hz, modest HDR brightness, poor glare handling, pricey versus TCL/Hisense Mini-LEDs. HDMI listed as 3x HDMI 2.0 + 1x HDMI 2.1 eARC, but there is no 4K@120 support, so hdmi21_ports is left null. Peak = Tom's Guide 10% window on the 65-inch (55-inch Ember QLED measured only 251). Amazon does not publish model numbers in retail listings found; ASINs are from AFTVnews' launch links.",
+      "sources": [
+        "https://www.tomsguide.com/tvs/qled-tvs/amazon-omni-qled-tv-2025-review",
+        "https://www.tomsguide.com/tvs/qled-tvs/amazon-ember-qled-review",
+        "https://www.aftvnews.com/amazon-announces-new-fire-tv-omni-qled-4-series-and-2-series-smart-tvs/"
+      ],
+      "skus": [
+        {
+          "size": 50,
+          "model": null,
+          "msrp": 479,
+          "ids": {
+            "amazon": "B0DD24KM9Y"
+          }
+        },
+        {
+          "size": 55,
+          "model": null,
+          "msrp": 589,
+          "ids": {
+            "amazon": "B0DD2F6VXT"
+          }
+        },
+        {
+          "size": 65,
+          "model": null,
+          "msrp": 849,
+          "ids": {
+            "amazon": "B0DD2P7YVW"
+          }
+        },
+        {
+          "size": 75,
+          "model": null,
+          "msrp": 1199,
+          "ids": {
+            "amazon": "B0DD28FS3D"
+          }
+        }
+      ]
+    }
+  ]
+}
