@@ -25,7 +25,10 @@
       "sources": [
         "https://www.dell.com/en-us/shop/p/APD/210-BQJZ/",
         "https://www.displayninja.com/dell-se2425hm-review/"
-      ]
+      ],
+      "weightLb": 6.2,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual26127945-dell-24-monitor-se2425hm-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "asus-xg248qsg",
@@ -56,7 +59,10 @@
         "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-strix-xg248qsg-ace-24-inch-610-hz-gaming-monitor-review/5",
         "https://www.notebookcheck.net/Asus-ROG-Strix-Ace-XG248QSG-Ultra-fast-gaming-monitor-receives-first-release-with-global-launch-pencilled-for-later-this-month.1085428.0.html",
         "https://displayhdr.org/certified-products/"
-      ]
+      ],
+      "weightLb": 7.3,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/23-to-24-5-inches/rog-strix-xg248qsg-ace/spec/"
     },
     {
       "slug": "benq-xl2586x",
@@ -83,7 +89,9 @@
       "sources": [
         "https://zowie.benq.com/en-us/monitor/xl2586x-plus.html",
         "https://zowie.benq.com/en-us/news/2024/zowie-xl2586x-plus-press-release.html"
-      ]
+      ],
+      "vesa": "100x100",
+      "mountSource": "https://zowie.benq.com/en-us/monitor/xl2586x-plus.html"
     },
     {
       "slug": "asus-pg259qws",
@@ -112,7 +120,10 @@
         "https://rog.asus.com/us/monitors/23-to-24-5-inches/rog-swift-oled-pg259qws-ace/",
         "https://rog.asus.com/articles/gaming-monitors/new-245-inch-rog-monitors-bring-oled-panel-tech-to-the-esports-arena/",
         "https://wccftech.com/asus-rog-720-hz-and-540-hz-25-inch-oled-monitors-are-now-available-at-1099-and-699-respectively/"
-      ]
+      ],
+      "weightLb": 7.9,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/23-to-24-5-inches/rog-swift-oled-pg259qws-ace/spec/"
     },
     {
       "slug": "alienware-aw2525hm",
@@ -144,7 +155,10 @@
       ],
       "ids": {
         "bestbuy": "6640500"
-      }
+      },
+      "weightLb": 8.1,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual25876081-alienware-25-320hz-gaming-monitor-aw2525hm-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "asus-pg27ucdm",
@@ -173,7 +187,10 @@
         "https://press.asus.com/news/press-releases/rog-swift-oled-pg27ucdm-27-inch-4k-gaming-monitor",
         "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-swift-pg27ucdm-4k-240-hz-qd-oled-gaming-monitor-review",
         "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-swift-pg27ucdm-4k-240-hz-qd-oled-gaming-monitor-review/5"
-      ]
+      ],
+      "weightLb": 11.0,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-swift-oled-pg27ucdm/spec/"
     },
     {
       "slug": "asus-pg27ucwm",
@@ -202,7 +219,10 @@
         "https://press.asus.com/news/press-releases/rog-swift-oled-pg27ucwm-pg32ucwm/",
         "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-swift-pg27ucwm-27-inch-4k-oled-gaming-monitor-review",
         "https://www.notebookcheck.net/New-Asus-ROG-Swift-gaming-monitor-with-Tandem-OLED-and-GaNFET-technology-now-available-globally.1441096.0.html"
-      ]
+      ],
+      "weightLb": 11.9,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-swift-oled-pg27ucwm/spec/"
     },
     {
       "slug": "asus-xg27aqwmg",
@@ -234,7 +254,10 @@
       ],
       "ids": {
         "amazon": "B0FP152SJW"
-      }
+      },
+      "weightLb": 10.6,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-oled-xg27aqwmg/spec/"
     },
     {
       "slug": "alienware-aw2726dm",
@@ -266,7 +289,10 @@
       ],
       "ids": {
         "bestbuy": "6670439"
-      }
+      },
+      "weightLb": 8.6,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual63180424-alienware-27-240hz-qd-oled-gaming-monitor-aw2726dm-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "gigabyte-mo27q28g",
@@ -295,7 +321,10 @@
         "https://www.tomshardware.com/monitors/gaming-monitors/gigabyte-mo27q28g-27-inch-280-hz-oled-gaming-monitor-review/5",
         "https://www.notebookcheck.net/Gigabyte-MO27Q28G-Primary-Tandem-OLED-gaming-monitor-reaches-more-countries-with-early-Eurozone-release.1120820.0.html",
         "https://www.newegg.com/gigabyte-mo27q28g-sa1-27-oled-280-hz-qhd/p/N82E16824012111"
-      ]
+      ],
+      "weightLb": 8.9,
+      "vesa": "100x100",
+      "mountSource": "https://www.gigabyte.com/us/Monitor/MO27Q28G/sp"
     },
     {
       "slug": "lg-27gx790b-b",
@@ -328,7 +357,10 @@
       ],
       "ids": {
         "amazon": "B0G5R2QK24"
-      }
+      },
+      "weightLb": 9.5,
+      "vesa": "100x100",
+      "mountSource": "https://www.lg.com/us/monitors/lg-27gx790b-b-gaming-monitor"
     },
     {
       "slug": "msi-mag-272qp-qd-oled-x50",
@@ -361,7 +393,10 @@
       ],
       "ids": {
         "amazon": "B0FKVWSLS6"
-      }
+      },
+      "weightLb": 11.7,
+      "vesa": "100x100",
+      "mountSource": "https://storage-asset.msi.com/specSheet/us/monitor/MAG%20272QP%20QD-OLED%20X50.pdf"
     },
     {
       "slug": "samsung-odyssey-oled-g6-27",
@@ -396,7 +431,10 @@
         "bestbuy": "6635360",
         "amazon": "B0FJYRV9TK",
         "walmart": "17824308812"
-      }
+      },
+      "weightLb": 8.4,
+      "vesa": "100x100",
+      "mountSource": "https://www.samsung.com/uk/business/monitors/gaming/odyssey-oled-g6-g60sf-27-inch-500hz-oled-qhd-ls27fg602suxxu/"
     },
     {
       "slug": "samsung-odyssey-oled-g8-27",
@@ -424,7 +462,10 @@
         "https://www.samsung.com/us/monitors/gaming/odyssey-oled-g8-g80sh-27-inch-4k-uhd-240hz-ls27hg802snxza/",
         "https://www.samsung.com/us/monitors/gaming/27-inch-odyssey-oled-g8-g80sh-4k-gaming-monitor-sku-ls27hg802snxza/",
         "https://pcmonitors.info/samsung/samsung-odyssey-oled-g80sh-g8-27-240hz-qd-oled/"
-      ]
+      ],
+      "weightLb": 8.4,
+      "vesa": "100x100",
+      "mountSource": "https://www.samsung.com/us/monitors/gaming/27-inch-odyssey-oled-g8-g80sh-4k-gaming-monitor-sku-ls27hg802snxza/"
     },
     {
       "slug": "sony-inzone-m10s-ii",
@@ -456,7 +497,10 @@
         "https://www.tomshardware.com/monitors/gaming-monitors/sony-inzone-m10s-ii-27-inch-540-hz-qhd-oled-gaming-monitor-review/5",
         "https://www.notebookcheck.net/Sony-s-Inzone-M10S-II-monitor-with-Tandem-OLED-panel-and-720Hz-mode-is-now-available-globally.1356599.0.html",
         "https://www.tomsguide.com/computing/monitors/sony-inzone-m10s-ii-review"
-      ]
+      ],
+      "weightLb": 9.3,
+      "vesa": "100x100",
+      "mountSource": "https://electronics.sony.com/tv-video/gaming-monitors/all-inzone-monitors/p/sdm27q102-b"
     },
     {
       "slug": "aoc-q27g40xmn",
@@ -489,7 +533,10 @@
       ],
       "ids": {
         "bestbuy": "6617199"
-      }
+      },
+      "weightLb": 11.9,
+      "vesa": "100x100",
+      "mountSource": "https://www.aoc.com/api/asset/pi41729?ext=pdf"
     },
     {
       "slug": "asus-pa27jcv",
@@ -517,7 +564,10 @@
         "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-5k-pa27jcv/techspec/",
         "https://www.tomshardware.com/monitors/asus-proart-pa27jcv-5k-professional-monitor-review",
         "https://press.asus.com/news/press-releases/asus-proart-5k-pa27jcv-november-launch"
-      ]
+      ],
+      "weightLb": 9.1,
+      "vesa": "100x100",
+      "mountSource": "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-5k-pa27jcv/techspec/"
     },
     {
       "slug": "asus-pa27ucge",
@@ -545,7 +595,10 @@
         "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-pa27ucge/techspec/",
         "https://www.cined.com/asus-proart-monitor-lineup-expanded-with-two-new-4k-displays/",
         "https://9to5mac.com/2026/07/29/asus-pa27ucge-review-160hz-colorimeter-monitor-hood-display/"
-      ]
+      ],
+      "weightLb": 9.9,
+      "vesa": "100x100",
+      "mountSource": "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-pa27ucge/techspec/"
     },
     {
       "slug": "asus-va27ehf",
@@ -573,7 +626,10 @@
         "https://www.asus.com/us/displays-desktops/monitors/eye-care/va27ehf/techspec/",
         "https://eshop.asus.com/us/90lm0550-b031b0-va27ehf.html",
         "https://www.newegg.com/asus-va27ehf-27-fhd-100-hz-ips-black/p/N82E16824281264"
-      ]
+      ],
+      "weightLb": 7.2,
+      "vesa": "100x100",
+      "mountSource": "https://www.asus.com/us/displays-desktops/monitors/eye-care/va27ehf/techspec/"
     },
     {
       "slug": "asus-xg27ucgr",
@@ -601,7 +657,10 @@
         "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-xg27ucg-gen2-xg27ucgr/spec/",
         "https://press.asus.com/news/press-releases/asus-rog-strix-tuf-gaming-4k-dual-mode-monitors/",
         "https://rog.asus.com/articles/gaming-monitors/the-rog-strix-xg27ucg-debuts-dual-mode-for-the-best-of-both-worlds/"
-      ]
+      ],
+      "weightLb": 10.4,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-xg27ucg-gen2-xg27ucgr/spec/"
     },
     {
       "slug": "acer-xv273u-f5",
@@ -633,7 +692,10 @@
       ],
       "ids": {
         "bestbuy": "6685660"
-      }
+      },
+      "weightLb": 8.2,
+      "vesa": "100x100",
+      "mountSource": "https://www.acer.com/us-en/monitors/gaming/nitro-xv3/pdp/UM.HX3AA.506"
     },
     {
       "slug": "alienware-aw2725dm",
@@ -664,7 +726,10 @@
       ],
       "ids": {
         "bestbuy": "6620191"
-      }
+      },
+      "weightLb": 9.3,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual52095525-alienware-27-gaming-monitor-aw2725dm-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "apple-studio-display-2026",
@@ -697,7 +762,10 @@
       ],
       "ids": {
         "bestbuy": "6595378"
-      }
+      },
+      "weightLb": 11.9,
+      "vesa": "adapter",
+      "mountSource": "https://www.apple.com/studio-display/specs/"
     },
     {
       "slug": "benq-pd2730s",
@@ -726,7 +794,10 @@
         "https://www.macrumors.com/review/benq-pd2730s-5k-designer-monitor/",
         "https://www.tomsguide.com/computing/monitors/benq-creative-pro-pd2730s-5k-monitor-review",
         "https://pcmonitors.info/benq/benq-pd2730s-5k-ips-with-thunderbolt-4/"
-      ]
+      ],
+      "weightLb": 12.3,
+      "vesa": "100x100",
+      "mountSource": "https://www.benq.com/en-us/monitor/creative-pro/pd2730s/spec.html"
     },
     {
       "slug": "dell-p2725de",
@@ -752,7 +823,10 @@
       "notes": "Corporate hot-desk/hybrid 1440p with single-cable USB-C (90W), RJ45 and DP-out daisy-chain; only 100Hz and sRGB-class color. Brightness = Dell spec.",
       "sources": [
         "https://www.dell.com/en-us/shop/p/APD/210-BRHW/"
-      ]
+      ],
+      "weightLb": 10.1,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual19413932-dell-pro-p-27-qhd-usb-c-hub-monitor-p2725de-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "dell-s2725ds",
@@ -783,7 +857,10 @@
       ],
       "ids": {
         "walmart": "5566571115"
-      }
+      },
+      "weightLb": 9.9,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual2537948-dell-s2725ds-monitor-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "dell-s2725qc",
@@ -814,7 +891,10 @@
       ],
       "ids": {
         "bestbuy": "6619486"
-      }
+      },
+      "weightLb": 10.7,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual22980564-dell-s-27-4k-usb-c-monitor-s2725qc-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "dell-s2725qs",
@@ -842,7 +922,10 @@
         "https://www.dell.com/en-us/shop/p/APD/210-BRND/",
         "https://rtings.com/monitor/reviews/dell/s2725qs",
         "https://www.creativebloq.com/tech/monitors/tested-the-dell-27-plus-4k-is-a-great-all-round-monitor-for-creative-professionals-and-home-workers"
-      ]
+      ],
+      "weightLb": 10.1,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual3779507-dell-s-27-4k-monitor-s2725qs-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "dell-u2725qe",
@@ -874,7 +957,10 @@
       ],
       "ids": {
         "bestbuy": "6639016"
-      }
+      },
+      "weightLb": 11.5,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual9020664-dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "hp-527pu",
@@ -902,7 +988,9 @@
         "https://www.hp.com/ie-en/products/monitors/product-details/product-specifications/2102108236",
         "https://www.hp.com/us-en/shop/pdp/hp-series-5-pro-27-inch-qhd-usb-c-monitor-527pu",
         "https://www.bhphotovideo.com/c/product/1861570-REG/hp_9e0g5aa_aba_series_5_pro_527pu.html"
-      ]
+      ],
+      "vesa": "100x100",
+      "mountSource": "https://pcb.inc.hp.com/dc/api/productsheet/us-en/2102108236/pdf/9E0G5AA.pdf"
     },
     {
       "slug": "lg-27g610a-b",
@@ -933,7 +1021,10 @@
       ],
       "ids": {
         "bestbuy": "6641769"
-      }
+      },
+      "weightLb": 7.7,
+      "vesa": "100x100",
+      "mountSource": "https://www.lg.com/us/monitors/lg-27g610a-b-gaming-monitor"
     },
     {
       "slug": "lg-27u411a-b",
@@ -964,7 +1055,10 @@
       ],
       "ids": {
         "walmart": "17680174992"
-      }
+      },
+      "weightLb": 7.3,
+      "vesa": "100x100",
+      "mountSource": "https://www.lg.com/us/monitors/lg-27u411a-b-fhd-monitor"
     },
     {
       "slug": "lenovo-p27qd-40",
@@ -991,7 +1085,10 @@
       "sources": [
         "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/ThinkVision_P27QD-40_datasheet_EN.pdf",
         "https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_P27QD_40/ThinkVision_P27QD_40_Spec.html"
-      ]
+      ],
+      "weightLb": 10.1,
+      "vesa": "100x100",
+      "mountSource": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_P27QD_40/ThinkVision_P27QD_40_Spec.html"
     },
     {
       "slug": "msi-mpg-274urdfw-e16m",
@@ -1021,7 +1118,10 @@
       ],
       "ids": {
         "amazon": "B0FVPX9LFN"
-      }
+      },
+      "weightLb": 10.6,
+      "vesa": "100x100",
+      "mountSource": "https://storage-asset.msi.com/specSheet/us/monitor/MPG%20274URDFW%20E16M.pdf"
     },
     {
       "slug": "samsung-viewfinity-s9-27",
@@ -1053,7 +1153,10 @@
       ],
       "ids": {
         "bestbuy": "6548579"
-      }
+      },
+      "weightLb": 10.4,
+      "vesa": "100x100",
+      "mountSource": "https://www.samsung.com/ca/monitors/high-resolution/viewfinity-s9-27-inch-ls27c900panxza"
     },
     {
       "slug": "samsung-odyssey-g5-27",
@@ -1082,7 +1185,10 @@
         "https://www.samsung.com/ca/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg500enxza/",
         "https://pcmonitors.info/samsung/samsung-odyssey-g50f-g5-180hz-qhd-ips/",
         "https://slickdeals.net/f/19220527-samsung-epp-edu-27-odyssey-g50f-180hz-1440p-1ms-hdr10-ips-g-sync-compatible-gaming-monitor-180-free-shipping"
-      ]
+      ],
+      "weightLb": 6.4,
+      "vesa": "100x100",
+      "mountSource": "https://content.abt.com/documents/175805/samsung-gaming-monitor-LS32FG502ENXZA-spec-sheet.pdf"
     },
     {
       "slug": "viewsonic-vp2788-5k",
@@ -1109,7 +1215,10 @@
       "sources": [
         "https://www.viewsonic.com/us/blog/viewsonic-starts-shipping-its-first-5k-monitor-for-mac-and-pc-ecosystems/",
         "https://www.macrumors.com/review/viewsonic-vp2788-5k-display/"
-      ]
+      ],
+      "weightLb": 9.3,
+      "vesa": "100x100",
+      "mountSource": "https://www.viewsonic.com/us/vp2788-5k-27-colorpro-5k-mac-compatible-monitor-with-100w-thunderbolt-4-usb-c-and-dci-p3-color-gamut.html"
     },
     {
       "slug": "asus-pa32qcv",
@@ -1141,7 +1250,10 @@
       ],
       "ids": {
         "bestbuy": "6641137"
-      }
+      },
+      "weightLb": 13.9,
+      "vesa": "100x100",
+      "mountSource": "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-6k-pa32qcv/techspec/"
     },
     {
       "slug": "asus-pa32ucdm",
@@ -1168,7 +1280,10 @@
       "sources": [
         "https://press.asus.com/news/press-releases/asus-proart-display-oled-pa32ucdm-availability-announcement",
         "https://www.tomshardware.com/monitors/asus-proart-pa32ucdm-4k-240-hz-qd-oled-gaming-monitor-review"
-      ]
+      ],
+      "weightLb": 14.3,
+      "vesa": "100x100",
+      "mountSource": "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-oled-pa32ucdm/techspec/"
     },
     {
       "slug": "asus-pg32ucdm3",
@@ -1197,7 +1312,10 @@
         "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-swift-oled-pg32ucdm-gen3-pg32ucdm3/",
         "https://www.notebookcheck.net/Asus-ROG-Swift-OLED-PG32UCDM3-pricing-revealed-with-major-changes-from-PG32UCDMR-gaming-monitor.1203342.0.html",
         "https://www.notebookcheck.net/ROG-Swift-OLED-PG32UCDM3-New-Asus-gaming-monitor-receives-earlier-than-expected-release-as-global-launch-looms.1221425.0.html"
-      ]
+      ],
+      "weightLb": 13.2,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-swift-oled-pg32ucdm-gen3-pg32ucdm3/spec/"
     },
     {
       "slug": "asus-xg32ucwmg",
@@ -1227,7 +1345,10 @@
         "https://press.asus.com/news/press-releases/rog-strix-oled-xg32u-series-monitors",
         "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-strix-xg32ucwmg-4k-oled-gaming-monitor-review",
         "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-strix-xg32ucwmg-4k-oled-gaming-monitor-review/5"
-      ]
+      ],
+      "weightLb": 9.9,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-oled-xg32ucwmg/spec/"
     },
     {
       "slug": "alienware-aw3226q",
@@ -1254,7 +1375,10 @@
       "sources": [
         "https://www.dell.com/en-us/shop/monitors/apd/alienware-32-4k-oled-gaming-monitor-aw3226q/aw3226q_monitor/-",
         "https://www.pcworld.com/article/3261900/alienware-aw3226q-review.html"
-      ]
+      ],
+      "weightLb": 11.8,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual1505229-alienware-32-4k-oled-gaming-monitor-aw3226q-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "dell-u3225qe",
@@ -1282,7 +1406,10 @@
         "https://www.dell.com/en-us/shop/dell-ultrasharp-32-4k-thunderbolt-hub-monitor-u3225qe/apd/210-bqhs/monitors-monitor-accessories",
         "https://www.laptopmag.com/gaming/gaming-monitors/dell-ultrasharp-32-4k-thunderbolt-hub-monitor-review",
         "https://www.geektopia.es/es/technology/2025/02/25/noticias/dell-pone-a-la-venta-los-ultrasharp-u2725qe-y-u3225qe-ips-4k-de-120-hz-3000-1-y-thunderbolt-4-de-140-w.html"
-      ]
+      ],
+      "weightLb": 14.4,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual8442610-dell-ultrasharp-32-4k-thunderbolt-hub-monitor-u3225qe-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "lg-32gx870b-b",
@@ -1312,7 +1439,10 @@
       ],
       "ids": {
         "bestbuy": "6670049"
-      }
+      },
+      "weightLb": 12.3,
+      "vesa": "100x100",
+      "mountSource": "https://www.lg.com/us/monitors/lg-32gx870b-b-gaming-monitor"
     },
     {
       "slug": "lg-32u990a-s",
@@ -1340,7 +1470,10 @@
         "https://www.lg.com/uk/monitors/uhd-4k-5k/32u990a-s/",
         "https://www.macrumors.com/review/lg-ultrafine-6k-32u990a-display/",
         "https://www.macrumors.com/2025/09/29/lg-ultrafine-6k-32u990a-preorders-sept-30/"
-      ]
+      ],
+      "weightLb": 13.2,
+      "vesa": "100x100",
+      "mountSource": "https://www.lg.com/us/monitors/lg-32u990a-s-ultrafine-monitor"
     },
     {
       "slug": "msi-mpg-322ur-qd-oled-x24",
@@ -1373,7 +1506,10 @@
       ],
       "ids": {
         "amazon": "B0GZWTJY9W"
-      }
+      },
+      "weightLb": 14.6,
+      "vesa": "100x100",
+      "mountSource": "https://storage-asset.msi.com/datasheet/monitor/us/MPG-322UR-QD-OLED-X24.pdf"
     },
     {
       "slug": "samsung-odyssey-oled-g8-32",
@@ -1401,7 +1537,10 @@
         "https://www.samsung.com/us/monitors/gaming/32-inch-odyssey-oled-g8-g80sh-4k-gaming-monitor-sku-ls32hg802snxza/",
         "https://www.samsung.com/uk/monitors/gaming/odyssey-oled-g8-g80sh-32-inch-4k-uhd-240hz-ls32hg802suxxu/",
         "https://news.samsung.com/us/samsung-launches-next-gen-odyssey-viewfinity-and-the-movingstyle-essential-monitors-including-industrys-first-6k-gaming-monitor/"
-      ]
+      ],
+      "weightLb": 11.7,
+      "vesa": "100x100",
+      "mountSource": "https://www.samsung.com/us/monitors/gaming/32-inch-odyssey-oled-g8-g80sh-4k-gaming-monitor-sku-ls32hg802snxza/"
     },
     {
       "slug": "dell-s3225qc",
@@ -1429,7 +1568,10 @@
         "https://www.dell.com/en-us/shop/p/APD/210-BRVV/",
         "https://www.tomshardware.com/monitors/gaming-monitors/dell-s3225qc-32-inch-4k-qd-oled-monitor-review",
         "https://www.windowscentral.com/accessories/monitors/dell-32-plus-4k-qd-oled-monitor-s3225qc-review"
-      ]
+      ],
+      "weightLb": 15.3,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual15041752-dell-s-32-4k-qd-oled-monitor-s3225qc-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "alienware-aw3426dw",
@@ -1458,7 +1600,10 @@
         "https://www.tomshardware.com/monitors/gaming-monitors/alienware-aw3426dw-34-inch-qd-oled-gaming-monitor-review",
         "https://www.tomshardware.com/monitors/gaming-monitors/alienware-aw3426dw-34-inch-qd-oled-gaming-monitor-review/5",
         "https://www.notebookcheck.net/Dell-launches-new-attractively-priced-QHD-Alienware-gaming-monitors-with-240-Hz-curved-panels.1338641.0.html"
-      ]
+      ],
+      "weightLb": 10.8,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual12353199-alienware-34-280hz-qd-oled-gaming-monitor-aw3426dw-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "alienware-aw3426dwm",
@@ -1485,7 +1630,10 @@
       "sources": [
         "https://www.dell.com/en-us/shop/monitors/apd/alienware-34-240hz-gaming-monitor-aw3426dwm/aw3426dwm/-",
         "https://www.notebookcheck.net/Dell-launches-new-attractively-priced-QHD-Alienware-gaming-monitors-with-240-Hz-curved-panels.1338641.0.html"
-      ]
+      ],
+      "weightLb": 15.0,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual44545339-alienware-34-240hz-gaming-monitor-aw3426dwm-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "dell-u3425we",
@@ -1513,7 +1661,10 @@
         "https://www.dell.com/en-us/shop/monitors/apd/dell-ultrasharp-34-curved-thunderbolt-hub-monitor-u3425we/u3425we_monitor/-",
         "https://pcmonitors.info/dell/dell-ultrasharp-u3425we-120hz-ips-black-ultrawide/",
         "https://rtings.com/monitor/reviews/dell/u3425we"
-      ]
+      ],
+      "weightLb": 17.2,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual84956632-dell-ultrasharp-34-curved-thunderbolt-hub-monitor-u3425we-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "asus-pg34wcdn",
@@ -1543,7 +1694,10 @@
         "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-swift-pg34wcdn-34-inch-qd-oled-360-hz-gaming-monitor-review",
         "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-swift-pg34wcdn-34-inch-qd-oled-360-hz-gaming-monitor-review/5",
         "https://www.notebookcheck.net/Asus-ROG-Swift-PG34WCDN-arrives-in-the-US-34-inch-RGB-stripe-tandem-OLED-with-360Hz.1318208.0.html"
-      ]
+      ],
+      "weightLb": 12.4,
+      "vesa": "100x100",
+      "mountSource": "https://rog.asus.com/us/monitors/32-to-34-inches/rog-swift-oled-pg34wcdn/spec/"
     },
     {
       "slug": "msi-mpg-341cqr-qd-oled-x36",
@@ -1576,7 +1730,10 @@
       ],
       "ids": {
         "walmart": "19445274613"
-      }
+      },
+      "weightLb": 11.5,
+      "vesa": "100x100",
+      "mountSource": "https://storage-asset.msi.com/specSheet/us/monitor/MPG%20341CQR%20QD-OLED%20X36.pdf"
     },
     {
       "slug": "lg-38wr85qc-w",
@@ -1607,7 +1764,10 @@
       ],
       "ids": {
         "bestbuy": "6579916"
-      }
+      },
+      "weightLb": 17.6,
+      "vesa": "100x100",
+      "mountSource": "https://www.lg.com/us/monitors/lg-38wr85qc-w-ultrawide-monitor"
     },
     {
       "slug": "alienware-aw3926qw",
@@ -1635,7 +1795,10 @@
         "https://www.dell.com/en-us/shop/monitors/apd/alienware-39-5k-oled-gaming-monitor-aw3926qw/aw3926qw/-",
         "https://www.tomshardware.com/monitors/gaming-monitors/alienware-aw3926qw-39-inch-wuhd-oled-gaming-monitor-review",
         "https://www.tomshardware.com/monitors/gaming-monitors/alienware-aw3926qw-39-inch-wuhd-oled-gaming-monitor-review/5"
-      ]
+      ],
+      "weightLb": 17.1,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual37488095-alienware-39-5k-oled-gaming-monitor-aw3926qw-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "samsung-viewfinity-s8-40",
@@ -1662,7 +1825,10 @@
       "sources": [
         "https://www.samsung.com/us/monitors/high-resolution/40-inch-viewfinity-s8-s85th-5k-high-resolution-monitor-sku-ls40h850tanxza/",
         "https://www.samsung.com/au/monitors/high-resolution/viewfinity-s8-s85th-40-inch-5k2k-curved-wuhd-ls40h850taexxy/"
-      ]
+      ],
+      "weightLb": 19.8,
+      "vesa": "100x100",
+      "mountSource": "https://www.samsung.com/us/monitors/high-resolution/40-inch-viewfinity-s8-s85th-5k-high-resolution-monitor-sku-ls40h850tanxza/"
     },
     {
       "slug": "dell-u4025qw",
@@ -1689,7 +1855,10 @@
       "sources": [
         "https://www.dell.com/en-us/shop/dell-ultrasharp-40-curved-thunderbolt-hub-monitor-u4025qw/apd/210-bmdp/monitors-monitor-accessories",
         "https://www.notebookcheck.net/Dell-releases-UltraSharp-U4025QW-monitor-for-lower-than-expected-launch-pricing.809921.0.html"
-      ]
+      ],
+      "weightLb": 18.4,
+      "vesa": "100x100",
+      "mountSource": "https://dl.dell.com/content/manual7178794-dell-ultrasharp-40-curved-thunderbolt-hub-monitor-u4025qw-user-s-guide.pdf?language=en-us"
     },
     {
       "slug": "lg-40u990a-w",
@@ -1717,7 +1886,10 @@
         "https://www.lg.com/us/monitors/lg-40u990a-w-ultrafine-monitor",
         "https://www.lg.com/uk/monitors/uhd-4k-5k/40u990a-w/",
         "https://www.abt.com/LG-UltraFine-evo-40-Inch-5K2K-WUHD-Nano-IPS-Black-Monitor-with-Thunderbolt-5-40U990AW/p/249085.html"
-      ]
+      ],
+      "weightLb": 20.3,
+      "vesa": "100x100",
+      "mountSource": "https://www.lg.com/us/monitors/lg-40u990a-w-ultrafine-monitor"
     },
     {
       "slug": "samsung-smart-monitor-m7-43",
@@ -1745,7 +1917,10 @@
         "https://www.samsung.com/us/monitors/smart/43-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls43fm702unxza/",
         "https://www.samsung.com/uk/monitors/smart/smart-monitor-m7-43-inch-smart-tv-apps-4k-uhd-ls43fm702uuxxu",
         "https://www.bhphotovideo.com/c/product/1883348-REG/samsung_ls43fm702unxza_m70f_43_4k_hdr.html"
-      ]
+      ],
+      "weightLb": 18.7,
+      "vesa": "200x200",
+      "mountSource": "https://www.samsung.com/us/monitors/smart/43-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls43fm702unxza/"
     },
     {
       "slug": "lg-45gx950a-b",
@@ -1773,7 +1948,10 @@
         "https://www.lg.com/us/monitors/lg-45gx950a-b-gaming-monitor",
         "https://www.tomshardware.com/monitors/gaming-monitors/lg-ultra-gear-45gx950a-45-inch-ultra-wide-oled-gaming-monitor-review",
         "https://www.notebookcheck.net/LG-UltraGear-OLED-45GX950A-High-end-OLED-gaming-monitor-available-for-pre-order-in-the-US.980748.0.html"
-      ]
+      ],
+      "weightLb": 20.7,
+      "vesa": "100x100",
+      "mountSource": "https://www.lg.com/us/monitors/lg-45gx950a-b-gaming-monitor"
     }
   ]
 }

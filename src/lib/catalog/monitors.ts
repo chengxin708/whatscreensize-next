@@ -29,6 +29,7 @@ export interface CatalogMonitor {
   weightLb?: number | null;
   /** VESA pattern: "100x100", "75x75", "none", or "adapter" */
   vesa?: string | null;
+  mountSource?: string | null;
   ids?: Partial<Record<RetailerId, string | null>>;
   notes?: string | null;
   sources?: string[];
