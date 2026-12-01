@@ -69,6 +69,10 @@ describe('match helpers', () => {
     // no MSRP: a $90 "TV" at 65 inches is a wall mount
     expect(priceIsPlausible(8999, null, 65)).toBe(false);
     expect(priceIsPlausible(22999, null, 43)).toBe(true);
+    // accessories have no size: a $40 arm is real, but not at a tenth of its list price
+    expect(priceIsPlausible(3999, 3999)).toBe(true);
+    expect(priceIsPlausible(1999, 2159)).toBe(true);
+    expect(priceIsPlausible(999, 21900)).toBe(false);
   });
 
   it('matches by model number or by family + size', () => {

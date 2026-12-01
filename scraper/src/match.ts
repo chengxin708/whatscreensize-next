@@ -77,7 +77,9 @@ export function matchStrength(listing: Listing, target: Target): MatchStrength {
  */
 export function priceIsPlausible(priceCents: number | null, msrpCents: number | null, sizeInches = 0): boolean {
   if (priceCents == null) return false;
-  const floor = Math.max(50_00, sizeInches * 3_00);
+  // screens: no real TV or monitor sells under $50 or $3 an inch (that's a mount or a cover);
+  // accessories (no size) can be $20, so only the list-price band guards them
+  const floor = sizeInches > 0 ? Math.max(50_00, sizeInches * 3_00) : 5_00;
   if (priceCents < floor) return false;
   if (msrpCents == null) return true;
   return priceCents >= msrpCents * 0.2 && priceCents <= msrpCents * 1.6;
