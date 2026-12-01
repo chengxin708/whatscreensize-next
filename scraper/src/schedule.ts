@@ -1,0 +1,46 @@
+/** Daily scheduling in a fixed time zone, without a cron dependency. */
+
+function zoneParts(d: Date, timeZone: string) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(d);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value);
+  return { y: get('year'), m: get('month'), d: get('day'), h: get('hour'), min: get('minute'), s: get('second') };
+}
+
+/** Offset (ms) of the zone from UTC at a given instant. */
+function zoneOffset(d: Date, timeZone: string): number {
+  const p = zoneParts(d, timeZone);
+  const asUtc = Date.UTC(p.y, p.m - 1, p.d, p.h, p.min, p.s);
+  return asUtc - Math.floor(d.getTime() / 1000) * 1000;
+}
+
+/** Wall-clock time in `timeZone` → UTC instant. */
+export function zonedToUtc(y: number, m: number, d: number, h: number, min: number, timeZone: string): Date {
+  const guess = Date.UTC(y, m - 1, d, h, min);
+  const first = guess - zoneOffset(new Date(guess), timeZone);
+  // second pass handles DST transitions
+  return new Date(guess - zoneOffset(new Date(first), timeZone));
+}
+
+/**
+ * Next run strictly after `now` at `hhmm` (e.g. "06:15") in `timeZone`,
+ * plus `jitterMinutes` of random delay so requests don't land at the same second every day.
+ */
+export function nextRun(now: Date, hhmm: string, timeZone: string, jitterMinutes = 0, rand = Math.random): Date {
+  const [h, min] = hhmm.split(':').map(Number);
+  const p = zoneParts(now, timeZone);
+  let at = zonedToUtc(p.y, p.m, p.d, h, min, timeZone);
+  if (at.getTime() <= now.getTime()) {
+    const tomorrow = new Date(Date.UTC(p.y, p.m - 1, p.d) + 86_400_000);
+    at = zonedToUtc(tomorrow.getUTCFullYear(), tomorrow.getUTCMonth() + 1, tomorrow.getUTCDate(), h, min, timeZone);
+  }
+  return new Date(at.getTime() + Math.floor(rand() * jitterMinutes * 60_000));
+}

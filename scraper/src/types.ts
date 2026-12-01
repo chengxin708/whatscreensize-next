@@ -1,0 +1,50 @@
+export type Retailer = 'bestbuy' | 'amazon' | 'walmart';
+
+/** One SKU the website wants priced, as returned by GET /api/ingest/targets. */
+export interface Target {
+  slug: string;
+  modelNumber: string;
+  sizeInches: number;
+  brand: string;
+  family: string;
+  msrpCents: number | null;
+  offers: Array<{ retailer: Retailer; retailerItemId: string | null; url: string | null }>;
+}
+
+/** A listing seen on a retailer page, before we decide whether it's our TV. */
+export interface Listing {
+  itemId: string;
+  title: string;
+  url: string;
+  priceCents: number | null;
+  listPriceCents: number | null;
+  inStock: boolean | null;
+  /** sold by the retailer itself (Amazon.com, Walmart.com, Best Buy) */
+  firstParty: boolean | null;
+}
+
+/** What we send back for one (SKU, retailer) pair. */
+export interface PriceResult {
+  slug: string;
+  retailer: Retailer;
+  ok: boolean;
+  retailerItemId?: string;
+  url?: string;
+  priceCents?: number;
+  listPriceCents?: number;
+  inStock?: boolean;
+  error?: string;
+}
+
+export interface RetailerAdapter {
+  name: Retailer;
+  check(target: Target): Promise<PriceResult>;
+  close?(): Promise<void>;
+}
+
+/** Thrown when a retailer serves a bot check; the run stops using that retailer for the day. */
+export class BlockedError extends Error {
+  constructor(public retailer: Retailer, detail = 'bot check') {
+    super(`${retailer}: ${detail}`);
+  }
+}

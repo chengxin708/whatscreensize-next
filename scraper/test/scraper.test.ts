@@ -1,0 +1,233 @@
+// @vitest-environment node
+import { describe, it, expect } from 'vitest';
+import { pickListing, modelCore, parseUsd, isExcludedTitle, priceIsPlausible, matchStrength } from '../src/match';
+import {
+  parseAmazonSearch,
+  parseAmazonProduct,
+  parseWalmartSearch,
+  isAmazonCaptcha,
+  isWalmartBlocked,
+  bestBuyCardsToListings,
+} from '../src/parse';
+import { nextRun, zonedToUtc } from '../src/schedule';
+import type { Listing, Target } from '../src/types';
+
+const target: Target = {
+  slug: 'lg-c5-65',
+  modelNumber: 'OLED65C5PUA',
+  sizeInches: 65,
+  brand: 'LG',
+  family: 'C5',
+  msrpCents: 269999,
+  offers: [],
+};
+
+const L = (over: Partial<Listing>): Listing => ({
+  itemId: 'x',
+  title: '',
+  url: 'https://www.amazon.com/dp/x',
+  priceCents: 150000,
+  listPriceCents: null,
+  inStock: true,
+  firstParty: null,
+  ...over,
+});
+
+describe('match helpers', () => {
+  it('strips model suffixes', () => {
+    expect(modelCore('OLED65C5PUA')).toBe('OLED65C5');
+    expect(modelCore('QN65S90FAFXZA')).toBe('QN65S90F');
+    expect(modelCore('65QM8K')).toBe('65QM8K');
+    expect(modelCore('75MRGB95BUA')).toBe('75MRGB95B');
+    expect(modelCore('55QNED75BUA')).toBe('55QNED75B');
+    expect(modelCore('K-65XR80M2')).toBe('K65XR80M2');
+    expect(modelCore('K-65XR80')).toBe('K65XR80');
+  });
+
+  it('parses dollar strings', () => {
+    expect(parseUsd('$1,299.99')).toBe(129999);
+    expect(parseUsd('Now $899')).toBe(89900);
+    expect(parseUsd('')).toBeNull();
+  });
+
+  it('excludes bundles, refurbished and accessories', () => {
+    expect(isExcludedTitle('LG C5 65" Bundle with 4 YR CPS Protection')).toBe(true);
+    expect(isExcludedTitle('Renewed LG OLED65C5PUA')).toBe(true);
+    expect(isExcludedTitle('LG 65" C5 Series 4K OLED evo')).toBe(false);
+  });
+
+  it('rejects prices far from MSRP', () => {
+    expect(priceIsPlausible(2999, 269999)).toBe(false);
+    expect(priceIsPlausible(500000, 269999)).toBe(false);
+    expect(priceIsPlausible(129999, 269999)).toBe(true);
+    expect(priceIsPlausible(129999, null)).toBe(true);
+  });
+
+  it('matches by model number or by family + size', () => {
+    expect(matchStrength(L({ title: 'LG OLED65C5PUA 65" TV' }), target)).toBe('model');
+    expect(matchStrength(L({ title: 'LG - 65" Class C5 Series OLED evo 4K' }), target)).toBe('family');
+    expect(matchStrength(L({ title: 'LG - 55" Class C5 Series OLED evo 4K' }), target)).toBeNull();
+    expect(matchStrength(L({ title: 'LG - 65" Class C55 Series' }), target)).toBeNull();
+    const bravia8 = { ...target, modelNumber: 'K-65XR80', family: 'Bravia 8' };
+    expect(matchStrength(L({ title: 'Sony - 65" Class BRAVIA 8 II OLED' }), bravia8)).toBeNull();
+    expect(matchStrength(L({ title: 'Sony - 65" Class BRAVIA 8 OLED' }), bravia8)).toBe('family');
+    const bravia8ii = { ...target, modelNumber: 'K-65XR80M2', family: 'Bravia 8 II' };
+    expect(matchStrength(L({ title: 'Sony - 65" Class BRAVIA 8 II OLED' }), bravia8ii)).toBe('family');
+  });
+});
+
+describe('pickListing', () => {
+  it('prefers model match, then first-party, then page order', () => {
+    const picked = pickListing(
+      [
+        L({ itemId: 'bundle', title: 'LG OLED65C5PUA Bundle with mount' }),
+        L({ itemId: 'family-1p', title: 'LG 65" Class C5 Series', firstParty: true }),
+        L({ itemId: 'model-3p', title: 'LG OLED65C5PUA 65 inch', firstParty: false }),
+        L({ itemId: 'model-1p', title: 'LG OLED65C5PUA 65 inch', firstParty: true }),
+      ],
+      target
+    );
+    expect(picked?.itemId).toBe('model-1p');
+  });
+
+  it('returns null when nothing matches', () => {
+    expect(pickListing([L({ title: 'Samsung 65" S90F' })], target)).toBeNull();
+  });
+});
+
+describe('Amazon parsing', () => {
+  const search = `
+    <div data-asin="B0AAAAAAAA" data-index="1" data-component-type="s-search-result" class="s-result-item">
+      <h2 aria-label="Sponsored Ad - LG 65-Inch Class OLED evo C5 Series OLED65C5PUA"><span>x</span></h2>
+      <span class="a-price" data-a-size="xl"><span class="a-offscreen">$1,299.99</span></span>
+      <span class="a-price a-text-price" data-a-strike="true"><span class="a-offscreen">$2,699.99</span></span>
+    </div>
+    <div data-asin="B0BBBBBBBB" data-component-type="s-search-result">
+      <h2><span>LG C5 65 Bundle</span></h2>
+    </div>`;
+
+  it('reads search results', () => {
+    const r = parseAmazonSearch(search);
+    expect(r).toHaveLength(2);
+    expect(r[0]).toMatchObject({
+      itemId: 'B0AAAAAAAA',
+      title: 'LG 65-Inch Class OLED evo C5 Series OLED65C5PUA',
+      priceCents: 129999,
+      listPriceCents: 269999,
+    });
+    expect(r[1].priceCents).toBeNull();
+  });
+
+  it('reads a product page', () => {
+    const html = `
+      <span id="productTitle" class="a-size-large">  LG 65 inch Class OLED evo AI C5 4K Smart TV  </span>
+      <div id="corePriceDisplay_desktop_feature_div"><span class="a-offscreen">$1,399.00</span></div>
+      <span>List Price:</span><span class="a-price a-text-price"><span class="a-offscreen">$2,699.99</span></span>
+      <div id="availability" class="a-section"><span>In Stock</span></div>
+      <div>Sold by</div><div><span class="a-size-small">Amazon.com</span></div>`;
+    expect(parseAmazonProduct(html, 'B0AAAAAAAA')).toMatchObject({
+      priceCents: 139900,
+      listPriceCents: 269999,
+      inStock: true,
+      firstParty: true,
+    });
+  });
+
+  it('detects the captcha page', () => {
+    expect(isAmazonCaptcha('<form action="/errors/validateCaptcha">')).toBe(true);
+    expect(isAmazonCaptcha('<html>ok</html>')).toBe(false);
+  });
+});
+
+describe('Walmart parsing', () => {
+  const data = {
+    props: {
+      pageProps: {
+        initialData: {
+          searchResult: {
+            itemStacks: [
+              {
+                items: [
+                  {
+                    usItemId: '111',
+                    name: 'LG 65&quot; C5 Series OLED65C5PUA',
+                    price: 1180,
+                    priceInfo: { wasPrice: '$1,499.99' },
+                    sellerName: 'Walmart.com',
+                    canonicalUrl: '/ip/LG-C5/111?classType=REGULAR',
+                    availabilityStatusV2: { value: 'IN_STOCK' },
+                  },
+                  { usItemId: '222', name: 'Other', price: 99, sellerName: 'Shop', availabilityStatusV2: { value: 'OUT_OF_STOCK' } },
+                ],
+              },
+            ],
+          },
+        },
+      },
+    },
+  };
+  const html = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify(data)}</script>`;
+
+  it('reads items from __NEXT_DATA__', () => {
+    const r = parseWalmartSearch(html);
+    expect(r).toHaveLength(2);
+    expect(r[0]).toMatchObject({
+      itemId: '111',
+      title: 'LG 65" C5 Series OLED65C5PUA',
+      url: 'https://www.walmart.com/ip/LG-C5/111',
+      priceCents: 118000,
+      listPriceCents: 149999,
+      inStock: true,
+      firstParty: true,
+    });
+    expect(r[1].inStock).toBe(false);
+  });
+
+  it('detects the bot wall', () => {
+    expect(isWalmartBlocked('<title>Robot or human?</title>')).toBe(true);
+    expect(parseWalmartSearch('<html></html>')).toEqual([]);
+  });
+});
+
+describe('Best Buy cards', () => {
+  it('drops combo packages and reads prices + stock', () => {
+    const r = bestBuyCardsToListings([
+      {
+        href: 'https://www.bestbuy.com/product/lg-65-class-c5/JJ8VPZTRG6',
+        title: 'LG - 65" Class C5 Series OLED evo AI 4K UHD Smart webOS TV (2025)',
+        customerPrice: '$1,299.99',
+        regularPrice: 'Was $2,699.99',
+        buttonText: 'Add to Cart',
+      },
+      {
+        href: 'https://www.bestbuy.com/site/combo/all-flat-screen-tvs/9f5f8e43',
+        title: 'Package - LG - 65" Class C5',
+        customerPrice: null,
+        regularPrice: null,
+        buttonText: null,
+      },
+    ]);
+    expect(r).toHaveLength(1);
+    expect(r[0]).toMatchObject({ itemId: 'JJ8VPZTRG6', priceCents: 129999, listPriceCents: 269999, inStock: true });
+    expect(pickListing(r, target)?.itemId).toBe('JJ8VPZTRG6');
+  });
+});
+
+describe('schedule', () => {
+  it('converts New York wall time across DST', () => {
+    expect(zonedToUtc(2026, 7, 1, 6, 15, 'America/New_York').toISOString()).toBe('2026-07-01T10:15:00.000Z');
+    expect(zonedToUtc(2026, 12, 1, 6, 15, 'America/New_York').toISOString()).toBe('2026-12-01T11:15:00.000Z');
+  });
+
+  it('schedules today if the time is still ahead, otherwise tomorrow', () => {
+    const before = new Date('2026-12-01T10:00:00Z'); // 05:00 NY
+    expect(nextRun(before, '06:15', 'America/New_York', 0).toISOString()).toBe('2026-12-01T11:15:00.000Z');
+    const after = new Date('2026-12-01T12:00:00Z'); // 07:00 NY
+    expect(nextRun(after, '06:15', 'America/New_York', 0).toISOString()).toBe('2026-12-02T11:15:00.000Z');
+  });
+
+  it('adds jitter', () => {
+    const at = nextRun(new Date('2026-12-01T10:00:00Z'), '06:15', 'America/New_York', 40, () => 0.5);
+    expect(at.toISOString()).toBe('2026-12-01T11:35:00.000Z');
+  });
+});

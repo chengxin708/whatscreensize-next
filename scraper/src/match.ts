@@ -1,0 +1,91 @@
+import type { Listing, Target } from './types';
+
+/** Listings that are not the plain TV: bundles, used units, accessories, warranties. */
+const EXCLUDE =
+  /\b(bundle|package|renewed|refurbished|refurb|open[- ]box|pre-?owned|used|protection|warranty|mount(?:ing)? kit|stand only|remote only|replacement|parts|screen protector)\b/i;
+
+export function isExcludedTitle(title: string): boolean {
+  return EXCLUDE.test(title);
+}
+
+export function normalizeModel(s: string): string {
+  return s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/**
+ * Core of a model number without region/retail suffixes, e.g.
+ * OLED65C5PUA → OLED65C5, QN65S90FAFXZA → QN65S90F, 65QM8K → 65QM8K.
+ */
+export function modelCore(model: string): string {
+  const m = normalizeModel(model);
+  const lg = /^(OLED\d{2}[A-Z]\d)/.exec(m);
+  if (lg) return lg[1];
+  const lgLed = /^(\d{2,3}(?:QNED|MRGB|NANO|UT|UA)\d{2}[A-Z])/.exec(m); // 75MRGB95BUA → 75MRGB95B
+  if (lgLed) return lgLed[1];
+  const samsung = /^((?:QN|UN)\d{2}[A-Z]{1,2}\d{2,3}[A-Z]?)/.exec(m);
+  if (samsung) return samsung[1];
+  const sony = /^(K\d{2}[A-Z]{1,2}\d{2,3}(?:M\d)?)/.exec(m); // keep M2: it marks the generation
+  if (sony) return sony[1];
+  return m;
+}
+
+function titleHasSize(title: string, size: number): boolean {
+  return new RegExp(`\\b${size}(?:\\s*(?:"|”|''|in\\b|inch|-inch|\\s*class))`, 'i').test(title);
+}
+
+function titleHasFamily(title: string, family: string): boolean {
+  const t = title.toUpperCase().replace(/\s+/g, ' ');
+  const f = family.toUpperCase().trim();
+  // family like "C5" must be a standalone token; multi-word families ("BRAVIA 8 II") as a phrase
+  const escaped = f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+  // "BRAVIA 8" must not match "BRAVIA 8 II" (a newer generation)
+  const nextGen = /\bII$/.test(f) ? '' : '(?!\\s+(?:II|2)\\b)';
+  return new RegExp(`(^|[^A-Z0-9])${escaped}${nextGen}([^A-Z0-9]|$)`).test(t);
+}
+
+export type MatchStrength = 'model' | 'family' | null;
+
+export function matchStrength(listing: Listing, target: Target): MatchStrength {
+  if (isExcludedTitle(listing.title)) return null;
+  const core = target.modelNumber ? modelCore(target.modelNumber) : '';
+  if (core.length >= 4 && normalizeModel(listing.title).includes(core)) return 'model';
+  if (titleHasSize(listing.title, target.sizeInches) && titleHasFamily(listing.title, target.family)) {
+    return 'family';
+  }
+  return null;
+}
+
+/** Reject prices that are clearly a different product (an accessory, or a bigger size). */
+export function priceIsPlausible(priceCents: number | null, msrpCents: number | null): boolean {
+  if (priceCents == null) return false;
+  if (priceCents < 50_00) return false;
+  if (msrpCents == null) return true;
+  return priceCents >= msrpCents * 0.2 && priceCents <= msrpCents * 1.6;
+}
+
+/**
+ * Pick the listing that is our TV. Order of preference:
+ * exact model match > family+size match, then first-party seller, then page order.
+ */
+export function pickListing(listings: Listing[], target: Target): Listing | null {
+  const scored = listings
+    .map((l, index) => ({ l, index, strength: matchStrength(l, target) }))
+    .filter((x) => x.strength && priceIsPlausible(x.l.priceCents, target.msrpCents));
+  if (scored.length === 0) return null;
+  scored.sort(
+    (a, b) =>
+      (a.strength === 'model' ? 0 : 1) - (b.strength === 'model' ? 0 : 1) ||
+      (a.l.firstParty ? 0 : 1) - (b.l.firstParty ? 0 : 1) ||
+      a.index - b.index
+  );
+  return scored[0].l;
+}
+
+export function parseUsd(text: string | null | undefined): number | null {
+  if (!text) return null;
+  const m = /\$?\s*([0-9]{1,3}(?:,[0-9]{3})*|[0-9]+)(?:\.([0-9]{2}))?/.exec(text);
+  if (!m) return null;
+  const dollars = Number(m[1].replace(/,/g, ''));
+  const cents = m[2] ? Number(m[2]) : 0;
+  return dollars * 100 + cents;
+}

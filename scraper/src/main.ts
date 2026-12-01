@@ -1,0 +1,78 @@
+/**
+ * Entry point.
+ *   tsx src/main.ts                 → stay running, check prices every day at RUN_AT (America/New_York)
+ *   tsx src/main.ts --once          → one pass now, then exit
+ *   tsx src/main.ts --once --dry-run --limit=3 --only=amazon
+ *   tsx src/main.ts --once --no-git      → update ../data in this checkout, no commit (local testing)
+ */
+import { runOnce } from './run';
+import { nextRun } from './schedule';
+import { amazon } from './retailers/amazon';
+import { walmart } from './retailers/walmart';
+import { bestbuy } from './retailers/bestbuy';
+import type { RetailerAdapter } from './types';
+
+const args = process.argv.slice(2);
+const flag = (name: string) => args.includes(`--${name}`);
+const opt = (name: string) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
+
+function env(name: string, fallback?: string): string {
+  const v = process.env[name] ?? fallback;
+  if (v == null || v === '') {
+    console.error(`Missing env ${name}. See scraper/.env.example`);
+    process.exit(1);
+  }
+  return v;
+}
+
+const noGit = flag('no-git') || flag('dry-run');
+const repoDir = env('REPO_DIR', noGit ? '..' : '/data/repo');
+const gitCfg = noGit ? null : { dir: repoDir, remote: env('GIT_REMOTE'), branch: env('GIT_BRANCH', 'main') };
+const runAt = env('RUN_AT', '06:15');
+const timeZone = env('RUN_TZ', 'America/New_York');
+const jitter = Number(env('RUN_JITTER_MINUTES', '40'));
+
+const all: Record<string, RetailerAdapter> = {
+  bestbuy: bestbuy(process.env.BESTBUY_API_KEY || undefined),
+  amazon,
+  walmart,
+};
+const enabled = (opt('only') ?? process.env.RETAILERS ?? 'bestbuy,amazon,walmart')
+  .split(',')
+  .map((s) => s.trim())
+  .filter((s) => all[s]);
+const adapters = enabled.map((s) => all[s]);
+
+const runOpts = {
+  repoDir,
+  git: gitCfg,
+  adapters,
+  dryRun: flag('dry-run'),
+  limit: opt('limit') ? Number(opt('limit')) : undefined,
+  slugs: opt('slug')?.split(','),
+};
+
+async function main() {
+  if (flag('once')) {
+    const s = await runOnce(runOpts);
+    process.exit(s.ok === 0 && s.targets > 0 ? 2 : 0);
+  }
+
+  console.log(`price scraper started — daily at ${runAt} ${timeZone} (+0–${jitter} min), retailers: ${enabled.join(', ')}`);
+  for (;;) {
+    const at = nextRun(new Date(), runAt, timeZone, jitter);
+    console.log(`next run at ${at.toISOString()}`);
+    await new Promise((r) => setTimeout(r, at.getTime() - Date.now()));
+    try {
+      await runOnce(runOpts);
+    } catch (e) {
+      console.error('run failed:', e);
+    }
+  }
+}
+
+process.on('SIGTERM', () => process.exit(0));
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

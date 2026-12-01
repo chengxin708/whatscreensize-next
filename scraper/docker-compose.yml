@@ -1,0 +1,19 @@
+# NAS 上运行：docker compose up -d --build
+services:
+  price-scraper:
+    build: .
+    container_name: wss-price-scraper
+    restart: unless-stopped
+    env_file: .env
+    # Chromium needs a bit more shared memory than Docker's 64MB default
+    shm_size: 512m
+    volumes:
+      - repo:/data/repo
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  repo:
