@@ -21,7 +21,7 @@ test.describe('step ① size', () => {
 test('the three steps carry your answers through to "before you buy"', async ({ page }) => {
   await page.goto('/?d=2.74');
   await page.getByRole('button', { name: 'On a TV stand' }).click();
-  await page.getByLabel('Stand width').fill('55');
+  await page.getByLabel('TV stand width').fill('55');
   await page.getByRole('link', { name: 'Next: the best 65-inch TVs' }).click();
 
   // step ②
@@ -47,7 +47,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
 
   // step ① is one click back, with the answers kept
   await steps.getByRole('link', { name: /Size/ }).click();
-  await expect(page.getByLabel('Stand width')).toHaveValue('55');
+  await expect(page.getByLabel('TV stand width')).toHaveValue('55');
 });
 
 test('size page lists every TV and links to step ③', async ({ page }) => {
@@ -127,16 +127,24 @@ test('nav: one section highlighted, and "Best TVs" returns to the size you worke
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The best 75-inch TVs');
 });
 
-test('TV stand width: warns when the TV is wider than the stand', async ({ page }) => {
+test('TV stand: a typical 71 in stand to start, balance on the wall, feet and balance on the stand', async ({ page }) => {
   await page.goto('/?d=3.05');
   await expect(page.getByText('75-inch TV', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'On a TV stand' }).click();
-  const width = page.getByLabel('Stand width');
-  await expect(width).toHaveValue('77'); // 75" TV: starts from the stand the room view already shows
+
+  // on the wall (default): judged against a typical stand until you give yours
+  const width = page.getByLabel('TV stand width');
+  await expect(width).toHaveValue('71');
+  await expect(page.getByText(/almost as wide as a typical 71 in TV stand/)).toBeVisible();
+  await width.fill('90');
+  await expect(page.getByText(/looks balanced with your 90 in TV stand/)).toBeVisible();
+  await expect(page).toHaveURL(/place=wall&stand=90/);
   await width.fill('60');
+  await expect(page.getByText(/looks top-heavy above it/)).toBeVisible();
+
+  // on the stand: same width carries over
+  await page.getByRole('button', { name: 'On a TV stand' }).click();
+  await expect(width).toHaveValue('60');
   await expect(page.getByText(/6 in wider than your stand/)).toBeVisible();
-  await expect(page.getByText(/65" is the largest size that stays within the stand/)).toBeVisible();
-  await width.fill('70');
-  await expect(page.getByText(/sits within your 70 in stand/)).toBeVisible();
-  await expect(page).toHaveURL(/stand=70/);
+  await expect(page.getByText(/55" is the largest size that looks balanced with this stand/)).toBeVisible();
+  await expect(page).toHaveURL(/place=stand&stand=60/);
 });

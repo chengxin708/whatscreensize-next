@@ -65,11 +65,12 @@ export function tvWidthIn(diagonalIn: number): number {
   return Math.round((diagonalIn * 0.8716 + 0.6) * 10) / 10;
 }
 
-/** The stand the room view draws when we don't know the visitor's: a bit wider than the TV, at least 1.8 m. */
-export function defaultStandWidthIn(diagonalIn: number): number {
-  const tvWm = diagonalIn * 0.8716 * 0.0254;
-  return Math.round(Math.max(1.8, tvWm + 0.3) / 0.0254);
-}
+/**
+ * The TV stand we show until the visitor gives theirs: a typical 180 cm / 71 in media console
+ * (IKEA BESTÅ, most "70-inch" stands). It stays the same whatever the TV size, so changing
+ * the size shows whether TV and stand look right together.
+ */
+export const STANDARD_STAND_IN = 71; // 180 cm
 
 const STAND_CHECK_SIZES = [32, 43, 50, 55, 65, 75, 77, 83, 85, 98, 100, 115];
 
@@ -77,6 +78,39 @@ const STAND_CHECK_SIZES = [32, 43, 50, 55, 65, 75, 77, 83, 85, 98, 100, 115];
 export function largestSizeWithin(standWidthIn: number): number | null {
   const fits = STAND_CHECK_SIZES.filter((s) => tvWidthIn(s) <= standWidthIn);
   return fits.length ? fits[fits.length - 1] : null;
+}
+
+/*
+ * How a TV looks with the TV stand (media console) below it, on the wall or on the stand.
+ * The usual decorating rule: the stand should be wider than the TV, with the TV at roughly
+ * two-thirds to nine-tenths of its width. Wider than the stand looks top-heavy; much
+ * narrower and the TV looks lost on it.
+ */
+export const BALANCE_MAX = 0.9;
+export const BALANCE_MIN = 0.55;
+export type ConsoleBalance = 'balanced' | 'flush' | 'over' | 'small';
+
+const balancedSizes = (standWidthIn: number) =>
+  STAND_CHECK_SIZES.filter((s) => tvWidthIn(s) <= standWidthIn * BALANCE_MAX && tvWidthIn(s) >= standWidthIn * BALANCE_MIN);
+
+/** Largest size that still looks balanced with this stand. */
+export function largestBalancedSize(standWidthIn: number): number | null {
+  const ok = STAND_CHECK_SIZES.filter((s) => tvWidthIn(s) <= standWidthIn * BALANCE_MAX);
+  return ok.length ? ok[ok.length - 1] : null;
+}
+
+export function consoleBalance(
+  tvWidth: number,
+  standWidthIn: number
+): { status: ConsoleBalance; minStandIn: number; largest: number | null; smallest: number | null } {
+  const r = tvWidth / standWidthIn;
+  const status: ConsoleBalance = r > 1 ? 'over' : r > BALANCE_MAX ? 'flush' : r < BALANCE_MIN ? 'small' : 'balanced';
+  return {
+    status,
+    minStandIn: Math.ceil(tvWidth / BALANCE_MAX),
+    largest: largestBalancedSize(standWidthIn),
+    smallest: balancedSizes(standWidthIn)[0] ?? null,
+  };
 }
 
 /** Distance range (meters) where a given size feels ideal (28°–36°). */

@@ -288,19 +288,6 @@ a {
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .tape-extend {
-    animation: tape-extend 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  @keyframes tape-extend {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-}
 
 /* Thin horizontal scroller for size strips on small screens */
 .scroll-x {

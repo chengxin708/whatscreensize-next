@@ -38,13 +38,14 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
 
   const carry = flowQuery(flow);
   const chooseHref = (tv: CompactTV) => `${tvModelPath(lang, size, tv.familySlug)}${carry}`;
-  const fitOf = (tv: CompactTV) => (flow.stand != null ? standFit(tv.stand, flow.stand).status : null);
+  const fitOf = (tv: CompactTV) => (flow.place === 'stand' && flow.stand != null ? standFit(tv.stand, flow.stand).status : null);
 
   // what we know from step ①
   const context = (() => {
     if (!ready || flow.d == null) return null;
     const dist = formatDistance(flow.d, flow.u, lang);
-    const placement = flow.stand != null ? t.flow.onStand(formatLength(flow.stand, flow.u, lang)) : t.flow.onWall;
+    const w = flow.stand != null ? formatLength(flow.stand, flow.u, lang) : null;
+    const placement = flow.place === 'stand' && w ? t.flow.onStand(w) : w ? t.flow.onWallOver(w) : t.flow.onWall;
     const fit = sizeFit(size, flow.d);
     return { text: `${t.flow.seat(dist, t.fit[fit])}${lang === 'zh' ? '，' : ', '}${placement}`, good: fit === 'ideal' || fit === 'immersive' };
   })();

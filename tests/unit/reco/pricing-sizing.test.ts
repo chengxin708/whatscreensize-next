@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computePriceStats, dailyLowest, dayString, formatUsd } from '@/lib/pricing/stats';
-import { tvSizeGuide, sizeFit, fovForDiagonal, diagonalForFov, idealDistanceRange, tvWidthIn, largestSizeWithin, defaultStandWidthIn } from '@/lib/calculators';
+import { tvSizeGuide, sizeFit, fovForDiagonal, diagonalForFov, idealDistanceRange, tvWidthIn, largestSizeWithin, consoleBalance, STANDARD_STAND_IN } from '@/lib/calculators';
 
 function series(start: string, prices: number[]) {
   const d0 = Date.parse(start + 'T00:00:00Z');
@@ -105,10 +105,16 @@ describe('tv stand width', () => {
     expect(tvWidthIn(75)).toBe(66);
   });
 
-  it('defaults the stand to the one the room view draws', () => {
-    expect(defaultStandWidthIn(65)).toBe(71); // 1.8 m minimum
-    expect(defaultStandWidthIn(98)).toBe(97); // TV width + 30 cm
-    expect(defaultStandWidthIn(98)).toBeGreaterThanOrEqual(tvWidthIn(98));
+  it('judges how a TV looks with a typical 71 in (180 cm) TV stand', () => {
+    expect(STANDARD_STAND_IN).toBe(71);
+    expect(consoleBalance(tvWidthIn(55), 71).status).toBe('balanced');
+    expect(consoleBalance(tvWidthIn(65), 71).status).toBe('balanced');
+    // 75": 66 in on a 71 in stand, nearly flush; 74 in or wider looks settled
+    expect(consoleBalance(tvWidthIn(75), 71)).toMatchObject({ status: 'flush', minStandIn: 74 });
+    // 85": wider than the stand, 65" is the largest that looks right
+    expect(consoleBalance(tvWidthIn(85), 71)).toMatchObject({ status: 'over', largest: 65 });
+    // 43": lost on a long stand, 50" is the nearest size that fills it
+    expect(consoleBalance(tvWidthIn(43), 71)).toMatchObject({ status: 'small', smallest: 50 });
   });
 
   it('finds the largest size that stays within a stand', () => {

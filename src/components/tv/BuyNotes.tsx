@@ -6,7 +6,8 @@ import { StandPicker } from '@/components/home/StandPicker';
 import { ProsCons } from './PriceBits';
 import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
 import { hrefFor } from '@/lib/i18n/paths';
-import { DEFAULT_DISTANCE_M, defaultStandWidthIn, fovForDiagonal, sizeFit } from '@/lib/calculators';
+import { DEFAULT_DISTANCE_M, STANDARD_STAND_IN, fovForDiagonal, sizeFit, tvWidthIn } from '@/lib/calculators';
+import { balanceNote } from '@/lib/standNote';
 import { flowQuery } from '@/lib/flow';
 import { useTvFlow } from '@/lib/useFlow';
 import type { CompactTV } from '@/lib/reco/recommend';
@@ -16,6 +17,8 @@ import { standFit } from '@/lib/reco/standFit';
 
 type Tone = 'good' | 'warn' | 'bad' | 'neutral';
 const DOT: Record<Tone, string> = { good: 'bg-deal', warn: 'bg-tape', bad: 'bg-high', neutral: 'bg-line-strong' };
+const RANK: Record<Tone, number> = { neutral: 0, good: 1, warn: 2, bad: 3 };
+const worst = (tones: Tone[]): Tone => tones.reduce<Tone>((a, b) => (RANK[b] > RANK[a] ? b : a), 'neutral');
 
 function Note({ tone, title, children }: { tone: Tone; title: string; children: React.ReactNode }) {
   return (
@@ -54,13 +57,14 @@ export function BuyNotes({ lang, tv }: { lang: Lang; tv: CompactTV }) {
     }
   })();
 
-  // 2) where it goes
-  const fit = flow.stand != null ? standFit(tv.stand, flow.stand) : null;
-  const extra = tv.standIncluded ? '' : ` ${t.stand.soldSeparately}`;
-  const placement = (() => {
-    if (flow.stand == null || !fit) {
-      return { tone: 'neutral' as Tone, text: tv.standIncluded ? t.notes.wall : t.notes.wallIncluded };
-    }
+  // 2) where it goes: does it look right with the TV stand, and (on the stand) do its feet fit
+  const onStand = flow.place === 'stand';
+  const fit = onStand && flow.stand != null ? standFit(tv.stand, flow.stand) : null;
+  // judged against their stand, or the typical one the room view shows until they give it
+  const balance = balanceNote(t, { size: tv.size, tvWidthIn: tv.widthIn ?? tvWidthIn(tv.size), standIn: flow.stand, place: flow.place, unit, lang });
+  const feet = (() => {
+    if (!fit || flow.stand == null) return null;
+    const extra = tv.standIncluded ? '' : ` ${t.stand.soldSeparately}`;
     const need = fit.needIn != null ? len(fit.needIn) : '';
     const stand = len(flow.stand);
     switch (fit.status) {
@@ -76,6 +80,13 @@ export function BuyNotes({ lang, tv }: { lang: Lang; tv: CompactTV }) {
         return { tone: 'good' as Tone, text: t.stand.fitFeet(name, need, stand) + extra };
     }
   })();
+  const mount = tv.standIncluded ? t.notes.wall : t.notes.wallIncluded;
+  const lines = onStand ? [feet, balance] : [balance, { tone: 'neutral' as Tone, text: mount }];
+  const shown = lines.filter((x): x is { tone: Tone; text: string } => x != null);
+  const placement = {
+    tone: worst(shown.map((x) => x.tone)),
+    lines: shown.length ? shown.map((x) => x.text) : [t.notes.standAsk],
+  };
 
   // 3) for what you watch
   const score = overallScore(tv.scores, flow.use);
@@ -99,15 +110,21 @@ export function BuyNotes({ lang, tv }: { lang: Lang; tv: CompactTV }) {
           </p>
         </Note>
 
-        <Note tone={placement.tone} title={t.notes.standTitle}>
-          <p>{placement.text}</p>
+        <Note tone={placement.tone} title={onStand ? t.notes.standTitle : t.notes.wallTitle}>
+          {placement.lines.map((line) => (
+            <p key={line} className="mt-1 first:mt-0">
+              {line}
+            </p>
+          ))}
           <div className="mt-4">
             <StandPicker
               t={t}
               unit={unit}
+              place={flow.place}
+              onPlace={(place) => update({ place })}
               standIn={flow.stand}
               onChange={(v) => update({ stand: v })}
-              defaultIn={defaultStandWidthIn(tv.size)}
+              defaultIn={STANDARD_STAND_IN}
             />
           </div>
           <div className="mt-4">
@@ -115,7 +132,7 @@ export function BuyNotes({ lang, tv }: { lang: Lang; tv: CompactTV }) {
               distanceM={meters}
               size={tv.size}
               sizeLabel={`${tv.brand} ${tv.size}"`}
-              placement={flow.stand != null ? 'stand' : 'wall'}
+              placement={flow.place}
               consoleWidthM={flow.stand != null ? flow.stand * 0.0254 : undefined}
               model={{
                 widthIn: tv.widthIn,

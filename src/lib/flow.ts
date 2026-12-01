@@ -10,14 +10,16 @@ export interface TvFlow {
   /** eye-to-screen distance, meters; null until the visitor sets it */
   d: number | null;
   u: UnitType;
-  /** media console width in inches; null = on the wall / not sure */
+  /** where the TV goes; the TV stand below it matters either way */
+  place: 'wall' | 'stand';
+  /** TV stand (media console) width in inches; null = not given, so the room view draws a typical one */
   stand: number | null;
   use: UseCase;
   budget: number | null;
   brand: string | null;
 }
 
-export const DEFAULT_FLOW: TvFlow = { d: null, u: 'imperial', stand: null, use: 'everyday', budget: null, brand: null };
+export const DEFAULT_FLOW: TvFlow = { d: null, u: 'imperial', place: 'wall', stand: null, use: 'everyday', budget: null, brand: null };
 
 const KEY = 'wss-tv-flow';
 const EVENT = 'wss-tv-flow';
@@ -32,6 +34,10 @@ function fromParams(q: URLSearchParams): Partial<TvFlow> {
     const s = Number(q.get('stand'));
     out.stand = s >= 24 && s <= 120 ? s : null;
   }
+  const place = q.get('place');
+  if (place === 'wall' || place === 'stand') out.place = place;
+  // links from before the wall/stand split: a width alone meant "on the stand"
+  else if (out.stand != null) out.place = 'stand';
   const use = q.get('use');
   if (isUseCase(use)) out.use = use;
   const b = Number(q.get('budget'));
@@ -50,6 +56,7 @@ export function readFlow(withUrl = false): TvFlow {
   } catch {
     saved = {};
   }
+  if (saved.place == null && saved.stand != null) saved.place = 'stand'; // saved before the wall/stand split
   // a shared link wins over what this browser remembered
   const fromUrl = withUrl ? fromParams(new URLSearchParams(window.location.search)) : {};
   return { ...DEFAULT_FLOW, ...saved, ...fromUrl };
@@ -66,10 +73,12 @@ export function onFlowChange(cb: () => void): () => void {
 }
 
 /** Query string that reproduces the flow, for links between steps. */
-export function flowQuery(f: TvFlow, keys: Array<keyof TvFlow> = ['d', 'u', 'stand', 'use', 'budget', 'brand']): string {
+export function flowQuery(f: TvFlow, keys: Array<keyof TvFlow> = ['d', 'u', 'place', 'stand', 'use', 'budget', 'brand']): string {
   const q = new URLSearchParams();
   if (keys.includes('d') && f.d != null) q.set('d', f.d.toFixed(2));
   if (keys.includes('u') && f.u !== 'imperial') q.set('u', f.u);
+  // always say where it goes when a width is given, so the width isn't read as an old "on the stand" link
+  if (keys.includes('place') && (f.place === 'stand' || f.stand != null)) q.set('place', f.place);
   if (keys.includes('stand') && f.stand != null) q.set('stand', String(Math.round(f.stand)));
   if (keys.includes('use') && f.use !== 'everyday') q.set('use', f.use);
   if (keys.includes('budget') && f.budget) q.set('budget', String(f.budget));

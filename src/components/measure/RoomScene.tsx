@@ -1,3 +1,4 @@
+import { STANDARD_STAND_IN } from '@/lib/calculators';
 /**
  * The wall as seen from the couch, in perspective. Everything is placed in
  * metres and projected, so moving the seat back really does shrink the TV.
@@ -43,7 +44,7 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, com
   const tvW = model?.widthIn ? model.widthIn * 0.0254 : size * DIAG_TO_W;
   const tvH = (tvW * 9) / 16;
   const onStand = placement === 'stand';
-  const consoleW = consoleWidthM ?? Math.max(1.8, tvW + 0.3);
+  const consoleW = consoleWidthM ?? STANDARD_STAND_IN * 0.0254; // the same typical stand whatever the TV size
   const consoleH = 0.5;
   const feet = 0.07;
   // on a stand the TV sits on its feet; on the wall its center is at seated eye level (~1.07 m / 42 in),

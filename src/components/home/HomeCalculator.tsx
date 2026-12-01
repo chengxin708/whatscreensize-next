@@ -7,17 +7,17 @@ import { RoomScene } from '@/components/measure/RoomScene';
 import { StepBar } from '@/components/flow/StepBar';
 import { StandPicker } from './StandPicker';
 import { rememberSize } from '@/components/site/NavLinks';
-import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
+import { copyFor, formatDistance, type Lang } from '@/lib/i18n/copy';
 import { hrefFor, tvSizePath } from '@/lib/i18n/paths';
 import {
   DEFAULT_DISTANCE_M,
-  defaultStandWidthIn,
+  STANDARD_STAND_IN,
   fovForDiagonal,
-  largestSizeWithin,
   tvSizeGuide,
   tvWidthIn,
 } from '@/lib/calculators';
 import { flowQuery } from '@/lib/flow';
+import { balanceNote } from '@/lib/standNote';
 import { useTvFlow } from '@/lib/useFlow';
 
 interface Props {
@@ -32,6 +32,7 @@ function nearestAvailable(size: number, sizes: number[]): number {
 }
 
 const QUICK_SIZES = [43, 50, 55, 65, 75, 85, 98];
+const TONE_DOT = { good: 'bg-deal', warn: 'bg-tape', bad: 'bg-high' } as const;
 
 /** Step ①: how far you sit → what size, and where it will go. */
 export function HomeCalculator({ lang, sizes }: Props) {
@@ -57,7 +58,7 @@ export function HomeCalculator({ lang, sizes }: Props) {
   }, []);
   useEffect(() => {
     if (!ready) return;
-    pendingUrl.current = `${window.location.pathname}${flowQuery({ ...flow, d: meters }, ['d', 'u', 'stand'])}`;
+    pendingUrl.current = `${window.location.pathname}${flowQuery({ ...flow, d: meters }, ['d', 'u', 'place', 'stand'])}`;
     if (urlTimer.current) clearTimeout(urlTimer.current);
     urlTimer.current = setTimeout(writeUrl, 300);
   }, [ready, flow, meters, writeUrl]);
@@ -85,15 +86,8 @@ export function HomeCalculator({ lang, sizes }: Props) {
   }, [ready, size, sizes]);
 
   const standIn = flow.stand;
-  const tvW = tvWidthIn(wanted);
-  const standNote = (() => {
-    if (standIn == null) return null;
-    const len = (v: number) => formatLength(v, unit, lang);
-    const largest = largestSizeWithin(standIn);
-    if (tvW <= standIn) return { ok: true, text: t.stand.fits(wanted, len(tvW), len(standIn)) };
-    const extra = largest ? ` ${t.stand.largest(largest)}` : ` ${t.stand.noneFits}`;
-    return { ok: false, text: t.stand.over(wanted, len(tvW), len(tvW - standIn)) + extra };
-  })();
+  // on the wall or on the stand, the TV has to look right with the stand below it
+  const standNote = balanceNote(t, { size: wanted, tvWidthIn: tvWidthIn(wanted), standIn, place: flow.place, unit, lang });
 
   const carry = flowQuery({ ...flow, d: meters, u: unit });
 
@@ -144,13 +138,15 @@ export function HomeCalculator({ lang, sizes }: Props) {
               <StandPicker
                 t={t}
                 unit={unit}
+                place={flow.place}
+                onPlace={(place) => update({ place })}
                 standIn={standIn}
                 onChange={(v) => update({ stand: v })}
-                defaultIn={defaultStandWidthIn(wanted)}
+                defaultIn={STANDARD_STAND_IN}
               />
               {standNote && (
                 <p className="mt-3 flex gap-2 text-[15px] max-w-[44ch]">
-                  <span aria-hidden="true" className={`mt-[6px] h-2.5 w-2.5 shrink-0 rounded-[2px] ${standNote.ok ? 'bg-deal' : 'bg-high'}`} />
+                  <span aria-hidden="true" className={`mt-[6px] h-2.5 w-2.5 shrink-0 rounded-[2px] ${TONE_DOT[standNote.tone]}`} />
                   <span>{standNote.text}</span>
                 </p>
               )}
@@ -170,7 +166,7 @@ export function HomeCalculator({ lang, sizes }: Props) {
             sizeLabel={`${wanted}"`}
             tapedLabel={t.scene.taped(choice === 'recommended' ? guide.immersive : guide.recommended)}
             compareLabel={t.scene.compare(choice === 'recommended' ? guide.immersive : guide.recommended)}
-            placement={standIn != null ? 'stand' : 'wall'}
+            placement={flow.place}
             consoleWidthM={standIn != null ? standIn * 0.0254 : undefined}
             caption={t.scene.caption(distLabel)}
           />
