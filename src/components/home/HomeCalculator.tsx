@@ -153,6 +153,7 @@ export function HomeCalculator({ lang, sizes }: Props) {
             </div>
 
             <div className="mt-8">
+              {Math.abs(size - wanted) > 2 && <p className="mb-3 text-[15px] text-ink-2 max-w-[44ch]">{t.flow.noneAtSize(wanted, size)}</p>}
               <Link href={`${tvSizePath(lang, size)}${carry}`} className="btn !min-h-[52px] !px-6 !text-[17px]">
                 {t.flow.next(size)}
               </Link>

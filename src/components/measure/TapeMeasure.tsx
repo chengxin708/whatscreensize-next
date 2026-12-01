@@ -92,9 +92,7 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
     return () => cancelAnimationFrame(raf);
   }, [value, unit]);
 
-  const shownUnits = shownM * unitsPerM;
-  const xv = x0 + shownUnits * pxPerUnit; // the hook
-  const xAt = (k: number) => xv - k * pxPerUnit; // a marking k units from the hook
+  const xv = x0 + shownM * unitsPerM * pxPerUnit; // the hook
 
   const setFromClientX = useCallback(
     (clientX: number) => {
@@ -112,34 +110,29 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
     onChange(toMeters(next, unit));
   };
 
-  // markings counted from the hook; denser when there is room
-  const ticks: Array<{ x: number; h: number; label?: string }> = [];
+  // a dual-scale blade, no numbers: inches along the top edge, centimetres along the bottom,
+  // both counted from the hook; minor marks drop out when they'd crowd
+  const pxPerM = pxPerUnit * unitsPerM;
+  const pxIn = pxPerM / IN_PER_M;
+  const pxCm = pxPerM / 100;
+  const top: Array<{ x: number; h: number }> = [];
+  const bottom: Array<{ x: number; h: number }> = [];
   if (width > 0) {
-    const out = Math.floor(shownUnits);
-    if (unit === 'imperial' && r.max <= 72) {
-      // desk distances: label inches
-      for (let k = 1; k <= out; k++) {
-        const is6 = k % 6 === 0;
-        if (!is6 && pxPerUnit < 3) continue;
-        ticks.push({ x: xAt(k), h: k % 12 === 0 ? 17 : is6 ? 12 : 6, label: is6 && (pxPerUnit * 6 > 22 || k % 12 === 0) ? String(k) : undefined });
-      }
-    } else if (unit === 'imperial') {
-      const labelEvery = pxPerUnit * 12 < 26 ? 24 : 12;
-      for (let k = 1; k <= out; k++) {
-        const isFoot = k % 12 === 0;
-        const isHalf = k % 6 === 0;
-        if (!isFoot && !isHalf && pxPerUnit < 3) continue;
-        if (!isFoot && pxPerUnit * 6 < 4) continue;
-        ticks.push({ x: xAt(k), h: isFoot ? 17 : isHalf ? 11 : 6, label: isFoot && k % labelEvery === 0 ? String(k / 12) : undefined });
-      }
-    } else {
-      const pxPer10 = pxPerUnit * 10;
-      for (let k = 10; k <= out; k += 10) {
-        const isM = k % 100 === 0;
-        const isHalf = k % 50 === 0;
-        if (!isM && !isHalf && pxPer10 < 4) continue;
-        ticks.push({ x: xAt(k), h: isM ? 17 : isHalf ? 12 : 7, label: isM ? String(k / 100) : isHalf && pxPer10 > 9 ? String(k / 100) : undefined });
-      }
+    const inches = Math.floor(shownM * IN_PER_M);
+    for (let k = 1; k <= inches; k++) {
+      const foot = k % 12 === 0;
+      const half = k % 6 === 0;
+      if (!foot && !half && pxIn < 3) continue;
+      if (!foot && pxIn * 6 < 4) continue;
+      top.push({ x: xv - k * pxIn, h: foot ? 13 : half ? 9 : 5 });
+    }
+    const cmStep = pxCm >= 4 ? 1 : pxCm * 5 >= 4 ? 5 : 10;
+    const cms = Math.floor(shownM * 100);
+    for (let c = cmStep; c <= cms; c += cmStep) {
+      const metre = c % 100 === 0;
+      const half = c % 50 === 0;
+      const ten = c % 10 === 0;
+      bottom.push({ x: xv - c * pxCm, h: metre ? 13 : half ? 10 : ten ? 7 : 4 });
     }
   }
 
@@ -220,23 +213,19 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
             <g>
               <rect x={x0} y={BLADE_TOP} width={Math.max(0, xv - x0)} height={BLADE_H} fill="var(--color-tape)" />
               <rect x={x0} y={BLADE_TOP} width={Math.max(0, xv - x0)} height={2} fill="var(--color-tape-deep)" />
-              {ticks.map((tk, i) => (
-                <g key={i}>
-                  <line x1={tk.x} x2={tk.x} y1={BLADE_TOP} y2={BLADE_TOP + tk.h} stroke="#161a22" strokeWidth={tk.h > 15 ? 1.6 : 1} />
-                  {tk.label && (
-                    <text
-                      x={tk.x - 3}
-                      y={BLADE_TOP + BLADE_H - 5}
-                      textAnchor="end"
-                      fontSize="13"
-                      fontWeight="800"
-                      fill="#161a22"
-                      style={{ fontVariationSettings: '"wdth" 66' }}
-                    >
-                      {tk.label}
-                    </text>
-                  )}
-                </g>
+              {top.map((tk, i) => (
+                <line key={`t${i}`} x1={tk.x} x2={tk.x} y1={BLADE_TOP} y2={BLADE_TOP + tk.h} stroke="#161a22" strokeWidth={tk.h >= 13 ? 1.5 : 1} />
+              ))}
+              {bottom.map((tk, i) => (
+                <line
+                  key={`b${i}`}
+                  x1={tk.x}
+                  x2={tk.x}
+                  y1={BLADE_TOP + BLADE_H}
+                  y2={BLADE_TOP + BLADE_H - tk.h}
+                  stroke="#161a22"
+                  strokeWidth={tk.h >= 13 ? 1.5 : 1}
+                />
               ))}
               {/* hook at the end of the blade — the handle */}
               <rect x={xv - 1} y={BLADE_TOP - 8} width={7} height={BLADE_H + 16} rx={1.5} fill="#2b3038" />
