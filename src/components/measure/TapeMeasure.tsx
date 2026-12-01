@@ -31,6 +31,8 @@ interface Props {
   range?: Partial<Record<UnitType, Range>>;
   /** custom readout, e.g. "28 in" for desk distances */
   format?: (m: number, unit: UnitType) => string;
+  /** the visitor let go of the hook or tapped − / + */
+  onRelease?: () => void;
 }
 
 const CASE = 78; // tape case size, px
@@ -38,7 +40,7 @@ const HEIGHT = 104;
 const BLADE_TOP = 38;
 const BLADE_H = 34;
 
-export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, range, format }: Props) {
+export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, range, format, onRelease }: Props) {
   const r = { ...RANGES, ...range }[unit];
   const value = Math.min(r.max, Math.max(r.min, toUnits(meters, unit)));
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -108,6 +110,7 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
   const nudge = (dir: 1 | -1) => {
     const next = Math.min(r.max, Math.max(r.min, value + dir * r.step));
     onChange(toMeters(next, unit));
+    onRelease?.();
   };
 
   // a dual-scale blade, no numbers: inches along the top edge, centimetres along the bottom,
@@ -142,25 +145,27 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
 
   return (
     <div className="tape">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <div>
-          <label htmlFor={inputId} className="block text-[15px] text-ink-2">
+      <div className="flex items-center justify-between gap-2 md:flex-wrap md:items-end md:gap-x-6 md:gap-y-3">
+        <div className="min-w-0">
+          <label htmlFor={inputId} className="max-md:sr-only block text-[15px] text-ink-2">
             {t.tape.label}
           </label>
           <div className="flex items-baseline gap-3">
-            <output htmlFor={inputId} className="cond num text-[56px] md:text-[64px] font-[820] leading-[1.05]">
+            <output htmlFor={inputId} className="cond num whitespace-nowrap text-[34px] md:text-[64px] font-[820] leading-[1.05]">
               {readout}
             </output>
-            <span className="text-[17px] text-ink-3 num">{secondary}</span>
+            <span className="hidden md:inline text-[17px] text-ink-3 num">{secondary}</span>
           </div>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="seg" role="group" aria-label="Units">
+        <div className="flex shrink-0 items-center gap-2 md:gap-3">
+          <div className="seg max-md:[&_button]:!px-3" role="group" aria-label="Units">
             <button type="button" aria-pressed={unit === 'imperial'} onClick={() => onUnitChange('imperial')}>
-              {t.tape.unitImperial}
+              <span className="md:hidden">{t.tape.unitImperialShort}</span>
+              <span className="hidden md:inline">{t.tape.unitImperial}</span>
             </button>
             <button type="button" aria-pressed={unit === 'metric'} onClick={() => onUnitChange('metric')}>
-              {t.tape.unitMetric}
+              <span className="md:hidden">{t.tape.unitMetricShort}</span>
+              <span className="hidden md:inline">{t.tape.unitMetric}</span>
             </button>
           </div>
           <div className="flex gap-1.5">
@@ -168,7 +173,7 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
               type="button"
               onClick={() => nudge(-1)}
               aria-label={t.tape.less}
-              className="w-11 h-11 rounded-full text-[22px] leading-none shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-[#f1f3f5]"
+              className="w-10 h-10 md:w-11 md:h-11 rounded-full text-[22px] leading-none shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-[#f1f3f5]"
             >
               −
             </button>
@@ -176,7 +181,7 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
               type="button"
               onClick={() => nudge(1)}
               aria-label={t.tape.more}
-              className="w-11 h-11 rounded-full text-[22px] leading-none shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-[#f1f3f5]"
+              className="w-10 h-10 md:w-11 md:h-11 rounded-full text-[22px] leading-none shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-[#f1f3f5]"
             >
               +
             </button>
@@ -194,7 +199,11 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
           setFromClientX(e.clientX);
         }}
         onPointerMove={(e) => dragging.current && setFromClientX(e.clientX)}
-        onPointerUp={() => (dragging.current = false)}
+        onPointerUp={() => {
+          if (!dragging.current) return;
+          dragging.current = false;
+          onRelease?.();
+        }}
         onPointerCancel={() => (dragging.current = false)}
       >
         {width > 0 && (

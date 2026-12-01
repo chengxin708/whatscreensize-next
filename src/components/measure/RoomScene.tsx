@@ -17,6 +17,8 @@ interface Props {
   size: number;
   tapedSize?: number | null;
   caption: string;
+  /** off in the phone's pinned preview, where space is tight */
+  showCaption?: boolean;
   tapedLabel?: string;
   /** label used when the outline is smaller than the TV and drawn over the screen */
   compareLabel?: string;
@@ -35,7 +37,19 @@ interface Props {
   };
 }
 
-export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, compareLabel, sizeLabel, placement = 'wall', consoleWidthM, model }: Props) {
+export function RoomScene({
+  distanceM,
+  size,
+  tapedSize,
+  caption,
+  tapedLabel,
+  compareLabel,
+  sizeLabel,
+  placement = 'wall',
+  consoleWidthM,
+  model,
+  showCaption = true,
+}: Props) {
   const d = Math.max(0.6, distanceM);
   const sx = (x: number) => W / 2 + (F * x) / d;
   const sy = (y: number) => HORIZON - (F * (y - EYE)) / d;
@@ -234,7 +248,7 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, com
           </g>
         </g>
       </svg>
-      <figcaption className="mt-2 text-[14px] text-ink-3">{caption}</figcaption>
+      {showCaption && <figcaption className="mt-2 text-[14px] text-ink-3">{caption}</figcaption>}
     </figure>
   );
 }

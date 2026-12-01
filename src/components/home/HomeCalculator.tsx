@@ -76,7 +76,7 @@ export function HomeCalculator({ lang, sizes }: Props) {
   }, [writeUrl]);
 
   const guide = useMemo(() => tvSizeGuide(meters), [meters]);
-  const wanted = choice === 'immersive' ? guide.immersive : guide.recommended;
+  const wanted = choice === 'immersive' && guide.immersive !== guide.recommended ? guide.immersive : guide.recommended;
   const size = nearestAvailable(wanted, sizes);
   const fov = Math.round(fovForDiagonal(meters, wanted));
   const distLabel = formatDistance(meters, unit, lang);
@@ -90,6 +90,34 @@ export function HomeCalculator({ lang, sizes }: Props) {
   const standNote = balanceNote(t, { size: wanted, tvWidthIn: tvWidthIn(wanted), standIn, place: flow.place, unit, lang });
 
   const carry = flowQuery({ ...flow, d: meters, u: unit });
+  const other = choice === 'recommended' ? guide.immersive : guide.recommended;
+  const scene = (withCaption: boolean) => (
+    <RoomScene
+      distanceM={meters}
+      size={wanted}
+      tapedSize={other}
+      sizeLabel={`${wanted}"`}
+      tapedLabel={t.scene.taped(other)}
+      compareLabel={t.scene.compare(other)}
+      placement={flow.place}
+      consoleWidthM={standIn != null ? standIn * 0.0254 : undefined}
+      caption={t.scene.caption(distLabel)}
+      showCaption={withCaption}
+    />
+  );
+
+  // phones: after the visitor lets go of the tape, glide the page so the pinned tape + preview
+  // sit at the top and the choices start right under them
+  const pinStart = useRef<HTMLDivElement>(null);
+  const settle = useCallback(() => {
+    if (!window.matchMedia('(max-width: 767px)').matches) return;
+    const el = pinStart.current;
+    if (!el) return;
+    const target = el.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY >= target - 2) return; // already pinned
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+  }, []);
 
   return (
     <div>
@@ -101,7 +129,10 @@ export function HomeCalculator({ lang, sizes }: Props) {
         </h1>
         <p className="mt-4 max-w-[58ch] text-[18px] text-ink-2">{t.home.lede}</p>
 
-        <div className="mt-8">
+        {/* where the pinned panel starts; after using the tape on a phone the page settles here */}
+        <div ref={pinStart} className="mt-8" aria-hidden="true" />
+        {/* phones: tape + room preview stay pinned at the top while the choices below scroll */}
+        <div className="max-md:sticky max-md:top-0 max-md:z-20 max-md:-mx-5 max-md:px-5 max-md:pt-2 max-md:pb-3 max-md:bg-white max-md:border-b max-md:border-line max-md:shadow-[0_6px_16px_-12px_rgba(22,26,34,0.35)]">
           <TapeMeasure
             meters={meters}
             onChange={(m) => update({ d: m })}
@@ -109,13 +140,15 @@ export function HomeCalculator({ lang, sizes }: Props) {
             onUnitChange={(u) => update({ u })}
             t={t}
             lang={lang}
+            onRelease={settle}
           />
+          <div className="md:hidden mt-1 overflow-hidden rounded-[14px]">{scene(false)}</div>
         </div>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start">
+        <div className="mt-6 md:mt-10 grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start">
           <div aria-live="polite">
             <p className="text-[18px] text-ink-2">{t.home.answerPrefix}</p>
-            <p className="cond num text-[76px] md:text-[104px] font-[840] leading-[0.92] tracking-[-0.015em]">
+            <p className="cond num text-[60px] md:text-[104px] font-[840] leading-[0.92] tracking-[-0.015em]">
               {t.home.answerInch(wanted)}
             </p>
             <p className="mt-4 max-w-[38ch] text-[17px]">{t.home.why(distLabel, fov)}</p>
@@ -127,10 +160,13 @@ export function HomeCalculator({ lang, sizes }: Props) {
                   <span className="font-bold mr-2">{t.home.showSize(guide.recommended)}</span>
                   <span className="opacity-80">{t.fit.ideal}</span>
                 </button>
-                <button type="button" aria-pressed={choice === 'immersive'} onClick={() => setChoice('immersive')}>
-                  <span className="font-bold mr-2">{t.home.showSize(guide.immersive)}</span>
-                  <span className="opacity-80">{t.fit.immersive}</span>
-                </button>
+                {/* at the far end both answers are the largest size; offer it once */}
+                {guide.immersive !== guide.recommended && (
+                  <button type="button" aria-pressed={choice === 'immersive'} onClick={() => setChoice('immersive')}>
+                    <span className="font-bold mr-2">{t.home.showSize(guide.immersive)}</span>
+                    <span className="opacity-80">{t.fit.immersive}</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -160,17 +196,7 @@ export function HomeCalculator({ lang, sizes }: Props) {
             </div>
           </div>
 
-          <RoomScene
-            distanceM={meters}
-            size={wanted}
-            tapedSize={choice === 'recommended' ? guide.immersive : guide.recommended}
-            sizeLabel={`${wanted}"`}
-            tapedLabel={t.scene.taped(choice === 'recommended' ? guide.immersive : guide.recommended)}
-            compareLabel={t.scene.compare(choice === 'recommended' ? guide.immersive : guide.recommended)}
-            placement={flow.place}
-            consoleWidthM={standIn != null ? standIn * 0.0254 : undefined}
-            caption={t.scene.caption(distLabel)}
-          />
+          <div className="hidden md:block">{scene(true)}</div>
         </div>
 
         <div className="mt-12 border-t border-line pt-6">
