@@ -1,6 +1,6 @@
 /**
  * Shapes of the JSON files under /data. The catalog is edited by hand;
- * the price files are written every morning by the NAS scraper.
+ * the price files are written by the NAS scraper three times a day.
  */
 
 export type RetailerId = 'bestbuy' | 'amazon' | 'walmart';
