@@ -1,6 +1,9 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { mergeResults, stringifyHistory, stringifyOffers, nyDay, type OffersFile } from '../src/store';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { loadTargets, mergeResults, stringifyHistory, stringifyOffers, nyDay, type OffersFile } from '../src/store';
 
 const now = new Date('2026-12-01T12:00:00Z'); // 07:00 in New York
 
@@ -69,5 +72,30 @@ describe('file format', () => {
 
   it('uses the New York calendar day', () => {
     expect(nyDay(new Date('2026-12-02T03:00:00Z'))).toBe('2026-12-01');
+  });
+});
+
+describe('loadTargets', () => {
+  it('reads TVs and monitors, and carries known retailer ids', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'wss-'));
+    mkdirSync(path.join(dir, 'data/catalog'), { recursive: true });
+    mkdirSync(path.join(dir, 'data/prices'), { recursive: true });
+    writeFileSync(
+      path.join(dir, 'data/catalog/tvs.json'),
+      JSON.stringify({ families: [{ slug: 'lg-c6', brand: 'LG', family: 'C6', skus: [{ size: 65, model: 'OLED65C6PUA', msrp: 2699 }] }] })
+    );
+    writeFileSync(
+      path.join(dir, 'data/catalog/monitors.json'),
+      JSON.stringify({ monitors: [{ slug: 'dell-u2725qe', brand: 'Dell', model: 'U2725QE', size: 26.9, msrp: 879.99, ids: { bestbuy: '6600000' } }] })
+    );
+    writeFileSync(
+      path.join(dir, 'data/prices/offers.json'),
+      JSON.stringify({ updatedAt: null, offers: { 'lg-c6-65': { amazon: { itemId: 'B0GRK5D3RW' } } } })
+    );
+    const t = loadTargets(dir);
+    expect(t.map((x) => x.slug)).toEqual(['lg-c6-65', 'dell-u2725qe']);
+    expect(t[0].offers.find((o) => o.retailer === 'amazon')?.retailerItemId).toBe('B0GRK5D3RW');
+    expect(t[1]).toMatchObject({ modelNumber: 'U2725QE', family: 'U2725QE', sizeInches: 27, msrpCents: 87999 });
+    expect(t[1].offers.find((o) => o.retailer === 'bestbuy')?.retailerItemId).toBe('6600000');
   });
 });

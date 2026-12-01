@@ -113,6 +113,7 @@ export function DistanceView({ lang, ft }: { lang: Lang; ft: number }) {
           tapedSize={g.immersive}
           sizeLabel={`${g.recommended}"`}
           tapedLabel={t.scene.taped(g.immersive)}
+          compareLabel={t.scene.compare(g.immersive)}
           caption={t.scene.caption(dist)}
         />
       </section>

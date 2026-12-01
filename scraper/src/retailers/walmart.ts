@@ -31,6 +31,7 @@ export const walmart: RetailerAdapter = {
       ok: true,
       retailerItemId: picked.itemId,
       url: picked.url,
+      title: picked.title.slice(0, 200),
       priceCents: picked.priceCents!,
       ...(picked.listPriceCents ? { listPriceCents: picked.listPriceCents } : {}),
       ...(picked.inStock != null ? { inStock: picked.inStock } : {}),

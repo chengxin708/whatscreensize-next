@@ -1,8 +1,15 @@
 import type { Listing, Target } from './types';
 
-/** Listings that are not the plain TV: bundles, used units, accessories, warranties. */
-const EXCLUDE =
-  /\b(bundle|package|renewed|refurbished|refurb|open[- ]box|pre-?owned|used|protection|warranty|mount(?:ing)? kit|stand only|remote only|replacement|parts|screen protector)\b/i;
+/** Listings that are not the plain TV/monitor: bundles, used units, accessories made "for" a model. */
+const EXCLUDE = new RegExp(
+  [
+    String.raw`\b(bundle|package|combo|renewed|refurbished|refurb|open[- ]box|pre-?owned|used|protection|warranty)\b`,
+    String.raw`\b(sound ?bar|subwoofer|mount(?:ing)? (?:kit|bracket)|wall mount|bracket|cover|dust|screen protector|stand only|remote only|replacement|parts|power cord)\b`,
+    String.raw`\b(compatible with|designed for|fits)\b`,
+    String.raw`\bfor (?:sony|lg|samsung|tcl|hisense|vizio|roku|insignia|asus|dell|msi|acer|benq|gigabyte|aoc|alienware)\b`,
+  ].join('|'),
+  'i'
+);
 
 export function isExcludedTitle(title: string): boolean {
   return EXCLUDE.test(title);

@@ -54,6 +54,11 @@ describe('match helpers', () => {
     expect(isExcludedTitle('LG C5 65" Bundle with 4 YR CPS Protection')).toBe(true);
     expect(isExcludedTitle('Renewed LG OLED65C5PUA')).toBe(true);
     expect(isExcludedTitle('LG 65" C5 Series 4K OLED evo')).toBe(false);
+    expect(isExcludedTitle('600D Outdoor TV Cover for Sony K-65XR70M2')).toBe(true);
+    expect(isExcludedTitle('Heavy Duty Wall Mount Bracket for BRAVIA 7 II K-65XR70M2')).toBe(true);
+    expect(isExcludedTitle('Hisense 65QD7QF Mini-LED 4K Fire TV AX3100Q 3.1Ch Sound Bar with Wireless Subwoofer')).toBe(true);
+    expect(isExcludedTitle('Sony 65" BRAVIA 7 II True RGB Google TV K-65XR70M2 (2026)')).toBe(false);
+    expect(isExcludedTitle('ASUS ROG Swift 27" OLED Gaming Monitor PG27UCDM, 240Hz, DisplayPort 2.1')).toBe(false);
   });
 
   it('rejects prices far from MSRP', () => {

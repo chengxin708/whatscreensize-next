@@ -17,10 +17,12 @@ interface Props {
   tapedSize?: number | null;
   caption: string;
   tapedLabel?: string;
+  /** label used when the outline is smaller than the TV and drawn over the screen */
+  compareLabel?: string;
   sizeLabel: string;
 }
 
-export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, sizeLabel }: Props) {
+export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, compareLabel, sizeLabel }: Props) {
   const d = Math.max(0.6, distanceM);
   const sx = (x: number) => W / 2 + (F * x) / d;
   const sy = (y: number) => HORIZON - (F * (y - EYE)) / d;
@@ -37,12 +39,21 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, siz
   const tvRect = { x: sx(-tvW / 2), y: sy(tvBottom + tvH), w: px(tvW), h: px(tvH) };
 
   const taped = tapedSize && tapedSize !== size ? tapedSize * DIAG_TO_W : null;
-  const tapeW = Math.max(2, px(0.048));
+  // a bigger outline is tape on the wall behind the TV; a smaller one is drawn over the screen
+  const outlineOnTop = taped != null && taped < tvW;
+  const tapeW = Math.min(10, Math.max(2, px(0.048))); // real tape is ~5 cm; capped so close seats don't get a slab
   const tapedRect = taped
     ? { x: sx(-taped / 2), y: sy(tvBottom + (taped * 9) / 16), w: px(taped), h: px((taped * 9) / 16) }
     : null;
 
   const lampX = -(consoleW / 2 + 0.55);
+
+  // Keep the tallest outline and its label inside the frame: if they would poke out
+  // of the top, tilt the view up (shift everything down). Sizes stay true to scale.
+  const LABEL_ROOM = tapedLabel && !outlineOnTop ? 30 : 10;
+  const top = Math.min(tvRect.y, tapedRect ? tapedRect.y - tapeW / 2 : Infinity) - LABEL_ROOM;
+  const shift = Math.max(0, 8 - top);
+  const labelX = tapedRect ? Math.max(8, tapedRect.x + tapeW) : 0;
 
   return (
     <figure className="m-0">
@@ -65,8 +76,9 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, siz
         <g clipPath="url(#room)">
           {/* wall + floor */}
           <rect width={W} height={H} fill="var(--color-wall)" />
-          {floorY < H && <rect x={0} y={floorY} width={W} height={H - floorY} fill="var(--color-floor)" />}
-          {floorY < H && <rect x={0} y={floorY - px(0.09)} width={W} height={px(0.09)} fill="#f6f6f3" />}
+          <g transform={`translate(0 ${shift.toFixed(1)})`}>
+          {floorY + shift < H && <rect x={0} y={floorY} width={W} height={Math.max(0, H - floorY)} fill="var(--color-floor)" />}
+          {floorY + shift < H && <rect x={0} y={floorY - px(0.09)} width={W} height={px(0.09)} fill="#f6f6f3" />}
 
           {/* floor lamp for scale */}
           <g fill="#9aa1a9">
@@ -90,8 +102,8 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, siz
             strokeWidth={Math.max(1, px(0.008))}
           />
 
-          {/* painter's tape outline of the alternative size */}
-          {tapedRect && (
+          {/* painter's tape outline of the bigger alternative, on the wall behind the TV */}
+          {tapedRect && !outlineOnTop && (
             <g>
               <rect
                 x={tapedRect.x}
@@ -105,8 +117,8 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, siz
               />
               {tapedLabel && (
                 <text
-                  x={tapedRect.x + tapeW}
-                  y={tapedRect.y - tapeW - 4}
+                  x={labelX}
+                  y={tapedRect.y - tapeW / 2 - 8}
                   fill="var(--color-painter)"
                   fontSize="17"
                   fontWeight="700"
@@ -130,17 +142,47 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, siz
             fill="url(#screen)"
           />
           <rect x={tvRect.x + tvRect.w * 0.15} y={tvRect.y} width={tvRect.w * 0.3} height={tvRect.h} fill="url(#glare)" />
-          <text
-            x={tvRect.x + Math.max(8, px(0.04))}
-            y={tvRect.y + tvRect.h - Math.max(8, px(0.04))}
-            fill="#fff"
-            fillOpacity="0.7"
-            fontSize={Math.min(34, Math.max(14, px(0.09)))}
-            fontWeight="800"
-            style={{ fontVariationSettings: '"wdth" 66' }}
-          >
-            {sizeLabel}
-          </text>
+          {!outlineOnTop && (
+            <text
+              x={tvRect.x + Math.max(8, px(0.04))}
+              y={tvRect.y + tvRect.h - Math.max(8, px(0.04))}
+              fill="#fff"
+              fillOpacity="0.7"
+              fontSize={Math.min(34, Math.max(14, px(0.09)))}
+              fontWeight="800"
+              style={{ fontVariationSettings: '"wdth" 66' }}
+            >
+              {sizeLabel}
+            </text>
+          )}
+          {/* smaller alternative: dashed outline over the screen */}
+          {tapedRect && outlineOnTop && (
+            <g>
+              <rect
+                x={tapedRect.x}
+                y={tapedRect.y}
+                width={tapedRect.w}
+                height={tapedRect.h}
+                fill="none"
+                stroke="#9cc0f5"
+                strokeWidth={Math.max(2, tapeW * 0.6)}
+                strokeDasharray="10 7"
+              />
+              {compareLabel && (
+                <text
+                  x={tapedRect.x + tapeW + 6}
+                  y={tapedRect.y + tapeW + 18}
+                  fill="#9cc0f5"
+                  fontSize="16"
+                  fontWeight="700"
+                  style={{ fontVariationSettings: '"wdth" 80' }}
+                >
+                  {compareLabel}
+                </text>
+              )}
+            </g>
+          )}
+          </g>
         </g>
       </svg>
       <figcaption className="mt-2 text-[14px] text-ink-3">{caption}</figcaption>

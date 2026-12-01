@@ -22,6 +22,7 @@ interface CatalogFamily {
 export interface OfferRecord {
   itemId?: string;
   url?: string;
+  title?: string;
   priceCents?: number;
   listPriceCents?: number;
   inStock?: boolean;
@@ -36,6 +37,16 @@ export interface OffersFile {
 export type HistoryFile = Record<string, Array<[string, number]>>;
 
 const CATALOG = 'data/catalog/tvs.json';
+const MONITORS = 'data/catalog/monitors.json';
+
+interface CatalogMonitor {
+  slug: string;
+  brand: string;
+  model: string;
+  size: number;
+  msrp: number | null;
+  ids?: Partial<Record<Retailer, string | null>>;
+}
 const OFFERS = 'data/prices/offers.json';
 const HISTORY = 'data/prices/history.json';
 export const DATA_FILES = [OFFERS, HISTORY];
@@ -73,6 +84,25 @@ export function loadTargets(repoDir: string): Target[] {
       });
     }
   }
+  const monitors = readJson<{ monitors: CatalogMonitor[] }>(path.join(repoDir, MONITORS), { monitors: [] });
+  for (const m of monitors.monitors) {
+    const known = offers.offers[m.slug] ?? {};
+    const retailers: Retailer[] = ['bestbuy', 'amazon', 'walmart'];
+    targets.push({
+      slug: m.slug,
+      modelNumber: m.model,
+      sizeInches: Math.round(m.size),
+      brand: m.brand,
+      // monitor titles carry the model number; use it as the family token too
+      family: m.model,
+      msrpCents: m.msrp != null ? Math.round(m.msrp * 100) : null,
+      offers: retailers.map((r) => ({
+        retailer: r,
+        retailerItemId: known[r]?.itemId ?? m.ids?.[r] ?? null,
+        url: known[r]?.url ?? null,
+      })),
+    });
+  }
   return targets;
 }
 
@@ -100,6 +130,7 @@ export function mergeResults(
       bySlug[r.retailer] = {
         itemId: r.retailerItemId ?? prev.itemId,
         url: r.url ?? prev.url,
+        title: r.title ?? prev.title,
         priceCents: r.priceCents,
         ...(r.listPriceCents ? { listPriceCents: r.listPriceCents } : {}),
         inStock: r.inStock ?? true,

@@ -10,7 +10,7 @@ export type Lang = 'en' | 'zh';
 
 const en = {
   siteName: 'My Screen Size Calculator',
-  nav: { home: 'Home', size: 'TV size', tv: 'Best TVs', monitor: 'Monitor size', deals: 'Price drops', guides: 'Guides' },
+  nav: { home: 'Home', size: 'TV size', tv: 'Best TVs', monitor: 'Monitors', deals: 'Price drops', guides: 'Guides' },
   langSwitch: '中文',
   langSwitchLabel: 'Switch to Chinese',
 
@@ -50,6 +50,7 @@ const en = {
   scene: {
     caption: (dist: string) => `How it looks from your seat, ${dist} away`,
     taped: (n: number) => `${n}" taped on the wall`,
+    compare: (n: number) => `${n}" for comparison`,
   },
 
   use: {
@@ -228,6 +229,60 @@ const en = {
     picksTitle: (n: number) => `${n}-inch TVs worth buying`,
   },
 
+  mon: {
+    picksTitle: 'Monitors worth buying for your desk',
+    useLabel: 'What will you use it for?',
+    use: {
+      everyday: 'A bit of everything',
+      esports: 'Fast games',
+      immersive: 'Story games and movies',
+      work: 'Work and coding',
+      creative: 'Photo and video',
+    },
+    screenLabel: 'Screen',
+    screen: { any: 'Any', '24': 'About 24"', '27': 'About 27"', '32': 'About 32"', wide: 'Ultrawide' },
+    budgetSteps: [200, 400, 700, 1000],
+    meta: (size: number, res: string, panel: string, hz: number | null) => `${size}" ${res} ${panel}${hz ? `, ${hz}Hz` : ''}`,
+    scoreFor: (use: string, score: string) => `Scores ${score} out of 10 for ${use.toLowerCase()} from your seat`,
+    allTitle: (n: number) => `All ${n} monitors we track`,
+    allLede: 'Ranked for the use you picked, from the distance you set above.',
+    colMonitor: 'Monitor',
+    colSharp: 'From your seat',
+    combosTitle: 'Sizes and resolutions that look sharp from here',
+    combosLede: 'Every common size and resolution on one pixel-density scale. The yellow line is what you need.',
+    noneMatch: 'No monitor matches these filters. Widen the screen size or raise the budget.',
+    crumb: 'Monitors',
+    sharpFrom: (cm: number, inch: number) => `Pixels disappear from ${cm} cm (${inch} in) away. Sit at least that far for crisp text.`,
+    specs: {
+      size: 'Size',
+      resolution: 'Resolution',
+      ppi: 'Pixel density',
+      panel: 'Panel',
+      refresh: 'Refresh rate',
+      brightness: 'Peak brightness',
+      hdr: 'HDR certification',
+      usbc: 'USB-C power',
+      dp: 'DisplayPort',
+      hdmi21: 'HDMI 2.1',
+      kvm: 'KVM switch',
+      color: 'DCI-P3 coverage',
+      curved: 'Curved',
+    },
+    scores: {
+      sharpness: 'Sharpness at 70 cm',
+      motion: 'Motion',
+      contrast: 'Contrast',
+      hdr: 'HDR',
+      color: 'Color',
+      connectivity: 'Connections',
+      workspace: 'Screen space',
+    },
+    scoresNote: 'Sharpness changes with distance; this page assumes a typical 70 cm (28 in). The monitor finder ranks for your own distance.',
+    yes: 'Yes',
+    no: 'No',
+    none: 'None',
+  },
+
   notFound: {
     title: 'This page is not here',
     body: 'The link may be old. Measure your room from the home page instead.',
@@ -239,7 +294,7 @@ export type Copy = typeof en;
 
 const zh: Copy = {
   siteName: 'My Screen Size Calculator',
-  nav: { home: '首页', size: '电视尺寸', tv: '电视推荐', monitor: '显示器尺寸', deals: '降价', guides: '指南' },
+  nav: { home: '首页', size: '电视尺寸', tv: '电视推荐', monitor: '显示器', deals: '降价', guides: '指南' },
   langSwitch: 'English',
   langSwitchLabel: '切换到英文',
 
@@ -279,6 +334,7 @@ const zh: Copy = {
   scene: {
     caption: (dist) => `从你的座位（${dist}）看过去的样子`,
     taped: (n) => `墙上胶带贴出的 ${n} 寸`,
+    compare: (n) => `${n} 寸对比框`,
   },
 
   use: {
@@ -453,6 +509,60 @@ const zh: Copy = {
     useCalculator: '量一下你的准确距离',
     others: '其他距离',
     picksTitle: (n) => `值得买的 ${n} 寸电视`,
+  },
+
+  mon: {
+    picksTitle: '适合你桌面的显示器',
+    useLabel: '主要用来做什么？',
+    use: {
+      everyday: '什么都做',
+      esports: '快节奏游戏',
+      immersive: '单机大作和电影',
+      work: '办公和写代码',
+      creative: '修图剪片',
+    },
+    screenLabel: '屏幕',
+    screen: { any: '不限', '24': '24 寸左右', '27': '27 寸左右', '32': '32 寸左右', wide: '带鱼屏' },
+    budgetSteps: [200, 400, 700, 1000],
+    meta: (size, res, panel, hz) => `${size} 寸 ${res} ${panel}${hz ? `，${hz}Hz` : ''}`,
+    scoreFor: (use, score) => `从你的位置、用途「${use}」得分 ${score}（满分 10）`,
+    allTitle: (n) => `我们跟踪的 ${n} 台显示器`,
+    allLede: '按你选的用途、上面设的距离排序。',
+    colMonitor: '显示器',
+    colSharp: '从你的位置看',
+    combosTitle: '从这里看清楚的尺寸和分辨率',
+    combosLede: '常见尺寸和分辨率放在同一条像素密度刻度上，黄线是你需要的清晰度。',
+    noneMatch: '没有符合这些条件的显示器。放宽屏幕尺寸或提高预算。',
+    crumb: '显示器',
+    sharpFrom: (cm, inch) => `${cm} 厘米（${inch} 英寸）外看不出像素，坐得比这更远文字才清楚。`,
+    specs: {
+      size: '尺寸',
+      resolution: '分辨率',
+      ppi: '像素密度',
+      panel: '面板',
+      refresh: '刷新率',
+      brightness: '峰值亮度',
+      hdr: 'HDR 认证',
+      usbc: 'USB-C 供电',
+      dp: 'DisplayPort',
+      hdmi21: 'HDMI 2.1',
+      kvm: 'KVM 切换',
+      color: 'DCI-P3 色域',
+      curved: '曲面',
+    },
+    scores: {
+      sharpness: '70 厘米处清晰度',
+      motion: '流畅度',
+      contrast: '对比度',
+      hdr: 'HDR',
+      color: '色彩',
+      connectivity: '接口',
+      workspace: '屏幕空间',
+    },
+    scoresNote: '清晰度随距离变化，这一页按常见的 70 厘米计算；显示器推荐页会按你自己的距离排序。',
+    yes: '有',
+    no: '没有',
+    none: '无',
   },
 
   notFound: {

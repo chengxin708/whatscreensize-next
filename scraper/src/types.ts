@@ -30,6 +30,8 @@ export interface PriceResult {
   ok: boolean;
   retailerItemId?: string;
   url?: string;
+  /** listing title we matched, kept so matches can be audited */
+  title?: string;
   priceCents?: number;
   listPriceCents?: number;
   inStock?: boolean;

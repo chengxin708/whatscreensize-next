@@ -1,13 +1,16 @@
 # My Screen Size Calculator
 
-按观看距离推荐电视尺寸，再推荐这个尺寸值得买的具体型号，附每天更新的 Best Buy / Amazon / Walmart 价格。
-也有显示器尺寸与分辨率计算器和选购指南。英文在 `/`，中文在 `/zh`。
+按观看距离推荐电视尺寸，再推荐这个尺寸值得买的具体型号；按眼睛到屏幕的距离和用途推荐显示器。
+价格每天从 Best Buy / Amazon / Walmart 更新。另有中英文选购指南。英文在 `/`，中文在 `/zh`。
+
+导航：电视尺寸（首页计算器 + `/tv-size/*` 距离页）/ 电视推荐（`/tv/[尺寸]`）/ 显示器（`/monitor`、`/monitor/[型号]`）/ 指南。
 
 ## 结构
 
 - **纯静态网站**（Next.js `output: 'export'`），没有数据库、没有服务器端接口。
 - **数据都在 `data/`**：
   - `data/catalog/tvs.json`：电视系列和型号、规格（手动维护）
+  - `data/catalog/monitors.json`：显示器型号和规格（手动维护）
   - `data/prices/offers.json`：每个型号在各商店的最新价格（NAS 每天写）
   - `data/prices/history.json`：每个型号每天的最低价（NAS 每天写）
 - **每日价格**：`scraper/` 是跑在 NAS 上的 Docker 程序，见 [scraper/README.md](scraper/README.md)。
@@ -17,7 +20,9 @@
 - **尺寸**（`src/lib/calculators.ts`）：按视场角计算，30° 为舒适（SMPTE），36° 为沉浸（THX），取整到常见尺寸并向上取。
 - **评分**（`src/lib/reco/scoring.ts`）：从规格算五项分数（对比度、亮度、流畅度与游戏、HDR 格式、画面处理），按用途加权。
 - **三台推荐**：画质最好 = 预算内分数最高；最划算 = 分数与前者差 1 分以内、比它便宜的电视里最便宜的；省钱之选 = 价格不超过“最划算”60% 的电视里分数最高的。
+- **显示器**（`src/lib/reco/monitorScoring.ts`）：清晰度按“你的距离需要多少 PPI”算（1 角分），另有流畅度、对比度、HDR、色彩、接口（USB-C 供电/KVM）、屏幕空间，按用途加权；挑三台的规则和电视相同。
 - **价格判断**（`src/lib/pricing/stats.ts`）：和过去 90 天比较，标出“90 天最低”“低于平时”“高于平时”。
+- **指南**：英文在 `src/content/guides/`，中文译文在 `src/content/guides/zh/`，没有译文时中文页显示英文并把 canonical 指向英文页。
 
 ## 开发
 

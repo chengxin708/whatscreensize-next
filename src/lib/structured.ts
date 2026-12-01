@@ -49,14 +49,14 @@ export const itemListJsonLd = (name: string, items: Array<{ name: string; path: 
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: absolute(it.path) })),
 });
 
-export const articleJsonLd = (a: { title: string; description: string; path: string; modified: string }) => ({
+export const articleJsonLd = (a: { title: string; description: string; path: string; modified: string; lang?: 'en' | 'zh' }) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: a.title,
   description: a.description,
   url: absolute(a.path),
   dateModified: a.modified,
-  inLanguage: 'en-US',
+  inLanguage: a.lang === 'zh' ? 'zh-CN' : 'en-US',
   author: { '@type': 'Organization', name: BRAND, url: SITE_URL },
   publisher: { '@type': 'Organization', name: BRAND, url: SITE_URL },
 });

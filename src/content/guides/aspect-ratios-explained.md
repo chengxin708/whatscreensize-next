@@ -23,7 +23,7 @@ Also called "CinemaScope," this ultra-wide format closely matches the aspect rat
 - **1.85:1** — Common for theatrical films ("flat widescreen"), slightly wider than 16:9
 - **2.39:1** — The dominant widescreen cinema format ("scope"), used in most blockbusters
 - **1.43:1** — IMAX's native ratio, actually taller than 16:9, closer to a square
-- **3:2 (1.5:1)** — Used in some laptops (Microsoft Surface, MacBook) and cameras
+- **3:2 (1.5:1)** — Used in some laptops (Microsoft Surface, Framework Laptop 13) and cameras
 
 ## Same Diagonal, Different Sizes
 
@@ -64,7 +64,7 @@ For monitors, you do have a choice between 16:9, 16:10, 21:9, and even 32:9 (sup
 
 The 16:9 standard has dominated for over two decades and shows no signs of losing its throne in the TV world. However, the monitor space continues to diversify. Ultrawide displays are growing in market share, laptop manufacturers are experimenting with 16:10 and 3:2, and foldable devices are introducing entirely new form factors.
 
-In cinema, some filmmakers continue to push boundaries with unusual ratios (Wes Anderson's 4:3 compositions, or the 1.19:1 "Academy ratio" revival), but these artistic choices affect how content displays on home screens, not the screens themselves.
+In cinema, some filmmakers continue to push boundaries with unusual ratios (Wes Anderson's 4:3 compositions, or the 1.37:1 "Academy ratio" revival), but these artistic choices affect how content displays on home screens, not the screens themselves.
 
 ## Compare Screen Dimensions Across Ratios
 

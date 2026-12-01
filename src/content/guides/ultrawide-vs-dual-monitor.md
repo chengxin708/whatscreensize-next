@@ -43,7 +43,7 @@ Each monitor in a dual setup operates independently. You can turn one off while 
 This flexibility is impossible with a single ultrawide display.
 
 ### More Total Screen Area (Usually)
-Two 27-inch 16:9 monitors placed side by side provide approximately 120 cm of total width and about 81 cm of height. A 34-inch ultrawide is about 80 cm wide and 34 cm tall. Even a 38-inch ultrawide (88 cm × 37 cm) offers less total area than the dual setup.
+Two 27-inch 16:9 monitors placed side by side provide approximately 120 cm of total width and about 34 cm of height. A 34-inch ultrawide is about 80 cm wide and 34 cm tall. Even a 38-inch ultrawide (88 cm × 37 cm) offers less total area than the dual setup.
 
 To match the total area of two 27-inch monitors, you'd need a super-ultrawide 49-inch monitor — which costs significantly more and introduces its own usability challenges.
 

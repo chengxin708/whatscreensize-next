@@ -3,8 +3,8 @@
  * ("tv size calculator", "best 65 inch tv", "what size tv for 10 feet");
  * the root layout appends "| My Screen Size Calculator".
  */
-import { listingsForSize, findListing } from '@/lib/catalog/data';
-import { getGuide } from '@/lib/guides';
+import { listingsForSize, findListing, findMonitor, allMonitors } from '@/lib/catalog/data';
+import { getGuide, hasTranslation } from '@/lib/guides';
 import { formatDistance, monthLabel, type Lang } from '@/lib/i18n/copy';
 import { pageMeta } from '@/lib/seo';
 import { tvSizeGuide } from '@/lib/calculators';
@@ -72,22 +72,27 @@ export const meta = {
         : `From ${ft} feet, a ${g.recommended}-inch TV is the right size; go ${g.immersive}" for a cinema feel. See the best ${g.recommended}-inch TVs and today’s prices.`
     );
   },
-  deals: (lang: Lang) =>
-    pageMeta(
-      lang,
-      '/deals',
-      zh(lang) ? '今日电视降价' : 'TV Deals Today: Prices Below Their 90-Day Average',
-      zh(lang) ? '比过去 90 天常见价格便宜的电视，覆盖 Best Buy、Amazon 和 Walmart，每天早上更新。' : 'TVs selling below their usual 90-day price at Best Buy, Amazon and Walmart, updated every morning.'
-    ),
   monitor: (lang: Lang) =>
     pageMeta(
       lang,
       '/monitor',
-      zh(lang) ? '显示器尺寸与分辨率计算器' : 'Monitor Size Calculator: Best Size and Resolution for Your Desk',
+      zh(lang) ? `显示器推荐与尺寸计算器（${monthLabel(lang)}）` : `Best Monitors for Your Desk (${monthLabel(lang)}) and Size Calculator`,
       zh(lang)
-        ? '按眼睛到屏幕的距离，算出需要多少 PPI，哪些尺寸和分辨率看起来清楚。'
-        : 'From your eye-to-screen distance, find the pixel density you need and which monitor sizes and resolutions look sharp.'
+        ? `按你离屏幕的距离和用途，从 ${allMonitors().length} 台显示器里挑出最值得买的，附 Best Buy、Amazon、Walmart 每日价格。`
+        : `Set how far you sit and what you do, and we rank ${allMonitors().length} monitors for gaming, work and photo editing, with daily prices.`
     ),
+  monitorModel: (lang: Lang, slug: string) => {
+    const l = findMonitor(slug);
+    const name = l ? l.m.name : slug;
+    return pageMeta(
+      lang,
+      `/monitor/${slug}`,
+      zh(lang) ? `${name} 价格走势与评分` : `${name}: Price History and Specs`,
+      zh(lang)
+        ? `${name} 各商店今日价格、90 天价格走势、规格，以及游戏、办公、修图的评分。`
+        : `${name} prices today at Best Buy, Amazon and Walmart, 90-day price history, specs, and scores for gaming, work and photo editing.`
+    );
+  },
   guides: (lang: Lang) =>
     pageMeta(
       lang,
@@ -96,7 +101,9 @@ export const meta = {
       zh(lang) ? '买电视和显示器之前最常问的问题：尺寸、距离、分辨率、刷新率和安装高度。' : 'Short answers to the questions people ask before buying a TV or monitor.'
     ),
   guide: (lang: Lang, slug: string) => {
-    const g = getGuide(slug);
-    return pageMeta(lang, `/guides/${slug}`, seoGuideTitle(g?.title ?? slug), g?.description ?? '', { englishOnly: true });
+    const g = getGuide(slug, lang);
+    const title = g?.contentLang === 'zh' ? g.title : seoGuideTitle(g?.title ?? slug);
+    // until a Chinese translation exists, the /zh copy points its canonical at the English page
+    return pageMeta(lang, `/guides/${slug}`, title, g?.description ?? '', { englishOnly: !hasTranslation(slug) });
   },
 };

@@ -17,6 +17,7 @@ function toResult(target: Target, l: Listing): PriceResult {
     ok: true,
     retailerItemId: l.itemId,
     url: l.url,
+    title: l.title.slice(0, 200),
     priceCents: l.priceCents!,
     ...(l.listPriceCents ? { listPriceCents: l.listPriceCents } : {}),
     ...(l.inStock != null ? { inStock: l.inStock } : {}),

@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PriceBlock, ProsCons, ScoreBars, VerdictTag } from '@/components/tv/PriceBits';
-import { PriceChart } from '@/components/tv/PriceChart';
+import { ProsCons, ScoreBars } from '@/components/tv/PriceBits';
+import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
 import { SizeStrip } from '@/components/tv/SizeStrip';
-import { copyFor, formatCheckedAt, formatDistanceRange, type Lang } from '@/lib/i18n/copy';
+import { copyFor, formatDistanceRange, type Lang } from '@/lib/i18n/copy';
 import { hrefFor, tvModelPath, tvSizePath } from '@/lib/i18n/paths';
 import { allListings, findListing, listingsForFamily } from '@/lib/catalog/data';
 import { formatUsd } from '@/lib/pricing/stats';
@@ -92,74 +92,11 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
         </div>
 
         <aside className="lg:border-l lg:border-line lg:pl-8">
-          <PriceBlock
-            big
-            t={t}
-            p={{
-              priceCents: l.priceCents,
-              priceIsMsrp: l.priceIsMsrp,
-              listPriceCents: l.bestOffer?.listPriceCents ?? null,
-              retailer: l.bestOffer?.retailerName ?? null,
-              verdict: l.stats?.verdict ?? null,
-              vsAvg90: l.stats?.vsAvg90 ?? null,
-              spark: [],
-            }}
-          />
-          {l.offers.length > 0 && (
-            <>
-              <h2 className="mt-6 text-[15px] font-semibold">{t.price.allRetailers}</h2>
-              <ul className="mt-2 border-t border-line">
-                {l.offers.map((o) => (
-                  <li key={o.retailer} className="flex items-center justify-between gap-3 py-3 border-b border-line">
-                    <span>
-                      <span className="block font-medium">{o.retailerName}</span>
-                      <span className="block text-[13px] text-ink-3">
-                        {o.inStock === false
-                          ? t.price.outOfStock
-                          : o.lastSuccessAt
-                            ? t.price.checked(formatCheckedAt(new Date(o.lastSuccessAt), lang) ?? '')
-                            : ''}
-                      </span>
-                    </span>
-                    <span className="flex items-center gap-3">
-                      <span className={`cond num text-[24px] font-[800] ${o.fresh ? '' : 'text-ink-3'}`}>{formatUsd(o.priceCents)}</span>
-                      {o.url && (
-                        <a href={o.url} target="_blank" rel="sponsored nofollow noopener" className="btn !min-h-[38px] !px-3.5 !text-[14px]">
-                          {lang === 'zh' ? '去看看' : 'View'}
-                          <span className="sr-only"> {o.retailerName}</span>
-                        </a>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+          <OffersPanel lang={lang} p={l} />
         </aside>
       </section>
 
-      <section className="mt-16" aria-labelledby="history-title">
-        <div className="flex flex-wrap items-center gap-3">
-          <h2 id="history-title" className="cond text-[32px] font-[800] leading-none">{t.price.history}</h2>
-          <VerdictTag t={t} verdict={l.stats?.verdict ?? null} vsAvg90={l.stats?.vsAvg90 ?? null} />
-        </div>
-        {l.history.length >= 2 ? (
-          <>
-            <div className="mt-4">
-              <PriceChart points={l.history} lang={lang} label={t.price.history} />
-            </div>
-            {l.stats && (
-              <p className="mt-2 text-[15px] text-ink-2 num">
-                {t.price.low90(formatUsd(l.stats.low90Cents))}
-                {lang === 'zh' ? '，' : '. '}
-                {lang === 'zh' ? `90 天均价 ${formatUsd(l.stats.avg90Cents)}` : `90-day average ${formatUsd(l.stats.avg90Cents)}.`}
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="mt-4 max-w-[60ch] text-[17px] text-ink-2">{t.price.historyEmpty}</p>
-        )}
-      </section>
+      <PriceHistory lang={lang} p={l} />
 
       <section className="mt-16 grid gap-12 lg:grid-cols-2" aria-label={t.scores.title}>
         <div>

@@ -13,8 +13,7 @@ export function navItems(lang: Lang, t: Copy, sizes: number[]): NavItem[] {
   return [
     { href: hrefFor(lang, '/'), label: t.nav.size, match: ['/', '/tv-size', '/tv-size/*'] },
     { href: hrefFor(lang, `/tv/${tvSize}`), label: t.nav.tv, match: ['/tv/*'], rememberSize: true },
-    { href: hrefFor(lang, '/monitor'), label: t.nav.monitor, match: ['/monitor'] },
-    { href: hrefFor(lang, '/deals'), label: t.nav.deals, match: ['/deals'] },
+    { href: hrefFor(lang, '/monitor'), label: t.nav.monitor, match: ['/monitor', '/monitor/*'] },
     { href: hrefFor(lang, '/guides'), label: t.nav.guides, match: ['/guides', '/guides/*'] },
   ];
 }

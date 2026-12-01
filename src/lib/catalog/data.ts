@@ -2,6 +2,7 @@ import 'server-only';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { buildListings, type TVListing } from './listings';
+import { buildMonitorListings, type MonitorCatalog, type MonitorListing } from './monitors';
 import type { Catalog, HistoryFile, OffersFile } from './types';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -15,7 +16,7 @@ function readJson<T>(rel: string, fallback: T): T {
   }
 }
 
-let cache: { listings: TVListing[]; updatedAt: Date | null } | null = null;
+let cache: { listings: TVListing[]; monitors: MonitorListing[]; updatedAt: Date | null } | null = null;
 
 /** Everything is read once per build (the site is static). */
 function load() {
@@ -23,8 +24,10 @@ function load() {
   const catalog = readJson<Catalog>('catalog/tvs.json', { families: [] });
   const offers = readJson<OffersFile>('prices/offers.json', { updatedAt: null, offers: {} });
   const history = readJson<HistoryFile>('prices/history.json', {});
+  const monitorCatalog = readJson<MonitorCatalog>('catalog/monitors.json', { monitors: [] });
   cache = {
     listings: buildListings(catalog, offers, history),
+    monitors: buildMonitorListings(monitorCatalog, offers, history),
     updatedAt: offers.updatedAt ? new Date(offers.updatedAt) : null,
   };
   return cache;
@@ -68,4 +71,12 @@ export function deals(limit = 12): TVListing[] {
     .filter((l) => l.stats && (l.stats.verdict === 'lowest' || l.stats.verdict === 'good'))
     .sort((a, b) => a.stats!.vsAvg90 - b.stats!.vsAvg90)
     .slice(0, limit);
+}
+
+export function allMonitors(): MonitorListing[] {
+  return load().monitors;
+}
+
+export function findMonitor(slug: string): MonitorListing | null {
+  return allMonitors().find((l) => l.m.slug === slug) ?? null;
 }

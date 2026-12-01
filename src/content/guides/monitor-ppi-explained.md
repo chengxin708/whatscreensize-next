@@ -13,10 +13,10 @@ The formula is straightforward:
 **PPI = √(Width² + Height²) ÷ Diagonal Size in Inches**
 
 For a 27-inch monitor at 2560 × 1440 (1440p):
-PPI = √(2560² + 1440²) ÷ 27 = 2940.5 ÷ 27 ≈ **109 PPI**
+PPI = √(2560² + 1440²) ÷ 27 = 2937.2 ÷ 27 ≈ **109 PPI**
 
 For the same 27 inches at 3840 × 2160 (4K):
-PPI = √(3840² + 2160²) ÷ 27 = 4406.8 ÷ 27 ≈ **163 PPI**
+PPI = √(3840² + 2160²) ÷ 27 = 4405.8 ÷ 27 ≈ **163 PPI**
 
 That 4K monitor has roughly 50% more pixels per inch — a difference you can easily see when reading text or examining detailed images.
 

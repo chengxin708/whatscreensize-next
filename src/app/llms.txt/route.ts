@@ -1,4 +1,4 @@
-import { availableSizes, listingsForSize, pricesUpdatedAt } from '@/lib/catalog/data';
+import { allMonitors, availableSizes, listingsForSize, pricesUpdatedAt } from '@/lib/catalog/data';
 import { listGuides } from '@/lib/guides';
 import { DISTANCE_FEET, distanceSlug } from '@/lib/faq';
 import { tvSizeGuide } from '@/lib/calculators';
@@ -39,8 +39,7 @@ export function GET() {
   lines.push(
     '',
     '## Other tools',
-    `- [TV price drops today](${absolute('/deals')})`,
-    `- [Monitor size and resolution calculator](${absolute('/monitor')})`,
+    `- [Monitor finder and size calculator](${absolute('/monitor')}): set your eye-to-screen distance and use (gaming, work, photo) to rank ${allMonitors().length} monitors; sharpness is judged against the pixel density needed from that distance (1 arc-minute).`,
     '',
     '## Guides',
     ...listGuides().map((g) => `- [${g.title}](${absolute(`/guides/${g.slug}`)}): ${g.description}`),

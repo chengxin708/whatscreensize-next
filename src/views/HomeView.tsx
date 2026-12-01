@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { HomeCalculator } from '@/components/home/HomeCalculator';
-import { DealList } from '@/components/tv/DealRow';
 import { SizeStrip } from '@/components/tv/SizeStrip';
 import { copyFor, type Lang } from '@/lib/i18n/copy';
 import { hrefFor, tvSizePath } from '@/lib/i18n/paths';
-import { availableSizes, deals, listingsForSize } from '@/lib/catalog/data';
+import { availableSizes, listingsForSize } from '@/lib/catalog/data';
 import { listGuides } from '@/lib/guides';
 import { DEFAULT_DISTANCE_M, tvSizeGuide } from '@/lib/calculators';
 import { toCompact } from '@/lib/reco/recommend';
@@ -19,8 +18,7 @@ export function HomeView({ lang }: { lang: Lang }) {
   const sizeNums = sizes.map((s) => s.size);
   const wanted = tvSizeGuide(DEFAULT_DISTANCE_M).recommended;
   const initialSize = sizeNums.length ? sizeNums.reduce((p, c) => (Math.abs(c - wanted) < Math.abs(p - wanted) ? c : p)) : wanted;
-  const dealItems = deals(6);
-  const guides = listGuides().slice(0, 4);
+  const guides = listGuides(lang).slice(0, 4);
   const MAIN_SIZES = [43, 50, 55, 65, 75, 85, 98];
   const stripSizes = sizes.filter((s) => MAIN_SIZES.includes(s.size));
   const faq = homeFaq(lang);
@@ -36,23 +34,6 @@ export function HomeView({ lang }: { lang: Lang }) {
         ]}
       />
       <HomeCalculator lang={lang} sizes={sizeNums} initial={{ size: initialSize, tvs: listingsForSize(initialSize).map(toCompact) }} />
-
-      <section aria-labelledby="deals-title" className="mt-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="deals-title" className="cond text-[36px] md:text-[48px] font-[800] leading-none">{t.home.dealsTitle}</h2>
-            <p className="mt-2 text-[17px] text-ink-2 max-w-[56ch]">{t.home.dealsLede}</p>
-          </div>
-          {dealItems.length > 0 && (
-            <Link href={hrefFor(lang, '/deals')} className="link text-[16px]">
-              {t.nav.deals}
-            </Link>
-          )}
-        </div>
-        <div className="mt-6">
-          {dealItems.length > 0 ? <DealList t={t} lang={lang} items={dealItems} /> : <p className="py-6 text-ink-2 border-t border-line">{t.home.dealsEmpty}</p>}
-        </div>
-      </section>
 
       {stripSizes.length > 0 && (
         <section aria-labelledby="sizes-title" className="mt-24">
@@ -77,8 +58,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           {guides.map((g) => (
             <li key={g.slug} className="border-b border-line">
               <Link href={hrefFor(lang, `/guides/${g.slug}`)} className="block py-5 no-underline group">
-                <span className="block font-semibold text-[18px] group-hover:underline underline-offset-4" lang="en">{g.title}</span>
-                <span className="block mt-1 text-[15px] text-ink-2 line-clamp-2" lang="en">{g.description}</span>
+                <span className="block font-semibold text-[18px] group-hover:underline underline-offset-4" lang={g.contentLang === 'zh' ? 'zh-CN' : 'en'}>{g.title}</span>
+                <span className="block mt-1 text-[15px] text-ink-2 line-clamp-2" lang={g.contentLang === 'zh' ? 'zh-CN' : 'en'}>{g.description}</span>
               </Link>
             </li>
           ))}

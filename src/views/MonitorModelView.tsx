@@ -1,0 +1,159 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ProsCons } from '@/components/tv/PriceBits';
+import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { copyFor, type Lang } from '@/lib/i18n/copy';
+import { hrefFor } from '@/lib/i18n/paths';
+import { allMonitors, findMonitor } from '@/lib/catalog/data';
+import { toCompactMonitor } from '@/lib/catalog/monitors';
+import { formatUsd } from '@/lib/pricing/stats';
+import { breadcrumbJsonLd } from '@/lib/structured';
+import { MONITOR_USES, monitorOverall, monitorScores, sharpFromCm, type MonitorScoreKey } from '@/lib/reco/monitorScoring';
+import { monitorProsCons } from '@/lib/reco/monitorPicks';
+
+const TYPICAL_CM = 70;
+
+export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
+  const t = copyFor(lang);
+  const l = findMonitor(slug);
+  if (!l) notFound();
+  const m = l.m;
+  const compact = toCompactMonitor(l);
+  const scores = monitorScores(l.base, l.ppi, TYPICAL_CM);
+  const { pros, cons } = monitorProsCons(compact, TYPICAL_CM, 'everyday', lang);
+  const sharpCm = sharpFromCm(l.ppi);
+  const yesNo = (v: boolean | null) => (v == null ? t.model.unknown : v ? t.mon.yes : t.mon.no);
+  const u = t.model.unknown;
+
+  const specs: Array<[string, string]> = [
+    [t.model.modelNumber, m.model],
+    [t.mon.specs.size, `${m.size}"${m.aspect ? ` (${m.aspect})` : ''}`],
+    [t.mon.specs.resolution, m.resolution.replace('x', ' × ')],
+    [t.mon.specs.ppi, `${l.ppi} PPI`],
+    [t.mon.specs.panel, m.panel],
+    [t.mon.specs.refresh, m.refreshHz ? `${m.refreshHz} Hz` : u],
+    [t.mon.specs.brightness, m.peakNits ? `${m.peakNits.toLocaleString()} nits` : u],
+    [t.mon.specs.hdr, m.hdrCert ?? t.mon.none],
+    [t.mon.specs.color, m.p3 != null ? `${m.p3}%` : u],
+    [t.mon.specs.usbc, m.usbcW == null ? t.mon.none : m.usbcW === 0 ? (lang === 'zh' ? '有接口，不供电' : 'Yes, no charging') : `${m.usbcW} W`],
+    [t.mon.specs.dp, m.dp ?? u],
+    [t.mon.specs.hdmi21, yesNo(m.hdmi21)],
+    [t.mon.specs.kvm, yesNo(m.kvm)],
+    [t.mon.specs.curved, yesNo(m.curved)],
+    [t.model.year, String(m.year)],
+    [t.model.msrp, l.msrpCents ? formatUsd(l.msrpCents) : u],
+  ];
+  const scoreRows: Array<[MonitorScoreKey, string]> = [
+    ['sharpness', t.mon.scores.sharpness],
+    ['motion', t.mon.scores.motion],
+    ['contrast', t.mon.scores.contrast],
+    ['hdr', t.mon.scores.hdr],
+    ['color', t.mon.scores.color],
+    ['connectivity', t.mon.scores.connectivity],
+    ['workspace', t.mon.scores.workspace],
+  ];
+
+  const fresh = l.offers.filter((o) => o.fresh && o.priceCents);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: m.name,
+    brand: { '@type': 'Brand', name: m.brand },
+    mpn: m.model,
+    model: m.model,
+    ...(fresh.length
+      ? {
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'USD',
+            lowPrice: (Math.min(...fresh.map((o) => o.priceCents!)) / 100).toFixed(2),
+            highPrice: (Math.max(...fresh.map((o) => o.priceCents!)) / 100).toFixed(2),
+            offerCount: fresh.length,
+          },
+        }
+      : {}),
+  };
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbJsonLd([
+            { name: t.nav.home, path: hrefFor(lang, '/') },
+            { name: t.mon.crumb, path: hrefFor(lang, '/monitor') },
+            { name: m.name, path: hrefFor(lang, `/monitor/${m.slug}`) },
+          ]),
+        ]}
+      />
+      <nav aria-label="Breadcrumb" className="pt-8 text-[15px] text-ink-3">
+        <Link href={hrefFor(lang, '/monitor')} className="hover:text-ink">
+          <span aria-hidden="true">← </span>
+          {t.mon.crumb}
+        </Link>
+      </nav>
+
+      <section className="mt-3 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div>
+          <h1 className="cond text-[40px] md:text-[56px] font-[820] leading-[1]">{m.name}</h1>
+          <p className="mt-3 text-[17px] text-ink-2 num">{t.mon.meta(m.size, m.resolution.replace('x', '×'), m.panel, m.refreshHz)}</p>
+          <p className="mt-2 text-[17px]">{t.mon.sharpFrom(sharpCm, Math.round(sharpCm / 2.54))}</p>
+          <div className="mt-6">
+            <ProsCons t={t} pros={pros.map((r) => r.text)} cons={cons.map((r) => r.text)} />
+          </div>
+        </div>
+        <aside className="lg:border-l lg:border-line lg:pl-8">
+          <OffersPanel lang={lang} p={l} />
+        </aside>
+      </section>
+
+      <PriceHistory lang={lang} p={l} />
+
+      <section className="mt-16 grid gap-12 lg:grid-cols-2" aria-label={t.scores.title}>
+        <div>
+          <h2 className="cond text-[32px] font-[800] leading-none">{t.scores.title}</h2>
+          <dl className="mt-6 grid gap-2.5">
+            {scoreRows.map(([k, label]) => (
+              <div key={k} className="grid grid-cols-[minmax(7.5rem,10rem)_1fr_2.5rem] items-center gap-3">
+                <dt className="text-[15px] text-ink-2">{label}</dt>
+                <dd className="h-2 rounded-full bg-[#eef0f2] overflow-hidden" aria-hidden="true">
+                  <div className="h-full rounded-full bg-ink" style={{ width: `${scores[k] * 10}%` }} />
+                </dd>
+                <dd className="num text-[15px] font-semibold text-right">{scores[k].toFixed(1)}</dd>
+              </div>
+            ))}
+          </dl>
+          <table className="mt-8 w-full text-[15px]">
+            <tbody>
+              {MONITOR_USES.map((use) => (
+                <tr key={use} className="border-b border-line">
+                  <th scope="row" className="py-2 text-left font-normal text-ink-2">{t.mon.use[use]}</th>
+                  <td className="py-2 text-right num font-semibold">{monitorOverall(scores, use).toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-[14px] text-ink-3">{t.mon.scoresNote}</p>
+        </div>
+        <div>
+          <h2 className="cond text-[32px] font-[800] leading-none">{t.model.specs}</h2>
+          <dl className="mt-6 border-t border-line">
+            {specs.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[minmax(8rem,12rem)_1fr] gap-4 py-2.5 border-b border-line text-[15px]">
+                <dt className="text-ink-2">{k}</dt>
+                <dd className="num">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function monitorParams() {
+  const list = allMonitors().map((l) => ({ slug: l.m.slug }));
+  // static export needs at least one path; with an empty catalog this renders the 404 page
+  return list.length ? list : [{ slug: 'none' }];
+}

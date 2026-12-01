@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
-import { allListings, availableSizes, pricesUpdatedAt } from '@/lib/catalog/data';
-import { listGuides } from '@/lib/guides';
+import { allListings, allMonitors, availableSizes, pricesUpdatedAt } from '@/lib/catalog/data';
+import { hasTranslation, listGuides } from '@/lib/guides';
 import { DISTANCE_FEET, distanceSlug } from '@/lib/faq';
 import { hrefFor } from '@/lib/i18n/paths';
 import { absolute } from '@/lib/seo';
@@ -19,13 +19,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry('/', priced, 1),
     entry('/tv-size', built, 0.8),
-    entry('/deals', priced, 0.7),
-    entry('/monitor', built, 0.7),
+    entry('/monitor', priced, 0.8),
+    ...allMonitors().map((l) => entry(`/monitor/${l.m.slug}`, priced, 0.6)),
     entry('/guides', built, 0.5),
     ...availableSizes().map((s) => entry(`/tv/${s.size}`, priced, 0.9)),
     ...DISTANCE_FEET.map((ft) => entry(`/tv-size/${distanceSlug(ft)}`, built, 0.8)),
     ...allListings().map((l) => entry(`/tv/${l.sizeInches}/${l.familySlug}`, priced, 0.6)),
-    // guides are English only; the /zh copies point their canonical here
-    ...listGuides().map((g) => entry(`/guides/${g.slug}`, built, 0.5, false)),
+    // untranslated guides: the /zh copy points its canonical at the English page
+    ...listGuides().map((g) => entry(`/guides/${g.slug}`, built, 0.5, hasTranslation(g.slug))),
   ];
 }

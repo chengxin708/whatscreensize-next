@@ -127,6 +127,7 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
             tapedSize={choice === 'recommended' ? guide.immersive : guide.recommended}
             sizeLabel={`${wanted}"`}
             tapedLabel={t.scene.taped(choice === 'recommended' ? guide.immersive : guide.recommended)}
+            compareLabel={t.scene.compare(choice === 'recommended' ? guide.immersive : guide.recommended)}
             caption={t.scene.caption(distLabel)}
           />
         </div>
