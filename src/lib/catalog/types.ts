@@ -43,6 +43,8 @@ export interface CatalogFamily {
   os: string | null;
   notes?: string | null;
   sources?: string[];
+  /** official product photos; `sizes` limits one to the sizes that share its design (empty = all) */
+  images?: Array<{ file: string; sizes?: number[]; credit: string; source: string }>;
   skus: CatalogSku[];
 }
 

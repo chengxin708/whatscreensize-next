@@ -29,6 +29,7 @@ export interface CompactTV {
   spark: number[];
   widthIn: number | null;
   stand: StandInfo | null;
+  image: { src: string; credit: string } | null;
 }
 
 export function toCompact(l: TVListing): CompactTV {
@@ -53,6 +54,7 @@ export function toCompact(l: TVListing): CompactTV {
     spark: l.history.slice(-90).map((p) => p.cents),
     widthIn: l.widthIn,
     stand: l.stand,
+    image: l.image,
   };
 }
 

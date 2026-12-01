@@ -19,6 +19,7 @@ export interface TVListing extends PricedFields {
   scores: SubScores;
   widthIn: number | null;
   stand: StandInfo | null;
+  image: { src: string; credit: string } | null;
 }
 
 export function familySpecs(f: CatalogFamily): FamilySpecs {
@@ -42,7 +43,12 @@ export function buildListings(
 ): TVListing[] {
   const out: TVListing[] = [];
   for (const fam of catalog.families) {
-    const { skus, sources: _sources, ...familyInfo } = fam;
+    const { skus, sources: _sources, images, ...familyInfo } = fam;
+    // the photo whose design matches this size, else the family-wide one
+    const imageFor = (size: number) => {
+      const img = images?.find((i) => i.sizes?.includes(size)) ?? images?.find((i) => !i.sizes || i.sizes.length === 0);
+      return img ? { src: `/images/products/tv/${img.file}`, credit: img.credit } : null;
+    };
     const specs = familySpecs(fam);
     const scores = subScores(specs);
     for (const sku of skus) {
@@ -55,6 +61,7 @@ export function buildListings(
         family: familyInfo,
         specs,
         scores,
+        image: imageFor(sku.size),
         widthIn: sku.widthIn ?? null,
         stand: sku.stand
           ? { type: sku.stand.type, spanIn: sku.stand.spanIn, altSpanIn: sku.stand.altSpanIn ?? null, depthIn: sku.stand.depthIn ?? null }

@@ -43,6 +43,12 @@ export function PickRow({
       </header>
 
       <div className="min-w-0">
+        {tv.image && (
+          <figure className="mb-3 m-0">
+            <img src={tv.image.src} alt={tv.name} loading="lazy" className="h-[120px] w-auto max-w-full object-contain" />
+            <figcaption className="sr-only">{lang === 'zh' ? `图片：${tv.image.credit}` : `Image: ${tv.image.credit}`}</figcaption>
+          </figure>
+        )}
         <h4 className="cond text-[30px] md:text-[34px] font-[780] leading-[1.05]">
           <Link href={detailHref} className="no-underline hover:underline decoration-2 underline-offset-4">
             {tv.name}
