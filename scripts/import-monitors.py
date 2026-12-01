@@ -6,6 +6,19 @@ import json, re, sys
 def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
+# readable URLs for monitors whose model field is a long part number
+SLUG_OVERRIDES = {
+    'MFEX4LL/A': 'apple-studio-display-2026',
+    'LS27C900PANXZA': 'samsung-viewfinity-s9-27',
+    'LS40H850TANXZA': 'samsung-viewfinity-s8-40',
+    'LS43FM702UNXZA': 'samsung-smart-monitor-m7-43',
+    'LS27FG602SNXZA': 'samsung-odyssey-oled-g6-27',
+    'LS27HG802SNXZA': 'samsung-odyssey-oled-g8-27',
+    'LS27FG502ENXZA': 'samsung-odyssey-g5-27',
+    'LS32HG802SNXZA': 'samsung-odyssey-oled-g8-32',
+    'SDM-27Q102/B': 'sony-inzone-m10s-ii',
+}
+
 def convert(m):
     if not m.get('model') or not m.get('resolution') or not m.get('size_inches'):
         return None
@@ -13,7 +26,7 @@ def convert(m):
         'bestbuy': m.get('bestbuy_sku'), 'amazon': m.get('amazon_asin'), 'walmart': m.get('walmart_item_id')
     }.items() if v}
     out = {
-        'slug': slugify(f"{m['brand']} {m['model']}"),
+        'slug': SLUG_OVERRIDES.get(m['model']) or slugify(f"{m['brand']} {m['model']}"),
         'brand': m['brand'], 'model': m['model'], 'name': m.get('name') or f"{m['brand']} {m['model']}",
         'year': m.get('year'), 'tier': m.get('tier') or 'mid',
         'size': m['size_inches'], 'aspect': m.get('aspect') or '16:9',

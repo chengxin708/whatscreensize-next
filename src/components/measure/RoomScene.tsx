@@ -20,11 +20,13 @@ interface Props {
   /** label used when the outline is smaller than the TV and drawn over the screen */
   compareLabel?: string;
   sizeLabel: string;
+  /** wall-mounted above the media console (no feet) or standing on it */
+  placement?: 'wall' | 'stand';
   /** the visitor's real stand width; default is a stand a bit wider than the TV */
   consoleWidthM?: number;
 }
 
-export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, compareLabel, sizeLabel, consoleWidthM }: Props) {
+export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, compareLabel, sizeLabel, placement = 'wall', consoleWidthM }: Props) {
   const d = Math.max(0.6, distanceM);
   const sx = (x: number) => W / 2 + (F * x) / d;
   const sy = (y: number) => HORIZON - (F * (y - EYE)) / d;
@@ -32,10 +34,15 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, com
 
   const tvW = size * DIAG_TO_W;
   const tvH = (tvW * 9) / 16;
+  const onStand = placement === 'stand';
   const consoleW = consoleWidthM ?? Math.max(1.8, tvW + 0.3);
   const consoleH = 0.5;
   const feet = 0.07;
-  const tvBottom = consoleH + feet;
+  // on a stand the TV sits on its feet; on the wall its center is at seated eye level (~1.07 m / 42 in),
+  // but always clear of the console top
+  const WALL_CENTER = 1.07;
+  const WALL_GAP = 0.12;
+  const tvBottom = onStand ? consoleH + feet : Math.max(consoleH + WALL_GAP, WALL_CENTER - tvH / 2);
 
   const floorY = sy(0);
   const tvRect = { x: sx(-tvW / 2), y: sy(tvBottom + tvH), w: px(tvW), h: px(tvH) };
@@ -44,11 +51,12 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, com
   // a bigger outline is tape on the wall behind the TV; a smaller one is drawn over the screen
   const outlineOnTop = taped != null && taped < tvW;
   const tapeW = Math.min(10, Math.max(2, px(0.048))); // real tape is ~5 cm; capped so close seats don't get a slab
-  const tapedRect = taped
-    ? { x: sx(-taped / 2), y: sy(tvBottom + (taped * 9) / 16), w: px(taped), h: px((taped * 9) / 16) }
-    : null;
+  const tapedH = taped ? (taped * 9) / 16 : 0;
+  // on a stand outlines share the TV's bottom edge; on the wall they share its center
+  const tapedBottom = onStand ? tvBottom : Math.max(consoleH + 0.03, tvBottom + tvH / 2 - tapedH / 2);
+  const tapedRect = taped ? { x: sx(-taped / 2), y: sy(tapedBottom + tapedH), w: px(taped), h: px(tapedH) } : null;
 
-  const lampX = -(consoleW / 2 + 0.55);
+  const lampX = -(Math.max(consoleW, tvW, taped ?? 0) / 2 + 0.55);
 
   // Keep the tallest outline and its label inside the frame: if they would poke out
   // of the top, tilt the view up (shift everything down). Sizes stay true to scale.
@@ -92,17 +100,19 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, com
             <ellipse cx={sx(lampX)} cy={sy(0)} rx={px(0.16)} ry={px(0.025)} />
           </g>
 
-          {/* media console */}
-          <rect x={sx(-consoleW / 2)} y={sy(consoleH)} width={px(consoleW)} height={px(consoleH)} fill="#cfc6b8" />
-          <rect x={sx(-consoleW / 2)} y={sy(consoleH)} width={px(consoleW)} height={px(0.03)} fill="#b9ae9d" />
-          <line
-            x1={sx(0)}
-            x2={sx(0)}
-            y1={sy(consoleH - 0.06)}
-            y2={sy(0.06)}
-            stroke="#b9ae9d"
-            strokeWidth={Math.max(1, px(0.008))}
-          />
+          {/* media console (always there; the TV either stands on it or hangs above it) */}
+          <g>
+            <rect x={sx(-consoleW / 2)} y={sy(consoleH)} width={px(consoleW)} height={px(consoleH)} fill="#cfc6b8" />
+            <rect x={sx(-consoleW / 2)} y={sy(consoleH)} width={px(consoleW)} height={px(0.03)} fill="#b9ae9d" />
+            <line
+              x1={sx(0)}
+              x2={sx(0)}
+              y1={sy(consoleH - 0.06)}
+              y2={sy(0.06)}
+              stroke="#b9ae9d"
+              strokeWidth={Math.max(1, px(0.008))}
+            />
+          </g>
 
           {/* painter's tape outline of the bigger alternative, on the wall behind the TV */}
           {tapedRect && !outlineOnTop && (
@@ -132,9 +142,13 @@ export function RoomScene({ distanceM, size, tapedSize, caption, tapedLabel, com
             </g>
           )}
 
-          {/* the TV */}
-          <rect x={sx(-tvW * 0.32)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} fill="#2b3038" />
-          <rect x={sx(tvW * 0.32) - px(0.05)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} fill="#2b3038" />
+          {/* the TV (feet only when it stands) */}
+          {onStand && (
+            <>
+              <rect x={sx(-tvW * 0.32)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} fill="#2b3038" />
+              <rect x={sx(tvW * 0.32) - px(0.05)} y={sy(tvBottom)} width={px(0.05)} height={px(feet)} fill="#2b3038" />
+            </>
+          )}
           <rect x={tvRect.x} y={tvRect.y} width={tvRect.w} height={tvRect.h} rx={Math.max(1.5, px(0.008))} fill="#05070a" />
           <rect
             x={tvRect.x + px(0.008)}

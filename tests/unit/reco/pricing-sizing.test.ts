@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computePriceStats, dailyLowest, dayString, formatUsd } from '@/lib/pricing/stats';
-import { tvSizeGuide, sizeFit, fovForDiagonal, diagonalForFov, idealDistanceRange, tvWidthIn, largestSizeWithin } from '@/lib/calculators';
+import { tvSizeGuide, sizeFit, fovForDiagonal, diagonalForFov, idealDistanceRange, tvWidthIn, largestSizeWithin, defaultStandWidthIn } from '@/lib/calculators';
 
 function series(start: string, prices: number[]) {
   const d0 = Date.parse(start + 'T00:00:00Z');
@@ -103,6 +103,12 @@ describe('tv stand width', () => {
   it('estimates TV body width from the diagonal', () => {
     expect(tvWidthIn(65)).toBe(57.3);
     expect(tvWidthIn(75)).toBe(66);
+  });
+
+  it('defaults the stand to the one the room view draws', () => {
+    expect(defaultStandWidthIn(65)).toBe(71); // 1.8 m minimum
+    expect(defaultStandWidthIn(98)).toBe(97); // TV width + 30 cm
+    expect(defaultStandWidthIn(98)).toBeGreaterThanOrEqual(tvWidthIn(98));
   });
 
   it('finds the largest size that stays within a stand', () => {

@@ -65,6 +65,12 @@ export function tvWidthIn(diagonalIn: number): number {
   return Math.round((diagonalIn * 0.8716 + 0.6) * 10) / 10;
 }
 
+/** The stand the room view draws when we don't know the visitor's: a bit wider than the TV, at least 1.8 m. */
+export function defaultStandWidthIn(diagonalIn: number): number {
+  const tvWm = diagonalIn * 0.8716 * 0.0254;
+  return Math.round(Math.max(1.8, tvWm + 0.3) / 0.0254);
+}
+
 const STAND_CHECK_SIZES = [32, 43, 50, 55, 65, 75, 77, 83, 85, 98, 100, 115];
 
 /** Largest common TV size whose body is no wider than the stand. */

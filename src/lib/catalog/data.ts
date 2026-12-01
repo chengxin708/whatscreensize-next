@@ -20,7 +20,8 @@ let cache: { listings: TVListing[]; monitors: MonitorListing[]; updatedAt: Date 
 
 /** Everything is read once per build (the site is static). */
 function load() {
-  if (cache) return cache;
+  // dev server: re-read so edits to /data show up without a restart
+  if (cache && process.env.NODE_ENV === 'production') return cache;
   const catalog = readJson<Catalog>('catalog/tvs.json', { families: [] });
   const offers = readJson<OffersFile>('prices/offers.json', { updatedAt: null, offers: {} });
   const history = readJson<HistoryFile>('prices/history.json', {});

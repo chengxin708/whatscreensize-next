@@ -6,19 +6,20 @@ import type { UnitType } from '@/types/calculator';
 
 const MIN_IN = 24;
 const MAX_IN = 120;
-export const DEFAULT_STAND_IN = 60;
-
 /** "On the wall / On a stand", and the stand's width when it's on a stand. */
 export function StandPicker({
   t,
   unit,
   standIn,
   onChange,
+  defaultIn,
 }: {
   t: Copy;
   unit: UnitType;
   standIn: number | null;
   onChange: (v: number | null) => void;
+  /** width to start from when switching to "on a stand": the stand the room view already shows */
+  defaultIn: number;
 }) {
   const id = useId();
   const metric = unit === 'metric';
@@ -33,7 +34,7 @@ export function StandPicker({
         <button type="button" aria-pressed={standIn == null} onClick={() => onChange(null)}>
           {t.stand.wall}
         </button>
-        <button type="button" aria-pressed={standIn != null} onClick={() => onChange(standIn ?? DEFAULT_STAND_IN)}>
+        <button type="button" aria-pressed={standIn != null} onClick={() => onChange(standIn ?? defaultIn)}>
           {t.stand.onStand}
         </button>
       </div>

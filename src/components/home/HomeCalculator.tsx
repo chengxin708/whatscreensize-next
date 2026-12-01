@@ -9,7 +9,7 @@ import { rememberSize } from '@/components/site/NavLinks';
 import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
 import { StandPicker } from './StandPicker';
 import { tvSizePath } from '@/lib/i18n/paths';
-import { DEFAULT_DISTANCE_M, fovForDiagonal, largestSizeWithin, tvSizeGuide, tvWidthIn } from '@/lib/calculators';
+import { DEFAULT_DISTANCE_M, defaultStandWidthIn, fovForDiagonal, largestSizeWithin, tvSizeGuide, tvWidthIn } from '@/lib/calculators';
 import type { CompactTV } from '@/lib/reco/recommend';
 import { isUseCase, type UseCase } from '@/lib/reco/scoring';
 import type { UnitType } from '@/types/calculator';
@@ -137,7 +137,7 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
               {choice === 'recommended' && <p className="mt-3 text-[15px] text-ink-3">{t.home.goBigger(guide.immersive)}</p>}
             </div>
             <div className="mt-6">
-              <StandPicker t={t} unit={unit} standIn={standIn} onChange={setStandIn} />
+              <StandPicker t={t} unit={unit} standIn={standIn} onChange={setStandIn} defaultIn={defaultStandWidthIn(wanted)} />
               {standNote && (
                 <p className="mt-3 flex gap-2 text-[15px] max-w-[44ch]">
                   <span aria-hidden="true" className={`mt-[6px] h-2.5 w-2.5 shrink-0 rounded-[2px] ${standNote.ok ? 'bg-deal' : 'bg-high'}`} />
@@ -153,6 +153,7 @@ export function HomeCalculator({ lang, sizes, initial }: Props) {
             sizeLabel={`${wanted}"`}
             tapedLabel={t.scene.taped(choice === 'recommended' ? guide.immersive : guide.recommended)}
             compareLabel={t.scene.compare(choice === 'recommended' ? guide.immersive : guide.recommended)}
+            placement={standIn != null ? 'stand' : 'wall'}
             consoleWidthM={standIn != null ? standIn * 0.0254 : undefined}
             caption={t.scene.caption(distLabel)}
           />

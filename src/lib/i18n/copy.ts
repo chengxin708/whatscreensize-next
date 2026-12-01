@@ -87,7 +87,7 @@ const en = {
     checked: (t: string) => `Checked ${t}`,
     viewAt: (r: string) => `View at ${r}`,
     history: 'Price history',
-    historyEmpty: 'We started tracking this TV recently. The chart fills in as we check each morning.',
+    historyEmpty: 'We started tracking this price recently. The chart fills in as we check each morning.',
     allRetailers: 'Prices by store',
   },
 
@@ -204,7 +204,7 @@ const en = {
   footer: {
     method: 'How we pick',
     methodText:
-      'Sizes follow the SMPTE and THX viewing-angle guidance. TVs are ranked from published specs and lab measurements, never from paid placement.',
+      'TV sizes follow the SMPTE and THX viewing-angle guidance; monitor sharpness follows 20/20 vision at your distance. TVs and monitors are ranked from published specs and lab measurements, never from paid placement.',
     prices: (t: string) => `Prices last checked ${t}.`,
     pricesNever: 'Prices are checked every morning.',
     disclosure:
@@ -231,6 +231,8 @@ const en = {
 
   mon: {
     picksTitle: 'Monitors worth buying for your desk',
+    best: 'Top pick',
+    bestWhy: 'Highest score for what you do.',
     useLabel: 'What will you use it for?',
     use: {
       everyday: 'A bit of everything',
@@ -385,7 +387,7 @@ const zh: Copy = {
     checked: (t) => `查价时间 ${t}`,
     viewAt: (r) => `去 ${r} 看看`,
     history: '价格走势',
-    historyEmpty: '这台电视刚开始记录价格，每天早上查一次，走势会慢慢画出来。',
+    historyEmpty: '这款刚开始记录价格，每天早上查一次，走势会慢慢画出来。',
     allRetailers: '各商店价格',
   },
 
@@ -501,7 +503,7 @@ const zh: Copy = {
 
   footer: {
     method: '我们怎么挑',
-    methodText: '尺寸建议依据 SMPTE 和 THX 的视角标准。电视排名来自公开规格和实验室测量，不接受付费排位。',
+    methodText: '电视尺寸依据 SMPTE 和 THX 的视角标准；显示器清晰度按正常视力在你的距离下能分辨的像素计算。排名来自公开规格和实验室测量，不接受付费排位。',
     prices: (t) => `价格最近一次检查：${t}。`,
     pricesNever: '价格每天早上检查一次。',
     disclosure: '部分商店链接是联盟链接，你通过它购买，我们可能获得佣金，你不用多付钱，也不影响排名。',
@@ -527,6 +529,8 @@ const zh: Copy = {
 
   mon: {
     picksTitle: '适合你桌面的显示器',
+    best: '首选',
+    bestWhy: '按你的用途得分最高。',
     useLabel: '主要用来做什么？',
     use: {
       everyday: '什么都做',

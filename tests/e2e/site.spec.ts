@@ -54,10 +54,22 @@ test('language switch keeps you on the same page', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('monitor calculator reports the pixel density you need', async ({ page }) => {
-  await page.goto('/monitor');
-  await expect(page.getByText(/You need about \d+ pixels per inch/)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Standard 16:9' })).toBeVisible();
+test('monitor finder: picks for your distance and use, with model pages', async ({ page }) => {
+  await page.goto('/monitor?cm=70');
+  await expect(page.getByText(/You need about 125 pixels per inch/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Top pick' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Fast games' }).click();
+  await page.getByRole('button', { name: 'About 27"' }).click();
+  await expect(page).toHaveURL(/use=esports/);
+  const first = page.locator('article').first();
+  await expect(first).toContainText(/27"|26\.5"/);
+  await expect(first).toContainText(/Hz/);
+
+  await first.getByRole('link', { name: 'Details' }).click();
+  await expect(page).toHaveURL(/\/monitor\/[a-z0-9-]+$/);
+  await expect(page.getByRole('heading', { name: 'Specs' })).toBeVisible();
+  await expect(page.getByText(/Pixels disappear from \d+ cm/)).toBeVisible();
 });
 
 test('distance page answers "what size TV for 10 feet"', async ({ page }) => {
@@ -93,6 +105,7 @@ test('TV stand width: warns when the TV is wider than the stand', async ({ page 
   await expect(page.getByText('75-inch TV', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'On a TV stand' }).click();
   const width = page.getByLabel('Stand width');
+  await expect(width).toHaveValue('77'); // 75" TV: starts from the stand the room view already shows
   await width.fill('60');
   await expect(page.getByText(/6 in wider than your stand/)).toBeVisible();
   await expect(page.getByText(/65" is the largest size that stays within the stand/)).toBeVisible();

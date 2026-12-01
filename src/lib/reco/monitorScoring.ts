@@ -124,8 +124,12 @@ export function monitorScores(base: MonitorBaseScores, ppi: number, distanceCm: 
   return { ...base, sharpness: sharpnessScore(ppi, distanceCm) };
 }
 
-export function monitorOverall(scores: MonitorScores, use: MonitorUse): number {
+/** OLED for all-day office work: static taskbars risk burn-in and text shows color fringing. */
+export const OLED_WORK_PENALTY = 0.7;
+
+export function monitorOverall(scores: MonitorScores, use: MonitorUse, panel?: string): number {
   const w = MONITOR_WEIGHTS[use];
-  const total = (Object.keys(w) as MonitorScoreKey[]).reduce((sum, k) => sum + scores[k] * w[k], 0);
-  return round1(total);
+  let total = (Object.keys(w) as MonitorScoreKey[]).reduce((sum, k) => sum + scores[k] * w[k], 0);
+  if (use === 'work' && panel && isOledPanel(panel)) total -= OLED_WORK_PENALTY;
+  return round1(clamp(total));
 }

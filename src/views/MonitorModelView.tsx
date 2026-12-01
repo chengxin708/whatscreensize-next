@@ -21,7 +21,10 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
   const m = l.m;
   const compact = toCompactMonitor(l);
   const scores = monitorScores(l.base, l.ppi, TYPICAL_CM);
-  const { pros, cons } = monitorProsCons(compact, TYPICAL_CM, 'everyday', lang);
+  const pc = monitorProsCons(compact, TYPICAL_CM, 'everyday', lang);
+  // no visitor seat on this page; the sharp-from distance is stated on its own
+  const pros = pc.pros.filter((r) => r.key !== 'sharp');
+  const cons = pc.cons.filter((r) => r.key !== 'soft');
   const sharpCm = sharpFromCm(l.ppi);
   const yesNo = (v: boolean | null) => (v == null ? t.model.unknown : v ? t.mon.yes : t.mon.no);
   const u = t.model.unknown;
@@ -129,7 +132,7 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
               {MONITOR_USES.map((use) => (
                 <tr key={use} className="border-b border-line">
                   <th scope="row" className="py-2 text-left font-normal text-ink-2">{t.mon.use[use]}</th>
-                  <td className="py-2 text-right num font-semibold">{monitorOverall(scores, use).toFixed(1)}</td>
+                  <td className="py-2 text-right num font-semibold">{monitorOverall(scores, use, m.panel).toFixed(1)}</td>
                 </tr>
               ))}
             </tbody>

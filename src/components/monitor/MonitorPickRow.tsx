@@ -22,14 +22,14 @@ export function MonitorPickRow({
   distanceCm: number;
 }) {
   const { pros, cons } = monitorProsCons(m, distanceCm, use, lang);
-  const why = kind === 'best' ? t.pick.bestWhy : kind === 'value' ? t.pick.valueWhy : t.pick.budgetWhy;
+  const why = kind === 'best' ? t.mon.bestWhy : kind === 'value' ? t.pick.valueWhy : t.pick.budgetWhy;
   const href = hrefFor(lang, `/monitor/${m.slug}`);
   return (
     <article className="grid gap-5 py-7 border-t border-line md:grid-cols-[11rem_minmax(0,1fr)_15rem] md:gap-8">
       <header>
         <h3 className="flex items-center gap-2 text-[17px] font-semibold">
           {kind === 'best' && <span aria-hidden="true" className="h-3 w-3 bg-tape rounded-[2px]" />}
-          {t.pick[kind]}
+          {kind === 'best' ? t.mon.best : t.pick[kind]}
         </h3>
         <p className="mt-1 text-[14px] text-ink-3">{why}</p>
       </header>

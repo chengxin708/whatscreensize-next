@@ -29,7 +29,7 @@ export function rankMonitors(items: CompactMonitor[], distanceCm: number, use: M
   return items
     .map((m) => {
       const scores = monitorScores(m.base, m.ppi, distanceCm);
-      return { ...m, scores, score: monitorOverall(scores, use) };
+      return { ...m, scores, score: monitorOverall(scores, use, m.panel) };
     })
     .sort((a, b) => b.score - a.score || (a.priceCents ?? Infinity) - (b.priceCents ?? Infinity));
 }
@@ -118,7 +118,10 @@ export function monitorProsCons(
     });
   }
   if (isOledPanel(m.panel) && (use === 'work' || use === 'everyday')) {
-    cons.push({ key: 'burn-in', text: zh ? '长期显示固定的任务栏和窗口可能烧屏' : 'Static taskbars and windows can burn in over years' });
+    cons.push({
+      key: 'burn-in',
+      text: zh ? '长期显示固定的任务栏和窗口可能烧屏，文字边缘略有彩边' : 'Static taskbars can burn in over years, and text shows slight color fringing',
+    });
   }
   if (m.panel === 'IPS' && (use === 'immersive' || use === 'creative')) {
     cons.push({ key: 'ips', text: zh ? '暗室里黑色发灰' : 'Blacks look grayish in a dark room' });

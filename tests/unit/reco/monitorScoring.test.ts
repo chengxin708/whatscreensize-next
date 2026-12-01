@@ -81,3 +81,11 @@ describe('use cases', () => {
     }
   });
 });
+
+describe('OLED for office work', () => {
+  it('takes a small penalty only for the work use', () => {
+    const sc = monitorScores(monitorBaseScores(oled27qhd), ppiOf(26.5, '2560x1440'), 90);
+    expect(monitorOverall(sc, 'work', 'QD-OLED')).toBeCloseTo(monitorOverall(sc, 'work') - 0.7, 1);
+    expect(monitorOverall(sc, 'esports', 'QD-OLED')).toBe(monitorOverall(sc, 'esports'));
+  });
+});
