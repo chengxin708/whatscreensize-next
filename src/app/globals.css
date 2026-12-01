@@ -25,6 +25,8 @@
   --color-high: #b23a2e;
   --color-high-soft: #fbecea;
   --color-screen: #0e1116;
+  /* the tool / wizard area, set apart from the reading (FAQ, guides, lists) below it */
+  --color-panel: #eef1f4;
 }
 
 :root {
@@ -135,6 +137,17 @@ a {
 }
 .btn-quiet:hover {
   background: #f1f3f5;
+}
+
+/*
+ * The tool / wizard area: a full-bleed tinted band, so the questions you answer read
+ * apart from the FAQ, guides and lists below. The shadow paints the colour out to the
+ * viewport edges without widening the layout (no horizontal scroll).
+ */
+.band {
+  background: var(--color-panel);
+  box-shadow: 0 0 0 100vmax var(--color-panel);
+  clip-path: inset(0 -100vmax);
 }
 
 /* Segmented choice (use case, units, sizes) */

@@ -18,6 +18,7 @@ export function StandPicker({
   standIn,
   onChange,
   defaultIn,
+  hideLabel = false,
 }: {
   t: Copy;
   unit: UnitType;
@@ -27,6 +28,8 @@ export function StandPicker({
   onChange: (v: number) => void;
   /** the stand the room view draws until the visitor gives theirs */
   defaultIn: number;
+  /** the wizard asks "Where will it go?" in its own title */
+  hideLabel?: boolean;
 }) {
   const id = useId();
   const metric = unit === 'metric';
@@ -37,7 +40,7 @@ export function StandPicker({
 
   return (
     <div>
-      <p className="text-[15px] text-ink-2 mb-2">{t.stand.label}</p>
+      {!hideLabel && <p className="text-[15px] text-ink-2 mb-2">{t.stand.label}</p>}
       <div className="seg" role="group" aria-label={t.stand.label}>
         <button type="button" aria-pressed={place === 'wall'} onClick={() => onPlace('wall')}>
           {t.stand.wall}

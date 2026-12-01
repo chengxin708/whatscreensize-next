@@ -1,15 +1,16 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('step ① size', () => {
-  test('works out the size from the tape and moves on to step ②', async ({ page }) => {
+  test('works out the size from the tape and moves on to step ②', async ({ page, isMobile }) => {
+    test.skip(!!isMobile, 'phones walk the wizard');
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/How far is your couch/);
-    await expect(page.getByText('65-inch TV', { exact: true })).toBeVisible(); // default 9 ft
+    await expect(page.getByText('65-inch TV', { exact: true }).filter({ visible: true })).toBeVisible(); // default 9 ft
 
     const tape = page.getByRole('slider');
     await tape.focus();
     for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowRight');
-    await expect(page.getByText('85-inch TV', { exact: true })).toBeVisible();
+    await expect(page.getByText('85-inch TV', { exact: true }).filter({ visible: true })).toBeVisible();
     await expect(page).toHaveURL(/d=3\.51/);
 
     await page.getByRole('link', { name: 'Next: the best 85-inch TVs' }).click();
@@ -18,7 +19,8 @@ test.describe('step ① size', () => {
   });
 });
 
-test('the three steps carry your answers through to "before you buy"', async ({ page }) => {
+test('the three steps carry your answers through to "before you buy"', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'phones walk the wizard');
   await page.goto('/?d=2.74');
   await page.getByRole('button', { name: 'On a TV stand' }).click();
   await page.getByLabel('TV stand width').fill('55');
@@ -102,14 +104,15 @@ test('monitor steps: distance → picks → before you buy, with arms that fit',
 test('distance page answers "what size TV for 10 feet"', async ({ page }) => {
   await page.goto('/tv-size/10-feet');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What size TV for 10 feet?');
-  await expect(page.getByText('75-inch TV', { exact: true })).toBeVisible();
+  await expect(page.getByText('75-inch TV', { exact: true }).filter({ visible: true })).toBeVisible();
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.some((t) => t.includes('"FAQPage"'))).toBe(true);
   await page.getByRole('link', { name: 'Measure your exact distance' }).click();
   await expect(page).toHaveURL(/\?d=3\.05/);
 });
 
-test('nav: TV and Monitors on top, the steps below as each section’s sub-navigation', async ({ page }) => {
+test('nav: TV and Monitors on top, the steps below as each section’s sub-navigation', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'on phones the home page is the wizard');
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' }).filter({ visible: true });
   const steps = page.getByRole('navigation', { name: 'Buying steps' });
@@ -119,7 +122,7 @@ test('nav: TV and Monitors on top, the steps below as each section’s sub-navig
   // work out 85", then "Best TVs" goes to that size
   await page.getByRole('slider').focus();
   for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowRight');
-  await expect(page.getByText('85-inch TV', { exact: true })).toBeVisible();
+  await expect(page.getByText('85-inch TV', { exact: true }).filter({ visible: true })).toBeVisible();
   await steps.getByRole('link', { name: /Best TVs/ }).click();
   await expect(page).toHaveURL(/\/tv\/85(\?|$)/);
   await expect(nav.locator('[aria-current="page"]')).toHaveText('TV');
@@ -135,9 +138,10 @@ test('nav: TV and Monitors on top, the steps below as each section’s sub-navig
   await expect(steps.locator('[aria-current="step"]')).toContainText('Monitor size');
 });
 
-test('TV stand: a typical 71 in stand to start, balance on the wall, feet and balance on the stand', async ({ page }) => {
+test('TV stand: a typical 71 in stand to start, balance on the wall, feet and balance on the stand', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'phones set the stand on the wizard’s placement screen');
   await page.goto('/?d=3.05');
-  await expect(page.getByText('75-inch TV', { exact: true })).toBeVisible();
+  await expect(page.getByText('75-inch TV', { exact: true }).filter({ visible: true })).toBeVisible();
 
   // on the wall (default): judged against a typical stand until you give yours
   const width = page.getByLabel('TV stand width');
@@ -155,4 +159,44 @@ test('TV stand: a typical 71 in stand to start, balance on the wall, feet and ba
   await expect(page.getByText(/6 in wider than your stand/)).toBeVisible();
   await expect(page.getByText(/55" is the largest size that looks balanced with this stand/)).toBeVisible();
   await expect(page).toHaveURL(/place=stand&stand=60/);
+});
+
+test('phones: the size and model questions come one screen at a time', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'desktop shows each step on one screen');
+  await page.goto('/?d=2.74');
+  const heading = page.locator('[role="heading"][aria-level="1"]').filter({ visible: true });
+  await expect(heading).toHaveText(/How far is your couch/);
+  await expect(page.getByText('Step 1 of 5: Distance')).toBeVisible();
+
+  // ① distance: 9 ft → 10 ft
+  await page.getByRole('slider').focus();
+  for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // ② size
+  await expect(page.getByText('Step 2 of 5: Size')).toBeVisible();
+  await expect(heading).toHaveText('From 10 ft, how big?');
+  await page.getByRole('radio', { name: /85-inch TV/ }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+
+  // ③ placement
+  await expect(heading).toHaveText('Where will it go?');
+  await page.getByRole('button', { name: 'On a TV stand' }).click();
+  await page.getByRole('spinbutton', { name: 'TV stand width' }).fill('80');
+  await expect(page.getByText(/almost as wide as your 80 in TV stand/).filter({ visible: true })).toBeVisible();
+  await page.getByRole('link', { name: 'See the best 85" TVs' }).click();
+
+  // ④ use and ⑤ budget/brand, on the size page
+  await expect(page).toHaveURL(/\/tv\/85\?.*#use$/);
+  await expect(heading).toHaveText('What will you watch most?');
+  await page.getByRole('radio', { name: /Games/ }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(heading).toHaveText('Any budget or brand in mind?');
+  await page.getByRole('button', { name: 'Show my picks' }).click();
+
+  // the picks, with the answers and a way back to them
+  await expect(page.getByText('Games, any budget, all brands')).toBeVisible();
+  await expect(page.locator('article').first()).toContainText(/for games/i);
+  await page.goBack();
+  await expect(heading).toHaveText('Any budget or brand in mind?');
 });

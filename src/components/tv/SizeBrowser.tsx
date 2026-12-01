@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { PickRow, type PickKind } from './PickRow';
 import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
 import { hrefFor, tvModelPath } from '@/lib/i18n/paths';
+import { goWizard } from '@/components/flow/Wizard';
 import { sizeFit } from '@/lib/calculators';
 import { flowQuery } from '@/lib/flow';
 import { useTvFlow } from '@/lib/useFlow';
@@ -33,7 +34,7 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
   const kinds = (['best', 'value', 'budget'] as PickKind[]).filter((k) => picks[k]);
   const ranked = useMemo(
     () => rankFor(pool, flow.use).filter((tv) => !budgetCents || (tv.priceCents != null && tv.priceCents <= budgetCents)),
-    [pool, flow.use, budgetCents]
+    [pool, flow.use, budgetCents],
   );
 
   const carry = flowQuery(flow);
@@ -47,81 +48,104 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
     const w = flow.stand != null ? formatLength(flow.stand, flow.u, lang) : null;
     const placement = flow.place === 'stand' && w ? t.flow.onStand(w) : w ? t.flow.onWallOver(w) : t.flow.onWall;
     const fit = sizeFit(size, flow.d);
-    return { text: `${t.flow.seat(dist, t.fit[fit])}${lang === 'zh' ? '，' : ', '}${placement}`, good: fit === 'ideal' || fit === 'immersive' };
+    return {
+      text: `${t.flow.seat(dist, t.fit[fit])}${lang === 'zh' ? '，' : ', '}${placement}`,
+      good: fit === 'ideal' || fit === 'immersive',
+    };
   })();
+
+  const answers = [
+    t.use[flow.use],
+    flow.budget ? t.home.budgetUpTo(`$${flow.budget.toLocaleString('en-US')}`) : t.wiz.anyBudget,
+    brand ?? t.wiz.allBrands,
+  ].join(lang === 'zh' ? '，' : ', ');
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[16px]">
-        {context ? (
-          <>
-            <span aria-hidden="true" className={`h-3 w-3 rounded-[2px] ${context.good ? 'bg-tape' : 'bg-high'}`} />
-            <span>{context.text}</span>
-            <Link href={`${hrefFor(lang, '/')}${carry}`} className="link text-[15px]">
-              {t.flow.change}
+      {/* the questions and the picks sit on the tool band; the full list below is for reading */}
+      <div className="band pt-10 pb-14">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[16px]">
+          {context ? (
+            <>
+              <span aria-hidden="true" className={`h-3 w-3 rounded-[2px] ${context.good ? 'bg-tape' : 'bg-high'}`} />
+              <span>{context.text}</span>
+              <Link href={`${hrefFor(lang, '/')}${carry}`} className="link text-[15px]">
+                {t.flow.change}
+              </Link>
+            </>
+          ) : (
+            <Link href={hrefFor(lang, '/')} className="link">
+              {t.flow.startHere}
             </Link>
-          </>
-        ) : (
-          <Link href={hrefFor(lang, '/')} className="link">
-            {t.flow.startHere}
-          </Link>
-        )}
-      </div>
+          )}
+        </div>
 
-      <div className="mt-8 grid gap-5">
-        <div>
-          <p className="text-[15px] text-ink-2 mb-2">{t.home.useLabel}</p>
-          <div className="seg" role="group" aria-label={t.home.useLabel}>
-            {USE_CASES.map((u) => (
-              <button key={u} type="button" aria-pressed={flow.use === u} onClick={() => update({ use: u })}>
-                {t.use[u]}
-              </button>
-            ))}
+        {/* phones answered these one at a time; show the answers with a way back to the questions */}
+        <div className="md:hidden mt-6 flex items-start justify-between gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[inset_0_0_0_1px_var(--color-line)]">
+          <div className="min-w-0">
+            <p className="text-[13px] text-ink-3">{t.wiz.yourAnswers}</p>
+            <p className="text-[16px] font-semibold">{ready ? answers : '\u00a0'}</p>
           </div>
+          <button type="button" onClick={() => goWizard('use')} className="link shrink-0 text-[15px]">
+            {t.wiz.edit}
+          </button>
         </div>
-        <div>
-          <p className="text-[15px] text-ink-2 mb-2">{t.flow.brand}</p>
-          <div className="seg" role="group" aria-label={t.flow.brand}>
-            <button type="button" aria-pressed={brand === null} onClick={() => update({ brand: null })}>
-              {t.flow.allBrands}
-            </button>
-            {brands.map((b) => (
-              <button key={b} type="button" aria-pressed={brand === b} onClick={() => update({ brand: b })}>
-                {b}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <p className="text-[15px] text-ink-2 mb-2">{t.home.budgetLabel}</p>
-          <div className="seg" role="group" aria-label={t.home.budgetLabel}>
-            <button type="button" aria-pressed={flow.budget === null} onClick={() => update({ budget: null })}>
-              {t.home.budgetAny}
-            </button>
-            {BUDGET_STEPS_USD.map((b) => (
-              <button key={b} type="button" aria-pressed={flow.budget === b} onClick={() => update({ budget: b })}>
-                {t.home.budgetUpTo(`$${b.toLocaleString('en-US')}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      <section className="mt-10" aria-label={t.home.picksTitle(size)}>
-        {kinds.length === 0 && <p className="py-8 text-[17px] text-ink-2 border-t border-line">{t.flow.noMatch}</p>}
-        {kinds.map((k) => (
-          <PickRow
-            key={k}
-            t={t}
-            lang={lang}
-            kind={k}
-            tv={picks[k]!}
-            useLabel={t.use[flow.use]}
-            standStatus={fitOf(picks[k]!)}
-            chooseHref={chooseHref(picks[k]!)}
-          />
-        ))}
-      </section>
+        <div className="max-md:hidden mt-8 grid gap-5">
+          <div>
+            <p className="text-[15px] text-ink-2 mb-2">{t.home.useLabel}</p>
+            <div className="seg" role="group" aria-label={t.home.useLabel}>
+              {USE_CASES.map((u) => (
+                <button key={u} type="button" aria-pressed={flow.use === u} onClick={() => update({ use: u })}>
+                  {t.use[u]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="text-[15px] text-ink-2 mb-2">{t.flow.brand}</p>
+            <div className="seg" role="group" aria-label={t.flow.brand}>
+              <button type="button" aria-pressed={brand === null} onClick={() => update({ brand: null })}>
+                {t.flow.allBrands}
+              </button>
+              {brands.map((b) => (
+                <button key={b} type="button" aria-pressed={brand === b} onClick={() => update({ brand: b })}>
+                  {b}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="text-[15px] text-ink-2 mb-2">{t.home.budgetLabel}</p>
+            <div className="seg" role="group" aria-label={t.home.budgetLabel}>
+              <button type="button" aria-pressed={flow.budget === null} onClick={() => update({ budget: null })}>
+                {t.home.budgetAny}
+              </button>
+              {BUDGET_STEPS_USD.map((b) => (
+                <button key={b} type="button" aria-pressed={flow.budget === b} onClick={() => update({ budget: b })}>
+                  {t.home.budgetUpTo(`$${b.toLocaleString('en-US')}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <section className="mt-10" aria-label={t.home.picksTitle(size)}>
+          {kinds.length === 0 && <p className="py-8 text-[17px] text-ink-2 border-t border-line">{t.flow.noMatch}</p>}
+          {kinds.map((k) => (
+            <PickRow
+              key={k}
+              t={t}
+              lang={lang}
+              kind={k}
+              tv={picks[k]!}
+              useLabel={t.use[flow.use]}
+              standStatus={fitOf(picks[k]!)}
+              chooseHref={chooseHref(picks[k]!)}
+            />
+          ))}
+        </section>
+      </div>
 
       {ranked.length > 0 && (
         <section className="mt-16" aria-labelledby="all-title">
@@ -133,7 +157,10 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
             {ranked.map((tv) => {
               const fit = fitOf(tv);
               return (
-                <li key={tv.slug} className="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_5rem_8rem_9rem] items-center gap-x-6 gap-y-2 py-3.5 border-b border-line">
+                <li
+                  key={tv.slug}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_5rem_8rem_9rem] items-center gap-x-6 gap-y-2 py-3.5 border-b border-line"
+                >
                   <div className="min-w-0">
                     <Link href={chooseHref(tv)} className="font-semibold text-[17px] no-underline hover:underline underline-offset-4">
                       {tv.name}
