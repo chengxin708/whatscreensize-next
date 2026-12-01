@@ -236,3 +236,15 @@ describe('schedule', () => {
     expect(at.toISOString()).toBe('2026-12-01T11:35:00.000Z');
   });
 });
+
+describe('accessories', () => {
+  const arm: Target = { kind: 'accessory', slug: 'ergotron-lx', modelNumber: '45-241-026', sizeInches: 0, brand: 'Ergotron', family: '45-241-026', msrpCents: 18900, offers: [] };
+  it('keeps mounts and brackets, drops used units', () => {
+    expect(isExcludedTitle('Ergotron LX Desk Monitor Arm Mount 45-241-026', 'accessory')).toBe(false);
+    expect(isExcludedTitle('Ergotron LX Monitor Arm (Renewed)', 'accessory')).toBe(true);
+  });
+  it('needs brand and model number', () => {
+    expect(matchStrength(L({ title: 'Ergotron – LX Single Monitor Arm 45-241-026, VESA Desk Mount' }), arm)).toBe('model');
+    expect(matchStrength(L({ title: 'Generic arm compatible with 45-241-026' }), arm)).toBeNull();
+  });
+});

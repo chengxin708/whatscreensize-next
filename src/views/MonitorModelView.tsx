@@ -5,7 +5,8 @@ import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { copyFor, type Lang } from '@/lib/i18n/copy';
 import { hrefFor } from '@/lib/i18n/paths';
-import { allMonitors, findMonitor } from '@/lib/catalog/data';
+import { allAccessories, allMonitors, findMonitor } from '@/lib/catalog/data';
+import { armFit, toCompactAccessory, type ArmTier } from '@/lib/catalog/accessories';
 import { toCompactMonitor } from '@/lib/catalog/monitors';
 import { formatUsd } from '@/lib/pricing/stats';
 import { breadcrumbJsonLd } from '@/lib/structured';
@@ -56,6 +57,14 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
     ['connectivity', t.mon.scores.connectivity],
     ['workspace', t.mon.scores.workspace],
   ];
+
+  const mount = { size: m.size, weightLb: m.weightLb ?? null, vesa: m.vesa ?? null };
+  const arms = allAccessories()
+    .map(toCompactAccessory)
+    .filter((a) => a.kind === 'arm')
+    .map((a) => ({ a, fit: armFit(a, mount) }));
+  const holding = arms.filter((x) => x.fit === 'fits' || x.fit === 'adapter');
+  const tierOrder: ArmTier[] = ['good', 'premium', 'ultimate'];
 
   const fresh = l.offers.filter((o) => o.fresh && o.priceCents);
   const jsonLd = {
@@ -151,6 +160,45 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
           </dl>
         </div>
       </section>
+      {arms.length > 0 && mount.weightLb != null && (
+        <section className="mt-16" aria-labelledby="arms-title">
+          <h2 id="arms-title" className="cond text-[32px] font-[800] leading-none">{t.acc.armsForThis}</h2>
+          <p className="mt-2 text-[15px] text-ink-2">
+            {m.vesa === 'none'
+              ? t.acc.noVesaNote(m.name)
+              : m.vesa === 'adapter'
+                ? t.acc.adapterNote(m.name)
+                : t.acc.weightNote(m.name, lang === 'zh' ? `${mount.weightLb} 磅` : `${mount.weightLb} lb`, m.vesa ?? '100x100')}
+          </p>
+          {holding.length === 0 ? (
+            <p className="mt-4 text-[17px]">{t.acc.armsNone}</p>
+          ) : (
+            <ul className="mt-4 border-t border-line">
+              {tierOrder.flatMap((tier) =>
+                holding
+                  .filter((x) => x.a.tier === tier)
+                  .map(({ a }) => (
+                    <li key={a.slug} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3 border-b border-line">
+                      <span>
+                        <span className="text-[13px] font-semibold text-ink-3 mr-2">{t.acc.tiers[tier]}</span>
+                        <span className="font-semibold">{a.name}</span>
+                        {a.maxWeightLb != null && <span className="ml-2 text-[14px] text-ink-2">{t.acc.holds(a.minWeightLb, a.maxWeightLb)}</span>}
+                      </span>
+                      <span className="flex items-center gap-3">
+                        <span className="cond num text-[22px] font-[800]">{formatUsd(a.priceCents)}</span>
+                        {a.url && a.retailer && (
+                          <a href={a.url} target="_blank" rel="sponsored nofollow noopener" className="link text-[14px]">
+                            {t.price.viewAt(a.retailer)}
+                          </a>
+                        )}
+                      </span>
+                    </li>
+                  ))
+              )}
+            </ul>
+          )}
+        </section>
+      )}
     </>
   );
 }

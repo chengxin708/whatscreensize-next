@@ -11,8 +11,11 @@ const EXCLUDE = new RegExp(
   'i'
 );
 
-export function isExcludedTitle(title: string): boolean {
-  return EXCLUDE.test(title);
+/** For arms and stands only used/refurbished listings are out; "mount" and "bracket" are the product. */
+const EXCLUDE_ACCESSORY = /\b(renewed|refurbished|refurb|open[- ]box|pre-?owned|used)\b/i;
+
+export function isExcludedTitle(title: string, kind?: Target['kind']): boolean {
+  return (kind === 'accessory' ? EXCLUDE_ACCESSORY : EXCLUDE).test(title);
 }
 
 export function normalizeModel(s: string): string {
@@ -53,7 +56,13 @@ function titleHasFamily(title: string, family: string): boolean {
 export type MatchStrength = 'model' | 'family' | null;
 
 export function matchStrength(listing: Listing, target: Target): MatchStrength {
-  if (isExcludedTitle(listing.title)) return null;
+  if (isExcludedTitle(listing.title, target.kind)) return null;
+  if (target.kind === 'accessory') {
+    // brand plus model number; accessories have no screen size to cross-check
+    const brandOk = listing.title.toLowerCase().includes(target.brand.toLowerCase());
+    const model = normalizeModel(target.modelNumber);
+    return brandOk && model.length >= 4 && normalizeModel(listing.title).includes(model) ? 'model' : null;
+  }
   const core = target.modelNumber ? modelCore(target.modelNumber) : '';
   if (core.length >= 4 && normalizeModel(listing.title).includes(core)) return 'model';
   if (titleHasSize(listing.title, target.sizeInches) && titleHasFamily(listing.title, target.family)) {

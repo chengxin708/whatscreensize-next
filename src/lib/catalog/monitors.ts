@@ -25,6 +25,10 @@ export interface CatalogMonitor {
   kvm: boolean | null;
   p3: number | null;
   msrp: number | null;
+  /** panel weight without its stand, pounds */
+  weightLb?: number | null;
+  /** VESA pattern: "100x100", "75x75", "none", or "adapter" */
+  vesa?: string | null;
   ids?: Partial<Record<RetailerId, string | null>>;
   notes?: string | null;
   sources?: string[];
@@ -97,6 +101,8 @@ export interface CompactMonitor {
   verdict: PriceVerdict | null;
   vsAvg90: number | null;
   spark: number[];
+  weightLb: number | null;
+  vesa: string | null;
 }
 
 export function toCompactMonitor(l: MonitorListing): CompactMonitor {
@@ -123,5 +129,7 @@ export function toCompactMonitor(l: MonitorListing): CompactMonitor {
     verdict: l.stats?.verdict ?? null,
     vsAvg90: l.stats?.vsAvg90 ?? null,
     spark: l.history.slice(-90).map((p) => p.cents),
+    weightLb: l.m.weightLb ?? null,
+    vesa: l.m.vesa ?? null,
   };
 }

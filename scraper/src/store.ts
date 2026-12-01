@@ -38,6 +38,16 @@ export type HistoryFile = Record<string, Array<[string, number]>>;
 
 const CATALOG = 'data/catalog/tvs.json';
 const MONITORS = 'data/catalog/monitors.json';
+const ACCESSORIES = 'data/catalog/accessories.json';
+
+interface CatalogAccessory {
+  slug: string;
+  brand: string;
+  model: string | null;
+  name: string;
+  msrp: number | null;
+  ids?: Partial<Record<Retailer, string | null>>;
+}
 
 interface CatalogMonitor {
   slug: string;
@@ -70,6 +80,7 @@ export function loadTargets(repoDir: string): Target[] {
       const known = offers.offers[slug] ?? {};
       const retailers: Retailer[] = ['bestbuy', 'amazon', 'walmart'];
       targets.push({
+        kind: 'tv',
         slug,
         modelNumber: s.model ?? '',
         sizeInches: s.size,
@@ -89,6 +100,7 @@ export function loadTargets(repoDir: string): Target[] {
     const known = offers.offers[m.slug] ?? {};
     const retailers: Retailer[] = ['bestbuy', 'amazon', 'walmart'];
     targets.push({
+      kind: 'monitor',
       slug: m.slug,
       modelNumber: m.model,
       sizeInches: Math.round(m.size),
@@ -99,6 +111,25 @@ export function loadTargets(repoDir: string): Target[] {
       offers: retailers.map((r) => ({
         retailer: r,
         retailerItemId: known[r]?.itemId ?? m.ids?.[r] ?? null,
+        url: known[r]?.url ?? null,
+      })),
+    });
+  }
+  const accessories = readJson<{ items: CatalogAccessory[] }>(path.join(repoDir, ACCESSORIES), { items: [] });
+  for (const a of accessories.items) {
+    const known = offers.offers[a.slug] ?? {};
+    const retailers: Retailer[] = ['bestbuy', 'amazon', 'walmart'];
+    targets.push({
+      kind: 'accessory',
+      slug: a.slug,
+      modelNumber: a.model ?? '',
+      sizeInches: 0,
+      brand: a.brand,
+      family: a.model ?? a.name,
+      msrpCents: a.msrp != null ? Math.round(a.msrp * 100) : null,
+      offers: retailers.map((r) => ({
+        retailer: r,
+        retailerItemId: known[r]?.itemId ?? a.ids?.[r] ?? null,
         url: known[r]?.url ?? null,
       })),
     });

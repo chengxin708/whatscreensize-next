@@ -2,6 +2,8 @@ export type Retailer = 'bestbuy' | 'amazon' | 'walmart';
 
 /** One SKU the website wants priced, as returned by GET /api/ingest/targets. */
 export interface Target {
+  /** tv and monitor listings exclude accessories; accessory listings are arms/stands themselves */
+  kind?: 'tv' | 'monitor' | 'accessory';
   slug: string;
   modelNumber: string;
   sizeInches: number;

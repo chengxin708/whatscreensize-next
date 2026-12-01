@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { TapeMeasure } from '@/components/measure/TapeMeasure';
 import { MonitorPickRow } from './MonitorPickRow';
+import { ArmsAndStands } from './ArmsAndStands';
+import type { CompactAccessory } from '@/lib/catalog/accessories';
 import type { PickKind } from '@/components/tv/PickRow';
 import { copyFor, type Lang } from '@/lib/i18n/copy';
 import { hrefFor } from '@/lib/i18n/paths';
@@ -25,7 +27,15 @@ const GRADE_TONE: Record<SharpGrade, string> = {
   soft: 'bg-high-soft text-high',
 };
 
-export function MonitorCalculator({ lang, monitors }: { lang: Lang; monitors: CompactMonitor[] }) {
+export function MonitorCalculator({
+  lang,
+  monitors,
+  accessories = [],
+}: {
+  lang: Lang;
+  monitors: CompactMonitor[];
+  accessories?: CompactAccessory[];
+}) {
   const t = copyFor(lang);
   const [meters, setMeters] = useState(0.7);
   const [unit, setUnit] = useState<UnitType>(lang === 'zh' ? 'metric' : 'imperial');
@@ -147,6 +157,8 @@ export function MonitorCalculator({ lang, monitors }: { lang: Lang; monitors: Co
           </div>
         </section>
       )}
+
+      <ArmsAndStands lang={lang} items={accessories} monitors={monitors} defaultSlug={picks.best?.slug ?? null} />
 
       {picks.ranked.length > 0 && (
         <section className="mt-20" aria-labelledby="mon-all-title">

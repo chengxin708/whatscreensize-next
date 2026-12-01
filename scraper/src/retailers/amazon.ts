@@ -27,7 +27,9 @@ function toResult(target: Target, l: Listing): PriceResult {
 async function checkProduct(target: Target, asin: string): Promise<Listing | null> {
   const listing = parseAmazonProduct(await getPage(`https://www.amazon.com/dp/${asin}`), asin);
   if (!listing) return null;
-  if (!matchStrength(listing, target)) return null;
+  // an accessory's ASIN comes from our own catalog, so the page is the product; only reject used/refurb
+  const trusted = target.kind === 'accessory' && target.offers.some((o) => o.retailer === 'amazon' && o.retailerItemId === asin);
+  if (!trusted && !matchStrength(listing, target)) return null;
   if (!priceIsPlausible(listing.priceCents, target.msrpCents)) return null;
   return listing;
 }
