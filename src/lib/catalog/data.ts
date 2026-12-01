@@ -49,6 +49,14 @@ export function listingsForSize(size: number): TVListing[] {
   return allListings().filter((l) => l.sizeInches === size);
 }
 
+/**
+ * This size and any within 3" of it (98" with 100", 75" with 77", 115" with 116"):
+ * brands cut panels slightly differently, and a shopper picking "100 inch" wants to see both.
+ */
+export function listingsNearSize(size: number, within = 3): TVListing[] {
+  return allListings().filter((l) => Math.abs(l.sizeInches - size) <= within);
+}
+
 export function listingsForFamily(familySlug: string): TVListing[] {
   return allListings()
     .filter((l) => l.familySlug === familySlug)

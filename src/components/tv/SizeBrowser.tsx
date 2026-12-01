@@ -37,7 +37,7 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
   );
 
   const carry = flowQuery(flow);
-  const chooseHref = (tv: CompactTV) => `${tvModelPath(lang, size, tv.familySlug)}${carry}`;
+  const chooseHref = (tv: CompactTV) => `${tvModelPath(lang, tv.size, tv.familySlug)}${carry}`;
   const fitOf = (tv: CompactTV) => (flow.place === 'stand' && flow.stand != null ? standFit(tv.stand, flow.stand).status : null);
 
   // what we know from step ①
@@ -126,7 +126,7 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
       {ranked.length > 0 && (
         <section className="mt-16" aria-labelledby="all-title">
           <h2 id="all-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">
-            {t.sizePage.allTitle(size, ranked.length)}
+            {tvs.some((tv) => tv.size !== size) ? t.sizePage.allTitleNear(size, ranked.length) : t.sizePage.allTitle(size, ranked.length)}
           </h2>
           <p className="mt-2 text-[15px] text-ink-3 max-w-[70ch]">{t.scores.method}</p>
           <ul className="mt-6 border-t-2 border-ink">

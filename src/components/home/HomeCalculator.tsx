@@ -31,7 +31,7 @@ function nearestAvailable(size: number, sizes: number[]): number {
   return sizes.reduce((p, c) => (Math.abs(c - size) < Math.abs(p - size) ? c : p));
 }
 
-const QUICK_SIZES = [43, 50, 55, 65, 75, 85, 98];
+const QUICK_SIZES = [43, 50, 55, 65, 75, 85, 98, 115];
 const TONE_DOT = { good: 'bg-deal', warn: 'bg-tape', bad: 'bg-high' } as const;
 
 /** Step ①: how far you sit → what size, and where it will go. */

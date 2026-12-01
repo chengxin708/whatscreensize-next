@@ -4,7 +4,7 @@ import { StepBar } from '@/components/flow/StepBar';
 import { SizeTabs } from '@/components/tv/SizeTabs';
 import { RememberSize } from '@/components/site/RememberSize';
 import { copyFor, formatCheckedAt, formatDistanceRange, monthLabel, type Lang } from '@/lib/i18n/copy';
-import { availableSizes, listingsForSize, pricesUpdatedAt } from '@/lib/catalog/data';
+import { availableSizes, listingsNearSize, pricesUpdatedAt } from '@/lib/catalog/data';
 import { idealDistanceRange } from '@/lib/calculators';
 import { picksFor, toCompact } from '@/lib/reco/recommend';
 import { overallScore } from '@/lib/reco/scoring';
@@ -17,11 +17,13 @@ import Link from 'next/link';
 
 export function SizeView({ lang, size }: { lang: Lang; size: number }) {
   const t = copyFor(lang);
-  const items = listingsForSize(size);
-  if (items.length === 0) notFound();
+  // this size plus near sizes (98" on the 100" page); a near size's name carries its own size
+  const items = listingsNearSize(size);
+  if (!items.some((l) => l.sizeInches === size)) notFound();
+  const otherSizes = [...new Set(items.map((l) => l.sizeInches))].filter((s) => s !== size).sort((a, b) => a - b);
   const range = idealDistanceRange(size);
   const checked = formatCheckedAt(pricesUpdatedAt(), lang);
-  const compact = items.map(toCompact);
+  const compact = items.map(toCompact).map((c) => (c.size === size ? c : { ...c, name: `${c.name} (${c.size}")` }));
   const picks = picksFor(compact, 'everyday');
   const summary = sizeSummary(size, picks, lang);
   const faq = sizeFaq(size, picks, lang);
@@ -37,7 +39,7 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
           ]),
           itemListJsonLd(
             t.sizePage.title(size),
-            ranked.map((l) => ({ name: `${l.family.name} ${size}"`, path: tvModelPath(lang, size, l.familySlug) }))
+            ranked.map((l) => ({ name: `${l.family.name} ${l.sizeInches}"`, path: tvModelPath(lang, l.sizeInches, l.familySlug) }))
           ),
           faqJsonLd(faq),
         ]}
@@ -53,6 +55,7 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
         <h1 className="mt-2 cond text-[44px] md:text-[72px] font-[820] leading-[0.98] max-w-[18ch]">{t.sizePage.title(size)}</h1>
         <p className="mt-4 max-w-[60ch] text-[18px] text-ink-2">{t.sizePage.lede(size, formatDistanceRange(range.min, range.max, lang))}</p>
         {summary && <p className="mt-4 max-w-[64ch] text-[18px]">{summary}</p>}
+        {otherSizes.length > 0 && <p className="mt-3 max-w-[64ch] text-[15px] text-ink-3">{t.sizePage.alsoSizes(otherSizes)}</p>}
       </section>
 
       <section className="mt-10">

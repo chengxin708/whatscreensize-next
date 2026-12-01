@@ -11,7 +11,7 @@ import { DISTANCE_FEET, distanceFaq, distanceSlug } from '@/lib/faq';
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/structured';
 
 const FT = 0.3048;
-const TABLE_SIZES = [43, 50, 55, 65, 75, 85, 98];
+const TABLE_SIZES = [43, 50, 55, 65, 75, 85, 98, 115];
 
 function nearest(size: number, sizes: number[]) {
   return sizes.length ? sizes.reduce((p, c) => (Math.abs(c - size) < Math.abs(p - size) ? c : p)) : size;
