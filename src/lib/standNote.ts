@@ -44,3 +44,12 @@ export function balanceShort(
   if (b.status === 'small' && b.smallest != null && b.smallest > o.size) return { tone: 'warn', text: t.cam.balance.small };
   return { tone: 'good', text: t.cam.balance.balanced(formatLength(standIn, o.unit, o.lang)) };
 }
+
+/** One or two words on the same judgement, for the phone preview's corner. */
+export function balanceWord(t: Copy, o: { size: number; tvWidthIn: number; standIn: number | null }): { tone: NoteTone; text: string } {
+  const b = consoleBalance(o.tvWidthIn, o.standIn ?? STANDARD_STAND_IN);
+  if (b.status === 'over') return { tone: 'bad', text: t.cam.balanceWord.over };
+  if (b.status === 'flush') return { tone: 'warn', text: t.cam.balanceWord.flush };
+  if (b.status === 'small' && b.smallest != null && b.smallest > o.size) return { tone: 'warn', text: t.cam.balanceWord.small };
+  return { tone: 'good', text: t.cam.balanceWord.balanced };
+}

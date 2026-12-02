@@ -174,34 +174,34 @@ html:lang(zh-CN) body {
     }
   }
   /*
-   * Screen one, laid out like a camera: the preview takes whatever height is left, the
-   * controls below it have fixed heights, so the main button is on screen at any size.
+   * Screen one: the picture takes whatever height is left and is itself the control (size,
+   * stand, placement); the distance ruler and the main button below it have fixed heights,
+   * so the button is on screen at any size.
    * Designed from the shortest viewport up (a Z Fold cover with browser bars: 416 x 548).
    */
   .cam {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 48px minmax(160px, 1fr) 52px 156px 72px;
-    grid-template-areas: "bar" "view" "tabs" "dial" "go";
+    grid-template-rows: 48px minmax(200px, 1fr) 130px 72px;
+    grid-template-areas: "bar" "view" "dial" "go";
     height: 100vh;
     height: 100svh;
-    min-height: 488px;
+    min-height: 450px;
     background: var(--color-panel);
   }
   .cam-bar { grid-area: bar; }
   .cam-view { grid-area: view; }
-  .cam-tabs { grid-area: tabs; }
   .cam-dial { grid-area: dial; }
   .cam-go { grid-area: go; }
   /* wide enough for two panes (an unfolded Fold, a phone on its side, a small tablet) */
   @media (min-width: 640px) {
     .cam {
       grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
-      grid-template-rows: 48px 52px 156px minmax(0, 1fr) 72px;
-      grid-template-areas: "view bar" "view tabs" "view dial" "view ." "view go";
+      grid-template-rows: 48px 130px minmax(0, 1fr) 72px;
+      grid-template-areas: "view bar" "view dial" "view ." "view go";
       height: min(100vh, 720px);
       height: min(100svh, 720px);
-      min-height: 328px;
+      min-height: 250px;
     }
   }
 }

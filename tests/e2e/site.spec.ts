@@ -180,45 +180,62 @@ test('phones: how big, which one, worth it, as three screens', async ({ page, is
   await expect(steps.locator('[aria-current="step"]')).toHaveText('Size');
 
   // screen one fits the viewport: the main button is on screen without scrolling
-  const go = app.locator('.cam-go').getByRole('button');
+  const go = app.locator('.cam-go').getByRole('link');
   await expect(go).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.querySelector('.cam')!.getBoundingClientRect().height <= window.innerHeight)).toBe(true);
 
-  // distance: each tab carries its value; 9 ft gives 65", 10 ft gives 75"
-  await expect(app.getByRole('tab', { name: 'Distance' })).toContainText('9 ft');
-  await expect(app.getByRole('tab', { name: 'Size' })).toContainText('65"');
-  await page.getByRole('slider').focus();
+  // the size is picked on the TV itself: 9 ft gives 65" (right size) or 75" (cinema)
+  const sizes = app.getByRole('radiogroup', { name: 'Size' });
+  await expect(sizes.getByRole('radio', { name: /65"/ })).toBeChecked();
+  await expect(go).toHaveText('See the best 65" TVs');
+
+  // moving the seat changes the answer, not the scale of the room: the stand stays as drawn
+  const standBox = () =>
+    page.evaluate(() => {
+      const el = [...document.querySelectorAll('.cam-view div')].find((d) => /^71 in$/.test(d.textContent?.trim() ?? ''));
+      return el ? Math.round(el.getBoundingClientRect().width) : 0;
+    });
+  const before = await standBox();
+  expect(before).toBeGreaterThan(100);
+  await page.getByRole('slider', { name: 'Distance from your eyes to the screen' }).focus();
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
-  await expect(app.getByRole('tab', { name: 'Distance' })).toContainText('10 ft');
-  await expect(app.getByRole('tab', { name: 'Size' })).toContainText('75"');
+  await expect(sizes.getByRole('radio', { name: /75"/ })).toBeChecked();
+  await expect(sizes.getByRole('radio', { name: /85"/ })).toBeVisible();
   await expect(page).toHaveURL(/d=3\.05/);
+  expect(await standBox()).toBe(before);
 
   // counting steps instead of measuring: 4 steps is 10 ft
   await app.getByRole('button', { name: 'steps', exact: true }).click();
-  await expect(app.getByRole('tab', { name: 'Distance' })).toContainText('4 steps');
+  await expect(app.getByText('4', { exact: true }).first()).toBeVisible();
+  await expect(app.getByText('≈ 10 ft')).toBeVisible();
 
-  // size: the two answers, and any other size by hand
-  await go.click();
-  await expect(app.getByRole('radio', { name: /75"/ })).toBeChecked();
-  await app.getByRole('radio', { name: /85"/ }).click();
-  await expect(app.getByText('Cinema feel').first()).toBeVisible();
+  // cinema size, or any other size by hand
+  await sizes.getByRole('radio', { name: /85"/ }).click();
+  await expect(go).toHaveText('See the best 85" TVs');
   await app.getByRole('button', { name: 'Pick a size yourself' }).click();
   await page.getByRole('dialog').getByRole('button', { name: '55"' }).click();
-  await expect(app.getByRole('tab', { name: 'Size' })).toContainText('55"');
-  await app.getByRole('radio', { name: /85"/ }).click();
+  await expect(go).toHaveText('See the best 55" TVs');
+  await sizes.getByRole('radio', { name: /85"/ }).click();
 
-  // placement: on a stand, 71 in to start; narrower and the TV is wider than the stand
-  await go.click();
-  await app.getByRole('button', { name: 'On a TV stand', exact: true }).click();
+  // the stand: on it or above it, and its width by dragging an end (or the arrow keys)
+  await app.getByRole('button', { name: 'TV stand', exact: true }).click();
   const stand = page.getByRole('slider', { name: 'TV stand width' });
-  await expect(stand).toBeInViewport({ ratio: 1 });
+  await expect(stand).toHaveAttribute('aria-valuetext', '71 in');
   await stand.focus();
   for (let i = 0; i < 11; i++) await page.keyboard.press('ArrowLeft'); // 71 → 60 in
-  await expect(app.getByText(/wider than the stand: top-heavy/)).toBeVisible();
-  const see = app.getByRole('link', { name: 'See the best 85" TVs' });
-  await expect(see).toBeInViewport({ ratio: 1 });
-  await see.click();
+  await expect(stand).toHaveAttribute('aria-valuetext', '60 in');
+  await expect(app.getByText('Wider than the stand')).toBeVisible();
+  const g = (await stand.boundingBox())!;
+  await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(g.x + g.width / 2 + 30, g.y + g.height / 2, { steps: 6 });
+  await page.mouse.up();
+  expect(Number(await stand.getAttribute('aria-valuenow'))).toBeGreaterThan(70);
+  await stand.focus();
+  while ((await stand.getAttribute('aria-valuetext')) !== '60 in') await page.keyboard.press('ArrowLeft');
+  await expect(go).toBeInViewport({ ratio: 1 });
+  await go.click();
 
   // screen two: one ranked list; the answers so far, and the use re-ranks it
   await expect(page).toHaveURL(/\/tv\/85\?.*place=stand&stand=60/);
@@ -226,7 +243,6 @@ test('phones: how big, which one, worth it, as three screens', async ({ page, is
   await expect(app.getByRole('link', { name: /85", 10 ft, stand/ })).toBeVisible();
   const list = app.getByRole('list', { name: 'The best 85-inch TVs' });
   await expect(list.getByRole('listitem').first()).toContainText('Top');
-  const before = await list.getByRole('listitem').first().innerText();
   await app.getByRole('button', { name: 'Daytime, bright room' }).click();
   await expect(page.getByRole('button', { name: 'Daytime, bright room' })).toHaveAttribute('aria-pressed', 'true');
   expect(await list.getByRole('listitem').count()).toBeGreaterThan(5);
@@ -242,7 +258,6 @@ test('phones: how big, which one, worth it, as three screens', async ({ page, is
   for (const p of await list.locator('li a > span:last-child > span:first-child').allTextContents()) {
     expect(Number(p.replace(/[$,]/g, ''))).toBeLessThanOrEqual(1500);
   }
-  expect(before.length).toBeGreaterThan(0);
 
   // screen three: three verdicts, details folded away, the buy bar pinned
   await list.getByRole('link').first().click();
@@ -263,7 +278,8 @@ test('phones: how big, which one, worth it, as three screens', async ({ page, is
   await app.getByRole('link', { name: 'Back' }).click();
   await expect(page).toHaveURL(/\/tv\/85\?/);
   await steps.getByRole('link', { name: 'Size' }).click();
-  await expect(app.getByRole('tab', { name: 'Placement' })).toContainText('TV stand');
+  await expect(app.getByRole('button', { name: 'TV stand', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('slider', { name: 'TV stand width' })).toHaveAttribute('aria-valuetext', '60 in');
 });
 
 test('phones: the monitor flow as three screens', async ({ page, isMobile }) => {
@@ -273,17 +289,13 @@ test('phones: the monitor flow as three screens', async ({ page, isMobile }) => 
   const steps = app.getByRole('navigation', { name: 'Buying steps' });
   await expect(steps.locator('[aria-current="step"]')).toHaveText('Size');
   await expect(app.getByText('125 PPI', { exact: true })).toBeVisible();
-  await expect(app.getByRole('tab', { name: 'Distance' })).toContainText('28 in');
-  const go = app.locator('.cam-go');
-  await expect(go.getByRole('button')).toBeInViewport({ ratio: 1 });
-  await go.getByRole('button').click();
+  const go = app.locator('.cam-go').getByRole('link', { name: 'See monitors for your desk' });
+  await expect(go).toBeInViewport({ ratio: 1 });
 
-  // screen size: each choice says what looks sharp from here
-  const r27 = app.getByRole('radio', { name: /About 27"/ });
-  await expect(r27).toHaveAccessibleName(/Sharp from here: .*4K/);
-  await r27.click();
-  await expect(app.getByText(/sharp in .*4K/)).toBeVisible();
-  await go.getByRole('link', { name: 'See monitors for your desk' }).click();
+  // the screen size is picked above the monitor; what looks sharp from here is written on it
+  await app.getByRole('radio', { name: 'About 27"' }).click();
+  await expect(app.getByText(/Sharp from here: .*4K/)).toBeVisible();
+  await go.click();
 
   // the list, ranked for the use
   await expect(page).toHaveURL(/\/monitor\/best\?.*screen=27/);
