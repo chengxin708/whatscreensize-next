@@ -23,6 +23,11 @@ export function isAmazonCaptcha(html: string): boolean {
   return /validateCaptcha|Enter the characters you see below|api-services-support@amazon\.com/i.test(html);
 }
 
+/** A page that only asks the browser to run a script and come back; plain requests never get past it. */
+export function isAmazonInterstitial(html: string): boolean {
+  return html.length < 20_000 && /bm-verify=|\/_sec\/verify\?provider=interstitial/.test(html);
+}
+
 export function parseAmazonSearch(html: string): Listing[] {
   const out: Listing[] = [];
   const starts = [...html.matchAll(/<div[^>]*data-component-type="s-search-result"[^>]*>/g)];

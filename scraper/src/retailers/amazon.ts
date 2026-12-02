@@ -1,5 +1,5 @@
-import { fetchHtml, politePause } from '../net';
-import { isAmazonCaptcha, parseAmazonProduct, parseAmazonSearch } from '../parse';
+import { browserContext, fetchHtml, politePause } from '../net';
+import { isAmazonCaptcha, isAmazonInterstitial, parseAmazonProduct, parseAmazonSearch } from '../parse';
 import { matchStrength, pickListing, priceIsPlausible } from '../match';
 import { BlockedError, type Listing, type PriceResult, type RetailerAdapter, type Target } from '../types';
 
@@ -8,6 +8,36 @@ async function getPage(url: string): Promise<string> {
   if (status === 503 || isAmazonCaptcha(html)) throw new BlockedError('amazon', `bot check (${status})`);
   if (status >= 400) throw new Error(`HTTP ${status}`);
   return html;
+}
+
+let searchNeedsBrowser = false;
+
+/**
+ * Search results. Amazon answers a plain request for the search page with a "run this script first"
+ * page; a real browser passes it, so once we have seen it, searches go through the browser.
+ * Product pages are not affected and stay plain requests.
+ */
+async function getSearch(url: string): Promise<string> {
+  if (!searchNeedsBrowser) {
+    const html = await getPage(url);
+    if (!isAmazonInterstitial(html)) return html;
+    searchNeedsBrowser = true;
+  }
+  const ctx = await browserContext();
+  const page = await ctx.newPage();
+  try {
+    const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    if (resp && resp.status() === 503) throw new BlockedError('amazon', 'bot check (503)');
+    await page
+      .waitForSelector('[data-component-type="s-search-result"], form[action*="validateCaptcha"]', { timeout: 30_000 })
+      .catch(() => {});
+    const html = await page.content();
+    if (isAmazonCaptcha(html)) throw new BlockedError('amazon', 'bot check');
+    if (isAmazonInterstitial(html)) throw new BlockedError('amazon', 'search page check not passed');
+    return html;
+  } finally {
+    await page.close().catch(() => {});
+  }
 }
 
 function toResult(target: Target, l: Listing): PriceResult {
@@ -46,7 +76,7 @@ export const amazon: RetailerAdapter = {
 
     if (!target.modelNumber) return { slug: target.slug, retailer: 'amazon', ok: false, error: 'no model number or ASIN' };
     const search = parseAmazonSearch(
-      await getPage(`https://www.amazon.com/s?k=${encodeURIComponent(target.modelNumber)}&i=electronics`)
+      await getSearch(`https://www.amazon.com/s?k=${encodeURIComponent(target.modelNumber)}&i=electronics`)
     );
     const picked = pickListing(search, target);
     if (!picked) return { slug: target.slug, retailer: 'amazon', ok: false, error: 'no matching listing' };

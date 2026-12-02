@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Daily TV price checker. Runs on the home NAS and pushes results to the website's /api/ingest endpoints.",
+  "description": "TV, monitor and accessory price checker. Runs on the home NAS and an office PC and pushes the price files to the website repository.",
   "scripts": {
     "start": "tsx src/main.ts",
     "once": "tsx src/main.ts --once",

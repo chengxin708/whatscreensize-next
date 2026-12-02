@@ -1,11 +1,12 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { pickListing, modelCore, parseUsd, isExcludedTitle, priceIsPlausible, matchStrength } from '../src/match';
+import { pickListing, modelCore, parseUsd, isExcludedTitle, priceIsPlausible, matchStrength, seriesStem } from '../src/match';
 import {
   parseAmazonSearch,
   parseAmazonProduct,
   parseWalmartSearch,
   isAmazonCaptcha,
+  isAmazonInterstitial,
   isWalmartBlocked,
   bestBuyCardsToListings,
 } from '../src/parse';
@@ -262,5 +263,67 @@ describe('accessories', () => {
   it('needs brand and model number', () => {
     expect(matchStrength(L({ title: 'Ergotron – LX Single Monitor Arm 45-241-026, VESA Desk Mount' }), arm)).toBe('model');
     expect(matchStrength(L({ title: 'Generic arm compatible with 45-241-026' }), arm)).toBeNull();
+  });
+});
+
+describe('Best Buy lists Hisense by series and year', () => {
+  const u8: Target = {
+    slug: 'hisense-u8qg-55',
+    modelNumber: '55U8QG',
+    sizeInches: 55,
+    brand: 'Hisense',
+    family: 'U8QG',
+    year: 2025,
+    msrpCents: 149999,
+    offers: [],
+  };
+  const card = (title: string, priceCents = 119999): Listing => ({
+    itemId: 'J3Z9Z42YK9',
+    title,
+    url: 'https://www.bestbuy.com/product/x/J3Z9Z42YK9',
+    priceCents,
+    listPriceCents: null,
+    inStock: true,
+    firstParty: true,
+  });
+
+  it('reads the series from the family', () => {
+    expect(seriesStem('Hisense', 'U8QG')).toBe('U8');
+    expect(seriesStem('Hisense', 'QD7QF')).toBe('QD7');
+    expect(seriesStem('Hisense', 'UR9')).toBeNull();
+    expect(seriesStem('TCL', 'QM6K')).toBeNull();
+  });
+
+  it('matches the same series, size and year', () => {
+    expect(matchStrength(card('Hisense - 55" Class U8 Series MiniLED QLED UHD 4K HDR Smart Google TV (2025)'), u8)).toBe('family');
+  });
+
+  it('rejects another year, another series, another size and another brand', () => {
+    expect(matchStrength(card('Hisense - 55" Class U8 Series Mini-LED QLED 4K UHD Smart Google TV (2024)'), u8)).toBeNull();
+    expect(matchStrength(card('Hisense - 55" Class U7 Series MiniLED QLED UHD 4K HDR Smart Google TV (2025)'), u8)).toBeNull();
+    expect(matchStrength(card('Hisense - 65" Class U8 Series MiniLED QLED UHD 4K HDR Smart Google TV (2025)'), u8)).toBeNull();
+    expect(matchStrength(card('TCL - 55" QM6K Series 4K UHD HDR QD Mini LED Smart TV with Google TV with Gemini (2025)'), u8)).toBeNull();
+    // without a year in the catalog there is nothing to tell generations apart
+    expect(matchStrength(card('Hisense - 55" Class U8 Series MiniLED QLED UHD 4K HDR Smart Google TV (2025)'), { ...u8, year: undefined })).toBeNull();
+  });
+
+  it('picks it out of the other TVs Best Buy shows under a model search', () => {
+    const picked = pickListing(
+      [
+        card('TCL - 55" QM6K Series 4K UHD HDR QD Mini LED Smart TV with Google TV with Gemini (2025)', 49999),
+        card('Hisense - 55" Class U8 Series MiniLED QLED UHD 4K HDR Smart Google TV (2025)'),
+      ],
+      u8
+    );
+    expect(picked?.title).toContain('U8 Series');
+  });
+});
+
+describe('Amazon search check page', () => {
+  it('is recognised, and a real results page is not', () => {
+    const check = `<html><head><meta http-equiv="refresh" content="5; URL='/s?k=75QD7QF&bm-verify=AAQAAAAO'" /></head><body><script>xhr.open("POST", "/_sec/verify?provider=interstitial", false);</script></body></html>`;
+    expect(isAmazonInterstitial(check)).toBe(true);
+    expect(isAmazonCaptcha(check)).toBe(false);
+    expect(isAmazonInterstitial('<div data-component-type="s-search-result" data-asin="B0TEST"></div>'.repeat(400))).toBe(false);
   });
 });

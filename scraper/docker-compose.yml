@@ -9,6 +9,8 @@ services:
     shm_size: 512m
     volumes:
       - repo:/data/repo
+      # the deploy key (GIT_SSH_KEY=/keys/id_ed25519); the folder may be empty when a token is used instead
+      - ./key:/keys:ro
     logging:
       driver: json-file
       options:

@@ -9,6 +9,8 @@ export interface Target {
   sizeInches: number;
   brand: string;
   family: string;
+  /** model year, when the catalog has it: tells two generations of one series apart */
+  year?: number;
   msrpCents: number | null;
   offers: Array<{ retailer: Retailer; retailerItemId: string | null; url: string | null }>;
 }

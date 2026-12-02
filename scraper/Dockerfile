@@ -1,7 +1,7 @@
 # Playwright image ships Chromium + all system libraries it needs.
 FROM mcr.microsoft.com/playwright:v1.60.0-noble
 
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/* \
+RUN apt-get update && apt-get install -y --no-install-recommends git openssh-client ca-certificates && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /data/repo && chown pwuser:pwuser /data/repo
 
 WORKDIR /app

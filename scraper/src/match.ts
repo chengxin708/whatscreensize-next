@@ -53,6 +53,25 @@ function titleHasFamily(title: string, family: string): boolean {
   return new RegExp(`(^|[^A-Z0-9])${escaped}${nextGen}([^A-Z0-9]|$)`).test(t);
 }
 
+/**
+ * Best Buy lists Hisense TVs by series and year only: "Hisense - 55" Class U8 Series ... (2025)" for the
+ * 55U8QG. The last two letters of a Hisense family are its generation, so U8QG is "U8", QD7QF is "QD7".
+ */
+export function seriesStem(brand: string, family: string): string | null {
+  if (brand.toLowerCase() !== 'hisense') return null;
+  return /^([A-Z]{1,2}\d)[A-Z]{2}$/.exec(family.toUpperCase().trim())?.[1] ?? null;
+}
+
+function titleHasSeriesAndYear(title: string, target: Target): boolean {
+  const stem = seriesStem(target.brand, target.family);
+  if (!stem || !target.year) return false;
+  return (
+    title.toLowerCase().includes(target.brand.toLowerCase()) &&
+    new RegExp(`(^|[^A-Z0-9])${stem}\\s+Series\\b`, 'i').test(title) &&
+    title.includes(`(${target.year})`)
+  );
+}
+
 export type MatchStrength = 'model' | 'family' | null;
 
 export function matchStrength(listing: Listing, target: Target): MatchStrength {
@@ -65,7 +84,10 @@ export function matchStrength(listing: Listing, target: Target): MatchStrength {
   }
   const core = target.modelNumber ? modelCore(target.modelNumber) : '';
   if (core.length >= 4 && normalizeModel(listing.title).includes(core)) return 'model';
-  if (titleHasSize(listing.title, target.sizeInches) && titleHasFamily(listing.title, target.family)) {
+  if (
+    titleHasSize(listing.title, target.sizeInches) &&
+    (titleHasFamily(listing.title, target.family) || titleHasSeriesAndYear(listing.title, target))
+  ) {
     return 'family';
   }
   return null;

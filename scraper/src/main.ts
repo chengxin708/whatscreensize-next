@@ -5,9 +5,12 @@
  *   tsx src/main.ts --once --dry-run --limit=3 --only=amazon
  *   tsx src/main.ts --once --no-git      → update ../data in this checkout, no commit (local testing)
  *   tsx src/main.ts --once --kind=monitor,accessory   → only some product kinds
+ *   tsx src/main.ts --once --shard=0/1   → every SKU, even on a machine that normally takes half
  */
 import { runOnce } from './run';
-import { nextRunOf } from './schedule';
+import { nextRunOf, turnOf } from './schedule';
+import { parseShard } from './shard';
+import { sleep } from './net';
 import { amazon } from './retailers/amazon';
 import { walmart } from './retailers/walmart';
 import { bestbuy } from './retailers/bestbuy';
@@ -28,10 +31,21 @@ function env(name: string, fallback?: string): string {
 
 const noGit = flag('no-git') || flag('dry-run');
 const repoDir = env('REPO_DIR', noGit ? '..' : '/data/repo');
-const gitCfg = noGit ? null : { dir: repoDir, remote: env('GIT_REMOTE'), branch: env('GIT_BRANCH', 'main') };
+const gitCfg = noGit
+  ? null
+  : {
+      dir: repoDir,
+      remote: env('GIT_REMOTE'),
+      branch: env('GIT_BRANCH', 'main'),
+      sshKey: process.env.GIT_SSH_KEY || undefined,
+      sshBin: process.env.GIT_SSH_BIN || undefined,
+    };
 const runAt = env('RUN_AT', '06:15,12:15,18:15');
 const timeZone = env('RUN_TZ', 'America/New_York');
 const jitter = Number(env('RUN_JITTER_MINUTES', '40'));
+// --shard=0/1 turns the split off for one run
+const shard = parseShard(opt('shard') ?? process.env.SHARD);
+const machine = process.env.MACHINE || undefined;
 
 const all: Record<string, RetailerAdapter> = {
   bestbuy: bestbuy(process.env.BESTBUY_API_KEY || undefined),
@@ -52,6 +66,9 @@ const runOpts = {
   limit: opt('limit') ? Number(opt('limit')) : undefined,
   slugs: opt('slug')?.split(','),
   kinds: opt('kind')?.split(',') as Array<'tv' | 'monitor' | 'accessory'> | undefined,
+  shard,
+  turn: () => turnOf(new Date(), runAt, timeZone),
+  machine,
 };
 
 async function main() {
@@ -60,11 +77,15 @@ async function main() {
     process.exit(s.ok === 0 && s.targets > 0 ? 2 : 0);
   }
 
-  console.log(`price scraper started — every day at ${runAt} ${timeZone} (+0–${jitter} min), retailers: ${enabled.join(', ')}`);
+  console.log(
+    `price scraper started${machine ? ` on ${machine}` : ''} — every day at ${runAt} ${timeZone} (+0–${jitter} min), retailers: ${enabled.join(', ')}` +
+      (shard ? `, share ${shard.index + 1} of ${shard.count}` : '')
+  );
   for (;;) {
     const at = nextRunOf(new Date(), runAt, timeZone, jitter);
     console.log(`next run at ${at.toISOString()}`);
-    await new Promise((r) => setTimeout(r, at.getTime() - Date.now()));
+    // checked against the clock every half minute: one long timer would run late after the machine sleeps
+    while (Date.now() < at.getTime()) await sleep(Math.min(30_000, at.getTime() - Date.now()));
     try {
       await runOnce(runOpts);
     } catch (e) {

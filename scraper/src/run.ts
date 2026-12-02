@@ -1,6 +1,7 @@
 import { closeBrowser, politePause } from './net';
 import { applyToRepo, DATA_FILES, loadTargets, nyDay } from './store';
 import { commitAndPush, redact, syncRepo, type GitConfig } from './git';
+import { inShard, type Shard } from './shard';
 import { BlockedError, type PriceResult, type RetailerAdapter, type Target } from './types';
 
 function shuffle<T>(arr: T[]): T[] {
@@ -21,6 +22,12 @@ export interface RunOptions {
   limit?: number;
   slugs?: string[];
   kinds?: Array<'tv' | 'monitor' | 'accessory'>;
+  /** this machine's share of the SKUs; null = all of them */
+  shard?: Shard | null;
+  /** the run counter the share is taken from (see shard.ts) */
+  turn?: () => number;
+  /** shown in the commit message, so the history says which machine checked */
+  machine?: string;
   log?: (msg: string) => void;
 }
 
@@ -47,6 +54,12 @@ export async function runOnce(opts: RunOptions): Promise<RunSummary> {
   let targets: Target[] = loadTargets(opts.repoDir);
   if (opts.slugs?.length) targets = targets.filter((t) => opts.slugs!.includes(t.slug));
   if (opts.kinds?.length) targets = targets.filter((t) => opts.kinds!.includes(t.kind ?? 'tv'));
+  if (opts.shard) {
+    const turn = opts.turn?.() ?? 0;
+    const all = targets.length;
+    targets = targets.filter((t) => inShard(t.slug, opts.shard!, turn));
+    log(`share ${opts.shard.index + 1} of ${opts.shard.count}, turn ${turn}: ${targets.length} of ${all} SKUs`);
+  }
   // a different order every day, so if a store cuts us off mid-run it isn't always the same SKUs that miss out
   targets = shuffle(targets);
   if (opts.limit) targets = targets.slice(0, opts.limit);
@@ -89,7 +102,7 @@ export async function runOnce(opts: RunOptions): Promise<RunSummary> {
     return summary;
   }
 
-  const message = `chore(prices): ${nyDay(new Date())} — ${summary.ok} prices${summary.blocked.length ? `, blocked: ${summary.blocked.join(',')}` : ''}`;
+  const message = `chore(prices): ${nyDay(new Date())} — ${summary.ok} prices${summary.blocked.length ? `, blocked: ${summary.blocked.join(',')}` : ''}${opts.machine ? ` (${opts.machine})` : ''}`;
   for (let attempt = 1; attempt <= 3; attempt++) {
     applyToRepo(opts.repoDir, results);
     if (!opts.git) break;

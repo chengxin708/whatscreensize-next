@@ -56,3 +56,23 @@ export function nextRunOf(now: Date, times: string, timeZone: string, jitterMinu
   const soonest = candidates.reduce((a, b) => (b < a ? b : a));
   return new Date(soonest.getTime() + Math.floor(rand() * jitterMinutes * 60_000));
 }
+
+/**
+ * A counter that goes up by one at every scheduled time, the same on every machine with the same
+ * RUN_AT and time zone. A run delayed by jitter, or started by hand, belongs to the latest time before it.
+ */
+export function turnOf(now: Date, times: string, timeZone: string): number {
+  const p = zoneParts(now, timeZone);
+  const day = Math.floor(Date.UTC(p.y, p.m - 1, p.d) / 86_400_000);
+  const minutes = p.h * 60 + p.min;
+  const list = times
+    .split(',')
+    .map((t) => t.trim())
+    .filter((t) => /^\d{1,2}:\d{2}$/.test(t));
+  const passed = list.filter((t) => {
+    const [h, min] = t.split(':').map(Number);
+    return h * 60 + min <= minutes;
+  }).length;
+  // before today's first time this equals yesterday's last, so the count never jumps or repeats
+  return day * list.length + passed;
+}

@@ -17,6 +17,7 @@ interface CatalogFamily {
   slug: string;
   brand: string;
   family: string;
+  year?: number;
   skus: CatalogSku[];
 }
 export interface OfferRecord {
@@ -86,6 +87,7 @@ export function loadTargets(repoDir: string): Target[] {
         sizeInches: s.size,
         brand: f.brand,
         family: f.family,
+        year: f.year,
         msrpCents: s.msrp != null ? Math.round(s.msrp * 100) : null,
         offers: retailers.map((r) => ({
           retailer: r,
