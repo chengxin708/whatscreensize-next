@@ -4,9 +4,18 @@ import { copyFor, formatCheckedAt, type Lang } from '@/lib/i18n/copy';
 import { formatUsd } from '@/lib/pricing/stats';
 import type { PricedFields } from '@/lib/catalog/offers';
 
+/** Where to look when we have no listing of our own to link to. */
+const SEARCH: Array<[string, (q: string) => string]> = [
+  ['Best Buy', (q) => `https://www.bestbuy.com/site/searchpage.jsp?st=${q}`],
+  ['Amazon', (q) => `https://www.amazon.com/s?k=${q}`],
+  ['Walmart', (q) => `https://www.walmart.com/search?q=${q}`],
+];
+
 /** Today's best price plus every store we check. Shared by TV and monitor pages. */
-export function OffersPanel({ lang, p }: { lang: Lang; p: PricedFields }) {
+export function OffersPanel({ lang, p, search }: { lang: Lang; p: PricedFields; /** model number or name to search stores for */ search?: string }) {
   const t = copyFor(lang);
+  // nothing to click through to: no store has a current price with a link
+  const noLink = !p.offers.some((o) => o.url && o.priceCents != null && o.fresh);
   return (
     <>
       <PriceBlock
@@ -51,6 +60,24 @@ export function OffersPanel({ lang, p }: { lang: Lang; p: PricedFields }) {
             ))}
           </ul>
         </>
+      )}
+      {noLink && search && (
+        <div className="mt-6">
+          <p className="text-[15px] text-ink-2">{t.price.searchStores}</p>
+          <p className="mt-2 flex flex-wrap gap-2">
+            {SEARCH.map(([name, url]) => (
+              <a
+                key={name}
+                href={url(encodeURIComponent(search))}
+                target="_blank"
+                rel="nofollow noopener"
+                className="btn btn-quiet !min-h-[40px] !px-3.5 !text-[14px]"
+              >
+                {t.price.searchAt(name)}
+              </a>
+            ))}
+          </p>
+        </div>
       )}
     </>
   );

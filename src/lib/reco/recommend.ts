@@ -105,15 +105,13 @@ type Pickable = { slug: string; brand: string; specs: FamilySpecs; scores: SubSc
 
 /**
  * The mainstream model of a group: not the flagship, the one most people should buy. Among
- * the models a store sells today (failing that, those with a launch price), and among those with
+ * the models a store sells today, so there is always somewhere to buy it, and among those with
  * a measured brightness (failing that, any), it is the cheapest that scores within a point of the best.
  */
 export function mainstream<T extends Pickable>(group: Ranked<T>[]): Ranked<T> | null {
-  // a pick has to have a price: one a store is asking today, failing that the launch price
-  const priced = group.filter((t) => t.priceCents != null);
-  if (priced.length === 0) return null;
-  const sold = priced.filter((t) => !t.priceIsMsrp);
-  let pool = sold.length > 0 ? sold : priced;
+  // a pick has to be something you can buy: a store is asking a price for it today
+  let pool = group.filter((t) => t.priceCents != null && !t.priceIsMsrp);
+  if (pool.length === 0) return null;
   const measured = pool.filter((t) => brightnessMeasured(t.specs));
   if (measured.length > 0) pool = measured;
   const best = pool.reduce((a, b) => (b.score > a.score ? b : a));

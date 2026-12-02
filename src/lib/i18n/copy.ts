@@ -97,6 +97,8 @@ const en = {
   price: {
     at: (r: string) => `at ${r}`,
     listOnly: 'List price, not checked yet',
+    searchStores: 'We have not found this model at a store yet. Search for it:',
+    searchAt: (r: string) => `Search ${r}`,
     lowest: 'Lowest in 90 days',
     good: (pct: number) => `${pct}% below usual`,
     normal: 'Usual price',
@@ -615,6 +617,8 @@ const zh: Copy = {
   price: {
     at: (r) => `${r}`,
     listOnly: '官方定价，尚未查到实时价格',
+    searchStores: '还没有在商店里找到这个型号，可以直接去搜：',
+    searchAt: (r) => `去 ${r} 搜`,
     lowest: '90 天最低价',
     good: (pct) => `比平时便宜 ${pct}%`,
     normal: '正常价格',

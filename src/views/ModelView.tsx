@@ -140,7 +140,7 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
         >
           <h2 className="text-[19px] font-semibold max-lg:hidden">{t.notes.priceTitle}</h2>
           <p className="mb-4 text-[15px] text-ink-2 lg:mt-1">{verdictSentence(t, l)}</p>
-          <OffersPanel lang={lang} p={l} />
+          <OffersPanel lang={lang} p={l} search={l.modelNumber ?? `${f.brand} ${f.family} ${size} inch TV`} />
         </Fold>
       </section>
 

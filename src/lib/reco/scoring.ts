@@ -135,6 +135,8 @@ export interface Candidate {
   id: number;
   score: number;
   priceCents: number | null;
+  /** the price is the launch price: no store has it today, so there is no link to buy it */
+  priceIsMsrp?: boolean;
   /** part of the score is an estimate (a key measurement is missing): ranked, never picked */
   estimated?: boolean;
 }
@@ -149,7 +151,7 @@ export interface Picks<T extends Candidate> {
  * Best   = highest score within budget (ties → cheaper).
  * Value  = the cheapest TV that scores within 1 point of Best and costs less than it.
  * Budget = the cheapest TV that still qualifies, when it costs at least 10% less than Value (or Best, when there is no Value).
- * Unpriced TVs are only considered when nothing has a price.
+ * Only models a store sells today are considered, so every pick can be bought.
  * A pick is a recommendation, so two things keep a TV out of all three: a score that rests on an
  * estimate, and a score under PICK_MIN_SCORE for this use. With nothing left there are no picks.
  */
@@ -158,11 +160,8 @@ export const BUDGET_PRICE_RATIO = 0.9;
 export const PICK_MIN_SCORE = 6;
 
 export function choosePicks<T extends Candidate>(items: T[], budgetCents?: number | null): Picks<T> {
-  const priced = items.filter((i) => i.priceCents != null && i.priceCents > 0);
-  let pool = priced.length > 0 ? priced : items;
-  if (budgetCents && priced.length > 0) {
-    pool = pool.filter((i) => (i.priceCents ?? Infinity) <= budgetCents);
-  }
+  let pool = items.filter((i) => i.priceCents != null && i.priceCents > 0 && !i.priceIsMsrp);
+  if (budgetCents) pool = pool.filter((i) => (i.priceCents ?? Infinity) <= budgetCents);
   pool = pool.filter((i) => !i.estimated && i.score >= PICK_MIN_SCORE);
   if (pool.length === 0) return { best: null, value: null, budget: null };
 

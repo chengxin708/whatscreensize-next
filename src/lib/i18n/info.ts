@@ -101,7 +101,7 @@ const en: Record<InfoPage, InfoDoc> = {
         body: [
           'Sharpness depends on how far you sit: a 20/20 eye stops telling pixels apart at one arc-minute, which sets the pixel density you need at your distance. The other parts are motion (refresh rate), contrast (panel type), HDR (peak brightness), color (DCI-P3 coverage), connections (USB-C power and a built-in KVM) and screen space (resolution).',
           'For Work and coding, OLED monitors lose 0.7 points: a taskbar that never moves can burn in over years, and text shows slight color fringing.',
-          'Monitors get three picks. Top pick is the highest score for your use within your budget. Best value is the cheapest monitor within one point of it. Spend less is the cheapest that still scores 6 or higher, shown when it costs at least 10% less than the value pick. Nothing under 6 is picked.',
+          'Monitors get three picks, all from the monitors a store sells today. Top pick is the highest score for your use within your budget. Best value is the cheapest monitor within one point of it. Spend less is the cheapest that still scores 6 or higher, shown when it costs at least 10% less than the value pick. Nothing under 6 is picked.',
         ],
         table: 'monitorWeights',
       },
@@ -227,7 +227,7 @@ const zh: Record<InfoPage, InfoDoc> = {
         body: [
           '清晰度取决于你坐多远：正常视力在 1 角分以内分辨不出相邻像素，由此算出你的距离需要的像素密度。其他分项是流畅度（刷新率）、对比度（面板类型）、HDR（峰值亮度）、色彩（DCI-P3 色域）、接口（USB-C 供电和内置 KVM）、桌面空间（分辨率）。',
           '在“办公和写代码”用途下，OLED 显示器扣 0.7 分：常年不动的任务栏可能烧屏，文字边缘有轻微彩边。',
-          '显示器给三台推荐。“首选”是预算内按你的用途得分最高的一台。“最划算”是分数与它相差 1 分以内、价格最低的一台。“省钱之选”是仍然达到 6 分、价格最低的一台，并且要比“最划算”那台便宜至少 10% 才会出现。不到 6 分的不推荐。',
+          '显示器给三台推荐，都从商店今天有售的型号里选。“首选”是预算内按你的用途得分最高的一台。“最划算”是分数与它相差 1 分以内、价格最低的一台。“省钱之选”是仍然达到 6 分、价格最低的一台，并且要比“最划算”那台便宜至少 10% 才会出现。不到 6 分的不推荐。',
         ],
         table: 'monitorWeights',
       },

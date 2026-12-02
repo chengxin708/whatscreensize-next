@@ -173,13 +173,18 @@ describe('choosePicks', () => {
     expect(choosePicks(items, 1000)).toEqual({ best: null, value: null, budget: null });
   });
 
-  it('falls back to unpriced items when nothing has a price', () => {
+  it('picks nothing that no store sells today: no price, or only a launch price', () => {
+    expect(
+      choosePicks([
+        { id: 1, score: 8, priceCents: null },
+        { id: 2, score: 9, priceCents: 110000, priceIsMsrp: true },
+      ])
+    ).toEqual({ best: null, value: null, budget: null });
     const p = choosePicks([
-      { id: 1, score: 8, priceCents: null },
-      { id: 2, score: 9, priceCents: null },
+      { id: 1, score: 9.8, priceCents: 110000, priceIsMsrp: true },
+      { id: 2, score: 9.0, priceCents: 43000 },
     ]);
     expect(p.best?.id).toBe(2);
-    expect(p.value?.id).toBe(1);
   });
 
   it('breaks score ties by lower price', () => {

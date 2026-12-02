@@ -96,7 +96,10 @@ describe('tier picks', () => {
 
   it('with no OLED at a size, shows two RGB TVs from different brands', () => {
     const big = shelf.filter((t) => !t.specs.panel_type.includes('OLED'));
-    expect(slugs(tierPicksFor(big, 'everyday').top)).toEqual(['hisense-ur8-65', 'sony-b7-65']);
+    const more = [...big, tv('tcl-rm9-65', 'TCL', RGB, 1900)];
+    expect(slugs(tierPicksFor(more, 'everyday').top)).toEqual(['hisense-ur8-65', 'tcl-rm9-65']);
+    // a brand with only a launch price is not offered: there is nowhere to buy it yet
+    expect(slugs(tierPicksFor(big, 'everyday').top)).toEqual(['hisense-ur8-65']);
   });
 
   it('leaves a tier empty when nothing is made in it', () => {
@@ -111,8 +114,8 @@ describe('the mainstream model', () => {
     expect(mainstream(group)?.slug).toBe('b');
   });
 
-  it('falls back to a launch price when no store has it, and to nothing when there is no price', () => {
-    expect(mainstream(rankFor([tv('a', 'A', RGB, 2600, true)], 'everyday'))?.slug).toBe('a');
+  it('is nothing when no store sells any of them today', () => {
+    expect(mainstream(rankFor([tv('a', 'A', RGB, 2600, true)], 'everyday'))).toBeNull();
     expect(mainstream(rankFor([tv('a', 'A', RGB, null)], 'everyday'))).toBeNull();
   });
 });
