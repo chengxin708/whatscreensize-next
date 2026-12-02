@@ -327,3 +327,57 @@ describe('Amazon search check page', () => {
     expect(isAmazonInterstitial('<div data-component-type="s-search-result" data-asin="B0TEST"></div>'.repeat(400))).toBe(false);
   });
 });
+
+describe('Best Buy open-box cards and marketplace bundles', () => {
+  const s90h: Target = {
+    slug: 'samsung-s90h-65',
+    modelNumber: 'QN65S90HAEXZA',
+    sizeInches: 65,
+    brand: 'Samsung',
+    family: 'S90H',
+    year: 2026,
+    msrpCents: 269999,
+    offers: [],
+  };
+
+  it('does not take the open-box price of a TV whose new units are gone', () => {
+    const [l] = bestBuyCardsToListings([
+      {
+        href: 'https://www.bestbuy.com/product/samsung-65-class-s90h-oled-4k-glare-free-tv-with-samsungvisionai-2026/JJGRF3QG5V/sku/6671584/openbox?condition=fair',
+        title: 'Samsung - 65" Class S90H OLED 4K Glare-Free TV with SamsungVisionAI (2026)',
+        customerPrice: '$1,368.99',
+        regularPrice: null,
+        buttonText: 'Shop Open-Box',
+      },
+    ]);
+    expect(l.priceCents).toBeNull();
+    expect(l.inStock).toBe(false);
+    expect(l.url).toBe('https://www.bestbuy.com/product/samsung-65-class-s90h-oled-4k-glare-free-tv-with-samsungvisionai-2026/JJGRF3QG5V/sku/6671584');
+    expect(pickListing([l], s90h)).toBeNull();
+  });
+
+  it('rejects a TV sold together with a cable, a mount or a plan', () => {
+    for (const title of [
+      'Samsung - QN65S90HA 65" OLED TV with a WireLogic 4K-8K-10K HDMI Cable (2026)',
+      'Samsung - QN75QN80HA 75" QLED TV with WireLogic 4K-8K-10K HDMI Cable (2026)',
+      'Samsung - QN55S90HAEXZA OLED Smart TV with a Walts Fixed Mount 43"-90" Mount and Amber 6-Outlet Surge Surge Protector (2026)',
+      'Samsung - QN65QN70HAFXZA 65 Inch Neo QLED Smart TV with 2 Year Amber Protection Plan (2026)',
+      'Bundle - Samsung - 55" S90H OLED 4K UHD AI Smart TV 2026 + 4-Year Accident & Burn-In Protection Package',
+    ]) {
+      expect(isExcludedTitle(title), title).toBe(true);
+    }
+  });
+
+  it('keeps ordinary titles that say "with"', () => {
+    for (const title of [
+      'Samsung - 65" Class S90H OLED 4K Glare-Free TV with SamsungVisionAI (2026)',
+      'TCL - 55" QM6K Series 4K UHD HDR QD Mini LED Smart TV with Google TV with Gemini (2025)',
+      'Hisense 65" U7 Mini-LED ULED 4K UHD Smart Google TV (65U7SG, 2026 NEW) - Hi-QLED, Native 165Hz, with Alexa Compatibility',
+      'ASUS VA27EHF 27 Inch 1080P FHD 100Hz IPS Computer Monitor, HDMI, VESA Mount',
+      'INSIGNIA 75-inch Class QF Series LED 4K UHD QLED Smart Fire TV with Alexa Voice Remote (NS75-UQFL26)',
+      'Dell 27 Plus 4K Monitor - S2725QS - 27-inch 4K (3840 x 2160) 120Hz 16:9 Display, IPS Panel, with Height Adjustable Stand',
+    ]) {
+      expect(isExcludedTitle(title), title).toBe(false);
+    }
+  });
+});

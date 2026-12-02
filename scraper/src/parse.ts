@@ -154,18 +154,20 @@ export function bestBuyCardsToListings(cards: BestBuyCard[]): Listing[] {
   return cards
     .filter((c) => c.href && /bestbuy\.com\/(product|site)\//.test(c.href) && !/\/site\/combo\//.test(c.href))
     .map((c) => {
-      const url = c.href!.split('#')[0];
-      const id = /\/product\/[^/]+\/([A-Z0-9]+)/i.exec(url)?.[1] ?? /\/(\d{7})\.p/.exec(url)?.[1] ?? url;
-      const price = parseUsd(c.customerPrice);
-      const regular = parseUsd(c.regularPrice);
       const btn = (c.buttonText ?? '').toLowerCase();
+      // "Shop Open-Box": new units are gone and the card points at returned ones. Not a price for this TV.
+      const openBox = /\/openbox\b/i.test(c.href!) || /open-?box/.test(btn);
+      const url = c.href!.split('#')[0].replace(/\/openbox\b.*$/i, '');
+      const id = /\/product\/[^/]+\/([A-Z0-9]+)/i.exec(url)?.[1] ?? /\/(\d{7})\.p/.exec(url)?.[1] ?? url;
+      const price = openBox ? null : parseUsd(c.customerPrice);
+      const regular = parseUsd(c.regularPrice);
       return {
         itemId: id,
         title: c.title,
         url,
         priceCents: price,
         listPriceCents: regular && price && regular > price ? regular : null,
-        inStock: btn ? !/sold out|unavailable|coming soon/.test(btn) : null,
+        inStock: openBox ? false : btn ? !/sold out|unavailable|coming soon/.test(btn) : null,
         firstParty: true,
       };
     });

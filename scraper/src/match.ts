@@ -5,6 +5,9 @@ const EXCLUDE = new RegExp(
   [
     String.raw`\b(bundle|package|combo|renewed|refurbished|refurb|open[- ]box|pre-?owned|used|protection|warranty)\b`,
     String.raw`\b(sound ?bar|subwoofer|mount(?:ing)? (?:kit|bracket)|wall mount|bracket|cover|dust|screen protector|stand only|remote only|replacement|parts|power cord)\b`,
+    // a screen sold together with something: "TV with a WireLogic HDMI Cable", "with Walts Fixed Mount ... Surge Protector"
+    String.raw`\b(hdmi cable|surge protector|outlet surge|fixed mount|tilt(?:ing)? mount|full[- ]motion mount|installation)\b`,
+    String.raw`\bwith (?:an? )?(?:[\w.&'"”-]+ ){0,6}(?:cable|mount|soundbar|plan|kit)\b`,
     String.raw`\b(compatible with|designed for|fits)\b`,
     String.raw`\bfor (?:sony|lg|samsung|tcl|hisense|vizio|roku|insignia|asus|dell|msi|acer|benq|gigabyte|aoc|alienware)\b`,
   ].join('|'),

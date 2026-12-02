@@ -57,7 +57,7 @@ function extractCards(): BestBuyCard[] {
     const text = (sel: string) =>
       ((card.querySelector(sel) as HTMLElement | null)?.innerText ?? '').replace(/\s+/g, ' ').trim() || null;
     const button = Array.from(card.querySelectorAll('button')).find((b) =>
-      /add to cart|sold out|unavailable|coming soon|check stores/i.test(b.textContent || '')
+      /add to cart|sold out|unavailable|coming soon|check stores|open-?box/i.test(b.textContent || '')
     );
     return {
       href: titled?.href ?? null,
@@ -79,6 +79,11 @@ async function checkViaBrowser(target: Target): Promise<PriceResult> {
     await page
       .waitForSelector('[data-testid="price-block-customer-price"], .priceView-customer-price', { timeout: 25_000 })
       .catch(() => {});
+    // prices further down the list load as they come into view, and the first card is often a sponsored one
+    for (let i = 0; i < 4; i++) {
+      await page.mouse.wheel(0, 700).catch(() => {});
+      await page.waitForTimeout(350);
+    }
     const title = await page.title();
     if (/access denied|captcha/i.test(title)) throw new BlockedError('bestbuy', title);
     const cards = await page.evaluate(extractCards);
