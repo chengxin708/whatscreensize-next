@@ -195,6 +195,7 @@ test('phones: how big, which one, worth it, as three screens', async ({ page, is
       const el = [...document.querySelectorAll('.cam-view div')].find((d) => /^71 in$/.test(d.textContent?.trim() ?? ''));
       return el ? Math.round(el.getBoundingClientRect().width) : 0;
     });
+  await expect(page.getByRole('slider', { name: 'TV stand width' })).toBeVisible(); // the room is drawn once it has been measured
   const before = await standBox();
   expect(before).toBeGreaterThan(100);
   await page.getByRole('slider', { name: 'Distance from your eyes to the screen' }).focus();

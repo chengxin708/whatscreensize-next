@@ -13,7 +13,7 @@ const STAND_MIN = 24;
 const STAND_MAX = 120;
 /** room beside the stand for its drag handles, px */
 const GRIP_ROOM = 33;
-/** the band above the drawing that holds the wall/stand switch, px */
+/** the band above the drawing that holds the size switch, px */
 const TOP_BAND = 60;
 /** the scale always leaves room for an 85" TV on the wall and a 2.4 m stand, so ordinary changes don't rescale the room */
 const BASE_WIDTH_M = 2.4;
@@ -34,9 +34,9 @@ export interface SizeChoice {
 
 /**
  * The wall, front on, at a fixed scale: moving the seat does not zoom the room, so the only
- * thing that changes is the TV when the answer steps up a size. Everything is set where it
- * is drawn: the size on the TV's own screen, the stand's width by dragging its ends, wall or
- * stand in the corner. The distance runs along the floor.
+ * thing that changes is the TV when the answer steps up a size. Nothing sits on top of the
+ * TV: the size is picked in the row above it, the stand's width by dragging its ends, and
+ * the distance and wall-or-stand run along the floor.
  */
 export function RoomPreview({
   t,
@@ -97,7 +97,7 @@ export function RoomPreview({
     const oBottom = onStandPlace ? tvBottom : Math.max(STAND_H + 0.03, tvBottom + tvH / 2 - oH / 2);
     const top = Math.max(BASE_TOP_M, tvBottom + tvH, o ? oBottom + oH : 0);
     const widest = Math.max(BASE_WIDTH_M, standW, tvW, oW);
-    const floor = Math.max(38, Math.round(H * 0.12));
+    const floor = Math.max(52, Math.round(H * 0.12)); // tall enough for the row of controls along it
     const k = drag.current?.k ?? Math.min((W - 2 * GRIP_ROOM) / widest, (H - floor - TOP_BAND) / top);
     const px = (m: number) => Math.round(m * k);
     const cx = W / 2;
@@ -106,7 +106,6 @@ export function RoomPreview({
     const foot = Math.max(3, px(0.035));
     return {
       W,
-      H,
       k,
       floor,
       stand: { left: Math.round(cx - sw / 2), bottom: floor, width: sw, height: px(STAND_H) },
@@ -155,19 +154,6 @@ export function RoomPreview({
     },
   });
   const standLabel = formatLength(stand, unit, lang);
-  // the size buttons sit on the TV's screen
-  const textWidth = (label: string) => [...label].reduce((n, ch) => n + (ch.charCodeAt(0) > 255 ? 11 : 6.2), 0);
-  const buttonsWidth =
-    choices.reduce((n, c) => n + Math.max(52, textWidth(c.label) + 16), 0) +
-    Math.max(44, textWidth(other.on ? other.note : t.cam.other) + 18) +
-    8;
-  // just above the TV (and the dashed outline) when it is too small to hold them and there is room
-  // under the row with the wall/stand switch; otherwise centred on the screen, overhanging a little
-  const aboveTv = drawing
-    ? Math.max(drawing.tv.bottom + drawing.tv.height, drawing.outline ? drawing.outline.bottom + drawing.outline.height : 0) + 6
-    : 0;
-  const fits = drawing != null && drawing.tv.width + 24 >= buttonsWidth && drawing.tv.height >= 56;
-  const onTv = fits || (drawing != null && aboveTv > drawing.H - TOP_BAND - 46);
   const ease = dragging ? '' : 'transition-[left,bottom,width,height] duration-200 motion-reduce:transition-none';
   const gripBar = (
     <span className="grid h-9 w-4 place-items-center rounded-full bg-ink">
@@ -193,51 +179,6 @@ export function RoomPreview({
             {drawing.outline && (
               <div className={`absolute rounded-[3px] border-2 border-dashed border-painter ${ease}`} style={drawing.outline} />
             )}
-          </div>
-
-          {/* the size, picked on the TV itself */}
-          <div
-            role="radiogroup"
-            aria-label={t.home.sizeChoice}
-            className={`absolute flex -translate-x-1/2 gap-0.5 rounded-[14px] bg-[rgba(22,26,34,0.88)] p-0.5 ${onTv ? 'translate-y-1/2' : ''}`}
-            style={{
-              left: '50%',
-              bottom: onTv ? drawing.tv.bottom + Math.round(drawing.tv.height / 2) : aboveTv,
-            }}
-          >
-            {choices.map((c) => (
-              <button
-                key={c.key}
-                type="button"
-                role="radio"
-                aria-checked={c.on}
-                onClick={c.select}
-                className={`flex h-11 min-w-[52px] flex-col items-center justify-center rounded-[12px] px-2 leading-none ${
-                  c.on ? 'bg-white text-ink' : 'text-white'
-                }`}
-              >
-                <span className="cond num text-[19px] font-[840]">{c.size}&quot;</span>
-                <span className="mt-0.5 whitespace-nowrap text-[11px] font-semibold">{c.label}</span>
-              </button>
-            ))}
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-label={t.cam.otherSizes}
-              onClick={other.open}
-              className={`flex h-11 min-w-[44px] flex-col items-center justify-center rounded-[12px] px-2 leading-none ${
-                other.on ? 'bg-white text-ink' : 'text-white'
-              }`}
-            >
-              {other.on ? (
-                <>
-                  <span className="cond num text-[19px] font-[840]">{size}&quot;</span>
-                  <span className="mt-0.5 whitespace-nowrap text-[11px] font-semibold">{other.note}</span>
-                </>
-              ) : (
-                <span className="whitespace-nowrap text-[12px] font-semibold">{t.cam.other}</span>
-              )}
-            </button>
           </div>
 
           {/* the TV stand: its width is written on it, and its ends drag */}
@@ -282,20 +223,69 @@ export function RoomPreview({
         </>
       )}
 
-      {/* wall or stand, and whether the two look right together */}
+      {/* the size, above the TV so nothing covers it, and whether TV and stand look right together */}
       <div className="absolute inset-x-3 top-2 flex items-center justify-between gap-2">
         <div
-          role="group"
-          aria-label={t.stand.label}
-          className="flex shrink-0 rounded-full bg-white p-[2px] shadow-[0_1px_0_var(--color-line)]"
+          role="radiogroup"
+          aria-label={t.home.sizeChoice}
+          className="flex shrink-0 gap-0.5 rounded-[14px] bg-white p-[2px] shadow-[0_1px_0_var(--color-line)]"
         >
+          {choices.map((c) => (
+            <button
+              key={c.key}
+              type="button"
+              role="radio"
+              aria-checked={c.on}
+              onClick={c.select}
+              className={`flex h-11 min-w-[52px] flex-col items-center justify-center rounded-[12px] px-2 leading-none ${
+                c.on ? 'bg-ink text-white' : 'text-ink-2'
+              }`}
+            >
+              <span className="cond num text-[19px] font-[840]">{c.size}&quot;</span>
+              <span className="mt-0.5 whitespace-nowrap text-[11px] font-semibold">{c.label}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-label={t.cam.otherSizes}
+            onClick={other.open}
+            className={`flex h-11 min-w-[44px] flex-col items-center justify-center rounded-[12px] px-2 leading-none ${
+              other.on ? 'bg-ink text-white' : 'text-ink-2'
+            }`}
+          >
+            {other.on ? (
+              <>
+                <span className="cond num text-[19px] font-[840]">{size}&quot;</span>
+                <span className="mt-0.5 whitespace-nowrap text-[11px] font-semibold">{other.note}</span>
+              </>
+            ) : (
+              <span className="whitespace-nowrap text-[12px] font-semibold">{t.cam.other}</span>
+            )}
+          </button>
+        </div>
+        <p
+          aria-live="polite"
+          className={`line-clamp-2 min-w-0 text-right text-[13px] font-semibold leading-tight ${TONE_TEXT[balance.tone]}`}
+        >
+          <span aria-hidden="true" className={`mr-1.5 inline-block h-2 w-2 rounded-[2px] ${TONE_DOT[balance.tone]}`} />
+          {balance.text}
+        </p>
+      </div>
+
+      {/* along the floor: how far you sit, and whether the TV hangs on the wall or stands on the stand */}
+      <div className="absolute inset-x-3 bottom-[2px] flex h-12 items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <DistanceMark inline label={distanceLabel} frac={distanceFrac} from="seat" />
+        </div>
+        <div role="group" aria-label={t.stand.label} className="flex shrink-0 rounded-full bg-white p-[2px]">
           {(['wall', 'stand'] as const).map((p) => (
             <button
               key={p}
               type="button"
               aria-pressed={placement === p}
               onClick={() => onPlacement(p)}
-              className={`h-11 min-w-[52px] rounded-full px-3 text-[14px] font-semibold whitespace-nowrap ${
+              className={`h-11 min-w-[48px] rounded-full px-2.5 text-[14px] font-semibold whitespace-nowrap ${
                 placement === p ? 'bg-ink text-white' : 'text-ink-2'
               }`}
             >
@@ -303,16 +293,7 @@ export function RoomPreview({
             </button>
           ))}
         </div>
-        <p
-          aria-live="polite"
-          className={`flex min-w-0 items-center gap-1.5 text-[13px] font-semibold leading-tight ${TONE_TEXT[balance.tone]}`}
-        >
-          <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-[2px] ${TONE_DOT[balance.tone]}`} />
-          <span className="truncate">{balance.text}</span>
-        </p>
       </div>
-
-      <DistanceMark label={distanceLabel} frac={distanceFrac} from="seat" />
     </div>
   );
 }

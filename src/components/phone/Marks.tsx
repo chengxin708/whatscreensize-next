@@ -54,15 +54,27 @@ function Screen() {
 
 /**
  * How far you sit, drawn from the side: seat (or eye) |← 9 ft →| screen. It gets longer
- * as the distance grows, so dragging the ruler visibly moves you back.
+ * as the distance grows, so dragging the ruler visibly moves you back. `inline`: sized by its
+ * parent instead of pinned to the picture's bottom-left corner.
  */
-export function DistanceMark({ label, frac, from }: { label: string; frac: number; from: 'seat' | 'eye' }) {
+export function DistanceMark({
+  label,
+  frac,
+  from,
+  inline = false,
+}: {
+  label: string;
+  frac: number;
+  from: 'seat' | 'eye';
+  inline?: boolean;
+}) {
   const f = Math.min(1, Math.max(0, frac));
+  const share = (0.46 + 0.54 * f).toFixed(3);
   return (
     <div
       aria-hidden="true"
-      className="absolute bottom-1.5 left-3 flex h-[26px] min-w-[156px] items-center gap-1.5 rounded-full bg-white px-2.5 text-ink"
-      style={{ width: `calc((100% - 24px) * ${(0.46 + 0.54 * f).toFixed(3)})` }}
+      className={`flex h-[26px] min-w-[156px] max-w-full items-center gap-1.5 rounded-full bg-white px-2.5 text-ink ${inline ? '' : 'absolute bottom-1.5 left-3'}`}
+      style={{ width: inline ? `calc(100% * ${share})` : `calc((100% - 24px) * ${share})` }}
     >
       {from === 'seat' ? <Seat /> : <Eye />}
       <Dimension label={label} />
