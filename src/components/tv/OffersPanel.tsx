@@ -9,6 +9,7 @@ const SEARCH: Array<[string, (q: string) => string]> = [
   ['Best Buy', (q) => `https://www.bestbuy.com/site/searchpage.jsp?st=${q}`],
   ['Amazon', (q) => `https://www.amazon.com/s?k=${q}`],
   ['Walmart', (q) => `https://www.walmart.com/search?q=${q}`],
+  ['P.C. Richard', (q) => `https://www.pcrichard.com/search?q=${q}`],
 ];
 
 /** Today's best price plus every store we check. Shared by TV and monitor pages. */

@@ -9,6 +9,7 @@ import {
   isAmazonInterstitial,
   isWalmartBlocked,
   bestBuyCardsToListings,
+  parsePcRichardSearch,
 } from '../src/parse';
 import { nextRun, nextRunOf, zonedToUtc } from '../src/schedule';
 import type { Listing, Target } from '../src/types';
@@ -379,5 +380,46 @@ describe('Best Buy open-box cards and marketplace bundles', () => {
     ]) {
       expect(isExcludedTitle(title), title).toBe(false);
     }
+  });
+});
+
+describe('P.C. Richard search results', () => {
+  const tile = (pid: string, name: string, sale: string, list?: string) => `
+    <div class="product" data-pid="${pid}">
+      <div class="product-tile product-details" data-pid="${pid}" data-master="M-1" data-brand="LG" data-placement="search_plp">
+        <div class="image-container"><a href="https://www.pcrichard.com/x/${pid}.html"><img alt="${name} | ${pid}" /></a></div>
+        <div class="tile-body">
+          <div class="pdp-link "><h3> <a class="link " href="https://www.pcrichard.com/x/${pid}.html" title="${name}"> ${name} </a> </h3></div>
+          <div class="price-wrap-tile "><div class="price " tabindex="0">
+            <span class="sales"> <span class="value" content="${sale}"> <span class="sr-only">Price reduced to</span> $${sale} </span> </span>
+            ${list ? `<del><span class="value" content="${list}"> <span class="sr-only">Price reduced from</span> <span class=" formatted-price strike-through"> $${list} </span></span></del>` : ''}
+          </div></div>
+          <button class="add-to-cart btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>`;
+  const html = `<html><body>${tile('OLED65C6', 'LG - 65&quot; Class C6 Series OLED evo AI 4K UHD Smart webOS TV', '1349.99', '1599.99')}${tile('OLED65G6W', 'LG - 65&quot; Class G6 Series OLED evo AI 4K UHD Smart webOS TV', '2299.99')}</body></html>`;
+
+  it('reads each product with its price, list price and the store’s model code', () => {
+    const [c6, g6] = parsePcRichardSearch(html);
+    expect(c6).toMatchObject({
+      itemId: 'OLED65C6',
+      url: 'https://www.pcrichard.com/x/OLED65C6.html',
+      priceCents: 134999,
+      listPriceCents: 159999,
+      inStock: true,
+    });
+    expect(c6.title).toBe('LG - 65" Class C6 Series OLED evo AI 4K UHD Smart webOS TV | OLED65C6');
+    expect(g6.priceCents).toBe(229999);
+    expect(g6.listPriceCents).toBeNull();
+  });
+
+  it('matches our model number against the store’s shorter code', () => {
+    const picked = pickListing(parsePcRichardSearch(html), { ...target, slug: 'lg-c6-65', modelNumber: 'OLED65C6PUA', family: 'C6', msrpCents: 269999 });
+    expect(picked?.itemId).toBe('OLED65C6');
+  });
+
+  it('returns nothing for a page without products', () => {
+    expect(parsePcRichardSearch('<html><body>No results</body></html>')).toEqual([]);
   });
 });

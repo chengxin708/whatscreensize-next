@@ -5,7 +5,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import type { PriceResult, Retailer, Target } from './types';
+import { RETAILERS, type PriceResult, type Retailer, type Target } from './types';
 
 interface CatalogSku {
   size: number;
@@ -79,7 +79,7 @@ export function loadTargets(repoDir: string): Target[] {
     for (const s of f.skus) {
       const slug = `${f.slug}-${s.size}`;
       const known = offers.offers[slug] ?? {};
-      const retailers: Retailer[] = ['bestbuy', 'amazon', 'walmart'];
+      const retailers = RETAILERS;
       targets.push({
         kind: 'tv',
         slug,
@@ -100,7 +100,7 @@ export function loadTargets(repoDir: string): Target[] {
   const monitors = readJson<{ monitors: CatalogMonitor[] }>(path.join(repoDir, MONITORS), { monitors: [] });
   for (const m of monitors.monitors) {
     const known = offers.offers[m.slug] ?? {};
-    const retailers: Retailer[] = ['bestbuy', 'amazon', 'walmart'];
+    const retailers = RETAILERS;
     targets.push({
       kind: 'monitor',
       slug: m.slug,
@@ -120,7 +120,7 @@ export function loadTargets(repoDir: string): Target[] {
   const accessories = readJson<{ items: CatalogAccessory[] }>(path.join(repoDir, ACCESSORIES), { items: [] });
   for (const a of accessories.items) {
     const known = offers.offers[a.slug] ?? {};
-    const retailers: Retailer[] = ['bestbuy', 'amazon', 'walmart'];
+    const retailers = RETAILERS;
     targets.push({
       kind: 'accessory',
       slug: a.slug,

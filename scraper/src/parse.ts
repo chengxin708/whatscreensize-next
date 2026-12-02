@@ -172,3 +172,38 @@ export function bestBuyCardsToListings(cards: BestBuyCard[]): Listing[] {
       };
     });
 }
+
+/* --------------------------- P.C. Richard & Son --------------------------- */
+
+/**
+ * Search results: one <div class="product-tile" data-pid="OLED65C6" data-brand="LG"> per product,
+ * with the name in an <h3> link, the price in <span class="sales"><span class="value" content="1349.99">
+ * and the list price struck through. The title ends with the store's own model code so a model
+ * number can be matched against it.
+ */
+export function parsePcRichardSearch(html: string): Listing[] {
+  const out: Listing[] = [];
+  const starts = [...html.matchAll(/<div class="product-tile[^"]*"[^>]*\bdata-pid="([^"]+)"/g)];
+  starts.forEach((m, i) => {
+    const pid = decode(m[1]);
+    const chunk = html.slice(m.index!, starts[i + 1]?.index ?? m.index! + 30_000);
+    const link = /<h3>\s*<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(chunk);
+    if (!link) return;
+    const name = stripTags(link[2]);
+    const sale = /<span class="sales">\s*<span class="value" content="([\d.]+)"/.exec(chunk)?.[1];
+    const list = /<span class="value" content="([\d.]+)">\s*<span class="sr-only">[^<]*<\/span>\s*<span class="[^"]*strike-through/.exec(chunk)?.[1];
+    const struck = list ?? /strike-through[^>]*>\s*\$([\d,]+(?:\.\d{2})?)/.exec(chunk)?.[1]?.replace(/,/g, '');
+    const priceCents = sale ? Math.round(Number(sale) * 100) : null;
+    const listCents = struck ? Math.round(Number(struck) * 100) : null;
+    out.push({
+      itemId: pid,
+      title: `${name} | ${pid}`,
+      url: decode(link[1]),
+      priceCents,
+      listPriceCents: listCents && priceCents && listCents > priceCents ? listCents : null,
+      inStock: /add-to-cart|Add to Cart/.test(chunk) ? true : /out of stock|sold out|unavailable/i.test(chunk) ? false : null,
+      firstParty: true,
+    });
+  });
+  return out;
+}

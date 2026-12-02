@@ -3,12 +3,13 @@
  * the price files are written by the NAS scraper three times a day.
  */
 
-export type RetailerId = 'bestbuy' | 'amazon' | 'walmart';
+export type RetailerId = 'bestbuy' | 'amazon' | 'walmart' | 'pcrichard';
 
 export const RETAILER_NAMES: Record<RetailerId, string> = {
   bestbuy: 'Best Buy',
   amazon: 'Amazon',
   walmart: 'Walmart',
+  pcrichard: 'P.C. Richard & Son',
 };
 
 export interface CatalogSku {

@@ -1,4 +1,5 @@
-export type Retailer = 'bestbuy' | 'amazon' | 'walmart';
+export type Retailer = 'bestbuy' | 'amazon' | 'walmart' | 'pcrichard';
+export const RETAILERS: Retailer[] = ['bestbuy', 'amazon', 'walmart', 'pcrichard'];
 
 /** One SKU the website wants priced, as returned by GET /api/ingest/targets. */
 export interface Target {

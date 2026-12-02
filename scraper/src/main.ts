@@ -14,6 +14,7 @@ import { sleep } from './net';
 import { amazon } from './retailers/amazon';
 import { walmart } from './retailers/walmart';
 import { bestbuy } from './retailers/bestbuy';
+import { pcrichard } from './retailers/pcrichard';
 import type { RetailerAdapter } from './types';
 
 const args = process.argv.slice(2);
@@ -51,8 +52,9 @@ const all: Record<string, RetailerAdapter> = {
   bestbuy: bestbuy(process.env.BESTBUY_API_KEY || undefined),
   amazon,
   walmart,
+  pcrichard,
 };
-const enabled = (opt('only') ?? process.env.RETAILERS ?? 'bestbuy,amazon,walmart')
+const enabled = (opt('only') ?? process.env.RETAILERS ?? 'bestbuy,amazon,walmart,pcrichard')
   .split(',')
   .map((s) => s.trim())
   .filter((s) => all[s]);
