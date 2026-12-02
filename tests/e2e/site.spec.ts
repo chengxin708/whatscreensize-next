@@ -243,7 +243,10 @@ test('phones: how big, which one, worth it, as three screens', async ({ page, is
   await expect(steps.locator('[aria-current="step"]')).toHaveText('Model');
   await expect(app.getByRole('link', { name: /85", 10 ft, stand/ })).toBeVisible();
   const list = app.getByRole('list', { name: 'The best 85-inch TVs' });
-  await expect(list.getByRole('listitem').first()).toContainText('Top');
+  // the picks lead the list, tagged by what makes the picture: OLED, then RGB, then Mini-LED, then regular 4K
+  await expect(list.getByRole('listitem').nth(0)).toContainText(/^OLED/);
+  await expect(list.getByRole('listitem').nth(1)).toContainText(/^RGB/);
+  await expect(list.getByRole('listitem').nth(2)).toContainText(/^Mini-LED/);
   await app.getByRole('button', { name: 'Daytime, bright room' }).click();
   await expect(page.getByRole('button', { name: 'Daytime, bright room' })).toHaveAttribute('aria-pressed', 'true');
   expect(await list.getByRole('listitem').count()).toBeGreaterThan(5);
@@ -354,19 +357,23 @@ test('the TV stand width can be typed, not only stepped', async ({ page, isMobil
   await expect(width).toHaveValue('24');
 });
 
-test('nothing under 6 is picked, and an estimated score is marked', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'the rules are shared; the desktop page shows the explanation');
-  await page.goto('/tv/75?budget=600');
-  await expect(page.getByText(/Nothing here scores 6 or higher/).filter({ visible: true })).toBeVisible();
-  await expect(page.locator('article').filter({ visible: true })).toHaveCount(0);
-  await expect(page.getByText(/≈ means nobody has published a brightness measurement/).filter({ visible: true })).toBeVisible();
+test('TV picks come in three tiers: OLED and RGB, then Mini-LED, then regular 4K', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'the rules are shared; phones tag the same picks in one list');
+  await page.goto('/tv/65');
+  const tier = (name: RegExp) => page.getByRole('region', { name }).filter({ visible: true });
+  const top = tier(/^Best picture: OLED and RGB/);
+  await expect(top.locator('article')).toHaveCount(2);
+  await expect(top.locator('article').nth(0)).toContainText('OLED');
+  await expect(top.locator('article').nth(1)).toContainText('RGB Mini-LED');
+  await expect(tier(/^Second tier: Mini-LED/).locator('article')).toHaveCount(2);
+  await expect(tier(/^Third tier: regular 4K/).locator('article')).toHaveCount(2);
 
-  // with no budget the cheap pick is one that still scores 6
-  await page.getByRole('button', { name: 'Any', exact: true }).click();
-  const spend = page.locator('article').filter({ visible: true }).filter({ hasText: 'Spend less' });
-  await expect(spend).toHaveCount(1);
-  const score = Number((await spend.innerText()).match(/Scores ([\d.]+) out of 10/)?.[1]);
-  expect(score).toBeGreaterThanOrEqual(6);
+  // a tight budget leaves only the tiers that have something in it
+  await page.getByRole('button', { name: 'Up to $600' }).click();
+  await expect(top).toHaveCount(0);
+  await expect(tier(/^Third tier: regular 4K/).locator('article').first()).toBeVisible();
+  // a TV with no published brightness measurement keeps its estimate mark
+  await expect(page.getByText(/≈ means nobody has published a brightness measurement/).filter({ visible: true })).toBeVisible();
 });
 
 test('about, scoring and privacy pages, linked from the footer in both languages', async ({ page }) => {

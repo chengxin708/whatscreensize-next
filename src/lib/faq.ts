@@ -6,7 +6,7 @@
 import { formatDistance, formatDistanceRange, type Lang } from '@/lib/i18n/copy';
 import { fovForDiagonal, idealDistanceRange, sizeFit, tvSizeGuide } from '@/lib/calculators';
 import { formatUsd } from '@/lib/pricing/stats';
-import type { CompactTV, PickSet } from '@/lib/reco/recommend';
+import { TV_TIERS, type CompactTV, type TierPick, type TierPicks, type TvTier } from '@/lib/reco/recommend';
 
 export interface QA {
   q: string;
@@ -60,54 +60,55 @@ export function homeFaq(lang: Lang): QA[] {
       ];
 }
 
-/** "costs $1,399 at Best Buy today" / "has a launch price of $6,999" */
-function cost(tv: CompactTV, lang: Lang): string {
+/** "Samsung S90H OLED ($1,297 at Amazon)" */
+function priced(tv: CompactTV, lang: Lang): string {
+  if (tv.priceCents == null) return tv.name;
   const p = formatUsd(tv.priceCents);
-  if (tv.priceCents == null) return zh(lang) ? '价格暂缺' : 'has no price yet';
-  if (tv.priceIsMsrp) return zh(lang) ? `首发价 ${p}` : `has a launch price of ${p}`;
-  return zh(lang) ? `今天在 ${tv.retailer} 卖 ${p}` : `costs ${p} at ${tv.retailer} today`;
+  if (tv.priceIsMsrp) return zh(lang) ? `${tv.name}（首发价 ${p}）` : `${tv.name} (launch price ${p})`;
+  return zh(lang) ? `${tv.name}（${tv.retailer} 今天 ${p}）` : `${tv.name} (${p} at ${tv.retailer} today)`;
 }
 
-/** One-paragraph answer at the top of a size page; also used in FAQ. */
-export function sizeSummary(size: number, picks: PickSet<CompactTV>, lang: Lang): string {
-  const parts: string[] = [];
-  const { best, value, budget } = picks;
-  if (best) {
-    parts.push(
-      zh(lang)
-        ? `现在 ${size} 寸画质最好的是 ${best.name}，综合 ${best.score.toFixed(1)} 分，${cost(best, lang)}。`
-        : `The best ${size}-inch TV right now is the ${best.name}. It scores ${best.score.toFixed(1)} and ${cost(best, lang)}.`
-    );
-  }
-  if (value) {
-    parts.push(zh(lang) ? `最划算的是 ${value.name}，${cost(value, lang)}。` : `For the money, get the ${value.name}, which ${cost(value, lang)}.`);
-  }
-  if (budget) {
-    parts.push(
-      zh(lang)
-        ? `预算紧可以选 ${budget.name}，${cost(budget, lang)}。`
-        : `To spend less, the ${budget.name} is good enough for most rooms and ${cost(budget, lang)}.`
-    );
-  }
-  return parts.join(zh(lang) ? '' : ' ');
+function both(list: Array<TierPick<CompactTV>>, lang: Lang): string {
+  return list.map((p) => priced(p.tv, lang)).join(zh(lang) ? ' 和 ' : ' and the ');
 }
 
-export function sizeFaq(size: number, picks: PickSet<CompactTV>, lang: Lang): QA[] {
+/** One sentence per tier. */
+export function tierSentence(size: number, tier: TvTier, list: Array<TierPick<CompactTV>>, lang: Lang): string | null {
+  if (list.length === 0) return null;
+  const names = both(list, lang);
+  if (zh(lang)) {
+    return tier === 'top'
+      ? `现在 ${size} 寸画质最好的是 OLED 和 RGB Mini-LED 电视，主流款是 ${names}。`
+      : tier === 'mid'
+        ? `低一档是 Mini-LED：${names}。`
+        : `普通 4K 可以看 ${names}。`;
+  }
+  return tier === 'top'
+    ? `The best picture at ${size} inches comes from OLED and RGB Mini-LED TVs. The mainstream ${list.length > 1 ? 'picks are' : 'pick is'} the ${names}.`
+    : tier === 'mid'
+      ? `A tier down, in Mini-LED, get the ${names}.`
+      : `For a regular 4K TV, look at the ${names}.`;
+}
+
+/** One-paragraph answer under the picks on a size page. */
+export function sizeSummary(size: number, picks: TierPicks<CompactTV>, lang: Lang): string {
+  return TV_TIERS.map((tier) => tierSentence(size, tier, picks[tier], lang))
+    .filter(Boolean)
+    .join(zh(lang) ? '' : ' ');
+}
+
+export function sizeFaq(size: number, picks: TierPicks<CompactTV>, lang: Lang): QA[] {
   const r = idealDistanceRange(size);
   const out: QA[] = [];
-  if (picks.best) {
+  const top = tierSentence(size, 'top', picks.top, lang);
+  if (top) out.push({ q: zh(lang) ? `现在最好的 ${size} 寸电视是哪台？` : `What is the best ${size}-inch TV right now?`, a: top });
+  const mid = tierSentence(size, 'mid', picks.mid, lang);
+  if (mid) {
     out.push({
-      q: zh(lang) ? `现在最好的 ${size} 寸电视是哪台？` : `What is the best ${size}-inch TV right now?`,
-      a: sizeSummary(size, { best: picks.best, value: null, budget: null }, lang),
-    });
-  }
-  if (picks.value) {
-    const v = picks.value;
-    out.push({
-      q: zh(lang) ? `${size} 寸哪台最划算？` : `What is the best ${size}-inch TV for the money?`,
+      q: zh(lang) ? `${size} 寸有没有便宜一些又不差的？` : `What is a good ${size}-inch TV for less money?`,
       a: zh(lang)
-        ? `${v.name}，综合 ${v.score.toFixed(1)} 分，和最好的那台只差 1 分以内，${cost(v, lang)}。`
-        : `The ${v.name}. It scores ${v.score.toFixed(1)}, within a point of the best, and ${cost(v, lang)}.`,
+        ? `有，Mini-LED 这一档：亮度高、有分区控光。${both(picks.mid, lang)}。`
+        : `A Mini-LED TV: bright, with local dimming. Get the ${both(picks.mid, lang)}.`,
     });
   }
   out.push({

@@ -4,7 +4,7 @@
  */
 import type { TVListing } from '@/lib/catalog/listings';
 import type { PriceVerdict } from '@/lib/pricing/stats';
-import { brightnessMeasured, choosePicks, overallScore, type FamilySpecs, type SubScores, type UseCase } from './scoring';
+import { brightnessMeasured, isOled, overallScore, type FamilySpecs, type SubScores, type UseCase } from './scoring';
 import type { StandInfo } from './standFit';
 
 export interface CompactTV {
@@ -71,23 +71,85 @@ export function rankFor<T extends { scores: SubScores; priceCents: number | null
     .sort((a, b) => b.score - a.score || (a.priceCents ?? Infinity) - (b.priceCents ?? Infinity));
 }
 
-export interface PickSet<T> {
-  best: Ranked<T> | null;
-  value: Ranked<T> | null;
-  budget: Ranked<T> | null;
+/* ------------------------------------------------------------------ */
+/* Picks by display technology                                         */
+/* ------------------------------------------------------------------ */
+
+/** What makes the picture: self-lit pixels, an RGB Mini-LED backlight, an ordinary Mini-LED backlight, or plain LED. */
+export type TvKind = 'oled' | 'rgb' | 'miniled' | 'led';
+
+export function tvKind(s: FamilySpecs): TvKind {
+  if (isOled(s.panel_type)) return 'oled';
+  if (s.panel_type === 'Mini-LED') return s.rgb_backlight ? 'rgb' : 'miniled';
+  return 'led';
 }
 
-export function picksFor<T extends { slug: string; specs: FamilySpecs; scores: SubScores; priceCents: number | null }>(
-  items: T[],
-  use: UseCase,
-  budgetCents?: number | null
-): PickSet<T> {
-  const ranked = rankFor(items, use);
-  // choosePicks works on numeric ids; map slugs to positions
-  const withIds = ranked.map((r, i) => ({ ...r, id: i, estimated: !brightnessMeasured(r.specs) }));
-  const p = choosePicks(withIds, budgetCents);
-  const back = (x: (typeof withIds)[number] | null) => (x ? ranked[x.id] : null);
-  return { best: back(p.best), value: back(p.value), budget: back(p.budget) };
+/**
+ * Three tiers, the way the shelves are arranged: OLED and RGB for the best picture,
+ * Mini-LED (Neo QLED and the like) below them, regular 4K at the bottom.
+ */
+export const TV_TIERS = ['top', 'mid', 'basic'] as const;
+export type TvTier = (typeof TV_TIERS)[number];
+export const TIER_OF_KIND: Record<TvKind, TvTier> = { oled: 'top', rgb: 'top', miniled: 'mid', led: 'basic' };
+
+export interface TierPick<T> {
+  tv: Ranked<T>;
+  kind: TvKind;
+}
+export type TierPicks<T> = Record<TvTier, Array<TierPick<T>>>;
+
+/** How far below the best of its kind the mainstream pick may score. */
+export const MAINSTREAM_GAP = 1.0;
+
+type Pickable = { slug: string; brand: string; specs: FamilySpecs; scores: SubScores; priceCents: number | null; priceIsMsrp: boolean };
+
+/**
+ * The mainstream model of a group: not the flagship, the one most people should buy. Among
+ * the models a store sells today (failing that, those with a launch price), and among those with
+ * a measured brightness (failing that, any), it is the cheapest that scores within a point of the best.
+ */
+export function mainstream<T extends Pickable>(group: Ranked<T>[]): Ranked<T> | null {
+  // a pick has to have a price: one a store is asking today, failing that the launch price
+  const priced = group.filter((t) => t.priceCents != null);
+  if (priced.length === 0) return null;
+  const sold = priced.filter((t) => !t.priceIsMsrp);
+  let pool = sold.length > 0 ? sold : priced;
+  const measured = pool.filter((t) => brightnessMeasured(t.specs));
+  if (measured.length > 0) pool = measured;
+  const best = pool.reduce((a, b) => (b.score > a.score ? b : a));
+  return (
+    pool
+      .filter((t) => t.score >= best.score - MAINSTREAM_GAP)
+      .sort((a, b) => (a.priceCents ?? Infinity) - (b.priceCents ?? Infinity) || b.score - a.score)[0] ?? null
+  );
+}
+
+/**
+ * Up to two picks per tier. Top: the mainstream OLED and the mainstream RGB TV (two of one kind,
+ * from different brands, when the other kind isn't made at this size). Mid and basic: the
+ * mainstream model, then the mainstream model from another brand.
+ */
+export function tierPicksFor<T extends Pickable>(items: T[], use: UseCase, budgetCents?: number | null): TierPicks<T> {
+  let ranked = rankFor(items, use);
+  if (budgetCents) ranked = ranked.filter((t) => t.priceCents != null && t.priceCents <= budgetCents);
+  const ofKind = (k: TvKind) => ranked.filter((t) => tvKind(t.specs) === k);
+  const two = (group: Ranked<T>[]): Ranked<T>[] => {
+    const first = mainstream(group);
+    if (!first) return [];
+    const second = mainstream(group.filter((t) => t.brand !== first.brand));
+    return second ? [first, second] : [first];
+  };
+  const tag = (kind: TvKind) => (tv: Ranked<T>): TierPick<T> => ({ tv, kind });
+
+  const oled = mainstream(ofKind('oled'));
+  const rgb = mainstream(ofKind('rgb'));
+  const top: Array<TierPick<T>> =
+    oled && rgb
+      ? [tag('oled')(oled), tag('rgb')(rgb)]
+      : oled
+        ? two(ofKind('oled')).map(tag('oled'))
+        : two(ofKind('rgb')).map(tag('rgb'));
+  return { top, mid: two(ofKind('miniled')).map(tag('miniled')), basic: two(ofKind('led')).map(tag('led')) };
 }
 
 export const BUDGET_STEPS_USD = [600, 1000, 1500, 2500] as const;

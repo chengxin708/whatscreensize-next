@@ -2,7 +2,7 @@ import { allMonitors, availableSizes, listingsForSize, pricesUpdatedAt } from '@
 import { listGuides } from '@/lib/guides';
 import { DISTANCE_FEET, distanceSlug } from '@/lib/faq';
 import { tvSizeGuide } from '@/lib/calculators';
-import { picksFor, toCompact } from '@/lib/reco/recommend';
+import { TV_TIERS, tierPicksFor, toCompact } from '@/lib/reco/recommend';
 import { formatUsd } from '@/lib/pricing/stats';
 import { absolute, BRAND } from '@/lib/seo';
 
@@ -27,13 +27,17 @@ export function GET() {
       return `- [What size TV for ${ft} feet](${absolute(`/tv-size/${distanceSlug(ft)}`)}): ${g.recommended} inches (${g.immersive} inches for a cinema feel)`;
     }),
     '',
-    '## Best TVs by size (all-round ranking)',
+    '## Best TVs by size (mainstream picks in three tiers, all-round ranking)',
   ];
   for (const { size, count } of availableSizes(3)) {
-    const p = picksFor(listingsForSize(size).map(toCompact), 'everyday');
-    const fmt = (k: 'best' | 'value' | 'budget', label: string) =>
-      p[k] ? `${label}: ${p[k]!.name} (${p[k]!.priceIsMsrp ? 'launch price ' : ''}${formatUsd(p[k]!.priceCents)})` : null;
-    const picks = [fmt('best', 'best picture'), fmt('value', 'best value'), fmt('budget', 'spend less')].filter(Boolean).join('; ');
+    const p = tierPicksFor(listingsForSize(size).map(toCompact), 'everyday');
+    const label = { top: 'best picture (OLED and RGB)', mid: 'second tier (Mini-LED)', basic: 'third tier (regular 4K)' };
+    const picks = TV_TIERS.filter((tier) => p[tier].length > 0)
+      .map(
+        (tier) =>
+          `${label[tier]}: ${p[tier].map(({ tv }) => `${tv.name} (${tv.priceIsMsrp ? 'launch price ' : ''}${formatUsd(tv.priceCents)})`).join(', ')}`
+      )
+      .join('; ');
     lines.push(`- [Best ${size}-inch TVs](${absolute(`/tv/${size}`)}), ${count} TVs tracked. ${picks}`);
   }
   lines.push(

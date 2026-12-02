@@ -4,7 +4,8 @@ import { hrefFor } from '@/lib/i18n/paths';
 import { monitorProsCons, type RankedMonitor } from '@/lib/reco/monitorPicks';
 import type { MonitorUse } from '@/lib/reco/monitorScoring';
 import { PriceBlock, ProsCons } from '@/components/tv/PriceBits';
-import type { PickKind } from '@/components/tv/PickRow';
+
+export type PickKind = 'best' | 'value' | 'budget';
 
 export function MonitorPickRow({
   t,

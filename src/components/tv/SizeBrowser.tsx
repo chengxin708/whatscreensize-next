@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
-import { PickRow, type PickKind } from './PickRow';
+import { TierSection } from './TierPicks';
 import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
 import { hrefFor, tvModelPath } from '@/lib/i18n/paths';
 import { TvBar } from '@/components/phone/FlowBars';
@@ -11,13 +11,15 @@ import { sizeFit } from '@/lib/calculators';
 import { flowQuery } from '@/lib/flow';
 import { useTvFlow } from '@/lib/useFlow';
 import { formatUsd } from '@/lib/pricing/stats';
-import { BUDGET_STEPS_USD, picksFor, rankFor, type CompactTV } from '@/lib/reco/recommend';
+import { BUDGET_STEPS_USD, TV_TIERS, rankFor, tierPicksFor, type CompactTV, type TvTier } from '@/lib/reco/recommend';
 import { USE_CASES, brightnessMeasured } from '@/lib/reco/scoring';
 import { standFit, type FitStatus } from '@/lib/reco/standFit';
 
 const FIT_DOT: Record<FitStatus, string> = { fits: 'bg-deal', tight: 'bg-tape', no: 'bg-high', unknown: '' };
 
-/** Step ②: pick a model at this size — filters, three picks, and every TV, each leading to step ③. */
+const TIER_TAG: Record<TvTier, 'best' | 'value' | 'budget'> = { top: 'best', mid: 'value', basic: 'budget' };
+
+/** Step ②: pick a model at this size: filters, the picks in three tiers, and every TV, each leading to step ③. */
 export function SizeBrowser({
   lang,
   size,
@@ -42,8 +44,9 @@ export function SizeBrowser({
   const pool = brand ? tvs.filter((tv) => tv.brand === brand) : tvs;
   const budgetCents = flow.budget ? flow.budget * 100 : null;
 
-  const picks = useMemo(() => picksFor(pool, flow.use, budgetCents), [pool, flow.use, budgetCents]);
-  const kinds = (['best', 'value', 'budget'] as PickKind[]).filter((k) => picks[k]);
+  // OLED and RGB first, Mini-LED second, regular 4K third; up to two mainstream models in each
+  const tiers = useMemo(() => tierPicksFor(pool, flow.use, budgetCents), [pool, flow.use, budgetCents]);
+  const picked = TV_TIERS.flatMap((tier) => tiers[tier].map((p) => ({ ...p, tier })));
   const ranked = useMemo(
     () => rankFor(pool, flow.use).filter((tv) => !budgetCents || (tv.priceCents != null && tv.priceCents <= budgetCents)),
     [pool, flow.use, budgetCents],
@@ -66,13 +69,9 @@ export function SizeBrowser({
     };
   })();
 
-  // phones, screen two: one ranked list, the three picks first, re-ranked as soon as the use changes
-  const pickOf = new Map<string, 'best' | 'value' | 'budget'>();
-  for (const k of kinds) if (!pickOf.has(picks[k]!.slug)) pickOf.set(picks[k]!.slug, k);
-  const ordered = [
-    ...kinds.map((k) => picks[k]!).filter((tv, i, list) => list.findIndex((x) => x.slug === tv.slug) === i),
-    ...ranked.filter((tv) => !pickOf.has(tv.slug)),
-  ];
+  // phones, screen two: one ranked list, the picks first in tier order, re-ranked as soon as the use changes
+  const pickOf = new Map(picked.map((p) => [p.tv.slug, p]));
+  const ordered = [...picked.map((p) => p.tv), ...ranked.filter((tv) => !pickOf.has(tv.slug))];
   const rows: RankRow[] = ordered.map((tv) => {
     const fit = fitOf(tv);
     return {
@@ -85,7 +84,8 @@ export function SizeBrowser({
       estimated: !brightnessMeasured(tv.specs),
       priceCents: tv.priceCents,
       priceSub: tv.priceIsMsrp ? t.model.msrp : (tv.retailer ?? ''),
-      pick: pickOf.get(tv.slug),
+      pick: pickOf.has(tv.slug) ? TIER_TAG[pickOf.get(tv.slug)!.tier] : undefined,
+      pickLabel: pickOf.has(tv.slug) ? t.tiers.tag[pickOf.get(tv.slug)!.kind] : undefined,
     };
   });
   const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -214,21 +214,17 @@ export function SizeBrowser({
           </div>
 
           <section className="mt-8" aria-label={t.home.picksTitle(size)}>
-            {kinds.length === 0 && (
-              <p className="py-8 text-[17px] text-ink-2 border-t border-line max-w-[62ch]">
-                {ranked.length > 0 ? t.pick.noneGood(t.use[flow.use]) : t.flow.noMatch}
-              </p>
-            )}
-            {kinds.map((k) => (
-              <PickRow
-                key={k}
+            {picked.length === 0 && <p className="py-8 text-[17px] text-ink-2 border-t border-line max-w-[62ch]">{t.flow.noMatch}</p>}
+            {TV_TIERS.filter((tier) => tiers[tier].length > 0).map((tier) => (
+              <TierSection
+                key={tier}
                 t={t}
                 lang={lang}
-                kind={k}
-                tv={picks[k]!}
+                tier={tier}
+                picks={tiers[tier]}
                 useLabel={t.use[flow.use]}
-                standStatus={fitOf(picks[k]!)}
-                chooseHref={chooseHref(picks[k]!)}
+                fitOf={fitOf}
+                hrefOf={chooseHref}
               />
             ))}
           </section>

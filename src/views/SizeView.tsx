@@ -6,7 +6,7 @@ import { RememberSize } from '@/components/site/RememberSize';
 import { copyFor, formatCheckedAt, formatDistanceRange, monthLabel, type Lang } from '@/lib/i18n/copy';
 import { availableSizes, listingsNearSize, pricesUpdatedAt } from '@/lib/catalog/data';
 import { idealDistanceRange } from '@/lib/calculators';
-import { picksFor, toCompact } from '@/lib/reco/recommend';
+import { tierPicksFor, toCompact } from '@/lib/reco/recommend';
 import { overallScore } from '@/lib/reco/scoring';
 import { Faq } from '@/components/seo/Faq';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -23,7 +23,7 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
   const range = idealDistanceRange(size);
   const checked = formatCheckedAt(pricesUpdatedAt(), lang);
   const compact = items.map(toCompact).map((c) => (c.size === size ? c : { ...c, name: `${c.name} (${c.size}")` }));
-  const picks = picksFor(compact, 'everyday');
+  const picks = tierPicksFor(compact, 'everyday');
   const summary = sizeSummary(size, picks, lang);
   const faq = sizeFaq(size, picks, lang);
   const ranked = [...items].sort((a, b) => overallScore(b.scores, 'everyday') - overallScore(a.scores, 'everyday'));

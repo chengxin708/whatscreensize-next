@@ -31,15 +31,23 @@ describe('distance pages', () => {
 });
 
 describe('size summary', () => {
-  it('says where today’s price comes from, or that it is a launch price', () => {
+  it('names the picks tier by tier, with where today’s price comes from or that it is a launch price', () => {
     const s = sizeSummary(
       65,
-      { best: tv({}), value: tv({ name: 'Brand Y', priceIsMsrp: true, priceCents: 99999 }), budget: null },
+      {
+        top: [
+          { tv: tv({}), kind: 'oled' },
+          { tv: tv({ name: 'Brand Y', priceIsMsrp: true, priceCents: 99999 }), kind: 'rgb' },
+        ],
+        mid: [{ tv: tv({ name: 'Brand Z', priceCents: 79800, retailer: 'Amazon' }), kind: 'miniled' }],
+        basic: [],
+      },
       'en'
     );
-    expect(s).toContain('costs $1,400 at Best Buy today');
-    expect(s).toContain('has a launch price of $1,000');
-    expect(s).not.toMatch(/\(\s*score[^)]*\(/); // no nested parentheses
+    expect(s).toContain('comes from OLED and RGB Mini-LED TVs');
+    expect(s).toContain('Brand X1 ($1,400 at Best Buy today) and the Brand Y (launch price $1,000)');
+    expect(s).toContain('A tier down, in Mini-LED, get the Brand Z ($798 at Amazon today).');
+    expect(s).not.toContain('regular 4K'); // an empty tier says nothing
   });
 });
 

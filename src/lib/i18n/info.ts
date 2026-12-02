@@ -85,22 +85,23 @@ const en: Record<InfoPage, InfoDoc> = {
       {
         heading: 'When a measurement is missing',
         body: [
-          'Some TVs have no published brightness measurement yet. Their brightness is then estimated from the low end of what their panel type and tier usually reach, the score is marked with ≈, and the TV is not eligible for a pick. It stays in the full list.',
-          'The same goes for monitors under Photo and video when the maker does not publish the color gamut.',
+          'Some TVs have no published brightness measurement yet. Their brightness is then estimated from the low end of what their panel type and tier usually reach, and the score is marked with ≈. A TV with a measurement is always picked ahead of one without.',
+          'For monitors under Photo and video, a monitor whose maker does not publish the color gamut is scored on a guess from the panel type and is not picked.',
         ],
       },
       {
-        heading: 'The three picks',
+        heading: 'How TVs are picked',
         body: [
-          'Best picture (Top pick, for monitors) is the highest score for your use within your budget. Best value is the cheapest model that scores within one point of the best. Spend less is the cheapest model that still scores 6 or higher, shown when it costs at least 10% less than the value pick.',
-          'A model that scores under 6 for your use is never picked, however cheap it is. If nothing reaches 6, the page says so and shows the list without picks.',
+          'TVs are shown in three tiers, by what makes the picture. Best picture is OLED, whose pixels light themselves, and RGB Mini-LED, whose backlight mixes red, green and blue. The second tier is Mini-LED, which is what Neo QLED and similar names mean. The third tier is regular 4K with an ordinary LED backlight.',
+          'Each tier shows up to two mainstream models: not the most expensive one, but the cheapest that scores within one point of the best of its kind, among the models a store sells today. The top tier shows one OLED and one RGB TV; the other two show two brands. The full list under the picks ranks every TV by score, flagships included.',
         ],
       },
       {
-        heading: 'Monitor scores',
+        heading: 'Monitor scores and picks',
         body: [
           'Sharpness depends on how far you sit: a 20/20 eye stops telling pixels apart at one arc-minute, which sets the pixel density you need at your distance. The other parts are motion (refresh rate), contrast (panel type), HDR (peak brightness), color (DCI-P3 coverage), connections (USB-C power and a built-in KVM) and screen space (resolution).',
           'For Work and coding, OLED monitors lose 0.7 points: a taskbar that never moves can burn in over years, and text shows slight color fringing.',
+          'Monitors get three picks. Top pick is the highest score for your use within your budget. Best value is the cheapest monitor within one point of it. Spend less is the cheapest that still scores 6 or higher, shown when it costs at least 10% less than the value pick. Nothing under 6 is picked.',
         ],
         table: 'monitorWeights',
       },
@@ -210,22 +211,23 @@ const zh: Record<InfoPage, InfoDoc> = {
       {
         heading: '缺少测量数据时',
         body: [
-          '有些电视还没有公开的亮度实测。这时亮度按同类面板、同档机型通常能达到的下限来估，分数前标 ≈，并且这台电视不进推荐，但仍在完整列表里。',
-          '显示器在“修图剪片”用途下也一样：厂商没有公布色域的，色彩一项是估的，不进推荐。',
+          '有些电视还没有公开的亮度实测。这时亮度按同类面板、同档机型通常能达到的下限来估，分数前标 ≈。推荐时，有实测的型号优先。',
+          '显示器在“修图剪片”用途下，厂商没有公布色域的，色彩一项是按面板类型估的，不进推荐。',
         ],
       },
       {
-        heading: '三台推荐',
+        heading: '电视怎么推荐',
         body: [
-          '“画质最好”（显示器叫“首选”）是预算内按你的用途得分最高的一台。“最划算”是分数与最好那台相差 1 分以内、价格最低的一台。“省钱之选”是仍然达到 6 分、价格最低的一台，并且要比“最划算”那台便宜至少 10% 才会出现。',
-          '按你的用途不到 6 分的型号，再便宜也不推荐。如果没有一台到 6 分，页面会直接说明，只列出清单，不给推荐。',
+          '电视按成像方式分三档。画质最好的一档是 OLED（像素自己发光）和 RGB Mini-LED（背光直接混出红绿蓝）。第二档是 Mini-LED，Neo QLED 这类名字说的就是它。第三档是普通 LED 背光的普通 4K。',
+          '每档最多推荐两台主流款：不是最贵的那台，而是在商店今天有售的型号里，分数与同类最好的相差 1 分以内、价格最低的那台。第一档 OLED 和 RGB 各一台，另外两档各选两个品牌。推荐下面的完整列表按分数排列，旗舰机型也在里面。',
         ],
       },
       {
-        heading: '显示器评分',
+        heading: '显示器评分和推荐',
         body: [
           '清晰度取决于你坐多远：正常视力在 1 角分以内分辨不出相邻像素，由此算出你的距离需要的像素密度。其他分项是流畅度（刷新率）、对比度（面板类型）、HDR（峰值亮度）、色彩（DCI-P3 色域）、接口（USB-C 供电和内置 KVM）、桌面空间（分辨率）。',
           '在“办公和写代码”用途下，OLED 显示器扣 0.7 分：常年不动的任务栏可能烧屏，文字边缘有轻微彩边。',
+          '显示器给三台推荐。“首选”是预算内按你的用途得分最高的一台。“最划算”是分数与它相差 1 分以内、价格最低的一台。“省钱之选”是仍然达到 6 分、价格最低的一台，并且要比“最划算”那台便宜至少 10% 才会出现。不到 6 分的不推荐。',
         ],
         table: 'monitorWeights',
       },

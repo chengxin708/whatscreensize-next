@@ -26,6 +26,7 @@ export interface TVListing extends PricedFields {
 export function familySpecs(f: CatalogFamily): FamilySpecs {
   return {
     panel_type: f.panel,
+    rgb_backlight: f.backlight === 'rgb',
     tier: f.tier,
     native_refresh_hz: f.refreshHz,
     hdmi21_ports: f.hdmi21,

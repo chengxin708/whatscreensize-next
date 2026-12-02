@@ -35,6 +35,8 @@ export interface CatalogFamily {
   year: number;
   tier: 'flagship' | 'premium' | 'mid' | 'budget';
   panel: 'OLED' | 'QD-OLED' | 'Mini-LED' | 'LED';
+  /** Mini-LED only: red, green and blue LEDs behind the panel instead of white or blue ones */
+  backlight?: 'rgb' | null;
   panelDetail?: string | null;
   refreshHz: number | null;
   hdmi21: number | null;

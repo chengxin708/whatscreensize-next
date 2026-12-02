@@ -11,6 +11,8 @@ export type Tier = 'flagship' | 'premium' | 'mid' | 'budget';
 
 export interface FamilySpecs {
   panel_type: string;
+  /** Mini-LED with an RGB backlight */
+  rgb_backlight?: boolean;
   tier: string;
   native_refresh_hz: number | null;
   hdmi21_ports: number | null;

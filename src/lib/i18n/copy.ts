@@ -66,6 +66,21 @@ const en = {
     sports: 'Sports',
   } satisfies Record<UseCase, string>,
 
+  tiers: {
+    title: {
+      top: 'Best picture: OLED and RGB',
+      mid: 'Second tier: Mini-LED',
+      basic: 'Third tier: regular 4K',
+    },
+    why: {
+      top: 'OLED pixels light themselves, and an RGB Mini-LED backlight mixes pure red, green and blue: the best contrast and color you can buy today.',
+      mid: 'Neo QLED and other Mini-LED TVs: bright, with local dimming, for a good deal less.',
+      basic: 'An ordinary LED backlight. Fine for everyday TV in a normal room, but clearly dimmer and flatter than the two tiers above.',
+    },
+    kind: { oled: 'OLED', rgb: 'RGB Mini-LED', miniled: 'Mini-LED', led: 'Regular 4K' },
+    tag: { oled: 'OLED', rgb: 'RGB', miniled: 'Mini-LED', led: '4K' },
+  },
+
   pick: {
     best: 'Best picture',
     value: 'Best value',
@@ -115,7 +130,7 @@ const en = {
     processing: 'Processing',
     outOf: 'out of 10',
     method: 'Scores come from published specs and lab measurements: panel type, dimming zones, peak brightness, refresh rate and HDMI 2.1 ports. They are weighted by what you watch.',
-    estNote: '≈ means nobody has published a brightness measurement for that TV yet, so that part of its score is an estimate from its class. We only pick TVs with a measured brightness and a score of 6 or higher.',
+    estNote: '≈ means nobody has published a brightness measurement for that TV yet, so that part of its score is an estimate from its class. A TV with a measurement is always picked ahead of one without.',
     brightnessEst: 'Brightness is an estimate from this TV’s class: no lab measurement is published yet.',
     estimated: (score: string) => `about ${score}, partly estimated`,
   },
@@ -569,6 +584,21 @@ const zh: Copy = {
     sports: '看体育',
   },
 
+  tiers: {
+    title: {
+      top: '画质最好：OLED 和 RGB',
+      mid: '第二档：Mini-LED',
+      basic: '第三档：普通 4K',
+    },
+    why: {
+      top: 'OLED 的像素自己发光，RGB Mini-LED 的背光直接混出纯净的红绿蓝：这是现在能买到的最好的对比度和色彩。',
+      mid: 'Neo QLED 这类 Mini-LED 电视：亮度高，有分区控光，价格低不少。',
+      basic: '普通 LED 背光。在一般的房间里日常看节目够用，但亮度和对比度明显不如上面两档。',
+    },
+    kind: { oled: 'OLED', rgb: 'RGB Mini-LED', miniled: 'Mini-LED', led: '普通 4K' },
+    tag: { oled: 'OLED', rgb: 'RGB', miniled: 'Mini-LED', led: '4K' },
+  },
+
   pick: {
     best: '画质最好',
     value: '最划算',
@@ -618,7 +648,7 @@ const zh: Copy = {
     processing: '画面处理',
     outOf: '满分 10',
     method: '评分依据公开规格和实验室测量：面板类型、背光分区、峰值亮度、刷新率和 HDMI 2.1 接口数，再按你的用途加权。',
-    estNote: '≈ 表示这台电视还没有公开的亮度实测，亮度这一项是按同档机型估的。只有实测过亮度、并且得分 6 分以上的电视才会进推荐。',
+    estNote: '≈ 表示这台电视还没有公开的亮度实测，亮度这一项是按同档机型估的。推荐时，有实测的型号优先。',
     brightnessEst: '亮度是按同档机型估的：这台还没有公开的实验室实测。',
     estimated: (score: string) => `约 ${score} 分，部分为估算`,
   },

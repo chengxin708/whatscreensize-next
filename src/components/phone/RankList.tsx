@@ -20,6 +20,8 @@ export interface RankRow {
   priceCents: number | null;
   priceSub: string;
   pick?: PickTag;
+  /** what the tag says, when it is not the pick's own name (TVs: OLED, RGB, Mini-LED, 4K) */
+  pickLabel?: string;
 }
 
 const TAG: Record<PickTag, string> = {
@@ -138,13 +140,13 @@ export function RankList({
         <li key={r.key} className="border-b border-line">
           <Link
             href={r.href}
-            className="grid min-h-[62px] grid-cols-[50px_minmax(0,1fr)_auto_72px] items-center gap-x-2 px-3.5 py-2 no-underline"
+            className="grid min-h-[62px] grid-cols-[58px_minmax(0,1fr)_auto_72px] items-center gap-x-2 px-3.5 py-2 no-underline"
           >
             {r.pick ? (
               <span
-                className={`justify-self-start whitespace-nowrap rounded-full px-2 py-0.5 text-[13px] font-bold leading-snug ${TAG[r.pick]}`}
+                className={`justify-self-start whitespace-nowrap rounded-full py-0.5 font-bold leading-snug ${r.pickLabel && r.pickLabel.length > 5 ? 'px-1.5 text-[11px]' : 'px-2 text-[13px]'} ${TAG[r.pick]}`}
               >
-                {tags[r.pick]}
+                {r.pickLabel ?? tags[r.pick]}
               </span>
             ) : (
               <span className="num pl-2 text-[14px] font-semibold text-ink-3">{i + 1}</span>
