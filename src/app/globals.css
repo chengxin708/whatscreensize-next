@@ -81,17 +81,16 @@ html:lang(zh-CN) body {
   font-variant-numeric: tabular-nums;
 }
 
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-}
-p {
-  text-wrap: pretty;
-}
-
-/* in the base layer, so a colour utility on a link (text-white on a dark chip) still wins */
+/* in the base layer, so utilities still win: text-white on a dark chip, truncate on a paragraph */
 @layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
   a {
     color: inherit;
   }
@@ -154,13 +153,56 @@ p {
 }
 
 /*
- * Phones: the buying flow runs full screen, like an app. A page that renders an
- * .app-mode block (wizard, results, model) hides the site header; its own top bar
- * carries back, the step and a menu with the site sections.
+ * Phones and small tablets (under 1024px): the buying flow runs full screen, as three
+ * screens: how big, which one, worth it. A page that renders an .app-mode block hides the
+ * site header; the screen's own top bar carries the sections menu and the three steps.
  */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   html:has(.app-mode) .site-header {
     display: none;
+  }
+}
+/* in the components layer, so lg:hidden on the same element still wins from 1024px up */
+@layer components {
+  /* out to the viewport edges, past <main>'s side padding */
+  .bleed {
+    margin-inline: -1.25rem;
+  }
+  @media (min-width: 768px) {
+    .bleed {
+      margin-inline: -2rem;
+    }
+  }
+  /*
+   * Screen one, laid out like a camera: the preview takes whatever height is left, the
+   * controls below it have fixed heights, so the main button is on screen at any size.
+   * Designed from the shortest viewport up (a Z Fold cover with browser bars: 416 x 548).
+   */
+  .cam {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 48px minmax(160px, 1fr) 52px 156px 72px;
+    grid-template-areas: "bar" "view" "tabs" "dial" "go";
+    height: 100vh;
+    height: 100svh;
+    min-height: 488px;
+    background: var(--color-panel);
+  }
+  .cam-bar { grid-area: bar; }
+  .cam-view { grid-area: view; }
+  .cam-tabs { grid-area: tabs; }
+  .cam-dial { grid-area: dial; }
+  .cam-go { grid-area: go; }
+  /* wide enough for two panes (an unfolded Fold, a phone on its side, a small tablet) */
+  @media (min-width: 640px) {
+    .cam {
+      grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+      grid-template-rows: 48px 52px 156px minmax(0, 1fr) 72px;
+      grid-template-areas: "view bar" "view tabs" "view dial" "view ." "view go";
+      height: min(100vh, 720px);
+      height: min(100svh, 720px);
+      min-height: 328px;
+    }
   }
 }
 .no-scrollbar {

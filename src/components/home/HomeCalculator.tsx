@@ -5,11 +5,10 @@ import Link from 'next/link';
 import { TapeMeasure } from '@/components/measure/TapeMeasure';
 import { RoomScene } from '@/components/measure/RoomScene';
 import { StepBar } from '@/components/flow/StepBar';
-import { WizardFrame, goWizard, useWizardStep } from '@/components/flow/Wizard';
-import { RulerPicker } from '@/components/measure/RulerPicker';
+import { TvSizeScreen, type SizePick } from '@/components/phone/TvSizeScreen';
 import { StandPicker } from './StandPicker';
 import { rememberSize } from '@/components/site/NavLinks';
-import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
+import { copyFor, formatDistance, type Lang } from '@/lib/i18n/copy';
 import { hrefFor, tvSizePath } from '@/lib/i18n/paths';
 import { DEFAULT_DISTANCE_M, STANDARD_STAND_IN, fovForDiagonal, tvSizeGuide, tvWidthIn } from '@/lib/calculators';
 import { flowQuery } from '@/lib/flow';
@@ -28,6 +27,7 @@ function nearestAvailable(size: number, sizes: number[]): number {
 }
 
 const QUICK_SIZES = [43, 50, 55, 65, 75, 85, 98, 115];
+const PICK_KEY = 'wss-tv-pick';
 const TONE_DOT = { good: 'bg-deal', warn: 'bg-tape', bad: 'bg-high' } as const;
 
 /** Step ①: how far you sit → what size, and where it will go. */
@@ -36,7 +36,18 @@ export function HomeCalculator({ lang, sizes }: Props) {
   const { flow, update, ready } = useTvFlow();
   const meters = flow.d ?? DEFAULT_DISTANCE_M;
   const unit = flow.u;
-  const [choice, setChoice] = useState<'recommended' | 'immersive'>('recommended');
+  // the size shown: what we recommend, the bigger cinema option, or (phones) one picked by hand
+  const [choice, setChoice] = useState<SizePick>('recommended');
+  // kept for the visit, so coming back from the list shows the size you went there with
+  useEffect(() => {
+    const v = sessionStorage.getItem(PICK_KEY);
+    if (v === 'immersive') setChoice('immersive');
+    else if (Number(v) > 0) setChoice(Number(v));
+  }, []);
+  const pickSize = useCallback((p: SizePick) => {
+    setChoice(p);
+    sessionStorage.setItem(PICK_KEY, String(p));
+  }, []);
 
   // Chinese visitors start in metric unless they already chose
   useEffect(() => {
@@ -72,7 +83,12 @@ export function HomeCalculator({ lang, sizes }: Props) {
   }, [writeUrl]);
 
   const guide = useMemo(() => tvSizeGuide(meters), [meters]);
-  const wanted = choice === 'immersive' && guide.immersive !== guide.recommended ? guide.immersive : guide.recommended;
+  const wanted =
+    typeof choice === 'number'
+      ? choice
+      : choice === 'immersive' && guide.immersive !== guide.recommended
+        ? guide.immersive
+        : guide.recommended;
   const size = nearestAvailable(wanted, sizes);
   const fov = Math.round(fovForDiagonal(meters, wanted));
   const distLabel = formatDistance(meters, unit, lang);
@@ -86,7 +102,7 @@ export function HomeCalculator({ lang, sizes }: Props) {
   const standNote = balanceNote(t, { size: wanted, tvWidthIn: tvWidthIn(wanted), standIn, place: flow.place, unit, lang });
 
   const carry = flowQuery({ ...flow, d: meters, u: unit });
-  const other = choice === 'recommended' ? guide.immersive : guide.recommended;
+  const other = wanted === guide.recommended ? guide.immersive : guide.recommended;
   const scene = (withCaption: boolean) => (
     <RoomScene
       distanceM={meters}
@@ -109,9 +125,8 @@ export function HomeCalculator({ lang, sizes }: Props) {
       <span>{standNote.text}</span>
     </p>
   );
-  const standPickerFor = (hideLabel: boolean) => (
+  const standPicker = (
     <StandPicker
-      hideLabel={hideLabel}
       t={t}
       unit={unit}
       place={flow.place}
@@ -121,9 +136,18 @@ export function HomeCalculator({ lang, sizes }: Props) {
       defaultIn={STANDARD_STAND_IN}
     />
   );
-  const standPicker = standPickerFor(false);
   const tape = (
-    <TapeMeasure meters={meters} onChange={(m) => update({ d: m })} unit={unit} onUnitChange={(u) => update({ u })} t={t} lang={lang} />
+    <TapeMeasure
+      meters={meters}
+      onChange={(m) => {
+        update({ d: m });
+        if (typeof choice === 'number') pickSize('recommended');
+      }}
+      unit={unit}
+      onUnitChange={(u) => update({ u })}
+      t={t}
+      lang={lang}
+    />
   );
   const quickSizes = (
     <ul className="seg">
@@ -137,192 +161,27 @@ export function HomeCalculator({ lang, sizes }: Props) {
     </ul>
   );
 
-  // phones: three screens here (distance, size, placement); use and budget follow on the size page
-  const screen = useWizardStep(['size', 'place'] as const, null);
-  const wizIndex = screen === 'size' ? 2 : screen === 'place' ? 3 : 1;
-  const metric = unit === 'metric';
-  const otherUnit = metric ? 'imperial' : 'metric';
-  const unitSwitch = (
-    <div className="seg" role="group" aria-label="Units">
-      <button type="button" aria-pressed={!metric} onClick={() => update({ u: 'imperial' })}>
-        {t.tape.unitImperialShort}
-      </button>
-      <button type="button" aria-pressed={metric} onClick={() => update({ u: 'metric' })}>
-        {t.tape.unitMetricShort}
-      </button>
-    </div>
-  );
-  const readout = (main: string, second: string) => (
-    <div className="flex items-end justify-between gap-3">
-      <p aria-live="polite" className="flex items-baseline gap-2.5">
-        <span className="cond num text-[52px] font-[840] leading-none">{main}</span>
-        <span className="num text-[15px] text-ink-3">{second}</span>
-      </p>
-      {unitSwitch}
-    </div>
-  );
-  const distanceRuler = metric ? (
-    <RulerPicker
-      min={90}
-      max={600}
-      step={5}
-      tickPx={12}
-      value={Math.round((meters * 100) / 5) * 5}
-      onChange={(v) => update({ d: v / 100 })}
-      major={(v) => v % 50 === 0}
-      mid={(v) => v % 10 === 0}
-      label={(v) => String(v / 100)}
-      ariaLabel={t.tape.label}
-      valueText={distLabel}
-    />
-  ) : (
-    <RulerPicker
-      min={36}
-      max={240}
-      step={1}
-      tickPx={10}
-      value={Math.round(meters * 39.3701)}
-      onChange={(v) => update({ d: v / 39.3701 })}
-      major={(v) => v % 12 === 0}
-      mid={(v) => v % 6 === 0}
-      label={(v) => String(v / 12)}
-      ariaLabel={t.tape.label}
-      valueText={distLabel}
-    />
-  );
-  const standShown = standIn ?? STANDARD_STAND_IN;
-  const standRuler = metric ? (
-    <RulerPicker
-      min={60}
-      max={305}
-      step={5}
-      tickPx={12}
-      value={Math.round((standShown * 2.54) / 5) * 5}
-      onChange={(v) => update({ stand: v / 2.54 })}
-      major={(v) => v % 50 === 0}
-      mid={(v) => v % 10 === 0}
-      label={(v) => String(v)}
-      ariaLabel={t.stand.width}
-      valueText={formatLength(standShown, unit, lang)}
-    />
-  ) : (
-    <RulerPicker
-      min={24}
-      max={120}
-      step={1}
-      tickPx={10}
-      value={Math.round(standShown)}
-      onChange={(v) => update({ stand: v })}
-      major={(v) => v % 12 === 0}
-      mid={(v) => v % 6 === 0}
-      label={(v) => String(v)}
-      ariaLabel={t.stand.width}
-      valueText={formatLength(standShown, unit, lang)}
-    />
-  );
-  const common = {
-    lang,
-    flowTitle: t.app.tvFlow,
-    index: wizIndex,
-    total: t.wiz.labels.length,
-    backLabel: t.wiz.back,
-    onBack: wizIndex > 1 ? () => window.history.back() : undefined,
-    preview: scene(false),
-  };
-  const sizeCard = (n: number, kind: 'recommended' | 'immersive') => {
-    const on = wanted === n;
-    return (
-      <button
-        type="button"
-        role="radio"
-        aria-checked={on}
-        onClick={() => setChoice(kind)}
-        className={`flex flex-col items-start rounded-[16px] bg-white p-4 text-left ${
-          on ? 'shadow-[inset_0_0_0_2px_var(--color-ink)]' : 'shadow-[inset_0_0_0_1px_var(--color-line)]'
-        }`}
-      >
-        <span className="cond num text-[48px] font-[840] leading-none">{n}&quot;</span>
-        <span className="mt-2 text-[16px] font-semibold">{kind === 'recommended' ? t.fit.ideal : t.fit.immersive}</span>
-        <span className="mt-1 text-[13px] leading-snug text-ink-2">
-          {(kind === 'recommended' ? t.wiz.idealHint : t.wiz.immersiveHint)(Math.round(fovForDiagonal(meters, n)))}
-        </span>
-      </button>
-    );
-  };
-  const placeCard = (p: 'wall' | 'stand') => {
-    const on = flow.place === p;
-    return (
-      <button
-        type="button"
-        role="radio"
-        aria-checked={on}
-        onClick={() => {
-          update({ place: p });
-          if (p === 'stand' && standIn == null) update({ stand: STANDARD_STAND_IN });
-        }}
-        className={`flex flex-col items-start rounded-[16px] bg-white p-3.5 text-left ${
-          on ? 'shadow-[inset_0_0_0_2px_var(--color-ink)]' : 'shadow-[inset_0_0_0_1px_var(--color-line)]'
-        }`}
-      >
-        <span className="text-[16px] font-semibold">{p === 'wall' ? t.app.wall : t.app.stand}</span>
-        <span className="mt-1 text-[13px] leading-snug text-ink-2">{p === 'wall' ? t.app.wallHint : t.app.standHint}</span>
-      </button>
-    );
-  };
-
-  const wizard =
-    screen === 'size' ? (
-      <WizardFrame {...common} title={t.wiz.sizeTitle(distLabel)} primary={{ label: t.wiz.next, onClick: () => goWizard('place') }}>
-        <div
-          role="radiogroup"
-          aria-label={t.home.sizeChoice}
-          className={`grid gap-3 ${guide.immersive !== guide.recommended ? 'grid-cols-2' : ''}`}
-        >
-          {sizeCard(guide.recommended, 'recommended')}
-          {guide.immersive !== guide.recommended && sizeCard(guide.immersive, 'immersive')}
-        </div>
-        {noneNote && <p className="mt-4 text-[15px] text-ink-2">{noneNote}</p>}
-      </WizardFrame>
-    ) : screen === 'place' ? (
-      <WizardFrame
-        {...common}
-        title={t.wiz.placeTitle}
-        primary={{ label: t.wiz.seePicks(size), href: `${tvSizePath(lang, size)}${carry}#use` }}
-      >
-        <div role="radiogroup" aria-label={t.stand.label} className="grid grid-cols-2 gap-3">
-          {placeCard('wall')}
-          {placeCard('stand')}
-        </div>
-        <p className="mt-6 mb-2 text-[15px] font-semibold">{t.stand.width}</p>
-        {readout(formatLength(standShown, unit, lang), formatLength(standShown, otherUnit, lang))}
-        <div className="mt-3">{standRuler}</div>
-        {standNoteEl}
-      </WizardFrame>
-    ) : (
-      <WizardFrame {...common} title={t.home.title} primary={{ label: t.wiz.next, onClick: () => goWizard('size') }}>
-        {readout(distLabel, formatDistance(meters, otherUnit, lang))}
-        <div className="mt-3">{distanceRuler}</div>
-        <p className="mt-4 text-[16px]">
-          <span className="font-semibold">{t.home.answerInch(guide.recommended)}</span>
-          <span className="text-ink-2">
-            {lang === 'zh' ? '，' : ': '}
-            {t.home.why(distLabel, Math.round(fovForDiagonal(meters, guide.recommended)))}
-          </span>
-        </p>
-        <div className="mt-6 border-t border-line pt-4">
-          <p className="mb-2 text-[14px] text-ink-2">{t.flow.knowSize}</p>
-          {quickSizes}
-        </div>
-      </WizardFrame>
-    );
-
   return (
     <div>
-      {/* phones: one question per screen */}
-      <div className="md:hidden">{wizard}</div>
+      {/* phones and small tablets: screen one of three */}
+      <TvSizeScreen
+        lang={lang}
+        t={t}
+        flow={flow}
+        update={update}
+        meters={meters}
+        guide={guide}
+        pick={choice}
+        onPick={pickSize}
+        wanted={wanted}
+        size={size}
+        sizes={sizes}
+        nextHref={`${tvSizePath(lang, size)}${carry}`}
+        carry={carry}
+      />
 
       {/* desktop: everything on one screen, on the tinted tool band */}
-      <div className="band max-md:hidden pb-14">
+      <div className="band max-lg:hidden pb-14">
         <StepBar lang={lang} step={1} size={size} />
 
         <section aria-labelledby="calc-title" className="pt-10">
@@ -342,13 +201,13 @@ export function HomeCalculator({ lang, sizes }: Props) {
               <div className="mt-6">
                 <p className="text-[15px] text-ink-2 mb-2">{t.home.sizeChoice}</p>
                 <div className="seg" role="group" aria-label={t.home.sizeChoice}>
-                  <button type="button" aria-pressed={wanted === guide.recommended} onClick={() => setChoice('recommended')}>
+                  <button type="button" aria-pressed={wanted === guide.recommended} onClick={() => pickSize('recommended')}>
                     <span className="font-bold mr-2">{t.home.showSize(guide.recommended)}</span>
                     <span className="opacity-80">{t.fit.ideal}</span>
                   </button>
                   {/* at the far end both answers are the largest size; offer it once */}
                   {guide.immersive !== guide.recommended && (
-                    <button type="button" aria-pressed={wanted === guide.immersive} onClick={() => setChoice('immersive')}>
+                    <button type="button" aria-pressed={wanted === guide.immersive} onClick={() => pickSize('immersive')}>
                       <span className="font-bold mr-2">{t.home.showSize(guide.immersive)}</span>
                       <span className="opacity-80">{t.fit.immersive}</span>
                     </button>

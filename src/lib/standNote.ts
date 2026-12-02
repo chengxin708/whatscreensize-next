@@ -7,7 +7,7 @@ export type NoteTone = 'good' | 'warn' | 'bad';
 /** Does this TV look right with the visitor's TV stand, hanging above it or standing on it? */
 export function balanceNote(
   t: Copy,
-  o: { size: number; tvWidthIn: number; standIn: number | null; place: 'wall' | 'stand'; unit: UnitType; lang: Lang }
+  o: { size: number; tvWidthIn: number; standIn: number | null; place: 'wall' | 'stand'; unit: UnitType; lang: Lang },
 ): { tone: NoteTone; text: string } {
   const len = (v: number) => formatLength(v, o.unit, o.lang);
   const standIn = o.standIn ?? STANDARD_STAND_IN;
@@ -30,4 +30,17 @@ export function balanceNote(
     default:
       return { tone: 'good', text: t.stand.balanced(o.size, tvW, stand) };
   }
+}
+
+/** The same judgement in a few words, for the phone's preview chip and verdict row. */
+export function balanceShort(
+  t: Copy,
+  o: { size: number; tvWidthIn: number; standIn: number | null; unit: UnitType; lang: Lang },
+): { tone: NoteTone; text: string } {
+  const standIn = o.standIn ?? STANDARD_STAND_IN;
+  const b = consoleBalance(o.tvWidthIn, standIn);
+  if (b.status === 'over') return { tone: 'bad', text: t.cam.balance.over(formatLength(o.tvWidthIn - standIn, o.unit, o.lang)) };
+  if (b.status === 'flush') return { tone: 'warn', text: t.cam.balance.flush };
+  if (b.status === 'small' && b.smallest != null && b.smallest > o.size) return { tone: 'warn', text: t.cam.balance.small };
+  return { tone: 'good', text: t.cam.balance.balanced(formatLength(standIn, o.unit, o.lang)) };
 }

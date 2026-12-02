@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { RoomScene } from '@/components/measure/RoomScene';
 import { StandPicker } from '@/components/home/StandPicker';
 import { ProsCons } from './PriceBits';
-import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
+import { Verdict } from '@/components/phone/Fold';
+import { copyFor, formatDistance, formatDistanceRange, formatLength, type Lang } from '@/lib/i18n/copy';
 import { hrefFor } from '@/lib/i18n/paths';
-import { DEFAULT_DISTANCE_M, STANDARD_STAND_IN, fovForDiagonal, sizeFit, tvWidthIn } from '@/lib/calculators';
-import { balanceNote } from '@/lib/standNote';
+import { DEFAULT_DISTANCE_M, STANDARD_STAND_IN, fovForDiagonal, idealDistanceRange, sizeFit, tvWidthIn } from '@/lib/calculators';
+import { balanceNote, balanceShort } from '@/lib/standNote';
 import { flowQuery } from '@/lib/flow';
 import { useTvFlow } from '@/lib/useFlow';
 import type { CompactTV } from '@/lib/reco/recommend';
@@ -61,7 +62,14 @@ export function BuyNotes({ lang, tv }: { lang: Lang; tv: CompactTV }) {
   const onStand = flow.place === 'stand';
   const fit = onStand && flow.stand != null ? standFit(tv.stand, flow.stand) : null;
   // judged against their stand, or the typical one the room view shows until they give it
-  const balance = balanceNote(t, { size: tv.size, tvWidthIn: tv.widthIn ?? tvWidthIn(tv.size), standIn: flow.stand, place: flow.place, unit, lang });
+  const balance = balanceNote(t, {
+    size: tv.size,
+    tvWidthIn: tv.widthIn ?? tvWidthIn(tv.size),
+    standIn: flow.stand,
+    place: flow.place,
+    unit,
+    lang,
+  });
   const feet = (() => {
     if (!fit || flow.stand == null) return null;
     const extra = tv.standIncluded ? '' : ` ${t.stand.soldSeparately}`;
@@ -95,63 +103,106 @@ export function BuyNotes({ lang, tv }: { lang: Lang; tv: CompactTV }) {
 
   const meters = flow.d ?? DEFAULT_DISTANCE_M;
 
-  return (
-    <section aria-labelledby="notes-title" className="mt-8">
-      <h2 id="notes-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">
-        {t.notes.title}
-      </h2>
-      <ul className="mt-4 border-t border-line">
-        <Note tone={seat.tone} title={t.flow.steps[0]}>
-          <p>
-            {seat.text}{' '}
-            <Link href={`${hrefFor(lang, '/')}${flowQuery(flow)}`} className="link text-[15px]">
-              {t.flow.change}
-            </Link>
+  // phones, screen three: each check as one line you can unfold
+  const home = `${hrefFor(lang, '/')}${flowQuery(flow)}`;
+  const change = (
+    <Link href={home} className="link">
+      {t.flow.change}
+    </Link>
+  );
+  const range = idealDistanceRange(tv.size);
+  const short = balanceShort(t, { size: tv.size, tvWidthIn: tv.widthIn ?? tvWidthIn(tv.size), standIn: flow.stand, unit, lang });
+  const placeText = fit?.status === 'no' ? t.stand.badge.no : fit?.status === 'tight' ? t.stand.badge.tight : short.text;
+  const scene = (
+    <RoomScene
+      distanceM={meters}
+      size={tv.size}
+      sizeLabel={`${tv.brand} ${tv.size}"`}
+      placement={flow.place}
+      consoleWidthM={flow.stand != null ? flow.stand * 0.0254 : undefined}
+      model={{
+        widthIn: tv.widthIn,
+        stand: tv.stand,
+        position: fit?.position ?? null,
+        bad: fit?.status === 'no',
+      }}
+      caption={t.scene.caption(formatDistance(meters, unit, lang))}
+    />
+  );
+  const phone = (
+    <ul className="mt-4 border-t border-line lg:hidden">
+      <Verdict
+        tone={seat.tone}
+        title={t.cam.sizeTitle}
+        text={flow.d == null ? t.flow.startHere : t.flow.seat(formatDistance(flow.d, unit, lang), t.fit[sizeFit(tv.size, flow.d)])}
+        moreLabel={t.cam.more}
+      >
+        <p>
+          {seat.text} {flow.d != null && t.cam.sizeRange(tv.size, formatDistanceRange(range.min, range.max, lang))} {change}
+        </p>
+      </Verdict>
+      <Verdict tone={placement.tone} title={onStand ? t.cam.stand : t.cam.wall} text={placeText} moreLabel={t.cam.more}>
+        {placement.lines.map((line) => (
+          <p key={line} className="mt-2 first:mt-0">
+            {line}
           </p>
-        </Note>
+        ))}
+        <p className="mt-2">{change}</p>
+        <div className="mt-3">{scene}</div>
+      </Verdict>
+      <Verdict tone={useTone} title={t.notes.useTitle(t.use[flow.use])} text={t.cam.scoreOf(score.toFixed(1))} moreLabel={t.cam.more}>
+        <div className="text-ink">
+          <ProsCons t={t} pros={pros.map((r) => r.text)} cons={cons.map((r) => r.text)} />
+        </div>
+      </Verdict>
+    </ul>
+  );
 
-        <Note tone={placement.tone} title={onStand ? t.notes.standTitle : t.notes.wallTitle}>
-          {placement.lines.map((line) => (
-            <p key={line} className="mt-1 first:mt-0">
-              {line}
+  return (
+    <>
+      {phone}
+      <section aria-labelledby="notes-title" className="mt-8 max-lg:hidden">
+        <h2 id="notes-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">
+          {t.notes.title}
+        </h2>
+        <ul className="mt-4 border-t border-line">
+          <Note tone={seat.tone} title={t.flow.steps[0]}>
+            <p>
+              {seat.text}{' '}
+              <Link href={`${hrefFor(lang, '/')}${flowQuery(flow)}`} className="link text-[15px]">
+                {t.flow.change}
+              </Link>
             </p>
-          ))}
-          <div className="mt-4">
-            <StandPicker
-              t={t}
-              unit={unit}
-              place={flow.place}
-              onPlace={(place) => update({ place })}
-              standIn={flow.stand}
-              onChange={(v) => update({ stand: v })}
-              defaultIn={STANDARD_STAND_IN}
-            />
-          </div>
-          <div className="mt-4">
-            <RoomScene
-              distanceM={meters}
-              size={tv.size}
-              sizeLabel={`${tv.brand} ${tv.size}"`}
-              placement={flow.place}
-              consoleWidthM={flow.stand != null ? flow.stand * 0.0254 : undefined}
-              model={{
-                widthIn: tv.widthIn,
-                stand: tv.stand,
-                position: fit?.position ?? null,
-                bad: fit?.status === 'no',
-              }}
-              caption={t.scene.caption(formatDistance(meters, unit, lang))}
-            />
-          </div>
-        </Note>
+          </Note>
 
-        <Note tone={useTone} title={t.notes.useTitle(t.use[flow.use])}>
-          <p className="num">{t.pick.scoreFor(t.use[flow.use], score.toFixed(1))}</p>
-          <div className="mt-3 text-ink">
-            <ProsCons t={t} pros={pros.map((r) => r.text)} cons={cons.map((r) => r.text)} />
-          </div>
-        </Note>
-      </ul>
-    </section>
+          <Note tone={placement.tone} title={onStand ? t.notes.standTitle : t.notes.wallTitle}>
+            {placement.lines.map((line) => (
+              <p key={line} className="mt-1 first:mt-0">
+                {line}
+              </p>
+            ))}
+            <div className="mt-4">
+              <StandPicker
+                t={t}
+                unit={unit}
+                place={flow.place}
+                onPlace={(place) => update({ place })}
+                standIn={flow.stand}
+                onChange={(v) => update({ stand: v })}
+                defaultIn={STANDARD_STAND_IN}
+              />
+            </div>
+            <div className="mt-4">{scene}</div>
+          </Note>
+
+          <Note tone={useTone} title={t.notes.useTitle(t.use[flow.use])}>
+            <p className="num">{t.pick.scoreFor(t.use[flow.use], score.toFixed(1))}</p>
+            <div className="mt-3 text-ink">
+              <ProsCons t={t} pros={pros.map((r) => r.text)} cons={cons.map((r) => r.text)} />
+            </div>
+          </Note>
+        </ul>
+      </section>
+    </>
   );
 }

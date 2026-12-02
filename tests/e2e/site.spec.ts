@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('step ① size', () => {
   test('works out the size from the tape and moves on to step ②', async ({ page, isMobile }) => {
-    test.skip(!!isMobile, 'phones walk the wizard');
+    test.skip(!!isMobile, 'phones use the three screens');
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/How far is your couch/);
     await expect(page.getByText('65-inch TV', { exact: true }).filter({ visible: true })).toBeVisible(); // default 9 ft
@@ -20,7 +20,7 @@ test.describe('step ① size', () => {
 });
 
 test('the three steps carry your answers through to "before you buy"', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'phones walk the wizard');
+  test.skip(!!isMobile, 'phones use the three screens');
   await page.goto('/?d=2.74');
   await page.getByRole('button', { name: 'On a TV stand' }).click();
   await page.getByLabel('TV stand width').fill('55');
@@ -29,7 +29,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
   // step ②
   const steps = page.getByRole('navigation', { name: 'Buying steps' });
   await expect(steps.locator('[aria-current="step"]')).toContainText('Best TVs');
-  await expect(page.getByText(/From 9 ft: right size, on a 55 in stand/)).toBeVisible();
+  await expect(page.getByText(/From 9 ft: right size, on a 55 in stand/).filter({ visible: true })).toBeVisible();
   await page.getByRole('button', { name: 'Games' }).click();
   await expect(page.locator('article').filter({ visible: true }).first()).toContainText(/for games/i);
 
@@ -43,8 +43,10 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
   await page.locator('article').filter({ visible: true }).first().getByRole('link', { name: 'Choose this TV' }).click();
   await expect(steps.locator('[aria-current="step"]')).toContainText('Before you buy');
   await expect(page.getByRole('heading', { name: 'Before you buy' })).toBeVisible();
-  await expect(page.getByText(/is the right size from 9 ft/)).toBeVisible();
-  await expect(page.getByText(/(fits your 55 in stand|wider than your 55 in stand|stand measurements yet|inner position)/)).toBeVisible();
+  await expect(page.getByText(/is the right size from 9 ft/).filter({ visible: true })).toBeVisible();
+  await expect(
+    page.getByText(/(fits your 55 in stand|wider than your 55 in stand|stand measurements yet|inner position)/).filter({ visible: true }),
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Price', exact: true })).toBeVisible();
 
   // step ① is one click back, with the answers kept
@@ -53,7 +55,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
 });
 
 test('size page lists every TV and links to step ③', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'phones: covered by the wizard test');
+  test.skip(!!isMobile, 'phones: covered by the three-screens test');
   await page.goto('/tv/65');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The best 65-inch TVs');
   await expect(page.getByRole('link', { name: 'Not sure about the size? Start with step 1' })).toBeVisible();
@@ -66,30 +68,26 @@ test('size page lists every TV and links to step ③', async ({ page, isMobile }
 
 test('language switch keeps you on the same page', async ({ page, isMobile }) => {
   await page.goto('/tv/65');
-  // phones run the flow full screen; the language sits in the app bar's menu
-  if (isMobile) {
-    await page.getByRole('button', { name: 'Menu' }).click();
-    await page.getByRole('dialog').getByRole('link', { name: '中文' }).click();
-  } else {
-    await page.getByRole('link', { name: 'Switch to Chinese' }).click();
-  }
+  // phones run the flow full screen without the site header; the switch is in the footer
+  const toZh = isMobile
+    ? page.getByRole('contentinfo').getByRole('link', { name: 'Switch to Chinese' })
+    : page.getByRole('link', { name: 'Switch to Chinese' });
+  await toZh.click();
   await expect(page).toHaveURL(/\/zh\/tv\/65$/);
-  await expect(page.getByRole('heading', { level: 1 }).filter({ visible: true })).toHaveText(isMobile ? '65 寸电视推荐' : '65 寸电视怎么选');
+  await expect(page.getByRole('heading', { level: 1 }).filter({ visible: true })).toHaveText('65 寸电视怎么选');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  if (isMobile) {
-    await page.getByRole('button', { name: '菜单' }).click();
-    await page.getByRole('dialog').getByRole('link', { name: 'English' }).click();
-  } else {
-    await page.getByRole('link', { name: '切换到英文' }).click();
-  }
+  const toEn = isMobile
+    ? page.getByRole('contentinfo').getByRole('link', { name: '切换到英文' })
+    : page.getByRole('link', { name: '切换到英文' });
+  await toEn.click();
   await expect(page).toHaveURL(/\/tv\/65$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 test('monitor steps: distance → picks → before you buy, with arms that fit', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'phones walk the monitor wizard');
+  test.skip(!!isMobile, 'phones use the three screens');
   await page.goto('/monitor?cm=70');
-  await expect(page.getByText(/You need about 125 pixels per inch/)).toBeVisible();
+  await expect(page.getByText(/You need about 125 pixels per inch/).filter({ visible: true })).toBeVisible();
   await page.getByRole('button', { name: 'About 27"' }).click();
   await page.getByRole('button', { name: 'Fast games' }).click();
   await page.getByRole('link', { name: 'Next: monitors for your desk' }).click();
@@ -98,7 +96,7 @@ test('monitor steps: distance → picks → before you buy, with arms that fit',
   await expect(page).toHaveURL(/\/monitor\/best\?.*cm=70/);
   const steps = page.getByRole('navigation', { name: 'Buying steps' });
   await expect(steps.locator('[aria-current="step"]')).toContainText('Best monitors');
-  await expect(page.getByText(/you need about 125 PPI/)).toBeVisible();
+  await expect(page.getByText(/you need about 125 PPI/).filter({ visible: true })).toBeVisible();
   const first = page.locator('article').filter({ visible: true }).first();
   await expect(first).toContainText(/27"|26\.5"/);
   await expect(first).toContainText(/Hz/);
@@ -109,7 +107,7 @@ test('monitor steps: distance → picks → before you buy, with arms that fit',
   await expect(page).toHaveURL(/\/monitor\/[a-z0-9-]+\?.*use=esports/);
   await expect(steps.locator('[aria-current="step"]')).toContainText('Before you buy');
   await expect(page.getByRole('heading', { name: 'Sharpness from your seat' })).toBeVisible();
-  await expect(page.getByText(/PPI is (sharp|close|soft)/)).toBeVisible();
+  await expect(page.getByText(/PPI is (sharp|close|soft)/).filter({ visible: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'For fast games' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Price', exact: true })).toBeVisible();
 });
@@ -125,7 +123,7 @@ test('distance page answers "what size TV for 10 feet"', async ({ page }) => {
 });
 
 test('nav: TV and Monitors on top, the steps below as each section’s sub-navigation', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'on phones the home page is the wizard');
+  test.skip(!!isMobile, 'phones use the three screens');
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' }).filter({ visible: true });
   const steps = page.getByRole('navigation', { name: 'Buying steps' });
@@ -152,7 +150,7 @@ test('nav: TV and Monitors on top, the steps below as each section’s sub-navig
 });
 
 test('TV stand: a typical 71 in stand to start, balance on the wall, feet and balance on the stand', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'phones set the stand on the wizard’s placement screen');
+  test.skip(!!isMobile, 'phones set the stand on screen one’s placement control');
   await page.goto('/?d=3.05');
   await expect(page.getByText('75-inch TV', { exact: true }).filter({ visible: true })).toBeVisible();
 
@@ -174,72 +172,142 @@ test('TV stand: a typical 71 in stand to start, balance on the wall, feet and ba
   await expect(page).toHaveURL(/place=stand&stand=60/);
 });
 
-test('phones: the size and model questions come one screen at a time', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'desktop shows each step on one screen');
+test('phones: how big, which one, worth it, as three screens', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'desktop shows each step on one page');
   await page.goto('/?d=2.74');
-  const heading = page.locator('[role="heading"][aria-level="1"]').filter({ visible: true });
-  await expect(heading).toHaveText(/How far is your couch/);
-  await expect(page.getByText('1/5')).toBeVisible();
+  const app = page.locator('.app-mode');
+  const steps = app.getByRole('navigation', { name: 'Buying steps' });
+  await expect(steps.locator('[aria-current="step"]')).toHaveText('Size');
 
-  // ① distance: 9 ft → 10 ft on the ruler
+  // screen one fits the viewport: the main button is on screen without scrolling
+  const go = app.locator('.cam-go').getByRole('button');
+  await expect(go).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.querySelector('.cam')!.getBoundingClientRect().height <= window.innerHeight)).toBe(true);
+
+  // distance: each tab carries its value; 9 ft gives 65", 10 ft gives 75"
+  await expect(app.getByRole('tab', { name: 'Distance' })).toContainText('9 ft');
+  await expect(app.getByRole('tab', { name: 'Size' })).toContainText('65"');
   await page.getByRole('slider').focus();
-  for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(app.getByRole('tab', { name: 'Distance' })).toContainText('10 ft');
+  await expect(app.getByRole('tab', { name: 'Size' })).toContainText('75"');
+  await expect(page).toHaveURL(/d=3\.05/);
 
-  // ② size
-  await expect(page.getByText('2/5')).toBeVisible();
-  await expect(heading).toHaveText('From 10 ft, how big?');
-  await page.getByRole('radio', { name: /85"/ }).click();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  // counting steps instead of measuring: 4 steps is 10 ft
+  await app.getByRole('button', { name: 'steps', exact: true }).click();
+  await expect(app.getByRole('tab', { name: 'Distance' })).toContainText('4 steps');
 
-  // ③ placement
-  await expect(heading).toHaveText('Where will it go?');
-  await page.getByRole('radio', { name: /On a TV stand/ }).click();
+  // size: the two answers, and any other size by hand
+  await go.click();
+  await expect(app.getByRole('radio', { name: /75"/ })).toBeChecked();
+  await app.getByRole('radio', { name: /85"/ }).click();
+  await expect(app.getByText('Cinema feel').first()).toBeVisible();
+  await app.getByRole('button', { name: 'Pick a size yourself' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '55"' }).click();
+  await expect(app.getByRole('tab', { name: 'Size' })).toContainText('55"');
+  await app.getByRole('radio', { name: /85"/ }).click();
+
+  // placement: on a stand, 71 in to start; narrower and the TV is wider than the stand
+  await go.click();
+  await app.getByRole('button', { name: 'On a TV stand', exact: true }).click();
   const stand = page.getByRole('slider', { name: 'TV stand width' });
+  await expect(stand).toBeInViewport({ ratio: 1 });
   await stand.focus();
-  for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowRight'); // 71 → 80 in
-  await expect(page.getByText(/almost as wide as your 80 in TV stand/).filter({ visible: true })).toBeVisible();
-  await page.getByRole('link', { name: 'See the best 85" TVs' }).click();
+  for (let i = 0; i < 11; i++) await page.keyboard.press('ArrowLeft'); // 71 → 60 in
+  await expect(app.getByText(/wider than the stand: top-heavy/)).toBeVisible();
+  const see = app.getByRole('link', { name: 'See the best 85" TVs' });
+  await expect(see).toBeInViewport({ ratio: 1 });
+  await see.click();
 
-  // ④ use and ⑤ budget/brand, on the size page
-  await expect(page).toHaveURL(/\/tv\/85\?.*#use$/);
-  await expect(heading).toHaveText('What will you watch most?');
-  await page.getByRole('radio', { name: /Games/ }).click();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(heading).toHaveText('Any budget or brand in mind?');
-  await page.getByRole('button', { name: 'Show my picks' }).click();
+  // screen two: one ranked list; the answers so far, and the use re-ranks it
+  await expect(page).toHaveURL(/\/tv\/85\?.*place=stand&stand=60/);
+  await expect(steps.locator('[aria-current="step"]')).toHaveText('Model');
+  await expect(app.getByRole('link', { name: /85", 10 ft, stand/ })).toBeVisible();
+  const list = app.getByRole('list', { name: 'The best 85-inch TVs' });
+  await expect(list.getByRole('listitem').first()).toContainText('Top');
+  const before = await list.getByRole('listitem').first().innerText();
+  await app.getByRole('button', { name: 'Daytime, bright room' }).click();
+  await expect(page.getByRole('button', { name: 'Daytime, bright room' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await list.getByRole('listitem').count()).toBeGreaterThan(5);
 
-  // the picks, with the answers and a way back to them
-  await expect(page.getByText('Games, any budget, all brands')).toBeVisible();
-  await expect(page.locator('article').filter({ visible: true }).first()).toContainText(/for games/i);
-  await page.goBack();
-  await expect(heading).toHaveText('Any budget or brand in mind?');
+  // budget from the sheet narrows the list
+  await app.getByRole('button', { name: /^Budget/ }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Up to $1,500' }).click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /^Show \d+ TVs?$/ })
+    .click();
+  await expect(app.getByRole('button', { name: 'Budget: ≤ $1,500' })).toBeVisible();
+  for (const p of await list.locator('li a > span:last-child > span:first-child').allTextContents()) {
+    expect(Number(p.replace(/[$,]/g, ''))).toBeLessThanOrEqual(1500);
+  }
+  expect(before.length).toBeGreaterThan(0);
+
+  // screen three: three verdicts, details folded away, the buy bar pinned
+  await list.getByRole('link').first().click();
+  await expect(page).toHaveURL(/\/tv\/\d+\/[a-z0-9-]+\?/);
+  await expect(steps.locator('[aria-current="step"]')).toHaveText('Worth it?');
+  await expect(page.getByRole('button', { name: /^Size: From 10 ft/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^On a TV stand: / })).toBeVisible();
+  const use = page.getByRole('button', { name: /^For daytime, bright room: .* out of 10/ });
+  await use.click();
+  await expect(use).toHaveAttribute('aria-expanded', 'true');
+  const prices = page.getByRole('button', { name: 'Prices by store' });
+  await expect(prices).toHaveAttribute('aria-expanded', 'false');
+  await prices.click();
+  await expect(prices).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.fixed.bottom-0').getByRole('link')).toBeInViewport({ ratio: 1 });
+
+  // back to the list, and from there to screen one with the answers kept
+  await app.getByRole('link', { name: 'Back' }).click();
+  await expect(page).toHaveURL(/\/tv\/85\?/);
+  await steps.getByRole('link', { name: 'Size' }).click();
+  await expect(app.getByRole('tab', { name: 'Placement' })).toContainText('TV stand');
 });
 
-test('phones: the monitor questions come one screen at a time', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'desktop shows each step on one screen');
+test('phones: the monitor flow as three screens', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'desktop shows each step on one page');
   await page.goto('/monitor?cm=70');
-  const heading = page.locator('[role="heading"][aria-level="1"]').filter({ visible: true });
-  await expect(heading).toHaveText('How far are your eyes from the monitor?');
-  await expect(page.getByText('1/4')).toBeVisible();
-  await expect(page.getByText('125 PPI', { exact: true }).filter({ visible: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const app = page.locator('.app-mode');
+  const steps = app.getByRole('navigation', { name: 'Buying steps' });
+  await expect(steps.locator('[aria-current="step"]')).toHaveText('Size');
+  await expect(app.getByText('125 PPI', { exact: true })).toBeVisible();
+  await expect(app.getByRole('tab', { name: 'Distance' })).toContainText('28 in');
+  const go = app.locator('.cam-go');
+  await expect(go.getByRole('button')).toBeInViewport({ ratio: 1 });
+  await go.getByRole('button').click();
 
-  // screen size, each option saying what looks sharp from here
-  await expect(heading).toHaveText('Which screen size?');
-  const r27 = page.getByRole('radio', { name: /About 27"/ });
-  await expect(r27).toContainText(/Sharp from here: .*4K/);
+  // screen size: each choice says what looks sharp from here
+  const r27 = app.getByRole('radio', { name: /About 27"/ });
+  await expect(r27).toHaveAccessibleName(/Sharp from here: .*4K/);
   await r27.click();
-  await page.getByRole('link', { name: 'See monitors for your desk' }).click();
+  await expect(app.getByText(/sharp in .*4K/)).toBeVisible();
+  await go.getByRole('link', { name: 'See monitors for your desk' }).click();
 
-  // use, then budget and brand, on the picks page
-  await expect(page).toHaveURL(/\/monitor\/best\?.*#use$/);
-  await expect(heading).toHaveText('What will you use it for most?');
-  await page.getByRole('radio', { name: /Work and coding/ }).click();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(heading).toHaveText('Any budget or brand in mind?');
-  await page.getByRole('button', { name: 'Show my picks' }).click();
+  // the list, ranked for the use
+  await expect(page).toHaveURL(/\/monitor\/best\?.*screen=27/);
+  await expect(steps.locator('[aria-current="step"]')).toHaveText('Model');
+  await app.getByRole('button', { name: 'Work and coding' }).click();
+  const list = app.getByRole('list', { name: 'Monitors worth buying for your desk' });
+  await expect(list.getByRole('listitem').first()).toContainText(/27"|26\.5"/);
+  await list.getByRole('link').first().click();
 
-  await expect(page.getByText('Work and coding, About 27", any budget, all brands')).toBeVisible();
-  await expect(page.locator('article').filter({ visible: true }).first()).toContainText(/27"|26\.5"/);
+  // the verdicts
+  await expect(page).toHaveURL(/\/monitor\/[a-z0-9-]+\?.*use=work/);
+  await expect(steps.locator('[aria-current="step"]')).toHaveText('Worth it?');
+  await expect(page.getByRole('button', { name: /^Sharpness from your seat: \d+ PPI/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^For work and coding: / })).toBeVisible();
+});
+
+test('phones: the sections menu on screen one', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'desktop has the site header');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'TV: Sections' }).click();
+  await page.getByRole('dialog').getByRole('link', { name: 'Monitors' }).click();
+  await expect(page).toHaveURL(/\/monitor$/);
+  await page.getByRole('button', { name: 'Monitors: Sections' }).click();
+  // dispatched, not clicked: in dev the Next.js indicator sits over the sheet's bottom-left corner
+  await page.getByRole('dialog').getByRole('link', { name: '中文' }).dispatchEvent('click');
+  await expect(page).toHaveURL(/\/zh\/monitor$/);
 });

@@ -4,8 +4,9 @@ import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
 import { BuyNotes } from '@/components/tv/BuyNotes';
 import { SizeStrip } from '@/components/tv/SizeStrip';
 import { StepBar } from '@/components/flow/StepBar';
-import { AppBar } from '@/components/app/AppBar';
-import { BuyBar } from '@/components/app/Picks';
+import { TvBar } from '@/components/phone/FlowBars';
+import { Fold } from '@/components/phone/Fold';
+import { BuyBar } from '@/components/phone/BuyBar';
 import { RememberSize } from '@/components/site/RememberSize';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { copyFor, type Copy, type Lang } from '@/lib/i18n/copy';
@@ -97,48 +98,61 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
         ]}
       />
       <RememberSize size={size} />
-      {/* phones: the flow's top bar (back to the picks) and a pinned buy bar */}
-      <AppBar
-        lang={lang}
-        title={`${f.brand} ${f.family} ${size}"`}
-        back={{ label: t.wiz.back, href: tvSizePath(lang, size) }}
-        className="app-mode md:hidden"
-      />
-      <div className="max-md:hidden">
+      {/* phones, screen three: the flow's top bar, the verdicts, then the details folded, and a pinned buy bar */}
+      <div className="app-mode bleed sticky top-0 z-20 border-b border-line lg:hidden">
+        <TvBar lang={lang} step={3} size={size} family={family} modelName={`${f.brand} ${f.family}`} />
+      </div>
+      <div className="max-lg:hidden">
         <StepBar lang={lang} step={3} size={size} modelName={`${f.brand} ${f.family}`} />
       </div>
 
-      <section className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+      <section className="mt-4 grid gap-4 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-10">
         <div className="min-w-0">
-          <h1 className="cond text-[40px] md:text-[60px] font-[820] leading-[0.98]">
-            {f.name} <span className="num whitespace-nowrap">{size}&quot;</span>
-          </h1>
-          <p className="mt-2 text-[16px] text-ink-2">{t.pick.meta(f.panel, f.year)}</p>
-          {l.image && (
-            <figure className="mt-6 m-0">
-              <img src={l.image.src} alt={`${f.name} ${size}"`} className="w-full max-w-[460px] h-auto object-contain" />
-              <figcaption className="mt-1 text-[13px] text-ink-3">
-                {lang === 'zh' ? `图片：${l.image.credit}` : `Image: ${l.image.credit}`}
-              </figcaption>
-            </figure>
-          )}
+          {/* phones: name and a small photo side by side, so the three verdicts start high on the screen */}
+          <header className="max-lg:grid max-lg:grid-cols-[minmax(0,1fr)_auto] max-lg:items-start max-lg:gap-x-3">
+            <div className="min-w-0">
+              <h1 className="cond text-[28px] font-[820] leading-[1.05] lg:text-[60px] lg:leading-[0.98]">
+                {f.name} <span className="num whitespace-nowrap">{size}&quot;</span>
+              </h1>
+              <p className="mt-1 text-[14px] text-ink-2 lg:mt-2 lg:text-[16px]">{t.pick.meta(f.panel, f.year)}</p>
+            </div>
+            {l.image && (
+              <figure className="m-0 max-lg:w-[104px] lg:mt-6">
+                <img
+                  src={l.image.src}
+                  alt={`${f.name} ${size}"`}
+                  className="h-auto w-full object-contain max-lg:max-h-[64px] lg:max-w-[460px]"
+                />
+                <figcaption className="mt-1 text-[13px] text-ink-3 max-lg:truncate max-lg:text-center max-lg:text-[11px]">
+                  {lang === 'zh' ? `图片：${l.image.credit}` : `Image: ${l.image.credit}`}
+                </figcaption>
+              </figure>
+            )}
+          </header>
           <BuyNotes lang={lang} tv={toCompact(l)} />
         </div>
 
-        <aside id="prices" className="scroll-mt-20 lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8">
-          <h2 className="text-[19px] font-semibold">{t.notes.priceTitle}</h2>
-          <p className="mt-1 mb-4 text-[15px] text-ink-2">{verdictSentence(t, l)}</p>
+        <Fold
+          id="prices"
+          as="aside"
+          title={t.price.allRetailers}
+          className="scroll-mt-16 lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8"
+        >
+          <h2 className="text-[19px] font-semibold max-lg:hidden">{t.notes.priceTitle}</h2>
+          <p className="mb-4 text-[15px] text-ink-2 lg:mt-1">{verdictSentence(t, l)}</p>
           <OffersPanel lang={lang} p={l} />
-        </aside>
+        </Fold>
       </section>
 
-      <PriceHistory lang={lang} p={l} />
+      <Fold title={t.price.history} className="max-lg:mt-2">
+        <PriceHistory lang={lang} p={l} />
+      </Fold>
 
-      <section className="mt-16" aria-labelledby="details-title">
-        <h2 id="details-title" className="cond text-[32px] font-[800] leading-none">
+      <Fold as="section" title={t.notes.detailsTitle} className="max-lg:mt-2 lg:mt-16">
+        <h2 id="details-title" className="cond text-[32px] font-[800] leading-none max-lg:hidden">
           {t.notes.detailsTitle}
         </h2>
-        <div className="mt-6 grid gap-12 lg:grid-cols-2">
+        <div className="grid gap-8 lg:mt-6 lg:gap-12 lg:grid-cols-2">
           <div>
             <ScoreBars t={t} scores={l.scores} />
             <table className="mt-8 w-full text-[15px]">
@@ -164,7 +178,7 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
             ))}
           </dl>
         </div>
-      </section>
+      </Fold>
 
       {siblings.length > 1 && (
         <section className="mt-16" aria-labelledby="sizes-title">
@@ -183,7 +197,7 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
       )}
       <BuyBar
         priceCents={l.priceCents}
-        sub={l.bestOffer ? `${t.app.lowest} · ${l.bestOffer.retailerName}` : t.app.listPrice}
+        sub={l.bestOffer ? t.cam.lowestAt(l.bestOffer.retailerName) : t.app.listPrice}
         action={
           l.bestOffer?.url
             ? { label: t.app.buyAt(l.bestOffer.retailerName), href: l.bestOffer.url, external: true }

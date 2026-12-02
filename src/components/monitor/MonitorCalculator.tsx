@@ -12,9 +12,8 @@ import { useMonitorFlow } from '@/lib/useMonitorFlow';
 import { MONITOR_USES } from '@/lib/reco/monitorScoring';
 import { SCREEN_CLASSES, type ScreenClass, type SharpGrade } from '@/lib/reco/monitorPicks';
 import type { CategoryKey, ProcessedMonitor } from '@/types/calculator';
-import { WizardFrame, WizardOption, goWizard, useWizardStep } from '@/components/flow/Wizard';
-import { NeedCard, classHint, deskDistance, inClass } from './NeedCard';
-import { RulerPicker } from '@/components/measure/RulerPicker';
+import { MonitorSizeScreen } from '@/components/phone/MonitorSizeScreen';
+import { inClass } from './NeedCard';
 
 const PPI_MIN = 60;
 const PPI_MAX = 290;
@@ -56,101 +55,13 @@ export function MonitorCalculator({ lang }: { lang: Lang }) {
   );
   const q = monitorFlowQuery({ ...flow, cm });
 
-  // phones: distance and screen here; use and budget follow on the picks page
-  const screen = useWizardStep(['screen'] as const, null);
-  const index = screen === 'screen' ? 2 : 1;
-  const metric = flow.u === 'metric';
-  const dist = deskDistance(cm, flow.u, lang);
-  const common = {
-    lang,
-    flowTitle: t.app.monitorFlow,
-    index,
-    total: t.mwiz.labels.length,
-    backLabel: t.wiz.back,
-    onBack: index > 1 ? () => window.history.back() : undefined,
-    preview: <NeedCard t={t} lang={lang} cm={cm} unit={flow.u} screen={flow.screen} />,
-  };
-  const wizard =
-    screen === 'screen' ? (
-      <WizardFrame
-        {...common}
-        title={t.mwiz.screenTitle}
-        primary={{ label: t.mwiz.seePicks, href: `${hrefFor(lang, '/monitor/best')}${q}#use` }}
-      >
-        <div role="radiogroup" aria-label={t.mon.screenLabel} className="grid gap-2.5">
-          {SCREEN_CLASSES.map((s) => (
-            <WizardOption
-              key={s}
-              selected={flow.screen === s}
-              onSelect={() => update({ screen: s })}
-              title={t.mon.screen[s]}
-              hint={classHint(t, lang, cm, s)}
-            />
-          ))}
-        </div>
-      </WizardFrame>
-    ) : (
-      <WizardFrame
-        {...common}
-        title={t.monitor.title}
-        sub={t.mwiz.distanceSub}
-        primary={{ label: t.wiz.next, onClick: () => goWizard('screen') }}
-      >
-        <div className="flex items-end justify-between gap-3">
-          <p aria-live="polite" className="flex items-baseline gap-2.5">
-            <span className="cond num text-[52px] font-[840] leading-none">{dist}</span>
-            <span className="num text-[15px] text-ink-3">{deskDistance(cm, metric ? 'imperial' : 'metric', lang)}</span>
-          </p>
-          <div className="seg" role="group" aria-label="Units">
-            <button type="button" aria-pressed={!metric} onClick={() => update({ u: 'imperial' })}>
-              {t.tape.unitImperialShort}
-            </button>
-            <button type="button" aria-pressed={metric} onClick={() => update({ u: 'metric' })}>
-              {t.tape.unitMetricShort}
-            </button>
-          </div>
-        </div>
-        <div className="mt-3">
-          {metric ? (
-            <RulerPicker
-              min={40}
-              max={150}
-              step={5}
-              tickPx={14}
-              value={Math.round(cm / 5) * 5}
-              onChange={(v) => update({ cm: v })}
-              major={(v) => v % 20 === 0}
-              mid={(v) => v % 10 === 0}
-              label={(v) => String(v)}
-              ariaLabel={t.tape.label}
-              valueText={dist}
-            />
-          ) : (
-            <RulerPicker
-              min={16}
-              max={60}
-              step={1}
-              tickPx={16}
-              value={Math.round(cm / 2.54)}
-              onChange={(v) => update({ cm: Math.round(v * 2.54) })}
-              major={(v) => v % 6 === 0}
-              mid={(v) => v % 3 === 0}
-              label={(v) => String(v)}
-              ariaLabel={t.tape.label}
-              valueText={dist}
-            />
-          )}
-        </div>
-      </WizardFrame>
-    );
-
   return (
     <div>
-      {/* phones: one question per screen */}
-      <div className="md:hidden">{wizard}</div>
+      {/* phones and small tablets: screen one of three */}
+      <MonitorSizeScreen lang={lang} t={t} flow={flow} update={update} cm={cm} />
 
       {/* desktop: everything on one screen, on the tinted tool band */}
-      <div className="band max-md:hidden pb-14">
+      <div className="band max-lg:hidden pb-14">
         <MonitorStepBar lang={lang} step={1} />
         <section className="pt-10">
           <h1 className="cond text-[72px] font-[820] leading-[0.98] max-w-[17ch]">{t.monitor.title}</h1>

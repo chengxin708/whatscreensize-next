@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MonitorBuyNotes } from '@/components/monitor/MonitorBuyNotes';
 import { MonitorStepBar } from '@/components/flow/MonitorStepBar';
-import { AppBar } from '@/components/app/AppBar';
-import { BuyBar } from '@/components/app/Picks';
+import { MonitorBar } from '@/components/phone/FlowBars';
+import { Fold } from '@/components/phone/Fold';
+import { BuyBar } from '@/components/phone/BuyBar';
 import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { copyFor, type Lang } from '@/lib/i18n/copy';
@@ -113,75 +113,83 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
           ]),
         ]}
       />
-      {/* phones: the flow's top bar (back to the picks) and a pinned buy bar */}
-      <AppBar
-        lang={lang}
-        title={m.name}
-        back={{ label: t.wiz.back, href: hrefFor(lang, '/monitor/best') }}
-        className="app-mode md:hidden"
-      />
-      <div className="max-md:hidden">
+      {/* phones, screen three: the flow's top bar, the verdicts, then the details folded, and a pinned buy bar */}
+      <div className="app-mode bleed sticky top-0 z-20 border-b border-line lg:hidden">
+        <MonitorBar lang={lang} step={3} slug={m.slug} modelName={m.name} />
+      </div>
+      <div className="max-lg:hidden">
         <MonitorStepBar lang={lang} step={3} modelName={m.name} />
       </div>
 
-      <section className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+      <section className="mt-4 grid gap-4 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-10">
         <div className="min-w-0">
-          <h1 className="cond text-[40px] md:text-[56px] font-[820] leading-[1]">{m.name}</h1>
-          <p className="mt-3 text-[17px] text-ink-2 num">{t.mon.meta(m.size, m.resolution.replace('x', '×'), m.panel, m.refreshHz)}</p>
-          <p className="mt-2 text-[16px] text-ink-2">{t.mon.sharpFrom(sharpCm, Math.round(sharpCm / 2.54))}</p>
+          <h1 className="cond text-[28px] font-[820] leading-[1.05] lg:text-[56px] lg:leading-[1]">{m.name}</h1>
+          <p className="mt-1 text-[14px] text-ink-2 num lg:mt-3 lg:text-[17px]">
+            {t.mon.meta(m.size, m.resolution.replace('x', '×'), m.panel, m.refreshHz)}
+          </p>
+          <p className="mt-2 text-[16px] text-ink-2 max-lg:hidden">{t.mon.sharpFrom(sharpCm, Math.round(sharpCm / 2.54))}</p>
           <MonitorBuyNotes lang={lang} m={compact} arms={arms.map((x) => x.a)} />
         </div>
-        <aside id="prices" className="scroll-mt-20 lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8">
-          <h2 className="text-[19px] font-semibold">{t.notes.priceTitle}</h2>
-          <p className="mt-1 mb-4 text-[15px] text-ink-2">{verdict}</p>
+        <Fold
+          id="prices"
+          as="aside"
+          title={t.price.allRetailers}
+          className="scroll-mt-16 lg:sticky lg:top-6 lg:border-l lg:border-line lg:pl-8"
+        >
+          <h2 className="text-[19px] font-semibold max-lg:hidden">{t.notes.priceTitle}</h2>
+          <p className="mb-4 text-[15px] text-ink-2 lg:mt-1">{verdict}</p>
           <OffersPanel lang={lang} p={l} />
-        </aside>
+        </Fold>
       </section>
 
-      <PriceHistory lang={lang} p={l} />
+      <Fold title={t.price.history} className="max-lg:mt-2">
+        <PriceHistory lang={lang} p={l} />
+      </Fold>
 
-      <section className="mt-16 grid gap-12 lg:grid-cols-2" aria-label={t.scores.title}>
-        <div>
-          <h2 className="cond text-[32px] font-[800] leading-none">{t.notes.detailsTitle}</h2>
-          <dl className="mt-6 grid gap-2.5">
-            {scoreRows.map(([k, label]) => (
-              <div key={k} className="grid grid-cols-[minmax(7.5rem,10rem)_1fr_2.5rem] items-center gap-3">
-                <dt className="text-[15px] text-ink-2">{label}</dt>
-                <dd className="h-2 rounded-full bg-[#eef0f2] overflow-hidden" aria-hidden="true">
-                  <div className="h-full rounded-full bg-ink" style={{ width: `${scores[k] * 10}%` }} />
-                </dd>
-                <dd className="num text-[15px] font-semibold text-right">{scores[k].toFixed(1)}</dd>
-              </div>
-            ))}
-          </dl>
-          <table className="mt-8 w-full text-[15px]">
-            <tbody>
-              {MONITOR_USES.map((use) => (
-                <tr key={use} className="border-b border-line">
-                  <th scope="row" className="py-2 text-left font-normal text-ink-2">
-                    {t.mon.use[use]}
-                  </th>
-                  <td className="py-2 text-right num font-semibold">{monitorOverall(scores, use, m.panel).toFixed(1)}</td>
-                </tr>
+      <Fold as="section" title={t.notes.detailsTitle} className="max-lg:mt-2 lg:mt-16">
+        <div className="grid gap-8 lg:gap-12 lg:grid-cols-2" role="group" aria-label={t.scores.title}>
+          <div>
+            <h2 className="cond text-[32px] font-[800] leading-none max-lg:hidden">{t.notes.detailsTitle}</h2>
+            <dl className="grid gap-2.5 lg:mt-6">
+              {scoreRows.map(([k, label]) => (
+                <div key={k} className="grid grid-cols-[minmax(7.5rem,10rem)_1fr_2.5rem] items-center gap-3">
+                  <dt className="text-[15px] text-ink-2">{label}</dt>
+                  <dd className="h-2 rounded-full bg-[#eef0f2] overflow-hidden" aria-hidden="true">
+                    <div className="h-full rounded-full bg-ink" style={{ width: `${scores[k] * 10}%` }} />
+                  </dd>
+                  <dd className="num text-[15px] font-semibold text-right">{scores[k].toFixed(1)}</dd>
+                </div>
               ))}
-            </tbody>
-          </table>
-          <p className="mt-4 text-[14px] text-ink-3">{t.mon.scoresNote}</p>
+            </dl>
+            <table className="mt-8 w-full text-[15px]">
+              <tbody>
+                {MONITOR_USES.map((use) => (
+                  <tr key={use} className="border-b border-line">
+                    <th scope="row" className="py-2 text-left font-normal text-ink-2">
+                      {t.mon.use[use]}
+                    </th>
+                    <td className="py-2 text-right num font-semibold">{monitorOverall(scores, use, m.panel).toFixed(1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-4 text-[14px] text-ink-3">{t.mon.scoresNote}</p>
+          </div>
+          <div>
+            <h2 className="cond text-[24px] font-[800] leading-none lg:text-[32px]">{t.model.specs}</h2>
+            <dl className="mt-4 border-t border-line lg:mt-6">
+              {specs.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[minmax(8rem,12rem)_1fr] gap-4 py-2.5 border-b border-line text-[15px]">
+                  <dt className="text-ink-2">{k}</dt>
+                  <dd className="num">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-        <div>
-          <h2 className="cond text-[32px] font-[800] leading-none">{t.model.specs}</h2>
-          <dl className="mt-6 border-t border-line">
-            {specs.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[minmax(8rem,12rem)_1fr] gap-4 py-2.5 border-b border-line text-[15px]">
-                <dt className="text-ink-2">{k}</dt>
-                <dd className="num">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      </Fold>
       {arms.length > 0 && mount.weightLb != null && (
-        <section className="mt-16" aria-labelledby="arms-title">
+        <section id="arms" className="mt-10 scroll-mt-16 lg:mt-16" aria-labelledby="arms-title">
           <h2 id="arms-title" className="cond text-[32px] font-[800] leading-none">
             {t.acc.armsForThis}
           </h2>
@@ -225,7 +233,7 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
       )}
       <BuyBar
         priceCents={l.priceCents}
-        sub={l.bestOffer ? `${t.app.lowest} · ${l.bestOffer.retailerName}` : t.app.listPrice}
+        sub={l.bestOffer ? t.cam.lowestAt(l.bestOffer.retailerName) : t.app.listPrice}
         action={
           l.bestOffer?.url
             ? { label: t.app.buyAt(l.bestOffer.retailerName), href: l.bestOffer.url, external: true }

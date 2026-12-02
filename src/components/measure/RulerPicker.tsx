@@ -19,6 +19,8 @@ export function RulerPicker({
   label,
   ariaLabel,
   valueText,
+  height = 76,
+  ends,
 }: {
   min: number;
   max: number;
@@ -33,6 +35,10 @@ export function RulerPicker({
   label?: (v: number) => string | null;
   ariaLabel: string;
   valueText: string;
+  /** blade height, px */
+  height?: number;
+  /** − and + buttons over the two ends (their accessible names) */
+  ends?: { less: string; more: string };
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const count = Math.round((max - min) / step) + 1;
@@ -103,8 +109,8 @@ export function RulerPicker({
           else return;
           e.preventDefault();
         }}
-        className="no-scrollbar h-[76px] overflow-x-auto overscroll-x-contain rounded-[12px] bg-tape focus:outline-none focus-visible:shadow-[0_0_0_3px_var(--color-painter)]"
-        style={{ scrollSnapType: 'x mandatory', paddingInline: `calc(50% - ${tickPx / 2}px)` }}
+        className="no-scrollbar overflow-x-auto overscroll-x-contain rounded-[12px] bg-tape focus:outline-none focus-visible:shadow-[0_0_0_3px_var(--color-painter)]"
+        style={{ height, scrollSnapType: 'x mandatory', paddingInline: `calc(50% - ${tickPx / 2}px)` }}
       >
         <div className="flex h-full" style={{ width: count * tickPx }}>
           {Array.from({ length: count }, (_, i) => {
@@ -116,10 +122,15 @@ export function RulerPicker({
               <div key={i} className="relative h-full shrink-0" style={{ width: tickPx, scrollSnapAlign: 'center' }}>
                 <span
                   className="absolute left-1/2 top-0 -translate-x-1/2 bg-ink"
-                  style={{ width: isMajor ? 2 : 1, height: isMajor ? 30 : isMid ? 20 : 12 }}
+                  style={{ width: isMajor ? 2 : 1, height: Math.round(height * (isMajor ? 0.4 : isMid ? 0.27 : 0.16)) }}
                 />
                 {text && (
-                  <span className="cond num absolute left-1/2 top-[36px] -translate-x-1/2 text-[15px] font-[800] text-ink">{text}</span>
+                  <span
+                    className="cond num absolute left-1/2 -translate-x-1/2 font-[800] leading-none text-ink"
+                    style={{ top: Math.round(height * 0.4) + 6, fontSize: height >= 70 ? 15 : 14 }}
+                  >
+                    {text}
+                  </span>
                 )}
               </div>
             );
@@ -129,22 +140,48 @@ export function RulerPicker({
       {/* the needle stays put; the blade moves under it */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[76px] w-[3px] -translate-x-1/2 rounded-full bg-high"
+        className="pointer-events-none absolute left-1/2 top-0 w-[3px] -translate-x-1/2 rounded-full bg-high"
+        style={{ height }}
       />
       <span
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 -top-[7px] -translate-x-1/2 border-x-[7px] border-t-[8px] border-x-transparent border-t-high"
       />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-12 rounded-l-[12px]"
-        style={{ background: 'linear-gradient(to right, var(--color-panel), transparent)' }}
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-12 rounded-r-[12px]"
-        style={{ background: 'linear-gradient(to left, var(--color-panel), transparent)' }}
-      />
+      {ends ? (
+        <>
+          <button
+            type="button"
+            aria-label={ends.less}
+            onClick={() => stepBy(-1)}
+            className="absolute left-0 top-0 w-[46px] bg-[var(--color-panel)] text-[24px] font-medium leading-none"
+            style={{ height }}
+          >
+            −
+          </button>
+          <button
+            type="button"
+            aria-label={ends.more}
+            onClick={() => stepBy(1)}
+            className="absolute right-0 top-0 w-[46px] bg-[var(--color-panel)] text-[24px] font-medium leading-none"
+            style={{ height }}
+          >
+            +
+          </button>
+        </>
+      ) : (
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-12 rounded-l-[12px]"
+            style={{ background: 'linear-gradient(to right, var(--color-panel), transparent)' }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-12 rounded-r-[12px]"
+            style={{ background: 'linear-gradient(to left, var(--color-panel), transparent)' }}
+          />
+        </>
+      )}
     </div>
   );
 }

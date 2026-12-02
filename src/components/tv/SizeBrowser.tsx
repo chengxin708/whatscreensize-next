@@ -1,14 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import Link from 'next/link';
 import { PickRow, type PickKind } from './PickRow';
 import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
 import { hrefFor, tvModelPath } from '@/lib/i18n/paths';
-import { goWizard } from '@/components/flow/Wizard';
-import { AppBar } from '@/components/app/AppBar';
-import { CompactList, PicksCarousel, type ListRow, type PickCardData } from '@/components/app/Picks';
-import { prosAndCons } from '@/lib/reco/reasons';
+import { TvBar } from '@/components/phone/FlowBars';
+import { FilterBar, RankList, UseChips, type RankRow } from '@/components/phone/RankList';
 import { sizeFit } from '@/lib/calculators';
 import { flowQuery } from '@/lib/flow';
 import { useTvFlow } from '@/lib/useFlow';
@@ -20,7 +18,7 @@ import { standFit, type FitStatus } from '@/lib/reco/standFit';
 const FIT_DOT: Record<FitStatus, string> = { fits: 'bg-deal', tight: 'bg-tape', no: 'bg-high', unknown: '' };
 
 /** Step ②: pick a model at this size — filters, three picks, and every TV, each leading to step ③. */
-export function SizeBrowser({ lang, size, tvs, sizes }: { lang: Lang; size: number; tvs: CompactTV[]; sizes?: number[] }) {
+export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs: CompactTV[] }) {
   const t = copyFor(lang);
   const { flow, update, ready } = useTvFlow();
 
@@ -57,112 +55,79 @@ export function SizeBrowser({ lang, size, tvs, sizes }: { lang: Lang; size: numb
     };
   })();
 
-  const answers = [
-    t.use[flow.use],
-    flow.budget ? t.home.budgetUpTo(`$${flow.budget.toLocaleString('en-US')}`) : t.wiz.anyBudget,
-    brand ?? t.wiz.allBrands,
-  ].join(lang === 'zh' ? '，' : ', ');
-
-  // phones: the size switcher opens with this size in the middle
-  const chips = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const nav = chips.current;
-    const cur = nav?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (nav && cur) nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2;
-  }, [size]);
-
-  // phones: picks as swipeable cards, then every TV as a compact list
-  const cards: PickCardData[] = kinds.map((k) => {
-    const tv = picks[k]!;
-    const { pros, cons } = prosAndCons(tv.specs, tv.scores, lang, 2);
-    const fit = fitOf(tv);
-    return {
-      key: k,
-      kind: t.pick[k],
-      why: k === 'best' ? t.pick.bestWhy : k === 'value' ? t.pick.valueWhy : t.pick.budgetWhy,
-      highlight: k === 'best',
-      image: tv.image ? { src: tv.image.src, alt: tv.name } : null,
-      name: tv.name,
-      meta: t.pick.meta(tv.panel, tv.year),
-      scoreLine: t.pick.scoreFor(t.use[flow.use], tv.score.toFixed(1)),
-      pros: pros.map((r) => r.text),
-      cons: cons.slice(0, 1).map((r) => r.text),
-      priceCents: tv.priceCents,
-      priceSub: tv.priceIsMsrp ? t.model.msrp : (tv.retailer ?? ''),
-      badge: fit && fit !== 'unknown' ? { text: t.stand.badge[fit], tone: fit === 'no' ? 'bad' : fit === 'tight' ? 'warn' : 'good' } : null,
-      href: chooseHref(tv),
-    };
-  });
-  const rows: ListRow[] = ranked.map((tv) => {
+  // phones, screen two: one ranked list, the three picks first, re-ranked as soon as the use changes
+  const pickOf = new Map<string, 'best' | 'value' | 'budget'>();
+  for (const k of kinds) if (!pickOf.has(picks[k]!.slug)) pickOf.set(picks[k]!.slug, k);
+  const ordered = [
+    ...kinds.map((k) => picks[k]!).filter((tv, i, list) => list.findIndex((x) => x.slug === tv.slug) === i),
+    ...ranked.filter((tv) => !pickOf.has(tv.slug)),
+  ];
+  const rows: RankRow[] = ordered.map((tv) => {
     const fit = fitOf(tv);
     return {
       key: tv.slug,
+      href: chooseHref(tv),
       name: tv.name,
-      meta: t.pick.meta(tv.panel, tv.year),
+      meta: t.cam.meta(tv.panel, tv.year),
+      note: fit === 'no' ? { text: t.stand.badge.no, tone: 'bad' } : fit === 'tight' ? { text: t.stand.badge.tight, tone: 'warn' } : null,
       score: tv.score,
       priceCents: tv.priceCents,
       priceSub: tv.priceIsMsrp ? t.model.msrp : (tv.retailer ?? ''),
-      tag:
-        fit === 'no'
-          ? { text: t.stand.badge.no, cls: 'bg-high-soft text-high' }
-          : fit === 'tight'
-            ? { text: t.stand.badge.tight, cls: 'bg-[#fff4d1] text-ink' }
-            : null,
-      href: chooseHref(tv),
+      pick: pickOf.get(tv.slug),
     };
   });
+  const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+  const count = t.cam.countTv(rows.length);
   const phone = (
-    <div className="app-mode band min-h-[100dvh] pb-12 md:hidden">
-      <AppBar lang={lang} title={t.app.tvResults(size)} heading back={{ label: t.wiz.back, onClick: () => goWizard('refine') }} />
-      <div className="pt-3">
-        <div className="flex items-start justify-between gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[inset_0_0_0_1px_var(--color-line)]">
-          <div className="min-w-0">
-            <p className="text-[13px] text-ink-3">{t.wiz.yourAnswers}</p>
-            <p className="text-[15px] font-semibold">{ready ? answers : '\u00a0'}</p>
-          </div>
-          <button type="button" onClick={() => goWizard('use')} className="link shrink-0 text-[15px]">
-            {t.wiz.edit}
-          </button>
-        </div>
-        {sizes && sizes.length > 1 && (
-          <nav ref={chips} aria-label={t.app.otherSizes} className="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5">
-            {sizes.map((n) => (
-              <Link
-                key={n}
-                href={`${hrefFor(lang, `/tv/${n}`)}${carry}`}
-                aria-current={n === size ? 'page' : undefined}
-                className={`num shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-semibold no-underline ${
-                  n === size ? 'bg-ink text-white' : 'bg-white text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]'
-                }`}
-              >
-                {n}&quot;
-              </Link>
-            ))}
-          </nav>
-        )}
-        <div className="mt-5">
-          {cards.length ? (
-            <PicksCarousel cards={cards} cta={t.flow.choose} hint={t.app.picksSwipe} />
-          ) : (
-            <p className="rounded-[14px] bg-white p-4 text-[16px] text-ink-2">{t.flow.noMatch}</p>
-          )}
-        </div>
-        {rows.length > 0 && (
-          <section className="mt-8" aria-labelledby="all-phone">
-            <h2 id="all-phone" className="mb-1 text-[17px] font-semibold">
-              {t.app.all(rows.length)}
-            </h2>
-            <CompactList rows={rows} />
-          </section>
-        )}
+    <div className="app-mode bleed lg:hidden">
+      <p role="heading" aria-level={1} className="sr-only">
+        {t.sizePage.title(size)}
+      </p>
+      <div className="sticky top-0 z-20 border-b border-line bg-[var(--color-panel)]">
+        <TvBar lang={lang} step={2} size={size} />
+        <UseChips
+          label={t.cam.uses}
+          uses={USE_CASES.map((u) => ({ id: u, label: t.use[u] }))}
+          current={flow.use}
+          onSelect={(u) => update({ use: u })}
+        />
+        <FilterBar
+          buttons={[t.cam.budgetBtn(flow.budget ? `≤ ${usd(flow.budget)}` : t.cam.any), t.cam.brandBtn(brand ?? t.cam.all)]}
+          count={count}
+          sheetLabel={t.cam.filters}
+          closeLabel={t.app.close}
+          doneLabel={t.cam.show(count)}
+          groups={[
+            {
+              title: t.home.budgetLabel,
+              options: [
+                { key: 'any', label: t.cam.any, on: flow.budget === null, select: () => update({ budget: null }) },
+                ...BUDGET_STEPS_USD.map((b) => ({
+                  key: String(b),
+                  label: t.home.budgetUpTo(usd(b)),
+                  on: flow.budget === b,
+                  select: () => update({ budget: b }),
+                })),
+              ],
+            },
+            {
+              title: t.flow.brand,
+              options: [
+                { key: 'all', label: t.cam.all, on: brand === null, select: () => update({ brand: null }) },
+                ...brands.map((b) => ({ key: b, label: b, on: brand === b, select: () => update({ brand: b }) })),
+              ],
+            },
+          ]}
+        />
       </div>
+      <RankList rows={rows} tags={t.cam.tags} empty={t.flow.noMatch} scoreLabel={t.cam.scoreLabel} label={t.sizePage.title(size)} />
     </div>
   );
 
   return (
     <div>
       {phone}
-      <div className="max-md:hidden">
+      <div className="max-lg:hidden">
         {/* the questions and the picks sit on the tool band; the full list below is for reading */}
         <div className="band pt-10 pb-14">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[16px]">

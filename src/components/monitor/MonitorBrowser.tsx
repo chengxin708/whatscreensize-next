@@ -3,10 +3,9 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { MonitorStepBar } from '@/components/flow/MonitorStepBar';
-import { WizardFrame, WizardOption, goWizard, useWizardStep } from '@/components/flow/Wizard';
-import { NeedCard } from './NeedCard';
-import { AppBar } from '@/components/app/AppBar';
-import { CompactList, PicksCarousel, type ListRow, type PickCardData } from '@/components/app/Picks';
+import { MonitorBar } from '@/components/phone/FlowBars';
+import { resName } from './NeedCard';
+import { FilterBar, RankList, UseChips, type RankRow } from '@/components/phone/RankList';
 import { MonitorPickRow } from './MonitorPickRow';
 import { ArmsAndStands } from './ArmsAndStands';
 import type { PickKind } from '@/components/tv/PickRow';
@@ -18,7 +17,7 @@ import { useMonitorFlow } from '@/lib/useMonitorFlow';
 import type { CompactMonitor } from '@/lib/catalog/monitors';
 import type { CompactAccessory } from '@/lib/catalog/accessories';
 import { MONITOR_USES, idealPpi } from '@/lib/reco/monitorScoring';
-import { SCREEN_CLASSES, monitorPicks, monitorProsCons, sharpGrade, type SharpGrade } from '@/lib/reco/monitorPicks';
+import { SCREEN_CLASSES, monitorPicks, sharpGrade, type SharpGrade } from '@/lib/reco/monitorPicks';
 
 const GRADE_TONE: Record<SharpGrade, string> = {
   sharp: 'bg-deal-soft text-deal',
@@ -64,155 +63,81 @@ export function MonitorBrowser({
         ? `${cm} 厘米`
         : `${cm} cm`;
 
-  // phones, coming from the distance/screen wizard: what it's for, then budget and brand
-  const screen = useWizardStep(['use', 'refine'] as const, null);
-  const index = screen === 'refine' ? 4 : 3;
-  const common = {
-    lang,
-    flowTitle: t.app.monitorFlow,
-    index,
-    total: t.mwiz.labels.length,
-    backLabel: t.wiz.back,
-    onBack: () => window.history.back(),
-    preview: <NeedCard t={t} lang={lang} cm={cm} unit={flow.u} screen={flow.screen} />,
-  };
-  const wizard =
-    screen === 'use' ? (
-      <WizardFrame {...common} title={t.mwiz.useTitle} primary={{ label: t.wiz.next, onClick: () => goWizard('refine') }}>
-        <div role="radiogroup" aria-label={t.mwiz.useTitle} className="grid grid-cols-2 gap-2.5">
-          {MONITOR_USES.map((u) => (
-            <WizardOption
-              key={u}
-              compact
-              selected={flow.use === u}
-              onSelect={() => update({ use: u })}
-              title={t.mon.use[u]}
-              hint={t.mwiz.useHint[u]}
-            />
-          ))}
-        </div>
-      </WizardFrame>
-    ) : (
-      <WizardFrame
-        {...common}
-        title={t.wiz.refineTitle}
-        sub={t.wiz.refineSub}
-        primary={{ label: t.wiz.showPicks, onClick: () => goWizard(null) }}
-        secondary={{
-          label: t.wiz.skip,
-          onClick: () => {
-            update({ budget: null, brand: null });
-            goWizard(null);
-          },
-        }}
-      >
-        <p className="text-[15px] text-ink-2 mb-2">{t.home.budgetLabel}</p>
-        <div className="seg" role="group" aria-label={t.home.budgetLabel}>
-          <button type="button" aria-pressed={flow.budget === null} onClick={() => update({ budget: null })}>
-            {t.home.budgetAny}
-          </button>
-          {t.mon.budgetSteps.map((b) => (
-            <button key={b} type="button" aria-pressed={flow.budget === b} onClick={() => update({ budget: b })}>
-              {t.home.budgetUpTo(`$${b.toLocaleString('en-US')}`)}
-            </button>
-          ))}
-        </div>
-        <p className="mt-6 text-[15px] text-ink-2 mb-2">{t.flow.brand}</p>
-        <div className="seg" role="group" aria-label={t.flow.brand}>
-          <button type="button" aria-pressed={brand === null} onClick={() => update({ brand: null })}>
-            {t.flow.allBrands}
-          </button>
-          {brands.map((b) => (
-            <button key={b} type="button" aria-pressed={brand === b} onClick={() => update({ brand: b })}>
-              {b}
-            </button>
-          ))}
-        </div>
-      </WizardFrame>
-    );
-  const answers = [
-    t.mon.use[flow.use],
-    flow.screen !== 'any' ? t.mon.screen[flow.screen] : null,
-    flow.budget ? t.home.budgetUpTo(`$${flow.budget.toLocaleString('en-US')}`) : t.wiz.anyBudget,
-    brand ?? t.wiz.allBrands,
-  ]
-    .filter(Boolean)
-    .join(lang === 'zh' ? '，' : ', ');
-
-  // phones: picks as swipeable cards, then every monitor as a compact list
-  const GRADE_BADGE: Record<SharpGrade, 'good' | 'warn' | 'bad'> = { sharp: 'good', fine: 'warn', soft: 'bad' };
-  const cards: PickCardData[] = kinds.map((k) => {
-    const m = picks[k]!;
-    const pc = monitorProsCons(m, cm, flow.use, lang);
-    const g = sharpGrade(m.ppi, cm);
-    return {
-      key: k,
-      kind: t.pick[k],
-      why: k === 'best' ? t.pick.bestWhy : k === 'value' ? t.pick.valueWhy : t.pick.budgetWhy,
-      highlight: k === 'best',
-      image: null,
-      name: m.name,
-      meta: t.mon.meta(m.size, m.resolution.replace('x', '×'), m.panel, m.refreshHz),
-      scoreLine: t.mon.scoreFor(t.mon.use[flow.use], m.score.toFixed(1)),
-      pros: pc.pros.slice(0, 3).map((r) => r.text),
-      cons: pc.cons.slice(0, 1).map((r) => r.text),
-      priceCents: m.priceCents,
-      priceSub: m.priceIsMsrp ? t.model.msrp : (m.retailer ?? ''),
-      badge: { text: gradeLabel[g], tone: GRADE_BADGE[g] },
-      href: chooseHref(m.slug),
-    };
-  });
-  const rows: ListRow[] = list.map((m) => {
+  // phones, screen two: one ranked list, the three picks first, re-ranked as soon as the use changes
+  const GRADE_NOTE: Record<SharpGrade, 'good' | 'warn' | 'bad'> = { sharp: 'good', fine: 'warn', soft: 'bad' };
+  const pickOf = new Map<string, PickKind>();
+  for (const k of kinds) if (!pickOf.has(picks[k]!.slug)) pickOf.set(picks[k]!.slug, k);
+  const ordered = [
+    ...kinds.map((k) => picks[k]!).filter((m, i, all) => all.findIndex((x) => x.slug === m.slug) === i),
+    ...list.filter((m) => !pickOf.has(m.slug)),
+  ];
+  const rows: RankRow[] = ordered.map((m) => {
     const g = sharpGrade(m.ppi, cm);
     return {
       key: m.slug,
+      href: chooseHref(m.slug),
       name: m.name,
-      meta: t.mon.meta(m.size, m.resolution.replace('x', '×'), m.panel, m.refreshHz),
+      meta: t.cam.monitorMeta(m.size, resName(m.resolution), m.panel, m.refreshHz),
+      note: { text: gradeLabel[g], tone: GRADE_NOTE[g] },
       score: m.score,
       priceCents: m.priceCents,
       priceSub: m.priceIsMsrp ? t.model.msrp : (m.retailer ?? ''),
-      tag: { text: gradeLabel[g], cls: GRADE_TONE[g] },
-      href: chooseHref(m.slug),
+      pick: pickOf.get(m.slug),
     };
   });
+  const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+  const count = t.cam.countMonitor(rows.length);
   const phone = (
-    <div className="app-mode band min-h-[100dvh] pb-12 md:hidden">
-      <AppBar lang={lang} title={t.app.monitorResults} heading back={{ label: t.wiz.back, onClick: () => goWizard('refine') }} />
-      <div className="pt-3">
-        <div className="flex items-start justify-between gap-3 rounded-[14px] bg-white px-4 py-3 shadow-[inset_0_0_0_1px_var(--color-line)]">
-          <div className="min-w-0">
-            <p className="text-[13px] text-ink-3">{t.wiz.yourAnswers}</p>
-            <p className="text-[15px] font-semibold">{ready ? answers : '\u00a0'}</p>
-          </div>
-          <button type="button" onClick={() => goWizard('use')} className="link shrink-0 text-[15px]">
-            {t.wiz.edit}
-          </button>
-        </div>
-        <div className="mt-5">
-          {cards.length ? (
-            <PicksCarousel cards={cards} cta={t.mflow.choose} hint={t.app.picksSwipe} />
-          ) : (
-            <p className="rounded-[14px] bg-white p-4 text-[16px] text-ink-2">{t.mflow.noMatch}</p>
-          )}
-        </div>
-        {rows.length > 0 && (
-          <section className="mt-8" aria-labelledby="mon-all-phone">
-            <h2 id="mon-all-phone" className="mb-1 text-[17px] font-semibold">
-              {t.app.all(rows.length)}
-            </h2>
-            <CompactList rows={rows} />
-          </section>
-        )}
+    <div className="app-mode bleed lg:hidden">
+      <p role="heading" aria-level={1} className="sr-only">
+        {t.mflow.bestTitle}
+      </p>
+      <div className="sticky top-0 z-20 border-b border-line bg-[var(--color-panel)]">
+        <MonitorBar lang={lang} step={2} />
+        <UseChips
+          label={t.cam.uses}
+          uses={MONITOR_USES.map((u) => ({ id: u, label: t.mon.use[u] }))}
+          current={flow.use}
+          onSelect={(u) => update({ use: u })}
+        />
+        <FilterBar
+          buttons={[t.cam.budgetBtn(flow.budget ? `≤ ${usd(flow.budget)}` : t.cam.any), t.cam.brandBtn(brand ?? t.cam.all)]}
+          count={count}
+          sheetLabel={t.cam.filters}
+          closeLabel={t.app.close}
+          doneLabel={t.cam.show(count)}
+          groups={[
+            {
+              title: t.home.budgetLabel,
+              options: [
+                { key: 'any', label: t.cam.any, on: flow.budget === null, select: () => update({ budget: null }) },
+                ...t.mon.budgetSteps.map((b) => ({
+                  key: String(b),
+                  label: t.home.budgetUpTo(usd(b)),
+                  on: flow.budget === b,
+                  select: () => update({ budget: b }),
+                })),
+              ],
+            },
+            {
+              title: t.flow.brand,
+              options: [
+                { key: 'all', label: t.cam.all, on: brand === null, select: () => update({ brand: null }) },
+                ...brands.map((b) => ({ key: b, label: b, on: brand === b, select: () => update({ brand: b }) })),
+              ],
+            },
+          ]}
+        />
       </div>
+      <RankList rows={rows} tags={t.cam.tags} empty={t.mflow.noMatch} scoreLabel={t.cam.scoreLabel} label={t.mflow.bestTitle} />
     </div>
   );
 
   return (
     <div>
-      {screen && <div className="md:hidden">{wizard}</div>}
-      <div className={screen ? 'max-md:hidden' : ''}>
+      <div>
         {phone}
-        <div className="max-md:hidden">
+        <div className="max-lg:hidden">
           {/* the questions and the picks sit on the tool band; the full list and arms below are for reading */}
           <div className="band pb-14">
             <MonitorStepBar lang={lang} step={2} />

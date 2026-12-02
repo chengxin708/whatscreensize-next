@@ -59,9 +59,9 @@ export function OffersPanel({ lang, p }: { lang: Lang; p: PricedFields }) {
 export function PriceHistory({ lang, p }: { lang: Lang; p: PricedFields }) {
   const t = copyFor(lang);
   return (
-    <section className="mt-16" aria-labelledby="history-title">
+    <section className="lg:mt-16" aria-labelledby="history-title">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 id="history-title" className="cond text-[32px] font-[800] leading-none">{t.price.history}</h2>
+        <h2 id="history-title" className="cond text-[32px] font-[800] leading-none max-lg:hidden">{t.price.history}</h2>
         <VerdictTag t={t} verdict={p.stats?.verdict ?? null} vsAvg90={p.stats?.vsAvg90 ?? null} />
       </div>
       {p.history.length >= 2 ? (
