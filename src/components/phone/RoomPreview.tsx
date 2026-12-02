@@ -1,6 +1,7 @@
 'use client';
 
 import { useBox } from './useBox';
+import { Dimension, DistanceMark, labelWidth } from './Marks';
 import { STANDARD_STAND_IN } from '@/lib/calculators';
 
 const DIAG_TO_W = 0.8716 * 0.0254; // 16:9 width per diagonal inch, metres
@@ -25,6 +26,7 @@ export function RoomPreview({
   answerNote,
   from,
   note,
+  mark,
 }: {
   distanceM: number;
   size: number;
@@ -40,6 +42,11 @@ export function RoomPreview({
   from: string;
   /** does it look right with the stand */
   note: { tone: Tone; text: string };
+  /**
+   * What is being set right now, marked on the drawing: the distance as a side-on line that
+   * grows as you move back (frac: 0 at the nearest seat, 1 at the farthest), or the TV stand's width.
+   */
+  mark?: { kind: 'distance'; label: string; frac: number } | { kind: 'stand'; label: string } | null;
 }) {
   const { ref, box } = useBox<HTMLDivElement>();
   const onStand = placement === 'stand';
@@ -93,6 +100,19 @@ export function RoomPreview({
           ))}
           <div className="absolute rounded-[3px]" style={{ ...drawing.tv, background: 'linear-gradient(135deg, #222b38, #0b0e13 60%)' }} />
           {drawing.other && <div className="absolute rounded-[3px] border-[3px] border-dashed border-painter" style={drawing.other} />}
+          {mark?.kind === 'stand' && (
+            <div
+              className="absolute flex items-center"
+              style={{
+                left: drawing.stand.left,
+                width: drawing.stand.width,
+                bottom: drawing.stand.bottom + Math.max(0, Math.round(drawing.stand.height / 2) - 8),
+                height: 16,
+              }}
+            >
+              <Dimension label={mark.label} outside={drawing.stand.width < labelWidth(mark.label) + 52} />
+            </div>
+          )}
         </div>
       )}
       <p
@@ -103,7 +123,7 @@ export function RoomPreview({
         <span className="truncate text-[13px] text-ink-2">{answerNote}</span>
       </p>
       <div className="absolute right-3 top-3 flex flex-col items-end gap-1 text-[13px] leading-tight">
-        <p className="text-ink-2">{from}</p>
+        {mark?.kind !== 'distance' && <p className="text-ink-2">{from}</p>}
         {otherSize != null && otherSize !== size && otherLabel && (
           <p className="flex items-center gap-1.5 font-semibold text-[#1f56a8]">
             <span aria-hidden="true" className="h-2.5 w-4 rounded-[2px] border-2 border-dashed border-painter" />
@@ -111,12 +131,16 @@ export function RoomPreview({
           </p>
         )}
       </div>
-      <p
-        className={`absolute bottom-1.5 left-3 flex max-w-[calc(100%-24px)] items-center gap-1.5 rounded-full bg-white px-2.5 py-[3px] text-[13px] font-semibold leading-tight ${TONE_TEXT[note.tone]}`}
-      >
-        <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-[2px] ${TONE_DOT[note.tone]}`} />
-        <span className="truncate">{note.text}</span>
-      </p>
+      {mark?.kind === 'distance' ? (
+        <DistanceMark label={mark.label} frac={mark.frac} from="seat" />
+      ) : (
+        <p
+          className={`absolute bottom-1.5 left-3 flex max-w-[calc(100%-24px)] items-center gap-1.5 rounded-full bg-white px-2.5 py-[3px] text-[13px] font-semibold leading-tight ${TONE_TEXT[note.tone]}`}
+        >
+          <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-[2px] ${TONE_DOT[note.tone]}`} />
+          <span className="truncate">{note.text}</span>
+        </p>
+      )}
     </div>
   );
 }

@@ -157,6 +157,13 @@ export function TvSizeScreen({
           answerNote={fitWord}
           from={t.cam.from(distExact)}
           note={note}
+          mark={
+            dial === 'distance'
+              ? { kind: 'distance', label: distText, frac: (meters - 0.9) / 5.2 }
+              : dial === 'place'
+                ? { kind: 'stand', label: standText }
+                : null
+          }
         />
       </div>
 

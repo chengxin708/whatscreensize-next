@@ -1,6 +1,7 @@
 'use client';
 
 import { useBox } from './useBox';
+import { DistanceMark } from './Marks';
 import type { ScreenClass } from '@/lib/reco/monitorPicks';
 
 type Tone = 'good' | 'warn' | 'bad';
@@ -26,6 +27,7 @@ export function DeskPreview({
   answerNote,
   from,
   note,
+  mark,
 }: {
   distanceCm: number;
   screen: ScreenClass;
@@ -35,6 +37,8 @@ export function DeskPreview({
   answerNote: string;
   from: string;
   note: { tone: Tone; text: string };
+  /** while setting the distance: eye |← 28 in →| screen, longer the farther back (frac 0 to 1) */
+  mark?: { label: string; frac: number } | null;
 }) {
   const { ref, box } = useBox<HTMLDivElement>();
   const drawing = (() => {
@@ -82,13 +86,17 @@ export function DeskPreview({
         <span className="cond num whitespace-nowrap text-[22px] font-[800] leading-none">{answer}</span>
         <span className="truncate text-[13px] text-ink-2">{answerNote}</span>
       </p>
-      <p className="absolute right-3 top-4 text-[13px] leading-tight text-ink-2">{from}</p>
-      <p
-        className={`absolute bottom-1.5 left-3 flex max-w-[calc(100%-24px)] items-center gap-1.5 rounded-full bg-white px-2.5 py-[3px] text-[13px] font-semibold leading-tight ${TONE_TEXT[note.tone]}`}
-      >
-        <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-[2px] ${TONE_DOT[note.tone]}`} />
-        <span className="truncate">{note.text}</span>
-      </p>
+      {!mark && <p className="absolute right-3 top-4 text-[13px] leading-tight text-ink-2">{from}</p>}
+      {mark ? (
+        <DistanceMark label={mark.label} frac={mark.frac} from="eye" />
+      ) : (
+        <p
+          className={`absolute bottom-1.5 left-3 flex max-w-[calc(100%-24px)] items-center gap-1.5 rounded-full bg-white px-2.5 py-[3px] text-[13px] font-semibold leading-tight ${TONE_TEXT[note.tone]}`}
+        >
+          <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-[2px] ${TONE_DOT[note.tone]}`} />
+          <span className="truncate">{note.text}</span>
+        </p>
+      )}
     </div>
   );
 }

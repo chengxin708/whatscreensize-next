@@ -93,6 +93,7 @@ export function MonitorSizeScreen({
           answerNote={answerNote}
           from={t.cam.from(distText)}
           note={note}
+          mark={dial === 'distance' ? { label: distText, frac: (cm - 40) / 110 } : null}
         />
       </div>
 
