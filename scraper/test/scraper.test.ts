@@ -10,7 +10,11 @@ import {
   isWalmartBlocked,
   bestBuyCardsToListings,
   parsePcRichardSearch,
+  parseOfficialOffers,
+  findModelLink,
+  siblingSizeUrl,
 } from '../src/parse';
+import { offerFor } from '../src/retailers/official';
 import { nextRun, nextRunOf, zonedToUtc } from '../src/schedule';
 import type { Listing, Target } from '../src/types';
 
@@ -421,5 +425,63 @@ describe('P.C. Richard search results', () => {
 
   it('returns nothing for a page without products', () => {
     expect(parsePcRichardSearch('<html><body>No results</body></html>')).toEqual([]);
+  });
+});
+
+describe('a maker’s own site', () => {
+  const ld = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  const lgPage =
+    '<html><head>' +
+    ld({ '@type': 'Product', name: 'LG 65" C6', sku: 'OLED65C6PUA', offers: { '@type': 'Offer', price: '1399.99', priceCurrency: 'USD', availability: 'https://schema.org/InStock' } }) +
+    ld({
+      '@type': 'ProductGroup',
+      name: 'LG C6',
+      hasVariant: [
+        { '@type': 'Product', sku: 'OLED55C6PUA', offers: [{ price: 1199.99, availability: 'http://schema.org/OutOfStock' }] },
+        { '@type': 'Product', mpn: 'OLED48C6PUA', offers: { lowPrice: '999.99' } },
+      ],
+    }) +
+    '<script type="application/ld+json">{ this is not json</script>' +
+    '</head><body><a href="/us/tvs/lg-oled42c6pua-oled-4k-tv">42"</a><img src="/img/oled42c6pua.png"></body></html>';
+
+  it('reads every model’s price from the structured data, and survives a broken block', () => {
+    expect(parseOfficialOffers(lgPage)).toEqual([
+      { sku: 'OLED65C6PUA', name: 'LG 65" C6', priceCents: 139999, inStock: true },
+      { sku: 'OLED55C6PUA', name: 'LG C6', priceCents: 119999, inStock: false },
+      { sku: 'OLED48C6PUA', name: 'LG C6', priceCents: 99999, inStock: null },
+    ]);
+    expect(parseOfficialOffers('<html>no data</html>')).toEqual([]);
+  });
+
+  it('takes the price of exactly this model, not a sibling size', () => {
+    const offers = parseOfficialOffers(lgPage);
+    expect(offerFor(offers, 'OLED65C6PUA')?.priceCents).toBe(139999);
+    expect(offerFor(offers, 'OLED48C6PUA')?.priceCents).toBe(99999);
+    expect(offerFor(offers, 'OLED77C6PUA')).toBeNull();
+    // Sony lists k65xr80m2 where we have K65XR80M2
+    expect(offerFor([{ sku: 'k65xr80m2', name: 'x', priceCents: 219999, inStock: null }], 'K65XR80M2')?.priceCents).toBe(219999);
+  });
+
+  it('finds the link to another size’s page by its model number, ignoring images', () => {
+    const base = 'https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv';
+    expect(findModelLink(lgPage, base, 'OLED42C6PUA')).toBe('https://www.lg.com/us/tvs/lg-oled42c6pua-oled-4k-tv');
+    expect(findModelLink(lgPage, base, 'OLED83C6PUA')).toBeNull();
+    // a size picker built by script: the address is in the page's data, not in a link
+    const data = '<script>window.__d={"sizes":[{"url":"\\/us\\/tvs\\/oled-tv\\/55-inch-oled-4k-tv-s90h-sku-qn55s90haexza\\/"}]}</script>';
+    expect(findModelLink(data, 'https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s90h-sku-qn65s90haexza/', 'QN55S90HAEXZA')).toBe(
+      'https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s90h-sku-qn55s90haexza/'
+    );
+  });
+
+  it('works out another size’s address from this one', () => {
+    expect(siblingSizeUrl('https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s90h-sku-qn65s90haexza/', 'QN55S90HAEXZA', 55)).toBe(
+      'https://www.samsung.com/us/tvs/oled-tv/55-inch-oled-4k-tv-s90h-sku-qn55s90haexza/'
+    );
+    expect(siblingSizeUrl('https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2', 'K55XR80M2', 55)).toBe(
+      'https://electronics.sony.com/tv-video/televisions/all-tvs/p/k55xr80m2'
+    );
+    // the page already is this size, or the address has no model in it
+    expect(siblingSizeUrl('https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2', 'K65XR80M2', 65)).toBeNull();
+    expect(siblingSizeUrl('https://us.tcl.com/products/qm7l-series', '65QM7L', 65)).toBeNull();
   });
 });

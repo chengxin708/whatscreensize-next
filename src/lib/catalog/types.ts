@@ -3,13 +3,18 @@
  * the price files are written by the NAS scraper three times a day.
  */
 
-export type RetailerId = 'bestbuy' | 'amazon' | 'walmart' | 'pcrichard';
+export type RetailerId = 'bestbuy' | 'amazon' | 'walmart' | 'pcrichard' | 'official';
+
+/** The stores we show by preference, in this order. The rest appear only when neither has a model. */
+export const PRIMARY_RETAILERS: RetailerId[] = ['amazon', 'bestbuy', 'official'];
 
 export const RETAILER_NAMES: Record<RetailerId, string> = {
   bestbuy: 'Best Buy',
   amazon: 'Amazon',
   walmart: 'Walmart',
   pcrichard: 'P.C. Richard & Son',
+  // the maker's own store; pages show the brand's name instead
+  official: 'Official site',
 };
 
 export interface CatalogSku {
@@ -35,6 +40,8 @@ export interface CatalogFamily {
   name: string; // LG C5 OLED evo
   year: number;
   tier: 'flagship' | 'premium' | 'mid' | 'budget';
+  /** the maker's own US product page for this family */
+  officialUrl?: string | null;
   panel: 'OLED' | 'QD-OLED' | 'Mini-LED' | 'LED';
   /** Mini-LED only: red, green and blue LEDs behind the panel instead of white or blue ones */
   backlight?: 'rgb' | null;

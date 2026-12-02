@@ -22,6 +22,8 @@ export interface CompactTV {
   listPriceCents: number | null;
   retailer: string | null;
   url: string | null;
+  /** the maker's own page for the family; null when there is none */
+  officialUrl: string | null;
   verdict: PriceVerdict | null;
   vsAvg90: number | null;
   low90Cents: number | null;
@@ -49,6 +51,7 @@ export function toCompact(l: TVListing): CompactTV {
     listPriceCents: l.bestOffer?.listPriceCents ?? null,
     retailer: l.bestOffer?.retailerName ?? null,
     url: l.bestOffer?.url ?? null,
+    officialUrl: l.family.officialUrl ?? null,
     verdict: l.stats?.verdict ?? null,
     vsAvg90: l.stats?.vsAvg90 ?? null,
     low90Cents: l.stats?.low90Cents ?? null,
@@ -101,7 +104,16 @@ export type TierPicks<T> = Record<TvTier, Array<TierPick<T>>>;
 /** How far below the best of its kind the mainstream pick may score. */
 export const MAINSTREAM_GAP = 1.0;
 
-type Pickable = { slug: string; brand: string; specs: FamilySpecs; scores: SubScores; priceCents: number | null; priceIsMsrp: boolean };
+type Pickable = {
+  slug: string;
+  brand: string;
+  specs: FamilySpecs;
+  scores: SubScores;
+  priceCents: number | null;
+  priceIsMsrp: boolean;
+  /** null = the maker has no page for it (a model it no longer lists) */
+  officialUrl?: string | null;
+};
 
 /**
  * The mainstream model of a group: not the flagship, the one most people should buy. Among
@@ -109,8 +121,8 @@ type Pickable = { slug: string; brand: string; specs: FamilySpecs; scores: SubSc
  * a measured brightness (failing that, any), it is the cheapest that scores within a point of the best.
  */
 export function mainstream<T extends Pickable>(group: Ranked<T>[]): Ranked<T> | null {
-  // a pick has to be something you can buy: a store is asking a price for it today
-  let pool = group.filter((t) => t.priceCents != null && !t.priceIsMsrp);
+  // a pick has to be a current model you can buy: the maker still lists it, and a store is asking a price for it today
+  let pool = group.filter((t) => t.officialUrl !== null && t.priceCents != null && !t.priceIsMsrp);
   if (pool.length === 0) return null;
   const measured = pool.filter((t) => brightnessMeasured(t.specs));
   if (measured.length > 0) pool = measured;

@@ -207,3 +207,99 @@ export function parsePcRichardSearch(html: string): Listing[] {
   });
   return out;
 }
+
+/* ------------------------------ makers' own sites ------------------------------ */
+
+export interface OfficialOffer {
+  /** the model number the price belongs to */
+  sku: string;
+  name: string;
+  priceCents: number | null;
+  inStock: boolean | null;
+}
+
+/**
+ * Prices in a page's structured data (schema.org Product / ProductGroup in JSON-LD), one per
+ * model number. A family page often lists every size, so each offer keeps its own number.
+ */
+export function parseOfficialOffers(html: string): OfficialOffer[] {
+  const out: OfficialOffer[] = [];
+  const visit = (x: unknown, parentName: string): void => {
+    if (!x || typeof x !== 'object') return;
+    if (Array.isArray(x)) return x.forEach((y) => visit(y, parentName));
+    const o = x as Record<string, unknown>;
+    const name = typeof o.name === 'string' ? o.name : parentName;
+    const own = [o.sku, o.mpn, o.model].find((v): v is string => typeof v === 'string' && v.length > 0);
+    if (o.offers) {
+      for (const offer of Array.isArray(o.offers) ? o.offers : [o.offers]) {
+        if (!offer || typeof offer !== 'object') continue;
+        const f = offer as Record<string, unknown>;
+        const sku = [f.sku, f.mpn, own].find((v): v is string => typeof v === 'string' && v.length > 0);
+        const price = Number(f.price ?? f.lowPrice);
+        if (!sku) continue;
+        const availability = typeof f.availability === 'string' ? f.availability : '';
+        out.push({
+          sku,
+          name,
+          priceCents: Number.isFinite(price) && price > 0 ? Math.round(price * 100) : null,
+          inStock: /InStock|OnlineOnly|LimitedAvailability|PreOrder/i.test(availability) ? true : /OutOfStock|SoldOut|Discontinued/i.test(availability) ? false : null,
+        });
+      }
+    }
+    for (const [k, v] of Object.entries(o)) if (k !== 'offers') visit(v, name);
+  };
+  for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      visit(JSON.parse(m[1]), '');
+    } catch {
+      // a page with broken structured data simply has no price for us
+    }
+  }
+  return out;
+}
+
+/** A link on the page, on the same site, whose address carries this model number: the size's own page. */
+export function findModelLink(html: string, pageUrl: string, model: string): string | null {
+  const want = model.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (want.length < 5) return null;
+  const host = new URL(pageUrl).hostname;
+  // links first, then addresses quoted inside the page's embedded data (size pickers are often built by script)
+  const candidates = [
+    ...[...html.matchAll(/href=["']([^"'#]+)["']/g)].map((m) => m[1]),
+    // in embedded JSON the slashes are often escaped: "\/us\/tvs\/…"
+    ...[...html.matchAll(/["'](\\?\/[^"'\s<>]{8,300}|https?:\\?\/\\?\/[^"'\s<>]{8,300})["']/g)].map((m) => m[1].replace(/\\\//g, '/')),
+  ];
+  for (const raw of candidates) {
+    const href = decode(raw);
+    if (!href.toLowerCase().replace(/[^a-z0-9/]/g, '').includes(want)) continue;
+    if (/\.(?:png|jpe?g|webp|gif|svg|pdf|css|js|json|mp4)(?:\?|$)/i.test(href)) continue;
+    try {
+      const url = new URL(href, pageUrl);
+      if (url.hostname === host) return url.toString();
+    } catch {
+      // not a usable address
+    }
+  }
+  return null;
+}
+
+/**
+ * The address of another size's page, worked out from this one: makers put the model number
+ * in it (…-sku-qn65s90haexza/, /p/k65xr80m2), so swapping in this size's number usually lands
+ * on its page. Only a guess: the caller must find the model on the page before trusting it.
+ */
+export function siblingSizeUrl(pageUrl: string, model: string, size: number): string | null {
+  const want = model.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const digits = String(size);
+  const at = want.indexOf(digits);
+  if (at === -1 || want.length < 6) return null;
+  // the same model number with any size in place of ours
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const shape = new RegExp(`${esc(want.slice(0, at))}(\\d{2,3})${esc(want.slice(at + digits.length))}`, 'i');
+  const m = shape.exec(pageUrl);
+  if (!m || m[1] === digits) return null;
+  const other = m[1];
+  return pageUrl
+    .replace(shape, want)
+    .replace(new RegExp(`(^|[/-])${other}(-(?:inch|class|in)\\b)`, 'i'), `$1${digits}$2`);
+}

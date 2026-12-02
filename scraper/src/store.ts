@@ -5,7 +5,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { RETAILERS, type PriceResult, type Retailer, type Target } from './types';
+import { PRIMARY_RETAILERS, RETAILERS, type PriceResult, type Retailer, type Target } from './types';
 
 interface CatalogSku {
   size: number;
@@ -18,6 +18,7 @@ interface CatalogFamily {
   brand: string;
   family: string;
   year?: number;
+  officialUrl?: string | null;
   skus: CatalogSku[];
 }
 export interface OfferRecord {
@@ -54,6 +55,7 @@ interface CatalogMonitor {
   slug: string;
   brand: string;
   model: string;
+  officialUrl?: string | null;
   size: number;
   msrp: number | null;
   ids?: Partial<Record<Retailer, string | null>>;
@@ -88,6 +90,7 @@ export function loadTargets(repoDir: string): Target[] {
         brand: f.brand,
         family: f.family,
         year: f.year,
+        officialUrl: f.officialUrl ?? null,
         msrpCents: s.msrp != null ? Math.round(s.msrp * 100) : null,
         offers: retailers.map((r) => ({
           retailer: r,
@@ -109,6 +112,7 @@ export function loadTargets(repoDir: string): Target[] {
       brand: m.brand,
       // monitor titles carry the model number; use it as the family token too
       family: m.model,
+      officialUrl: m.officialUrl ?? null,
       msrpCents: m.msrp != null ? Math.round(m.msrp * 100) : null,
       offers: retailers.map((r) => ({
         retailer: r,
@@ -181,13 +185,20 @@ export function mergeResults(
     }
   }
 
-  // today's lowest in-stock price, from offers that succeeded today
+  // today's price as the site shows it: Amazon's, else Best Buy's, else the lowest of the other stores;
+  // in stock, from offers that succeeded today
   for (const slug of touched) {
-    const prices = Object.values(nextOffers.offers[slug] ?? {})
-      .filter((o) => o?.lastSuccessAt && nyDay(new Date(o.lastSuccessAt)) === today && o.inStock !== false && o.priceCents)
-      .map((o) => o!.priceCents!);
-    if (prices.length === 0) continue;
-    const low = Math.min(...prices);
+    const bySlug = nextOffers.offers[slug] ?? {};
+    const todays = (r: Retailer) => {
+      const o = bySlug[r];
+      return o?.lastSuccessAt && nyDay(new Date(o.lastSuccessAt)) === today && o.inStock !== false && o.priceCents ? o.priceCents : null;
+    };
+    const lead = PRIMARY_RETAILERS.map(todays).find((p) => p != null);
+    const others = RETAILERS.filter((r) => !PRIMARY_RETAILERS.includes(r))
+      .map(todays)
+      .filter((p): p is number => p != null);
+    if (lead == null && others.length === 0) continue;
+    const low = lead ?? Math.min(...others);
     const series = (nextHistory[slug] ??= []);
     const last = series[series.length - 1];
     if (last && last[0] === today) last[1] = low;

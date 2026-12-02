@@ -1,5 +1,7 @@
-export type Retailer = 'bestbuy' | 'amazon' | 'walmart' | 'pcrichard';
-export const RETAILERS: Retailer[] = ['bestbuy', 'amazon', 'walmart', 'pcrichard'];
+export type Retailer = 'bestbuy' | 'amazon' | 'walmart' | 'pcrichard' | 'official';
+export const RETAILERS: Retailer[] = ['bestbuy', 'amazon', 'walmart', 'pcrichard', 'official'];
+/** The stores the site shows by preference, in order; the others stand in only when neither has a model. */
+export const PRIMARY_RETAILERS: Retailer[] = ['amazon', 'bestbuy', 'official'];
 
 /** One SKU the website wants priced, as returned by GET /api/ingest/targets. */
 export interface Target {
@@ -13,6 +15,8 @@ export interface Target {
   /** model year, when the catalog has it: tells two generations of one series apart */
   year?: number;
   msrpCents: number | null;
+  /** the maker's own page for this model or its family, from the catalog */
+  officialUrl?: string | null;
   offers: Array<{ retailer: Retailer; retailerItemId: string | null; url: string | null }>;
 }
 

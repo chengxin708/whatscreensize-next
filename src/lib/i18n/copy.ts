@@ -99,6 +99,8 @@ const en = {
     listOnly: 'List price, not checked yet',
     searchStores: 'We have not found this model at a store yet. Search for it:',
     searchAt: (r: string) => `Search ${r}`,
+    officialSite: (brand: string) => `${brand} official site`,
+    officialNote: 'Full specifications from the maker',
     lowest: 'Lowest in 90 days',
     good: (pct: number) => `${pct}% below usual`,
     normal: 'Usual price',
@@ -196,7 +198,7 @@ const en = {
 
   deals: {
     title: 'TV price drops',
-    lede: 'Every TV below its usual price, compared with what it sold for over the last 90 days. Checked each morning at Best Buy, Amazon and Walmart.',
+    lede: 'Every TV below its usual price, compared with what it sold for over the last 90 days. Checked three times a day at Amazon and Best Buy.',
   },
 
   monitor: {
@@ -495,7 +497,7 @@ const en = {
     tags: { best: 'Top', value: 'Value', budget: 'Saver' },
     meta: (panel: string, year: number) => `${panel}, ${year}`,
     monitorMeta: (size: number, res: string, panel: string, hz: number | null) => `${size}" ${res} ${panel}${hz ? `, ${hz}Hz` : ''}`,
-    lowestAt: (store: string) => `Lowest today, ${store}`,
+    lowestAt: (store: string) => `Today at ${store}`,
     uses: 'What it is for',
     budgetBtn: (v: string) => `Budget: ${v}`,
     brandBtn: (v: string) => `Brand: ${v}`,
@@ -619,6 +621,8 @@ const zh: Copy = {
     listOnly: '官方定价，尚未查到实时价格',
     searchStores: '还没有在商店里找到这个型号，可以直接去搜：',
     searchAt: (r) => `去 ${r} 搜`,
+    officialSite: (brand) => `${brand} 官网`,
+    officialNote: '厂商的完整规格',
     lowest: '90 天最低价',
     good: (pct) => `比平时便宜 ${pct}%`,
     normal: '正常价格',
@@ -716,7 +720,7 @@ const zh: Copy = {
 
   deals: {
     title: '电视降价',
-    lede: '所有低于平时价格的电视，和过去 90 天的售价比较。每天早上查 Best Buy、Amazon 和 Walmart。',
+    lede: '所有低于平时价格的电视，和过去 90 天的售价比较。每天在 Amazon 和 Best Buy 查 3 次。',
   },
 
   monitor: {
@@ -1007,7 +1011,7 @@ const zh: Copy = {
     tags: { best: '首选', value: '划算', budget: '省钱' },
     meta: (panel, year) => `${panel}，${year} 款`,
     monitorMeta: (size, res, panel, hz) => `${size}" ${res} ${panel}${hz ? `，${hz}Hz` : ''}`,
-    lowestAt: (store) => `今天最低，${store}`,
+    lowestAt: (store) => `${store} 今天的价格`,
     uses: '用途',
     budgetBtn: (v) => `预算：${v}`,
     brandBtn: (v) => `品牌：${v}`,

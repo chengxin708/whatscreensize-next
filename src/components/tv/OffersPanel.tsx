@@ -6,14 +6,24 @@ import type { PricedFields } from '@/lib/catalog/offers';
 
 /** Where to look when we have no listing of our own to link to. */
 const SEARCH: Array<[string, (q: string) => string]> = [
-  ['Best Buy', (q) => `https://www.bestbuy.com/site/searchpage.jsp?st=${q}`],
   ['Amazon', (q) => `https://www.amazon.com/s?k=${q}`],
-  ['Walmart', (q) => `https://www.walmart.com/search?q=${q}`],
-  ['P.C. Richard', (q) => `https://www.pcrichard.com/search?q=${q}`],
+  ['Best Buy', (q) => `https://www.bestbuy.com/site/searchpage.jsp?st=${q}`],
 ];
 
 /** Today's best price plus every store we check. Shared by TV and monitor pages. */
-export function OffersPanel({ lang, p, search }: { lang: Lang; p: PricedFields; /** model number or name to search stores for */ search?: string }) {
+export function OffersPanel({
+  lang,
+  p,
+  search,
+  official,
+}: {
+  lang: Lang;
+  p: PricedFields;
+  /** model number or name to search stores for */
+  search?: string;
+  /** the maker's own page for this model */
+  official?: { brand: string; url: string } | null;
+}) {
   const t = copyFor(lang);
   // nothing to click through to: no store has a current price with a link
   const noLink = !p.offers.some((o) => o.url && o.priceCents != null && o.fresh);
@@ -39,7 +49,7 @@ export function OffersPanel({ lang, p, search }: { lang: Lang; p: PricedFields; 
             {p.offers.filter((o) => o.priceCents != null).map((o) => (
               <li key={o.retailer} className="flex items-center justify-between gap-3 py-3 border-b border-line">
                 <span>
-                  <span className="block font-medium">{o.retailerName}</span>
+                  <span className="block font-medium">{o.retailer === 'official' ? t.price.officialSite(o.retailerName) : o.retailerName}</span>
                   <span className="block text-[13px] text-ink-3">
                     {o.inStock === false
                       ? t.price.outOfStock
@@ -61,6 +71,18 @@ export function OffersPanel({ lang, p, search }: { lang: Lang; p: PricedFields; 
             ))}
           </ul>
         </>
+      )}
+      {official && !p.offers.some((o) => o.retailer === 'official' && o.priceCents != null) && (
+        <p className="mt-4 flex items-center justify-between gap-3 border-b border-line pb-3">
+          <span>
+            <span className="block font-medium">{t.price.officialSite(official.brand)}</span>
+            <span className="block text-[13px] text-ink-3">{t.price.officialNote}</span>
+          </span>
+          <a href={official.url} target="_blank" rel="nofollow noopener" className="btn btn-quiet !min-h-[38px] !px-3.5 !text-[14px]">
+            {lang === 'zh' ? '去官网' : 'Visit'}
+            <span className="sr-only"> {official.brand}</span>
+          </a>
+        </p>
       )}
       {noLink && search && (
         <div className="mt-6">

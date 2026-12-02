@@ -9,6 +9,8 @@ export interface CatalogMonitor {
   brand: string;
   model: string; // U2725QE
   name: string;
+  /** the maker's own US product page */
+  officialUrl?: string | null;
   year: number;
   tier: 'flagship' | 'premium' | 'mid' | 'budget';
   size: number;
@@ -76,7 +78,7 @@ export function buildMonitorListings(
       ppi: ppiOf(cm.size, cm.resolution),
       specs,
       base: monitorBaseScores(specs),
-      ...priceFields(cm.slug, cm.msrp, offersFile, history, now),
+      ...priceFields(cm.slug, cm.msrp, offersFile, history, now, cm.brand),
     };
   });
 }

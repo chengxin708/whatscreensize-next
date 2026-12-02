@@ -138,7 +138,12 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
         >
           <h2 className="text-[19px] font-semibold max-lg:hidden">{t.notes.priceTitle}</h2>
           <p className="mb-4 text-[15px] text-ink-2 lg:mt-1">{verdict}</p>
-          <OffersPanel lang={lang} p={l} search={/[/ ]/.test(m.model) ? m.name : `${m.brand} ${m.model}`} />
+          <OffersPanel
+            lang={lang}
+            p={l}
+            search={/[/ ]/.test(m.model) ? m.name : `${m.brand} ${m.model}`}
+            official={m.officialUrl ? { brand: m.brand, url: m.officialUrl } : null}
+          />
         </Fold>
       </section>
 

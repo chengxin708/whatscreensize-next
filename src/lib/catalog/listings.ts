@@ -69,7 +69,7 @@ export function buildListings(
         stand: sku.stand
           ? { type: sku.stand.type, spanIn: sku.stand.spanIn, altSpanIn: sku.stand.altSpanIn ?? null, depthIn: sku.stand.depthIn ?? null }
           : null,
-        ...priceFields(slug, sku.msrp, offersFile, history, now),
+        ...priceFields(slug, sku.msrp, offersFile, history, now, fam.brand),
       });
     }
   }

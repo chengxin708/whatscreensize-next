@@ -27,8 +27,8 @@ export const meta = {
       '/',
       zh(lang) ? '电视尺寸计算器：电视买多大合适？' : 'TV Size Calculator: What Size TV Should I Get?',
       zh(lang)
-        ? '输入沙发到电视的距离，几秒算出该买多大的电视，并按用途推荐这个尺寸值得买的型号，附 Best Buy、Amazon、Walmart 每日价格。'
-        : 'Enter how far you sit and get the right TV size in seconds, then see which TVs are worth buying at that size today, with daily Best Buy, Amazon and Walmart prices.'
+        ? '输入沙发到电视的距离，几秒算出该买多大的电视，并按用途推荐这个尺寸值得买的型号，附 Amazon、Best Buy 每日价格。'
+        : 'Enter how far you sit and get the right TV size in seconds, then see which TVs are worth buying at that size today, with daily Amazon and Best Buy prices.'
     ),
   size: (lang: Lang, size: number) => {
     const n = listingsForSize(size).length;
@@ -37,8 +37,8 @@ export const meta = {
       `/tv/${size}`,
       zh(lang) ? `${size} 寸电视推荐（${monthLabel(lang)}）` : `Best ${size}-Inch TVs (${monthLabel(lang)})`,
       zh(lang)
-        ? `${n} 台 ${size} 寸电视按看电影、亮客厅、游戏、体育排名，附 Best Buy、Amazon、Walmart 今日价格和 90 天走势。`
-        : `${n} ${size}-inch TVs ranked for movies, bright rooms, gaming and sports, with today’s prices at Best Buy, Amazon and Walmart.`
+        ? `${n} 台 ${size} 寸电视按看电影、亮客厅、游戏、体育排名，附 Amazon、Best Buy 今日价格和 90 天走势。`
+        : `${n} ${size}-inch TVs ranked for movies, bright rooms, gaming and sports, with today’s prices at Amazon and Best Buy.`
     );
   },
   model: (lang: Lang, size: number, family: string) => {
@@ -50,7 +50,7 @@ export const meta = {
       zh(lang) ? `${name} 价格走势与评分` : `${name}: Price History and Specs`,
       zh(lang)
         ? `${name} 各商店今日价格、90 天价格走势、规格和按用途评分。`
-        : `${name} prices today at Best Buy, Amazon and Walmart, 90-day price history, specs, and scores for movies, bright rooms and gaming.`
+        : `${name} prices today at Amazon and Best Buy, 90-day price history, specs, and scores for movies, bright rooms and gaming.`
     );
   },
   distanceHub: (lang: Lang) =>
@@ -100,7 +100,7 @@ export const meta = {
       zh(lang) ? `${name} 价格走势与评分` : `${name}: Price History and Specs`,
       zh(lang)
         ? `${name} 各商店今日价格、90 天价格走势、规格，以及游戏、办公、修图的评分。`
-        : `${name} prices today at Best Buy, Amazon and Walmart, 90-day price history, specs, and scores for gaming, work and photo editing.`
+        : `${name} prices today at Amazon and Best Buy, 90-day price history, specs, and scores for gaming, work and photo editing.`
     );
   },
   info: (lang: Lang, page: InfoPage) => {

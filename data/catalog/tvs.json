@@ -1,95 +1,11 @@
 {
   "families": [
     {
-      "slug": "amazon-omni-qled",
-      "brand": "Amazon",
-      "family": "Omni QLED",
-      "name": "Amazon Fire TV Omni QLED",
-      "year": 2025,
-      "tier": "budget",
-      "panel": "LED",
-      "panelDetail": "QLED with full-array local dimming on 55-inch and up (Tom's Guide says not Mini-LED; the 50-inch has no local dimming); zone counts not published; panel type not confirmed",
-      "refreshHz": 60,
-      "hdmi21": null,
-      "peakNits": 598,
-      "zones": null,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Fire TV",
-      "notes": "Amazon's current mid-tier Fire TV (launched Nov 2025, renamed Ember QLED in 2026) with Alexa+ and hands-free voice. Weaknesses: 60Hz, modest HDR brightness, poor glare handling, pricey versus TCL/Hisense Mini-LEDs. HDMI listed as 3x HDMI 2.0 + 1x HDMI 2.1 eARC, but there is no 4K@120 support, so hdmi21_ports is left null. Peak = Tom's Guide 10% window on the 65-inch (55-inch Ember QLED measured only 251). Amazon does not publish model numbers in retail listings found; ASINs are from AFTVnews' launch links.",
-      "sources": [
-        "https://www.tomsguide.com/tvs/qled-tvs/amazon-omni-qled-tv-2025-review",
-        "https://www.tomsguide.com/tvs/qled-tvs/amazon-ember-qled-review",
-        "https://www.aftvnews.com/amazon-announces-new-fire-tv-omni-qled-4-series-and-2-series-smart-tvs/"
-      ],
-      "skus": [
-        {
-          "size": 50,
-          "model": null,
-          "msrp": 479,
-          "ids": {
-            "amazon": "B0DD24KM9Y"
-          },
-          "widthIn": 43.75,
-          "stand": {
-            "type": "feet",
-            "spanIn": 43.27,
-            "depthIn": 11.11
-          },
-          "standSource": "https://www.amazon.com/dp/B0DD24KM9Y"
-        },
-        {
-          "size": 55,
-          "model": null,
-          "msrp": 589,
-          "ids": {
-            "amazon": "B0DD2F6VXT"
-          },
-          "widthIn": 48.26,
-          "stand": {
-            "type": "feet",
-            "spanIn": 42.54,
-            "depthIn": 11.8
-          },
-          "standSource": "https://www.amazon.com/dp/B0DD2F6VXT"
-        },
-        {
-          "size": 65,
-          "model": null,
-          "msrp": 849,
-          "ids": {
-            "amazon": "B0DD2P7YVW"
-          },
-          "widthIn": 56.9,
-          "stand": {
-            "type": "feet",
-            "spanIn": 50.07,
-            "depthIn": 13.57
-          },
-          "standSource": "https://www.amazon.com/dp/B0DD2P7YVW"
-        },
-        {
-          "size": 75,
-          "model": null,
-          "msrp": 1199,
-          "ids": {
-            "amazon": "B0DD28FS3D"
-          },
-          "widthIn": 65.64,
-          "stand": {
-            "type": "feet",
-            "spanIn": 59.33,
-            "depthIn": 16.13
-          },
-          "standSource": "https://www.amazon.com/dp/B0DD28FS3D"
-        }
-      ]
-    },
-    {
       "slug": "hisense-qd7qf",
       "brand": "Hisense",
       "family": "QD7QF",
       "name": "Hisense QD7 (QD7QF) Mini-LED QLED",
+      "officialUrl": "https://www.hisense.com/us/en/tv/qd7-series/65-class-miniled-4k-fire-tv",
       "year": 2025,
       "tier": "budget",
       "panel": "Mini-LED",
@@ -203,6 +119,7 @@
       "brand": "Hisense",
       "family": "U6SF Pro",
       "name": "Hisense U6 Pro (U6SF Pro) Mini-LED",
+      "officialUrl": "https://www.hisense.com/us/en/tv/u6-pro-series/hisense-65-class-u6-pro-series-uled-miniled-4k-fire-tv-65u6sf-pro",
       "year": 2026,
       "tier": "budget",
       "panel": "Mini-LED",
@@ -311,6 +228,7 @@
       "brand": "Hisense",
       "family": "U7SG",
       "name": "Hisense U7 (U7SG) Mini-LED Pro",
+      "officialUrl": "https://www.hisense.com/us/en/tv/u7-series/hisense-116-class-u7-series-uled-miniled-4k-google-tv-116u7sg",
       "year": 2026,
       "tier": "mid",
       "panel": "Mini-LED",
@@ -464,6 +382,7 @@
       "brand": "Hisense",
       "family": "U8QG",
       "name": "Hisense U8 (U8QG) Mini-LED Pro",
+      "officialUrl": "https://www.hisense.com/us/en/tv/u8-series/hisense-65-class-u8-series-miniled-uled-4k-google-tv-65u8qg",
       "year": 2025,
       "tier": "premium",
       "panel": "Mini-LED",
@@ -587,6 +506,7 @@
       "brand": "Hisense",
       "family": "UR8",
       "name": "Hisense UR8 (UR8SG) RGB MiniLED",
+      "officialUrl": "https://www.hisense.com/us/en/tv/ur8-series/hisense-65-ur8-series-rgb-miniled-google-tv-65ur8sg",
       "year": 2026,
       "tier": "premium",
       "panel": "Mini-LED",
@@ -701,6 +621,7 @@
       "brand": "Hisense",
       "family": "UR9",
       "name": "Hisense UR9 (UR9SG) RGB MiniLED",
+      "officialUrl": "https://www.hisense.com/us/en/tv/ur9-series/hisense-65-class-ur9-series-rgb-miniled-4k-google-tv-65ur9sg",
       "year": 2026,
       "tier": "flagship",
       "panel": "Mini-LED",
@@ -810,6 +731,7 @@
       "brand": "Hisense",
       "family": "UX",
       "name": "Hisense UX (116UX) RGB-MiniLED",
+      "officialUrl": "https://www.hisense.com/us/en/tv/ux-series/116-class-rgb-miniled-4k-google-tv-116ux",
       "year": 2025,
       "tier": "flagship",
       "panel": "Mini-LED",
@@ -861,6 +783,7 @@
       "brand": "LG",
       "family": "B6",
       "name": "LG B6 OLED",
+      "officialUrl": "https://www.lg.com/us/tvs/lg-oled65b6gua-oled-4k-tv",
       "year": 2026,
       "tier": "mid",
       "panel": "OLED",
@@ -955,6 +878,7 @@
       "brand": "LG",
       "family": "C6",
       "name": "LG C6 OLED evo",
+      "officialUrl": "https://www.lg.com/us/tvs/lg-oled65c6pua-oled-4k-tv",
       "year": 2026,
       "tier": "premium",
       "panel": "OLED",
@@ -1061,6 +985,7 @@
       "brand": "LG",
       "family": "C6H",
       "name": "LG C6H OLED evo",
+      "officialUrl": "https://www.lg.com/us/tvs/lg-oled77c6hup-oled-4k-tv",
       "year": 2026,
       "tier": "premium",
       "panel": "OLED",
@@ -1123,6 +1048,7 @@
       "brand": "LG",
       "family": "G6",
       "name": "LG G6 OLED evo",
+      "officialUrl": "https://www.lg.com/us/tvs/lg-oled65g6wua-oled-4k-tv",
       "year": 2026,
       "tier": "flagship",
       "panel": "OLED",
@@ -1220,6 +1146,7 @@
       "brand": "LG",
       "family": "MRGB95",
       "name": "LG Micro RGB evo MRGB95",
+      "officialUrl": "https://www.lg.com/us/tvs/lg-75mrgb95bua-mrgb-4k-tv",
       "year": 2026,
       "tier": "flagship",
       "panel": "Mini-LED",
@@ -1300,6 +1227,7 @@
       "brand": "LG",
       "family": "QNED75",
       "name": "LG QNED AI QNED75B",
+      "officialUrl": "https://www.lg.com/us/tvs/lg-65qned75bua-qned-4k-tv",
       "year": 2026,
       "tier": "budget",
       "panel": "LED",
@@ -1421,6 +1349,7 @@
       "brand": "LG",
       "family": "QNED92B",
       "name": "LG QNED evo AI QNED92B Mini LED",
+      "officialUrl": "https://www.lg.com/us/tvs/lg-115qned92bu-qned-4k-tv",
       "year": 2026,
       "tier": "premium",
       "panel": "Mini-LED",
@@ -1467,93 +1396,11 @@
       ]
     },
     {
-      "slug": "roku-pro-series",
-      "brand": "Roku",
-      "family": "Pro Series",
-      "name": "Roku Pro Series",
-      "year": 2025,
-      "tier": "mid",
-      "panel": "Mini-LED",
-      "panelDetail": "VA, QLED with Mini-LED full-array local dimming; 720 zones on 65-inch (per a CNET review syndicated on AOL; Roku does not publish counts)",
-      "refreshHz": 120,
-      "hdmi21": 2,
-      "peakNits": 821,
-      "zones": 720,
-      "dolbyVision": true,
-      "hdr10Plus": true,
-      "os": "Roku TV",
-      "notes": "Roku's own top TV: excellent SDR brightness, good zone precision with little haloing, 2x HDMI 2.1 for 4K@120 VRR, flush-mount shadow-box design, backlit remote. Weaknesses: poor HDR accuracy/EOTF, poor direct-reflection handling, narrow viewing angle, only 55/65/75. Peak = TechRadar 10% window, Filmmaker mode at default settings, 65-inch (1,752 nits with the Brightest setting).",
-      "sources": [
-        "https://www.rtings.com/tv/reviews/roku/pro-series-2025",
-        "https://www.techradar.com/televisions/roku-pro-series-2025-review",
-        "https://www.aol.com/articles/roku-pro-series-2025-tv-110000632.html",
-        "https://www.hdtvmagazine.com/equipment/tvs/roku/65r8c5/",
-        "https://www.walmart.com/ip/65-Roku-Pro-Series/15941352037"
-      ],
-      "skus": [
-        {
-          "size": 55,
-          "model": "55R8C5",
-          "msrp": 899.99,
-          "ids": {
-            "bestbuy": "6625616",
-            "walmart": "15938762038"
-          },
-          "widthIn": 48.6,
-          "stand": {
-            "type": "feet",
-            "spanIn": 45,
-            "depthIn": 11.5
-          },
-          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
-        },
-        {
-          "size": 65,
-          "model": "65R8C5",
-          "msrp": 1199.99,
-          "ids": {
-            "bestbuy": "6625625",
-            "walmart": "15941352037"
-          },
-          "widthIn": 57.2,
-          "stand": {
-            "type": "feet",
-            "spanIn": 45,
-            "depthIn": 14.3
-          },
-          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
-        },
-        {
-          "size": 75,
-          "model": "75R8C5",
-          "msrp": 1699.99,
-          "ids": {
-            "bestbuy": "6625619",
-            "walmart": "15942813183"
-          },
-          "widthIn": 66,
-          "stand": {
-            "type": "adjustable",
-            "spanIn": 61,
-            "depthIn": 15.4,
-            "altSpanIn": 45
-          },
-          "standSource": "https://image.roku.com/w/rapid/images/product-spec/c1eff3a8-d650-4062-aaaa-e417e68222f0.jpg"
-        }
-      ],
-      "images": [
-        {
-          "file": "roku-pro-series.webp",
-          "credit": "Roku",
-          "source": "https://web.archive.org/web/20250912200636/https://www.roku.com/products/roku-tv/roku-made-tvs/pro-series"
-        }
-      ]
-    },
-    {
       "slug": "samsung-qn70h",
       "brand": "Samsung",
       "family": "QN70H",
       "name": "Samsung QN70H Neo QLED",
+      "officialUrl": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn70h-sku-qn65qn70hafxza/",
       "year": 2026,
       "tier": "budget",
       "panel": "Mini-LED",
@@ -1671,6 +1518,7 @@
       "brand": "Samsung",
       "family": "QN80H",
       "name": "Samsung QN80H Neo QLED",
+      "officialUrl": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-tv-qn80h-sku-qn65qn80hafxza/",
       "year": 2026,
       "tier": "mid",
       "panel": "Mini-LED",
@@ -1783,6 +1631,7 @@
       "brand": "Samsung",
       "family": "QN90F",
       "name": "Samsung QN90F Neo QLED",
+      "officialUrl": "https://www.samsung.com/us/tvs/neo-qled/115-class-neo-qled-4k-tv-qn90f-sku-qn115qn90ffxza/",
       "year": 2025,
       "tier": "premium",
       "panel": "Mini-LED",
@@ -1835,6 +1684,7 @@
       "brand": "Samsung",
       "family": "QN90H",
       "name": "Samsung QN90H Neo QLED",
+      "officialUrl": "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/",
       "year": 2026,
       "tier": "mid",
       "panel": "Mini-LED",
@@ -1913,6 +1763,7 @@
       "brand": "Samsung",
       "family": "R95F",
       "name": "Samsung Micro RGB R95F",
+      "officialUrl": "https://www.samsung.com/us/tvs/micro-rgb/115-inch-class-micro-rgb-4k-tv-sku-mrn115mr95fxza/",
       "year": 2025,
       "tier": "flagship",
       "panel": "Mini-LED",
@@ -1963,6 +1814,7 @@
       "brand": "Samsung",
       "family": "S85H",
       "name": "Samsung S85H OLED",
+      "officialUrl": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s85h-sku-qn65s85haexza/",
       "year": 2026,
       "tier": "mid",
       "panel": "OLED",
@@ -2075,6 +1927,7 @@
       "brand": "Samsung",
       "family": "S90H",
       "name": "Samsung S90H OLED",
+      "officialUrl": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s90h-sku-qn65s90haexza/",
       "year": 2026,
       "tier": "premium",
       "panel": "OLED",
@@ -2214,6 +2067,7 @@
       "brand": "Samsung",
       "family": "S95H",
       "name": "Samsung S95H OLED",
+      "officialUrl": "https://www.samsung.com/us/tvs/oled-tv/65-inch-oled-4k-tv-s95h-sku-qn65s95hafxza/",
       "year": 2026,
       "tier": "flagship",
       "panel": "QD-OLED",
@@ -2307,6 +2161,7 @@
       "brand": "Samsung",
       "family": "U8000H",
       "name": "Samsung Crystal UHD U8000H",
+      "officialUrl": "https://www.samsung.com/us/tvs/uhd-4k-tv/65-inch-crystal-uhd-4k-tv-u8000h-sku-un65u8000hfxza/",
       "year": 2026,
       "tier": "budget",
       "panel": "LED",
@@ -2439,6 +2294,7 @@
       "brand": "Sony",
       "family": "BRAVIA 2 II",
       "name": "Sony BRAVIA 2 II",
+      "officialUrl": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65s20m2",
       "year": 2025,
       "tier": "budget",
       "panel": "LED",
@@ -2534,6 +2390,7 @@
       "brand": "Sony",
       "family": "BRAVIA 3 II",
       "name": "Sony BRAVIA 3 II",
+      "officialUrl": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr30m2",
       "year": 2026,
       "tier": "budget",
       "panel": "LED",
@@ -2654,6 +2511,7 @@
       "brand": "Sony",
       "family": "BRAVIA 6",
       "name": "Sony BRAVIA 6 OLED",
+      "officialUrl": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65a60",
       "year": 2026,
       "tier": "mid",
       "panel": "OLED",
@@ -2749,6 +2607,7 @@
       "brand": "Sony",
       "family": "BRAVIA 7 II",
       "name": "Sony BRAVIA 7 II (True RGB)",
+      "officialUrl": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr70m2",
       "year": 2026,
       "tier": "premium",
       "panel": "Mini-LED",
@@ -2873,6 +2732,7 @@
       "brand": "Sony",
       "family": "BRAVIA 8 II",
       "name": "Sony BRAVIA 8 II QD-OLED",
+      "officialUrl": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2",
       "year": 2025,
       "tier": "flagship",
       "panel": "QD-OLED",
@@ -2934,6 +2794,7 @@
       "brand": "Sony",
       "family": "BRAVIA 9 II",
       "name": "Sony BRAVIA 9 II (True RGB)",
+      "officialUrl": "https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr90m2",
       "year": 2026,
       "tier": "flagship",
       "panel": "Mini-LED",
@@ -3142,6 +3003,7 @@
       "brand": "TCL",
       "family": "QM6K",
       "name": "TCL QM6K QD-Mini LED",
+      "officialUrl": "https://www.tcl.com/us/en/products/home-theater/qm6-class/65-class-4k-uhd-hdr-qd-mini-led-qled-smart-google-tv-65qm6k",
       "year": 2025,
       "tier": "budget",
       "panel": "Mini-LED",
@@ -3254,6 +3116,7 @@
       "brand": "TCL",
       "family": "QM7K",
       "name": "TCL QM7K QD-Mini LED",
+      "officialUrl": "https://us.tcl.com/products/qm7k-series-qd-mini-led-qled-4k-uhd-smart-tv-with-google-tv",
       "year": 2025,
       "tier": "mid",
       "panel": "Mini-LED",
@@ -3305,6 +3168,7 @@
       "brand": "TCL",
       "family": "QM7L",
       "name": "TCL QM7L SQD-Mini LED",
+      "officialUrl": "https://us.tcl.com/products/qm7l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv",
       "year": 2026,
       "tier": "mid",
       "panel": "Mini-LED",
@@ -3416,6 +3280,7 @@
       "brand": "TCL",
       "family": "QM8L",
       "name": "TCL QM8L SQD-Mini LED",
+      "officialUrl": "https://us.tcl.com/products/tcl-65-qm8l-series-sqd-mini-led-4k-uhd-hdr-smart-tv-with-google-tv-65qm8l",
       "year": 2026,
       "tier": "premium",
       "panel": "Mini-LED",
@@ -3516,6 +3381,7 @@
       "brand": "TCL",
       "family": "RM9L",
       "name": "TCL RM9L RGB-Mini LED",
+      "officialUrl": "https://us.tcl.com/products/rm9l-series-4k-uhd-hdr-rgb-mini-led-smart-tv-with-google-tv",
       "year": 2026,
       "tier": "flagship",
       "panel": "Mini-LED",
@@ -3567,6 +3433,7 @@
       "brand": "TCL",
       "family": "X11L",
       "name": "TCL X11L SQD-Mini LED",
+      "officialUrl": "https://us.tcl.com/products/x11l-series-4k-uhd-hdr-sqd-mini-led-smart-tv-with-google-tv",
       "year": 2026,
       "tier": "flagship",
       "panel": "Mini-LED",
@@ -3646,6 +3513,7 @@
       "brand": "Vizio",
       "family": "Quantum",
       "name": "Vizio Quantum Mini LED",
+      "officialUrl": "https://www.vizio.com/en/tv/mini-led/VQM65C-1004",
       "year": 2026,
       "tier": "budget",
       "panel": "Mini-LED",

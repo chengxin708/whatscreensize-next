@@ -20,7 +20,7 @@ export default function OgImage() {
             <div style={{ position: 'absolute', left: 30, top: 105, width: 360, height: 26, background: '#ffc20e', transform: 'rotate(-26deg)' }} />
           </div>
         </div>
-        <div style={{ display: 'flex', fontSize: 28, color: '#4a5261' }}>Measure your room. See today’s prices at Best Buy, Amazon and Walmart.</div>
+        <div style={{ display: 'flex', fontSize: 28, color: '#4a5261' }}>Measure your room. See today’s prices at Amazon and Best Buy.</div>
       </div>
     ),
     size

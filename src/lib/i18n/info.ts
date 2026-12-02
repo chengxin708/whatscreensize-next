@@ -43,7 +43,7 @@ const en: Record<InfoPage, InfoDoc> = {
       {
         heading: 'Where the prices come from',
         body: [
-          'We check Best Buy, Amazon and Walmart three times a day. A price that has not been confirmed for three days is no longer shown as today’s price. When no store price has been found for a model yet, the page shows its launch price and says so.',
+          'We check Amazon and Best Buy three times a day, and other stores for the models neither of them sells. A price that has not been confirmed for three days is no longer shown as today’s price. When no store price has been found for a model yet, the page shows its launch price and says so.',
           'Prices are in US dollars, for the models sold in the United States. The same TV often has a different model name and price in other countries.',
         ],
       },
@@ -141,7 +141,7 @@ const en: Record<InfoPage, InfoDoc> = {
       {
         heading: 'Store links',
         body: [
-          'Links to Best Buy, Amazon and Walmart take you to their sites, which have their own privacy policies and cookies. Some are affiliate links, so the store can tell the visit came from here. We do not receive your name, address or payment details.',
+          'Links to Amazon, Best Buy and other stores take you to their sites, which have their own privacy policies and cookies. Some are affiliate links, so the store can tell the visit came from here. We do not receive your name, address or payment details.',
         ],
       },
       {
@@ -169,7 +169,7 @@ const zh: Record<InfoPage, InfoDoc> = {
       {
         heading: '价格从哪里来',
         body: [
-          '我们每天检查 3 次 Best Buy、Amazon 和 Walmart。超过 3 天没有确认过的价格，不再当作今天的价格显示。某个型号还没找到商店价格时，页面显示的是首发价，并且会写明。',
+          '我们每天检查 3 次 Amazon 和 Best Buy；这两家都不卖的型号，再查其他商店。超过 3 天没有确认过的价格，不再当作今天的价格显示。某个型号还没找到商店价格时，页面显示的是首发价，并且会写明。',
           '价格是美元，对应在美国销售的型号。同一台电视在其他国家的型号名称和价格往往不同。',
         ],
       },
@@ -265,7 +265,7 @@ const zh: Record<InfoPage, InfoDoc> = {
       {
         heading: '商店链接',
         body: [
-          '指向 Best Buy、Amazon 和 Walmart 的链接会带你去它们的网站，那里有它们自己的隐私政策和 Cookie。部分链接是联盟链接，商店因此知道这次访问来自本站。我们收不到你的姓名、地址或付款信息。',
+          '指向 Amazon、Best Buy 等商店的链接会带你去它们的网站，那里有它们自己的隐私政策和 Cookie。部分链接是联盟链接，商店因此知道这次访问来自本站。我们收不到你的姓名、地址或付款信息。',
         ],
       },
       {
