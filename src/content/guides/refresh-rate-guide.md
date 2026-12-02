@@ -95,4 +95,4 @@ The best value upgrade for most people is from 60Hz to 144Hz. It's the single bi
 
 ## Find the Right Monitor
 
-Ready to compare monitors by refresh rate, resolution, and size? Our [Screen Size Calculator](/) helps you understand the pixel density and dimensions of any monitor configuration — so you can pair the right refresh rate with the right screen size for your needs.
+Ready to compare monitors by refresh rate, resolution, and size? Our [Screen Size Calculator](/monitor) helps you understand the pixel density and dimensions of any monitor configuration — so you can pair the right refresh rate with the right screen size for your needs.

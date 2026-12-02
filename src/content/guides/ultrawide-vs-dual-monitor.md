@@ -95,4 +95,4 @@ If you're still unsure, consider what you do most during your work day. If your 
 
 ## Visualize Your Setup
 
-Want to see exactly how big each option would be on your desk? Our [Screen Size Comparison Tool](/) lets you overlay different monitor sizes and aspect ratios at real scale — perfect for planning your ideal workspace layout.
+Want to see exactly how big each option would be on your desk? Our [Screen Size Comparison Tool](/monitor) lets you overlay different monitor sizes and aspect ratios at real scale — perfect for planning your ideal workspace layout.

@@ -184,19 +184,24 @@ export function HomeCalculator({ lang, sizes }: Props) {
       <div className="band max-lg:hidden pb-14">
         <StepBar lang={lang} step={1} size={size} />
 
-        <section aria-labelledby="calc-title" className="pt-10">
-          <h1 id="calc-title" className="cond text-[72px] font-[820] leading-[0.98] tracking-[-0.01em] max-w-[16ch]">
-            {t.home.title}
-          </h1>
-          <p className="mt-4 max-w-[58ch] text-[18px] text-ink-2">{t.home.lede}</p>
+        {/* the instrument on the left, the answer and the way on beside it: the whole step fits one screen */}
+        <section aria-labelledby="calc-title" className="pt-8">
+          <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-start gap-x-12 xl:gap-x-16">
+            <div className="min-w-0">
+              <h1 id="calc-title" className="cond text-[56px] xl:text-[64px] font-[820] leading-[0.98] tracking-[-0.01em] max-w-[15ch]">
+                {t.home.title}
+              </h1>
+              <p className="mt-3 max-w-[52ch] text-[17px] text-ink-2">{t.home.lede}</p>
+              <div className="mt-6">{tape}</div>
+              <div className="mt-6">{scene(true)}</div>
+            </div>
 
-          <div className="mt-8">{tape}</div>
-
-          <div className="mt-10 grid gap-8 grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start">
-            <div aria-live="polite">
+            <div aria-live="polite" className="min-w-0">
               <p className="text-[18px] text-ink-2">{t.home.answerPrefix}</p>
-              <p className="cond num text-[104px] font-[840] leading-[0.92] tracking-[-0.015em]">{t.home.answerInch(wanted)}</p>
-              <p className="mt-4 max-w-[38ch] text-[17px]">{t.home.why(distLabel, fov)}</p>
+              <p className="cond num text-[80px] xl:text-[92px] font-[840] leading-[0.92] tracking-[-0.015em]">
+                {t.home.answerInch(wanted)}
+              </p>
+              <p className="mt-3 max-w-[38ch] text-[17px]">{t.home.why(distLabel, fov)}</p>
 
               <div className="mt-6">
                 <p className="text-[15px] text-ink-2 mb-2">{t.home.sizeChoice}</p>
@@ -215,20 +220,18 @@ export function HomeCalculator({ lang, sizes }: Props) {
                 </div>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 {standPicker}
                 {standNoteEl}
               </div>
 
-              <div className="mt-8">
+              <div className="mt-6">
                 {noneNote && <p className="mb-3 text-[15px] text-ink-2 max-w-[44ch]">{noneNote}</p>}
                 <Link href={`${tvSizePath(lang, size)}${carry}`} className="btn !min-h-[52px] !px-6 !text-[17px]">
                   {t.flow.next(size)}
                 </Link>
               </div>
             </div>
-
-            {scene(true)}
           </div>
 
           <div className="mt-12 border-t border-line pt-6">

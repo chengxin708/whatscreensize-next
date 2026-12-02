@@ -1,4 +1,4 @@
-# Best Monitor Size for Gaming, Productivity, and Content Creation in 2025
+# Best Monitor Size for Gaming, Productivity, and Content Creation
 
 Choosing a monitor size isn't just about picking the biggest screen your desk can hold. Different tasks have different sweet spots, and the "best" size depends entirely on what you spend most of your time doing. A competitive gamer, a financial analyst, and a video editor all sit at the same distance from their screens — but their ideal monitors look completely different.
 
@@ -84,4 +84,4 @@ Precision work like CAD, architectural modeling, and 3D design benefits from hig
 
 ## Compare Any Monitor Configuration
 
-Not sure how much workspace you'll actually get? Our [Screen Size Calculator](/) lets you compare different monitor sizes and resolutions, including PPI calculations, so you can find the perfect match for your workflow.
+Not sure how much workspace you'll actually get? Our [Screen Size Calculator](/monitor) lets you compare different monitor sizes and resolutions, including PPI calculations, so you can find the perfect match for your workflow.

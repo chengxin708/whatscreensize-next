@@ -17,7 +17,7 @@ import { useMonitorFlow } from '@/lib/useMonitorFlow';
 import type { CompactMonitor } from '@/lib/catalog/monitors';
 import type { CompactAccessory } from '@/lib/catalog/accessories';
 import { MONITOR_USES, idealPpi } from '@/lib/reco/monitorScoring';
-import { SCREEN_CLASSES, monitorPicks, sharpGrade, type SharpGrade } from '@/lib/reco/monitorPicks';
+import { SCREEN_CLASSES, monitorEstimated, monitorPicks, sharpGrade, type SharpGrade } from '@/lib/reco/monitorPicks';
 
 const GRADE_TONE: Record<SharpGrade, string> = {
   sharp: 'bg-deal-soft text-deal',
@@ -80,6 +80,7 @@ export function MonitorBrowser({
       meta: t.cam.monitorMeta(m.size, resName(m.resolution), m.panel, m.refreshHz),
       note: { text: gradeLabel[g], tone: GRADE_NOTE[g] },
       score: m.score,
+      estimated: monitorEstimated(m, flow.use),
       priceCents: m.priceCents,
       priceSub: m.priceIsMsrp ? t.model.msrp : (m.retailer ?? ''),
       pick: pickOf.get(m.slug),
@@ -101,12 +102,26 @@ export function MonitorBrowser({
           onSelect={(u) => update({ use: u })}
         />
         <FilterBar
-          buttons={[t.cam.budgetBtn(flow.budget ? `≤ ${usd(flow.budget)}` : t.cam.any), t.cam.brandBtn(brand ?? t.cam.all)]}
+          // the bar says what is set: screen and budget always, the brand once one is chosen
+          buttons={[
+            t.cam.screenBtn(flow.screen === 'any' ? t.cam.any : t.cam.screenShort[flow.screen]),
+            t.cam.budgetBtn(flow.budget ? `≤ ${usd(flow.budget)}` : t.cam.any),
+            ...(brand ? [t.cam.brandBtn(brand)] : []),
+          ]}
           count={count}
           sheetLabel={t.cam.filters}
           closeLabel={t.app.close}
           doneLabel={t.cam.show(count)}
           groups={[
+            {
+              title: t.mon.screenLabel,
+              options: SCREEN_CLASSES.map((sc) => ({
+                key: sc,
+                label: t.mon.screen[sc],
+                on: flow.screen === sc,
+                select: () => update({ screen: sc }),
+              })),
+            },
             {
               title: t.home.budgetLabel,
               options: [
@@ -129,7 +144,15 @@ export function MonitorBrowser({
           ]}
         />
       </div>
-      <RankList rows={rows} tags={t.cam.tags} empty={t.mflow.noMatch} scoreLabel={t.cam.scoreLabel} label={t.mflow.bestTitle} />
+      <RankList
+        rows={rows}
+        tags={t.cam.tags}
+        empty={t.mflow.noMatch}
+        scoreLabel={t.cam.scoreLabel}
+        estLabel={t.scores.estimated}
+        label={t.mflow.bestTitle}
+      />
+      {rows.some((r) => r.estimated) && <p className="px-4 py-3 text-[13px] leading-snug text-ink-3">{t.mon.estNote}</p>}
     </div>
   );
 
@@ -141,9 +164,9 @@ export function MonitorBrowser({
           {/* the questions and the picks sit on the tool band; the full list and arms below are for reading */}
           <div className="band pb-14">
             <MonitorStepBar lang={lang} step={2} />
-            <section className="pt-8">
-              <h1 className="cond text-[44px] md:text-[64px] font-[820] leading-[0.98] max-w-[20ch]">{t.mflow.bestTitle}</h1>
-              <p className="mt-3 text-[18px] text-ink-2 max-w-[60ch]">{t.mflow.bestLede}</p>
+            <section className="pt-6">
+              <h1 className="cond text-[44px] md:text-[56px] font-[820] leading-[0.98] max-w-[24ch]">{t.mflow.bestTitle}</h1>
+              <p className="mt-3 text-[17px] text-ink-2 max-w-[70ch]">{t.mflow.bestLede}</p>
               <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[16px]">
                 {ready && flow.cm != null ? (
                   <>
@@ -160,7 +183,8 @@ export function MonitorBrowser({
                 )}
               </p>
 
-              <div className="mt-8 grid gap-5">
+              {/* screen size and budget share a row, so the picks start on the first screen */}
+              <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
                 <div>
                   <p className="text-[15px] text-ink-2 mb-2">{t.mon.useLabel}</p>
                   <div className="seg" role="group" aria-label={t.mon.useLabel}>
@@ -182,6 +206,26 @@ export function MonitorBrowser({
                   </div>
                 </div>
                 <div>
+                  <p className="text-[15px] text-ink-2 mb-2">{t.home.budgetMax}</p>
+                  <div className="seg" role="group" aria-label={t.home.budgetLabel}>
+                    <button type="button" aria-pressed={flow.budget === null} onClick={() => update({ budget: null })}>
+                      {t.home.budgetAny}
+                    </button>
+                    {t.mon.budgetSteps.map((b) => (
+                      <button
+                        key={b}
+                        type="button"
+                        aria-pressed={flow.budget === b}
+                        aria-label={t.home.budgetUpTo(`$${b.toLocaleString('en-US')}`)}
+                        onClick={() => update({ budget: b })}
+                        className="num"
+                      >
+                        ${b.toLocaleString('en-US')}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
                   <p className="text-[15px] text-ink-2 mb-2">{t.flow.brand}</p>
                   <div className="seg" role="group" aria-label={t.flow.brand}>
                     <button type="button" aria-pressed={brand === null} onClick={() => update({ brand: null })}>
@@ -194,23 +238,14 @@ export function MonitorBrowser({
                     ))}
                   </div>
                 </div>
-                <div>
-                  <p className="text-[15px] text-ink-2 mb-2">{t.home.budgetLabel}</p>
-                  <div className="seg" role="group" aria-label={t.home.budgetLabel}>
-                    <button type="button" aria-pressed={flow.budget === null} onClick={() => update({ budget: null })}>
-                      {t.home.budgetAny}
-                    </button>
-                    {t.mon.budgetSteps.map((b) => (
-                      <button key={b} type="button" aria-pressed={flow.budget === b} onClick={() => update({ budget: b })}>
-                        {t.home.budgetUpTo(`$${b.toLocaleString('en-US')}`)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
 
-              <div className="mt-8">
-                {kinds.length === 0 && <p className="py-8 text-[17px] text-ink-2 border-t border-line">{t.mflow.noMatch}</p>}
+              <div className="mt-6">
+                {kinds.length === 0 && (
+                  <p className="py-8 text-[17px] text-ink-2 border-t border-line max-w-[62ch]">
+                    {list.length > 0 ? t.pick.noneGood(t.mon.use[flow.use]) : t.mflow.noMatch}
+                  </p>
+                )}
                 {kinds.map((k) => (
                   <MonitorPickRow
                     key={k}
@@ -232,7 +267,10 @@ export function MonitorBrowser({
               <h2 id="mon-all-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">
                 {t.mon.allTitle(list.length)}
               </h2>
-              <p className="mt-2 text-[15px] text-ink-3">{t.mon.allLede}</p>
+              <p className="mt-2 text-[15px] text-ink-3 max-w-[70ch]">
+                {t.mon.allLede}
+                {list.some((m) => monitorEstimated(m, flow.use)) && ` ${t.mon.estNote}`}
+              </p>
               <ul className="mt-6 border-t-2 border-ink">
                 {list.map((m) => {
                   const g = sharpGrade(m.ppi, cm);
@@ -255,7 +293,14 @@ export function MonitorBrowser({
                       <span className="hidden md:block">
                         <span className={`rounded-full px-2.5 py-0.5 text-[13px] font-semibold ${GRADE_TONE[g]}`}>{gradeLabel[g]}</span>
                       </span>
-                      <span className="hidden md:block text-right cond num text-[24px] font-[800]">{m.score.toFixed(1)}</span>
+                      <span className="hidden md:block text-right cond num text-[24px] font-[800]">
+                        {monitorEstimated(m, flow.use) && (
+                          <span aria-label={t.scores.estimated(m.score.toFixed(1))} className="mr-1 text-[16px] font-semibold text-ink-3">
+                            ≈
+                          </span>
+                        )}
+                        {m.score.toFixed(1)}
+                      </span>
                       <span className="text-right">
                         <span className="block cond num text-[24px] font-[800] leading-none">{formatUsd(m.priceCents)}</span>
                         <span className="text-[13px] text-ink-3">{m.priceIsMsrp ? t.model.msrp : m.retailer}</span>

@@ -2,6 +2,7 @@
 import type { CompactMonitor } from '@/lib/catalog/monitors';
 import { choosePicks } from './scoring';
 import {
+  colorKnown,
   idealPpi,
   isOledPanel,
   monitorOverall,
@@ -42,9 +43,17 @@ export function monitorPicks(
   screen: ScreenClass
 ) {
   const pool = screen === 'any' ? items : items.filter((m) => screenClass(m) === screen);
-  const ranked = rankMonitors(pool, distanceCm, use).map((r, id) => ({ ...r, id }));
+  const ranked = rankMonitors(pool, distanceCm, use).map((r, id) => ({ ...r, id, estimated: monitorEstimated(r, use) }));
   const p = choosePicks(ranked, budgetCents);
   return { best: p.best, value: p.value, budget: p.budget, ranked };
+}
+
+/**
+ * Color decides a third of the photo-and-video score. Without a published gamut that third is a
+ * guess from the panel type, so the monitor is ranked there but not picked.
+ */
+export function monitorEstimated(m: { specs: CompactMonitor['specs'] }, use: MonitorUse): boolean {
+  return use === 'creative' && !colorKnown(m.specs);
 }
 
 export type SharpGrade = 'sharp' | 'fine' | 'soft';

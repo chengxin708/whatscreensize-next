@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DEFAULT_FLOW, onFlowChange, readFlow, saveFlow, type TvFlow } from './flow';
+import { DEFAULT_FLOW, flowQuery, onFlowChange, readFlow, saveFlow, type TvFlow } from './flow';
+import { mirrorQuery, TV_PAGES } from './urlState';
 
 /** Shared TV-flow answers for any step. `ready` is false during SSR / first paint. */
 export function useTvFlow() {
@@ -29,6 +30,7 @@ export function useTvFlow() {
     latest.current = next;
     setFlow(next);
     saveFlow(next);
+    mirrorQuery(flowQuery(next), TV_PAGES);
   }, []);
 
   return { flow, update, ready };

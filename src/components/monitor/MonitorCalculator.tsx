@@ -51,6 +51,7 @@ export function MonitorCalculator({ lang }: { lang: Lang }) {
       lang={lang}
       range={{ imperial: { min: 16, max: 60, step: 1 }, metric: { min: 40, max: 150, step: 5 } }}
       format={(m, u) => (u === 'imperial' ? `${Math.round(m * 39.3701)} in` : `${Math.round(m * 100)} cm`)}
+      unitLabels={{ imperial: t.cam.unit.in, metric: t.cam.unit.cm }}
     />
   );
   const q = monitorFlowQuery({ ...flow, cm });

@@ -15,6 +15,8 @@ export interface RankRow {
   /** a short warning or grade next to the meta line */
   note?: { text: string; tone: 'good' | 'warn' | 'bad' } | null;
   score: number;
+  /** part of the score is an estimate: shown as ≈ */
+  estimated?: boolean;
   priceCents: number | null;
   priceSub: string;
   pick?: PickTag;
@@ -118,12 +120,15 @@ export function RankList({
   tags,
   empty,
   scoreLabel,
+  estLabel,
   label,
 }: {
   rows: RankRow[];
   tags: Record<PickTag, string>;
   empty: string;
   scoreLabel: (score: string) => string;
+  /** spoken instead of scoreLabel for an estimated score */
+  estLabel?: (score: string) => string;
   label: string;
 }) {
   if (rows.length === 0) return <p className="bg-white px-4 py-6 text-[16px] text-ink-2">{empty}</p>;
@@ -152,8 +157,11 @@ export function RankList({
               </span>
             </span>
             <span className="cond num text-right text-[22px] font-[800] leading-none">
-              <span className="sr-only">{scoreLabel(r.score.toFixed(1))}</span>
-              <span aria-hidden="true">{r.score.toFixed(1)}</span>
+              <span className="sr-only">{r.estimated && estLabel ? estLabel(r.score.toFixed(1)) : scoreLabel(r.score.toFixed(1))}</span>
+              <span aria-hidden="true">
+                {r.estimated && <span className="mr-0.5 text-[15px] font-semibold text-ink-3">≈</span>}
+                {r.score.toFixed(1)}
+              </span>
             </span>
             <span className="text-right">
               <span className="cond num block text-[22px] font-[800] leading-[1.1]">{formatUsd(r.priceCents)}</span>

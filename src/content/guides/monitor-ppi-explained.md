@@ -88,4 +88,4 @@ Based on current pricing, panel availability, and practical usability:
 
 ## Calculate PPI for Any Monitor
 
-Curious about the exact PPI of a monitor you're considering? Our [PPI Calculator](/) lets you enter any screen size and resolution to instantly see the pixel density, along with how it compares to other common configurations.
+Curious about the exact PPI of a monitor you're considering? Our [PPI Calculator](/monitor) lets you enter any screen size and resolution to instantly see the pixel density, along with how it compares to other common configurations.

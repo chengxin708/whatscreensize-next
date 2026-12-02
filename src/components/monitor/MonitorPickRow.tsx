@@ -24,7 +24,7 @@ export function MonitorPickRow({
   chooseHref?: string;
 }) {
   const { pros, cons } = monitorProsCons(m, distanceCm, use, lang);
-  const why = kind === 'best' ? t.mon.bestWhy : kind === 'value' ? t.pick.valueWhy : t.pick.budgetWhy;
+  const why = kind === 'best' ? t.mon.bestWhy : kind === 'value' ? t.pick.valueWhy : t.mon.budgetWhy;
   const href = chooseHref ?? hrefFor(lang, `/monitor/${m.slug}`);
   return (
     <article className="grid gap-5 py-7 border-t border-line md:grid-cols-[11rem_minmax(0,1fr)_15rem] md:gap-8">

@@ -1,4 +1,4 @@
-# Why 8K TVs Are Completely Unnecessary in 2025 (And Probably for Years to Come)
+# Why 8K TVs Are Completely Unnecessary (And Probably Will Be for Years to Come)
 
 Every few years, the TV industry pushes a new resolution standard. First it was 720p, then 1080p, then 4K. Now 8K televisions line the showroom floors with jaw-dropping price tags and dazzling demo reels. But here's the uncomfortable truth the marketing materials don't mention: **for the vast majority of viewers, 8K offers zero perceivable improvement over 4K.**
 
@@ -20,7 +20,7 @@ The math is simple: **at normal viewing distances, 4K and 8K are visually identi
 
 ## 2. Native 8K Content Barely Exists
 
-Resolution only matters when the content matches it. As of 2025, the 8K content landscape is a desert.
+Resolution only matters when the content matches it. The 8K content landscape is still a desert.
 
 **Streaming:** Netflix, Amazon Prime, Disney+, and Apple TV+ stream in 4K at maximum. None have announced 8K streaming plans. YouTube supports 8K uploads, but the actual library of native 8K content is vanishingly small, mostly limited to tech demos and nature clips.
 

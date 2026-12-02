@@ -12,13 +12,24 @@ import { flowQuery } from '@/lib/flow';
 import { useTvFlow } from '@/lib/useFlow';
 import { formatUsd } from '@/lib/pricing/stats';
 import { BUDGET_STEPS_USD, picksFor, rankFor, type CompactTV } from '@/lib/reco/recommend';
-import { USE_CASES } from '@/lib/reco/scoring';
+import { USE_CASES, brightnessMeasured } from '@/lib/reco/scoring';
 import { standFit, type FitStatus } from '@/lib/reco/standFit';
 
 const FIT_DOT: Record<FitStatus, string> = { fits: 'bg-deal', tight: 'bg-tape', no: 'bg-high', unknown: '' };
 
 /** Step ②: pick a model at this size — filters, three picks, and every TV, each leading to step ③. */
-export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs: CompactTV[] }) {
+export function SizeBrowser({
+  lang,
+  size,
+  tvs,
+  summary,
+}: {
+  lang: Lang;
+  size: number;
+  tvs: CompactTV[];
+  /** the everyday picks at today's prices as a sentence: on desktop it follows the picks it describes */
+  summary?: string | null;
+}) {
   const t = copyFor(lang);
   const { flow, update, ready } = useTvFlow();
 
@@ -71,6 +82,7 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
       meta: t.cam.meta(tv.panel, tv.year),
       note: fit === 'no' ? { text: t.stand.badge.no, tone: 'bad' } : fit === 'tight' ? { text: t.stand.badge.tight, tone: 'warn' } : null,
       score: tv.score,
+      estimated: !brightnessMeasured(tv.specs),
       priceCents: tv.priceCents,
       priceSub: tv.priceIsMsrp ? t.model.msrp : (tv.retailer ?? ''),
       pick: pickOf.get(tv.slug),
@@ -120,7 +132,15 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
           ]}
         />
       </div>
-      <RankList rows={rows} tags={t.cam.tags} empty={t.flow.noMatch} scoreLabel={t.cam.scoreLabel} label={t.sizePage.title(size)} />
+      <RankList
+        rows={rows}
+        tags={t.cam.tags}
+        empty={t.flow.noMatch}
+        scoreLabel={t.cam.scoreLabel}
+        estLabel={t.scores.estimated}
+        label={t.sizePage.title(size)}
+      />
+      {rows.some((r) => r.estimated) && <p className="px-4 py-3 text-[13px] leading-snug text-ink-3">{t.scores.estNote}</p>}
     </div>
   );
 
@@ -129,7 +149,7 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
       {phone}
       <div className="max-lg:hidden">
         {/* the questions and the picks sit on the tool band; the full list below is for reading */}
-        <div className="band pt-10 pb-14">
+        <div className="band pt-6 pb-14">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[16px]">
             {context ? (
               <>
@@ -146,13 +166,34 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
             )}
           </div>
 
-          <div className="mt-8 grid gap-5">
+          {/* what you watch and what you can spend share a row, so the picks start on the first screen */}
+          <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
             <div>
               <p className="text-[15px] text-ink-2 mb-2">{t.home.useLabel}</p>
               <div className="seg" role="group" aria-label={t.home.useLabel}>
                 {USE_CASES.map((u) => (
                   <button key={u} type="button" aria-pressed={flow.use === u} onClick={() => update({ use: u })}>
                     {t.use[u]}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-[15px] text-ink-2 mb-2">{t.home.budgetMax}</p>
+              <div className="seg" role="group" aria-label={t.home.budgetLabel}>
+                <button type="button" aria-pressed={flow.budget === null} onClick={() => update({ budget: null })}>
+                  {t.home.budgetAny}
+                </button>
+                {BUDGET_STEPS_USD.map((b) => (
+                  <button
+                    key={b}
+                    type="button"
+                    aria-pressed={flow.budget === b}
+                    aria-label={t.home.budgetUpTo(`$${b.toLocaleString('en-US')}`)}
+                    onClick={() => update({ budget: b })}
+                    className="num"
+                  >
+                    ${b.toLocaleString('en-US')}
                   </button>
                 ))}
               </div>
@@ -170,23 +211,14 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
                 ))}
               </div>
             </div>
-            <div>
-              <p className="text-[15px] text-ink-2 mb-2">{t.home.budgetLabel}</p>
-              <div className="seg" role="group" aria-label={t.home.budgetLabel}>
-                <button type="button" aria-pressed={flow.budget === null} onClick={() => update({ budget: null })}>
-                  {t.home.budgetAny}
-                </button>
-                {BUDGET_STEPS_USD.map((b) => (
-                  <button key={b} type="button" aria-pressed={flow.budget === b} onClick={() => update({ budget: b })}>
-                    {t.home.budgetUpTo(`$${b.toLocaleString('en-US')}`)}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
 
-          <section className="mt-10" aria-label={t.home.picksTitle(size)}>
-            {kinds.length === 0 && <p className="py-8 text-[17px] text-ink-2 border-t border-line">{t.flow.noMatch}</p>}
+          <section className="mt-8" aria-label={t.home.picksTitle(size)}>
+            {kinds.length === 0 && (
+              <p className="py-8 text-[17px] text-ink-2 border-t border-line max-w-[62ch]">
+                {ranked.length > 0 ? t.pick.noneGood(t.use[flow.use]) : t.flow.noMatch}
+              </p>
+            )}
             {kinds.map((k) => (
               <PickRow
                 key={k}
@@ -200,6 +232,7 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
               />
             ))}
           </section>
+          {summary && <p className="mt-8 max-w-[70ch] border-t border-line pt-6 text-[16px] text-ink-2">{summary}</p>}
         </div>
 
         {ranked.length > 0 && (
@@ -207,7 +240,10 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
             <h2 id="all-title" className="cond text-[32px] md:text-[40px] font-[800] leading-none">
               {tvs.some((tv) => tv.size !== size) ? t.sizePage.allTitleNear(size, ranked.length) : t.sizePage.allTitle(size, ranked.length)}
             </h2>
-            <p className="mt-2 text-[15px] text-ink-3 max-w-[70ch]">{t.scores.method}</p>
+            <p className="mt-2 text-[15px] text-ink-3 max-w-[70ch]">
+              {t.scores.method}
+              {ranked.some((tv) => !brightnessMeasured(tv.specs)) && ` ${t.scores.estNote}`}
+            </p>
             <ul className="mt-6 border-t-2 border-ink">
               {ranked.map((tv) => {
                 const fit = fitOf(tv);
@@ -230,7 +266,14 @@ export function SizeBrowser({ lang, size, tvs }: { lang: Lang; size: number; tvs
                         )}
                       </span>
                     </div>
-                    <span className="hidden md:block text-right cond num text-[24px] font-[800]">{tv.score.toFixed(1)}</span>
+                    <span className="hidden md:block text-right cond num text-[24px] font-[800]">
+                      {!brightnessMeasured(tv.specs) && (
+                        <span aria-label={t.scores.estimated(tv.score.toFixed(1))} className="mr-1 text-[16px] font-semibold text-ink-3">
+                          ≈
+                        </span>
+                      )}
+                      {tv.score.toFixed(1)}
+                    </span>
                     <span className="text-right">
                       <span className="block cond num text-[24px] font-[800] leading-none">{formatUsd(tv.priceCents)}</span>
                       <span className="text-[13px] text-ink-3">{tv.priceIsMsrp ? t.model.msrp : tv.retailer}</span>

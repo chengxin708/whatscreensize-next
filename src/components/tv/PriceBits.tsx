@@ -98,10 +98,14 @@ export function PriceBlock({ t, p, big = false }: { t: Copy; p: PriceBlockData; 
 export function ScoreBars({
   t,
   scores,
+  brightnessEstimated = false,
 }: {
   t: Copy;
   scores: { contrast: number; brightness: number; motion: number; hdr: number; processing: number };
+  /** no lab measurement yet: the brightness bar is an estimate */
+  brightnessEstimated?: boolean;
 }) {
+  const est = brightnessEstimated ? t.scores.brightness : null;
   const rows: Array<[string, number]> = [
     [t.scores.contrast, scores.contrast],
     [t.scores.brightness, scores.brightness],
@@ -117,9 +121,13 @@ export function ScoreBars({
           <dd className="h-2 rounded-full bg-[#eef0f2] overflow-hidden" aria-hidden="true">
             <div className="h-full rounded-full bg-ink" style={{ width: `${v * 10}%` }} />
           </dd>
-          <dd className="num text-[15px] font-semibold text-right">{v.toFixed(1)}</dd>
+          <dd className="num text-[15px] font-semibold text-right">
+            {label === est && <span className="mr-0.5 font-normal text-ink-3">≈</span>}
+            {v.toFixed(1)}
+          </dd>
         </div>
       ))}
+      {est && <p className="text-[14px] text-ink-3">{t.scores.brightnessEst}</p>}
     </dl>
   );
 }

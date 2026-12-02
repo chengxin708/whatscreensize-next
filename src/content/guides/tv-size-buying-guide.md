@@ -38,7 +38,7 @@ Resolution plays a huge role in determining how close you can sit before the ima
 
 **1080p (1920 × 1080)** requires more distance. The same 65-inch screen at 1080p starts showing pixel structure at around 2.5 meters. If you're sitting closer than that, you may notice a slight "screen door" effect.
 
-**8K (7680 × 4320)** theoretically allows you to sit even closer, but at typical living room distances, the human eye cannot distinguish between 4K and 8K anyway. For most buyers in 2025, 4K remains the practical sweet spot.
+**8K (7680 × 4320)** theoretically allows you to sit even closer, but at typical living room distances, the human eye cannot distinguish between 4K and 8K anyway. For most buyers, 4K remains the practical sweet spot.
 
 ## Room-by-Room Recommendations
 

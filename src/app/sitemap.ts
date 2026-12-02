@@ -4,6 +4,7 @@ import { hasTranslation, listGuides } from '@/lib/guides';
 import { DISTANCE_FEET, distanceSlug } from '@/lib/faq';
 import { hrefFor } from '@/lib/i18n/paths';
 import { absolute } from '@/lib/seo';
+import { INFO_PAGES, INFO_UPDATED } from '@/lib/i18n/info';
 
 export const dynamic = 'force-static';
 
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/monitor/best', priced, 0.9),
     ...allMonitors().map((l) => entry(`/monitor/${l.m.slug}`, priced, 0.6)),
     entry('/guides', built, 0.5),
+    ...INFO_PAGES.map((p) => entry(`/${p}`, new Date(INFO_UPDATED), 0.3)),
     ...availableSizes().map((s) => entry(`/tv/${s.size}`, priced, 0.9)),
     ...DISTANCE_FEET.map((ft) => entry(`/tv-size/${distanceSlug(ft)}`, built, 0.8)),
     ...allListings().map((l) => entry(`/tv/${l.sizeInches}/${l.familySlug}`, priced, 0.6)),

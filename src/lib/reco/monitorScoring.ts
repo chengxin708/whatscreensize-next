@@ -14,6 +14,8 @@ export interface MonitorSpecs {
   refreshHz: number | null;
   peakNits: number | null;
   p3: number | null; // % DCI-P3 coverage
+  /** the maker lists "P3 wide color" without a percentage (Apple) */
+  p3Claimed?: boolean;
   usbcW: number | null; // USB-C power delivery watts; 0 = USB-C without PD; null = no USB-C
   kvm: boolean | null;
 }
@@ -91,8 +93,16 @@ export function hdrScore(s: MonitorSpecs): number {
 }
 
 const COLOR_DEFAULT: Record<string, number> = { OLED: 85, 'QD-OLED': 95, 'Mini-LED': 90, IPS: 85, VA: 82, TN: 72 };
+/** A display sold as P3 wide color covers at least this much of it; used when the maker gives no number. */
+export const P3_CLAIMED = 95;
+
+/** False when the color score is a guess from the panel type. */
+export function colorKnown(s: Pick<MonitorSpecs, 'p3' | 'p3Claimed'>): boolean {
+  return s.p3 != null || s.p3Claimed === true;
+}
+
 export function colorScore(s: MonitorSpecs): number {
-  const p3 = s.p3 ?? COLOR_DEFAULT[s.panel] ?? 80;
+  const p3 = s.p3 ?? (s.p3Claimed ? P3_CLAIMED : (COLOR_DEFAULT[s.panel] ?? 80));
   return round1(clamp((p3 - 75) / 2.4));
 }
 

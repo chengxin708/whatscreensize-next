@@ -4,9 +4,9 @@ If you want a truly cinematic experience at home, you'll eventually face this qu
 
 ## Screen Size: Where Projectors Win Decisively
 
-This is the projector's strongest argument. Consumer TVs max out at around 98 inches, and models above 85 inches are expensive and rare. Projectors can easily deliver 100 to 150 inches of screen size at a fraction of the cost.
+This is the projector's strongest argument. Consumer TVs now reach 115 and 116 inches, but anything above 100 inches is very expensive, and models above 85 inches still cost a lot. Projectors can easily deliver 100 to 150 inches of screen size at a fraction of the cost.
 
-| Setup | Typical Screen Size | Approximate Cost (2025) |
+| Setup | Typical Screen Size | Approximate Cost |
 |-------|-------------------|----------------------|
 | 65" 4K OLED TV | 65 inches | $1,200–$2,500 |
 | 75" 4K OLED TV | 75 inches | $2,000–$3,500 |
@@ -63,7 +63,7 @@ Projectors usually have no speakers or only a small, tinny built-in speaker. A d
 
 | Factor | TV | Projector |
 |--------|-----|-----------|
-| Max practical size | ~98 inches | 150+ inches |
+| Max practical size | ~100 inches (115–116 exist, at a very high price) | 150+ inches |
 | Brightness | Excellent (any room) | Requires dark room |
 | Black levels | OLED: perfect | Good in dark, poor in light |
 | HDR performance | Excellent | Limited |

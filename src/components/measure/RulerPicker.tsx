@@ -58,7 +58,18 @@ export function RulerPicker({
     }
   }, [value, indexOf, tickPx]);
 
-  // the blade's first and last marks must be able to sit under the needle
+  // a hidden ruler cannot scroll, so when it gets a size (or a new one) put the value back under the needle
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      const want = shown.current * tickPx;
+      if (!userScrolling.current && el.clientWidth > 0 && Math.abs(el.scrollLeft - want) > tickPx / 2) el.scrollLeft = want;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [tickPx]);
+
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const onScroll = () => {

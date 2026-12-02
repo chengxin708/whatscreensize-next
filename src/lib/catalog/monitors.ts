@@ -24,6 +24,8 @@ export interface CatalogMonitor {
   hdmi21: boolean | null;
   kvm: boolean | null;
   p3: number | null;
+  /** the maker lists "P3 wide color" without a percentage */
+  p3Claimed?: boolean;
   msrp: number | null;
   /** panel weight without its stand, pounds */
   weightLb?: number | null;
@@ -54,6 +56,7 @@ export function monitorSpecs(m: CatalogMonitor): MonitorSpecs {
     refreshHz: m.refreshHz,
     peakNits: m.peakNits,
     p3: m.p3,
+    p3Claimed: m.p3Claimed === true,
     usbcW: m.usbcW,
     kvm: m.kvm,
   };

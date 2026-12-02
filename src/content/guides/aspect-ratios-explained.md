@@ -68,4 +68,4 @@ In cinema, some filmmakers continue to push boundaries with unusual ratios (Wes 
 
 ## Compare Screen Dimensions Across Ratios
 
-Curious how your TV's usable area changes with different content formats? Our [Screen Size Calculator](/) lets you input any diagonal size and aspect ratio to see exact width, height, and area — perfect for understanding exactly what you're getting.
+Curious how your TV's usable area changes with different content formats? Our [Screen Size Calculator](/monitor) lets you input any diagonal size and aspect ratio to see exact width, height, and area — perfect for understanding exactly what you're getting.

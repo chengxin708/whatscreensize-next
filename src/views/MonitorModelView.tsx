@@ -13,7 +13,7 @@ import { armFit, toCompactAccessory, type ArmTier } from '@/lib/catalog/accessor
 import { toCompactMonitor } from '@/lib/catalog/monitors';
 import { formatUsd } from '@/lib/pricing/stats';
 import { breadcrumbJsonLd } from '@/lib/structured';
-import { MONITOR_USES, monitorOverall, monitorScores, sharpFromCm, type MonitorScoreKey } from '@/lib/reco/monitorScoring';
+import { colorKnown, MONITOR_USES, monitorOverall, monitorScores, sharpFromCm, type MonitorScoreKey } from '@/lib/reco/monitorScoring';
 
 const TYPICAL_CM = 70;
 
@@ -50,7 +50,7 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
     [t.mon.specs.refresh, m.refreshHz ? `${m.refreshHz} Hz` : u],
     [t.mon.specs.brightness, m.peakNits ? `${m.peakNits.toLocaleString()} nits` : u],
     [t.mon.specs.hdr, m.hdrCert ?? t.mon.none],
-    [t.mon.specs.color, m.p3 != null ? `${m.p3}%` : u],
+    [t.mon.specs.color, m.p3 != null ? `${m.p3}%` : m.p3Claimed ? t.mon.p3Claimed : u],
     [
       t.mon.specs.usbc,
       m.usbcW == null ? t.mon.none : m.usbcW === 0 ? (lang === 'zh' ? '有接口，不供电' : 'Yes, no charging') : `${m.usbcW} W`,
@@ -157,7 +157,10 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
                   <dd className="h-2 rounded-full bg-[#eef0f2] overflow-hidden" aria-hidden="true">
                     <div className="h-full rounded-full bg-ink" style={{ width: `${scores[k] * 10}%` }} />
                   </dd>
-                  <dd className="num text-[15px] font-semibold text-right">{scores[k].toFixed(1)}</dd>
+                  <dd className="num text-[15px] font-semibold text-right">
+                    {k === 'color' && !colorKnown(l.specs) && <span className="mr-0.5 font-normal text-ink-3">≈</span>}
+                    {scores[k].toFixed(1)}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -168,12 +171,18 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
                     <th scope="row" className="py-2 text-left font-normal text-ink-2">
                       {t.mon.use[use]}
                     </th>
-                    <td className="py-2 text-right num font-semibold">{monitorOverall(scores, use, m.panel).toFixed(1)}</td>
+                    <td className="py-2 text-right num font-semibold">
+                      {use === 'creative' && !colorKnown(l.specs) && <span className="mr-0.5 font-normal text-ink-3">≈</span>}
+                      {monitorOverall(scores, use, m.panel).toFixed(1)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="mt-4 text-[14px] text-ink-3">{t.mon.scoresNote}</p>
+            <p className="mt-4 text-[14px] text-ink-3">
+              {t.mon.scoresNote}
+              {!colorKnown(l.specs) && ` ${t.mon.colorEst}`}
+            </p>
           </div>
           <div>
             <h2 className="cond text-[24px] font-[800] leading-none lg:text-[32px]">{t.model.specs}</h2>

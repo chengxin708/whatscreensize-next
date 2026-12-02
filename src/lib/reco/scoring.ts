@@ -45,13 +45,22 @@ export function isOled(panel: string): boolean {
   return panel === 'OLED' || panel === 'QD-OLED';
 }
 
-/** Typical HDR peak when a family has no measured value. */
-const DEFAULT_NITS: Record<string, number> = {
-  OLED: 800,
-  'QD-OLED': 1100,
-  'Mini-LED': 1200,
-  LED: 400,
+/**
+ * HDR peak assumed when nobody has measured a family yet: the low end of what its panel and
+ * tier usually reach, so an unmeasured TV does not outrank a measured one on a guess.
+ * A score built on this is shown as an estimate and the TV is not eligible for a pick.
+ */
+const ESTIMATED_NITS: Record<string, Record<string, number>> = {
+  OLED: { flagship: 1500, premium: 1000, mid: 800, budget: 700 },
+  'QD-OLED': { flagship: 1500, premium: 1100, mid: 900, budget: 800 },
+  'Mini-LED': { flagship: 2000, premium: 1500, mid: 1000, budget: 500 },
+  LED: { flagship: 500, premium: 450, mid: 400, budget: 350 },
 };
+
+/** False when the brightness score rests on an estimate, not a lab measurement. */
+export function brightnessMeasured(s: Pick<FamilySpecs, 'peak_brightness_nits'>): boolean {
+  return s.peak_brightness_nits != null;
+}
 
 const MINILED_CONTRAST_BY_TIER: Record<string, number> = { flagship: 8.8, premium: 8.2, mid: 7.5, budget: 6.5 };
 
@@ -71,7 +80,7 @@ export function contrastScore(s: FamilySpecs): number {
 }
 
 export function brightnessScore(s: FamilySpecs): number {
-  const nits = s.peak_brightness_nits ?? DEFAULT_NITS[s.panel_type] ?? 500;
+  const nits = s.peak_brightness_nits ?? ESTIMATED_NITS[s.panel_type]?.[s.tier] ?? 500;
   // 150 nits → 0, 600 → 5, 1200 → 7.5, 2400+ → 10
   return round1(clamp(2.5 * Math.log2(nits / 150)));
 }
@@ -124,6 +133,8 @@ export interface Candidate {
   id: number;
   score: number;
   priceCents: number | null;
+  /** part of the score is an estimate (a key measurement is missing): ranked, never picked */
+  estimated?: boolean;
 }
 
 export interface Picks<T extends Candidate> {
@@ -135,11 +146,14 @@ export interface Picks<T extends Candidate> {
 /**
  * Best   = highest score within budget (ties → cheaper).
  * Value  = the cheapest TV that scores within 1 point of Best and costs less than it.
- * Budget = highest score among TVs at ≤ 60% of Value's price (or Best's, when there is no Value).
+ * Budget = the cheapest TV that still qualifies, when it costs at least 10% less than Value (or Best, when there is no Value).
  * Unpriced TVs are only considered when nothing has a price.
+ * A pick is a recommendation, so two things keep a TV out of all three: a score that rests on an
+ * estimate, and a score under PICK_MIN_SCORE for this use. With nothing left there are no picks.
  */
 export const VALUE_SCORE_GAP = 1.0;
-export const BUDGET_PRICE_RATIO = 0.6;
+export const BUDGET_PRICE_RATIO = 0.9;
+export const PICK_MIN_SCORE = 6;
 
 export function choosePicks<T extends Candidate>(items: T[], budgetCents?: number | null): Picks<T> {
   const priced = items.filter((i) => i.priceCents != null && i.priceCents > 0);
@@ -147,6 +161,7 @@ export function choosePicks<T extends Candidate>(items: T[], budgetCents?: numbe
   if (budgetCents && priced.length > 0) {
     pool = pool.filter((i) => (i.priceCents ?? Infinity) <= budgetCents);
   }
+  pool = pool.filter((i) => !i.estimated && i.score >= PICK_MIN_SCORE);
   if (pool.length === 0) return { best: null, value: null, budget: null };
 
   const byScoreThenPrice = (a: T, b: T) =>
@@ -166,9 +181,9 @@ export function choosePicks<T extends Candidate>(items: T[], budgetCents?: numbe
 
   const budgetCeiling = (value?.priceCents ?? bestPrice) * BUDGET_PRICE_RATIO;
   const budget =
-    sorted.find(
-      (i) => i.id !== best.id && i.id !== value?.id && i.priceCents != null && i.priceCents <= budgetCeiling
-    ) ?? null;
+    sorted
+      .filter((i) => i.id !== best.id && i.id !== value?.id && i.priceCents != null && i.priceCents <= budgetCeiling)
+      .sort((a, b) => a.priceCents! - b.priceCents! || b.score - a.score)[0] ?? null;
 
   return { best, value, budget };
 }

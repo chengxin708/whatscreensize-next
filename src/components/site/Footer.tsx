@@ -4,6 +4,7 @@ import { LogoMark } from './Logo';
 import type { Copy, Lang } from '@/lib/i18n/copy';
 import { hrefFor } from '@/lib/i18n/paths';
 import { DEFAULT_TV_SIZE } from './navItems';
+import { INFO_PAGES, infoDoc } from '@/lib/i18n/info';
 
 export function Footer({ t, lang, sizes, checkedAt }: { t: Copy; lang: Lang; sizes: number[]; checkedAt: string | null }) {
   const tvSize = sizes.includes(DEFAULT_TV_SIZE) ? DEFAULT_TV_SIZE : (sizes[0] ?? DEFAULT_TV_SIZE);
@@ -51,7 +52,14 @@ export function Footer({ t, lang, sizes, checkedAt }: { t: Copy; lang: Lang; siz
           <p className="mt-6 -ml-3 lg:hidden">
             <LangToggle lang={lang} label={t.langSwitch} ariaLabel={t.langSwitchLabel} />
           </p>
-          <span className="mt-8 inline-flex items-center gap-2 text-ink-3 text-[14px] max-lg:mt-4">
+          <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[14px] max-lg:mt-4">
+            {INFO_PAGES.map((p) => (
+              <Link key={p} href={hrefFor(lang, `/${p}`)} className="text-ink-2 hover:text-ink no-underline">
+                {infoDoc(p, lang).nav}
+              </Link>
+            ))}
+          </p>
+          <span className="mt-4 inline-flex items-center gap-2 text-ink-3 text-[14px]">
             <LogoMark size={18} /> © {new Date().getFullYear()} My Screen Size Calculator
           </span>
         </div>

@@ -14,7 +14,7 @@ import { hrefFor, tvModelPath, tvSizePath } from '@/lib/i18n/paths';
 import { allListings, findListing, listingsForFamily } from '@/lib/catalog/data';
 import type { TVListing } from '@/lib/catalog/listings';
 import { formatUsd } from '@/lib/pricing/stats';
-import { overallScore, USE_CASES } from '@/lib/reco/scoring';
+import { brightnessMeasured, overallScore, USE_CASES } from '@/lib/reco/scoring';
 import { toCompact } from '@/lib/reco/recommend';
 import { breadcrumbJsonLd } from '@/lib/structured';
 
@@ -154,7 +154,7 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
         </h2>
         <div className="grid gap-8 lg:mt-6 lg:gap-12 lg:grid-cols-2">
           <div>
-            <ScoreBars t={t} scores={l.scores} />
+            <ScoreBars t={t} scores={l.scores} brightnessEstimated={!brightnessMeasured(l.specs)} />
             <table className="mt-8 w-full text-[15px]">
               <tbody>
                 {USE_CASES.map((u) => (
@@ -162,7 +162,10 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
                     <th scope="row" className="py-2 text-left font-normal text-ink-2">
                       {t.use[u]}
                     </th>
-                    <td className="py-2 text-right num font-semibold">{overallScore(l.scores, u).toFixed(1)}</td>
+                    <td className="py-2 text-right num font-semibold">
+                      {!brightnessMeasured(l.specs) && <span className="mr-0.5 font-normal text-ink-3">≈</span>}
+                      {overallScore(l.scores, u).toFixed(1)}
+                    </td>
                   </tr>
                 ))}
               </tbody>

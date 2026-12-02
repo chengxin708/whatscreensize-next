@@ -33,6 +33,8 @@ interface Props {
   format?: (m: number, unit: UnitType) => string;
   /** the visitor let go of the hook or tapped − / + */
   onRelease?: () => void;
+  /** what the two unit buttons say when the default "ft / in" and "meters" are wrong (desk distances) */
+  unitLabels?: Record<UnitType, string>;
 }
 
 const CASE = 78; // tape case size, px
@@ -40,7 +42,7 @@ const HEIGHT = 104;
 const BLADE_TOP = 38;
 const BLADE_H = 34;
 
-export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, range, format, onRelease }: Props) {
+export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, range, format, onRelease, unitLabels }: Props) {
   const r = { ...RANGES, ...range }[unit];
   const value = Math.min(r.max, Math.max(r.min, toUnits(meters, unit)));
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -158,14 +160,14 @@ export function TapeMeasure({ meters, onChange, unit, onUnitChange, t, lang, ran
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 md:gap-3">
-          <div className="seg max-md:[&_button]:!px-3" role="group" aria-label="Units">
+          <div className="seg max-md:[&_button]:!px-3" role="group" aria-label={t.cam.units}>
             <button type="button" aria-pressed={unit === 'imperial'} onClick={() => onUnitChange('imperial')}>
-              <span className="md:hidden">{t.tape.unitImperialShort}</span>
-              <span className="hidden md:inline">{t.tape.unitImperial}</span>
+              <span className="md:hidden">{unitLabels?.imperial ?? t.tape.unitImperialShort}</span>
+              <span className="hidden md:inline">{unitLabels?.imperial ?? t.tape.unitImperial}</span>
             </button>
             <button type="button" aria-pressed={unit === 'metric'} onClick={() => onUnitChange('metric')}>
-              <span className="md:hidden">{t.tape.unitMetricShort}</span>
-              <span className="hidden md:inline">{t.tape.unitMetric}</span>
+              <span className="md:hidden">{unitLabels?.metric ?? t.tape.unitMetricShort}</span>
+              <span className="hidden md:inline">{unitLabels?.metric ?? t.tape.unitMetric}</span>
             </button>
           </div>
           <div className="flex gap-1.5">

@@ -9,6 +9,7 @@ import { formatDistance, monthLabel, type Lang } from '@/lib/i18n/copy';
 import { pageMeta } from '@/lib/seo';
 import { tvSizeGuide } from '@/lib/calculators';
 import { distanceSlug } from '@/lib/faq';
+import { infoDoc, type InfoPage } from '@/lib/i18n/info';
 
 const zh = (lang: Lang) => lang === 'zh';
 
@@ -101,6 +102,10 @@ export const meta = {
         ? `${name} 各商店今日价格、90 天价格走势、规格，以及游戏、办公、修图的评分。`
         : `${name} prices today at Best Buy, Amazon and Walmart, 90-day price history, specs, and scores for gaming, work and photo editing.`
     );
+  },
+  info: (lang: Lang, page: InfoPage) => {
+    const doc = infoDoc(page, lang);
+    return pageMeta(lang, `/${page}`, doc.title, doc.description);
   },
   guides: (lang: Lang) =>
     pageMeta(

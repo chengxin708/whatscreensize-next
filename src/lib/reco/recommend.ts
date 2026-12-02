@@ -4,7 +4,7 @@
  */
 import type { TVListing } from '@/lib/catalog/listings';
 import type { PriceVerdict } from '@/lib/pricing/stats';
-import { choosePicks, overallScore, type FamilySpecs, type SubScores, type UseCase } from './scoring';
+import { brightnessMeasured, choosePicks, overallScore, type FamilySpecs, type SubScores, type UseCase } from './scoring';
 import type { StandInfo } from './standFit';
 
 export interface CompactTV {
@@ -77,14 +77,14 @@ export interface PickSet<T> {
   budget: Ranked<T> | null;
 }
 
-export function picksFor<T extends { slug: string; scores: SubScores; priceCents: number | null }>(
+export function picksFor<T extends { slug: string; specs: FamilySpecs; scores: SubScores; priceCents: number | null }>(
   items: T[],
   use: UseCase,
   budgetCents?: number | null
 ): PickSet<T> {
   const ranked = rankFor(items, use);
   // choosePicks works on numeric ids; map slugs to positions
-  const withIds = ranked.map((r, i) => ({ ...r, id: i }));
+  const withIds = ranked.map((r, i) => ({ ...r, id: i, estimated: !brightnessMeasured(r.specs) }));
   const p = choosePicks(withIds, budgetCents);
   const back = (x: (typeof withIds)[number] | null) => (x ? ranked[x.id] : null);
   return { best: back(p.best), value: back(p.value), budget: back(p.budget) };

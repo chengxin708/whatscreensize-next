@@ -751,6 +751,7 @@
       "hdmi21": false,
       "kvm": false,
       "p3": null,
+      "p3Claimed": true,
       "msrp": 1599.0,
       "notes": "Mac users who want the plug-and-play 5K Retina option with 12MP Center Stage camera, mics/speakers and two Thunderbolt 5 ports (daisy-chain); still 60Hz and no HDMI/DP inputs. Brightness = Apple spec (600 nits SDR); panel type not stated by Apple. Height-adjustable stand and nano-texture cost extra (other part numbers).",
       "sources": [

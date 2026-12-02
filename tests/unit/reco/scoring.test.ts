@@ -108,16 +108,55 @@ describe('choosePicks', () => {
     expect(choosePicks(items).value?.id).toBe(6);
   });
 
-  it('picks the best-scoring TV at ≤ 60% of the value price as budget', () => {
-    // 60% of $1,200 = $720 → 7.2 @ $700
-    expect(choosePicks(items).budget?.id).toBe(3);
+  it('picks the cheapest TV that still qualifies as budget', () => {
+    // at least 10% under the value pick ($1,200): 7.2 @ $700 and 6.0 @ $500 → the cheaper one
+    expect(choosePicks(items).budget?.id).toBe(4);
+  });
+
+  it('never picks a TV that scores under 6, however cheap', () => {
+    const p = choosePicks([
+      { id: 1, score: 9.0, priceCents: 200000 },
+      { id: 2, score: 8.5, priceCents: 90000 },
+      { id: 3, score: 5.9, priceCents: 30000 },
+    ]);
+    expect(p.value?.id).toBe(2);
+    expect(p.budget).toBeNull();
+  });
+
+  it('gives no picks when nothing scores 6', () => {
+    expect(choosePicks([{ id: 1, score: 4.2, priceCents: 45000 }])).toEqual({
+      best: null,
+      value: null,
+      budget: null,
+    });
+  });
+
+  it('ranks but never picks a TV whose score rests on an estimate', () => {
+    const p = choosePicks([
+      { id: 1, score: 9.6, priceCents: 150000, estimated: true },
+      { id: 2, score: 9.0, priceCents: 200000 },
+      { id: 3, score: 7.0, priceCents: 50000, estimated: true },
+    ]);
+    expect(p.best?.id).toBe(2);
+    expect(p.value).toBeNull();
+    expect(p.budget).toBeNull();
+  });
+
+  it('leaves budget empty when the cheapest good TV is not meaningfully cheaper', () => {
+    const p = choosePicks([
+      { id: 1, score: 9.0, priceCents: 100000 },
+      { id: 2, score: 8.5, priceCents: 60000 },
+      { id: 3, score: 6.6, priceCents: 54800 },
+    ]);
+    expect(p.value?.id).toBe(2);
+    expect(p.budget).toBeNull(); // $548 is not 10% under the $600 value pick
   });
 
   it('respects a budget cap', () => {
     const p = choosePicks(items, 160000);
     expect(p.best?.id).toBe(2);
     expect(p.value?.id).toBe(6);
-    expect(p.budget?.id).toBe(3);
+    expect(p.budget?.id).toBe(4);
   });
 
   it('leaves value empty when nothing cheaper comes close, and budgets off the best price', () => {
@@ -127,7 +166,7 @@ describe('choosePicks', () => {
       { id: 3, score: 6.5, priceCents: 100000 },
     ]);
     expect(p.value).toBeNull();
-    expect(p.budget?.id).toBe(2); // ≤ 60% of $7,000
+    expect(p.budget?.id).toBe(3); // the cheapest that still scores 6, well under the $7,000 best
   });
 
   it('returns nulls when nothing fits the budget', () => {

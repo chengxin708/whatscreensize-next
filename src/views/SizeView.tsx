@@ -46,22 +46,21 @@ export function SizeView({ lang, size }: { lang: Lang; size: number }) {
       <RememberSize size={size} />
       <div className="band pt-px max-lg:hidden">
         <StepBar lang={lang} step={2} size={size} />
-        <section className="pt-8">
+        <section className="pt-6">
           <SizeTabs lang={lang} sizes={availableSizes(2).map((x) => x.size)} current={size} label={t.sizePage.sizesLabel} />
-          <p className="mt-8 text-[15px] text-ink-3">
+          <p className="mt-6 text-[15px] text-ink-3">
             {t.sizePage.month(monthLabel(lang))}
             {checked ? (lang === 'zh' ? `，${t.price.checked(checked)}` : `. ${t.price.checked(checked)}`) : ''}
           </p>
-          <h1 className="mt-2 cond text-[44px] md:text-[72px] font-[820] leading-[0.98] max-w-[18ch]">{t.sizePage.title(size)}</h1>
-          <p className="mt-4 max-w-[60ch] text-[18px] text-ink-2">
+          <h1 className="mt-1 cond text-[44px] md:text-[56px] font-[820] leading-[0.98] max-w-[24ch]">{t.sizePage.title(size)}</h1>
+          <p className="mt-3 max-w-[70ch] text-[17px] text-ink-2">
             {t.sizePage.lede(size, formatDistanceRange(range.min, range.max, lang))}
           </p>
-          {summary && <p className="mt-4 max-w-[64ch] text-[18px]">{summary}</p>}
           {otherSizes.length > 0 && <p className="mt-3 max-w-[64ch] text-[15px] text-ink-3">{t.sizePage.alsoSizes(otherSizes)}</p>}
         </section>
       </div>
 
-      <SizeBrowser lang={lang} size={size} tvs={compact} />
+      <SizeBrowser lang={lang} size={size} tvs={compact} summary={summary} />
 
       <Faq title={t.faqTitle} items={faq} />
     </>

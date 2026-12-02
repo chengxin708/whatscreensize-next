@@ -28,6 +28,7 @@ const en = {
     useLabel: 'What will you watch most?',
     budgetLabel: 'Budget',
     budgetAny: 'Any',
+    budgetMax: 'Budget, up to',
     budgetUpTo: (s: string) => `Up to ${s}`,
     picksTitle: (n: number) => `${n}-inch TVs worth buying`,
     picksEmpty: 'No TV at this size fits that budget. Raise the budget or pick a smaller size.',
@@ -71,7 +72,8 @@ const en = {
     budget: 'Spend less',
     bestWhy: 'Highest score for how you watch.',
     valueWhy: 'Within a point of the best, for less money.',
-    budgetWhy: 'Good enough for most rooms, for a lot less.',
+    budgetWhy: 'The least you can spend and still get a good picture.',
+    noneGood: (use: string) => `Nothing here scores 6 or higher for ${use.toLowerCase()}, so we are not picking one. Everything we track is in the list below.`,
     details: 'Details',
     meta: (panel: string, year: number) => `${panel} panel, ${year} model`,
     scoreFor: (use: string, score: string) => `Scores ${score} out of 10 for ${use.toLowerCase()}`,
@@ -113,6 +115,9 @@ const en = {
     processing: 'Processing',
     outOf: 'out of 10',
     method: 'Scores come from published specs and lab measurements: panel type, dimming zones, peak brightness, refresh rate and HDMI 2.1 ports. They are weighted by what you watch.',
+    estNote: '≈ means nobody has published a brightness measurement for that TV yet, so that part of its score is an estimate from its class. We only pick TVs with a measured brightness and a score of 6 or higher.',
+    brightnessEst: 'Brightness is an estimate from this TV’s class: no lab measurement is published yet.',
+    estimated: (score: string) => `about ${score}, partly estimated`,
   },
 
   pros: 'Good',
@@ -128,11 +133,11 @@ const en = {
 
   sizePage: {
     title: (n: number) => `The best ${n}-inch TVs`,
-    lede: (n: number, range: string) => `A ${n}" TV feels right when you sit ${range} away. Here is what we would buy, ranked for how you watch, with today's prices.`,
+    lede: (n: number, range: string) => `${aAn(n)} ${n}" TV feels right when you sit ${range} away. Here is what we would buy, ranked for how you watch, with today's prices.`,
     month: (m: string) => `Updated ${m}`,
     fromSeat: (dist: string, fit: string) => `From your seat (${dist}): ${fit}.`,
-    allTitle: (n: number, c: number) => `All ${c} ${n}-inch TVs we track`,
-    allTitleNear: (n: number, c: number) => `All ${c} TVs we track around ${n}"`,
+    allTitle: (n: number, c: number) => (c === 1 ? `The one ${n}-inch TV we track` : `All ${c} ${n}-inch TVs we track`),
+    allTitleNear: (n: number, c: number) => (c === 1 ? `The one TV we track around ${n}"` : `All ${c} TVs we track around ${n}"`),
     alsoSizes: (sizes: number[]) => `Also showing ${sizes.map((s) => `${s}"`).join(' and ')} models: close enough in size to compare.`,
     colTv: 'TV',
     colScore: 'Score',
@@ -239,6 +244,10 @@ const en = {
     picksTitle: 'Monitors worth buying for your desk',
     best: 'Top pick',
     bestWhy: 'Highest score for what you do.',
+    budgetWhy: 'The least you can spend and still get a good monitor for this.',
+    estNote: '≈ under Photo and video: the maker does not publish this monitor’s color gamut, so that part of the score is a guess from the panel type. It stays in the list but is not picked.',
+    colorEst: 'Color is a guess from the panel type: the maker does not publish the gamut.',
+    p3Claimed: 'P3 wide color (percentage not published)',
     useLabel: 'What will you use it for?',
     use: {
       everyday: 'A bit of everything',
@@ -252,7 +261,7 @@ const en = {
     budgetSteps: [200, 400, 700, 1000],
     meta: (size: number, res: string, panel: string, hz: number | null) => `${size}" ${res} ${panel}${hz ? `, ${hz}Hz` : ''}`,
     scoreFor: (use: string, score: string) => `Scores ${score} out of 10 for ${use.toLowerCase()} from your seat`,
-    allTitle: (n: number) => `All ${n} monitors we track`,
+    allTitle: (n: number) => (n === 1 ? 'The one monitor we track here' : `All ${n} monitors we track`),
     allLede: 'Ranked for the use you picked, from the distance you set above.',
     colMonitor: 'Monitor',
     colSharp: 'From your seat',
@@ -299,15 +308,15 @@ const en = {
     yours: (w: string) => `your ${w} TV stand`,
     typical: (w: string) => `a typical ${w} TV stand`,
     typicalHint: 'This is a typical TV stand width. Change it to yours; on the wall or on it, the stand decides whether the two look right together.',
-    balanced: (n: number, tvW: string, stand: string) => `A ${n}" TV is about ${tvW} wide, so it looks balanced with ${stand}.`,
+    balanced: (n: number, tvW: string, stand: string) => `${aAn(n)} ${n}" TV is about ${tvW} wide, so it looks balanced with ${stand}.`,
     flush: (n: number, tvW: string, stand: string, minW: string) =>
-      `A ${n}" TV is about ${tvW} wide, almost as wide as ${stand}. It works, but a stand ${minW} or wider looks more settled.`,
+      `${aAn(n)} ${n}" TV is about ${tvW} wide, almost as wide as ${stand}. It works, but a stand ${minW} or wider looks more settled.`,
     overWall: (n: number, tvW: string, over: string, stand: string, minW: string) =>
-      `A ${n}" TV is about ${tvW} wide, ${over} wider than ${stand}, so it looks top-heavy above it. A stand at least ${minW} wide balances it.`,
+      `${aAn(n)} ${n}" TV is about ${tvW} wide, ${over} wider than ${stand}, so it looks top-heavy above it. A stand at least ${minW} wide balances it.`,
     over: (n: number, tvW: string, over: string) =>
-      `A ${n}" TV is about ${tvW} wide, ${over} wider than your stand. That works if its feet fit on the stand, but it can look top-heavy.`,
+      `${aAn(n)} ${n}" TV is about ${tvW} wide, ${over} wider than your stand. That works if its feet fit on the stand, but it can look top-heavy.`,
     small: (n: number, tvW: string, stand: string, best: number) =>
-      `A ${n}" TV is about ${tvW} wide, so it may look small with ${stand}. A ${best}" fills it better.`,
+      `${aAn(n)} ${n}" TV is about ${tvW} wide, so it may look small with ${stand}. ${aAn(best)} ${best}" fills it better.`,
     largest: (n: number) => `${n}" is the largest size that looks balanced with this stand.`,
     noneFits: 'Even a 32" TV is wider than this stand. Consider mounting it on the wall.',
     less: 'Narrower',
@@ -473,6 +482,7 @@ const en = {
     uses: 'What it is for',
     budgetBtn: (v: string) => `Budget: ${v}`,
     brandBtn: (v: string) => `Brand: ${v}`,
+    screenBtn: (v: string) => `Screen: ${v}`,
     any: 'Any',
     all: 'All',
     filters: 'Budget and brand',
@@ -482,7 +492,7 @@ const en = {
     scoreOf: (score: string) => `${score} out of 10`,
     scoreLabel: (score: string) => `Score ${score}`,
     sizeTitle: 'Size',
-    sizeRange: (n: number, range: string) => `A ${n}" TV suits ${range}.`,
+    sizeRange: (n: number, range: string) => `${aAn(n)} ${n}" TV suits ${range}.`,
     needPpi: 'needed to look sharp from here',
     screenShort: { any: 'Any', '24': '24"', '27': '27"', '32': '32"', wide: 'Wide' },
     monitorContext: (screen: string | null, dist: string | null) => [screen, dist].filter(Boolean).join(', ') || 'Any size',
@@ -521,6 +531,7 @@ const zh: Copy = {
     useLabel: '平时主要看什么？',
     budgetLabel: '预算',
     budgetAny: '不限',
+    budgetMax: '预算上限',
     budgetUpTo: (s) => `${s} 以内`,
     picksTitle: (n) => `值得买的 ${n} 寸电视`,
     picksEmpty: '这个预算买不到这个尺寸。提高预算，或者换小一号。',
@@ -564,7 +575,8 @@ const zh: Copy = {
     budget: '省钱之选',
     bestWhy: '按你的用途得分最高。',
     valueWhy: '分数和最好的那台只差 1 分以内，价格更低。',
-    budgetWhy: '大多数客厅够用，价格低很多。',
+    budgetWhy: '花得最少，画质仍然过关。',
+    noneGood: (use: string) => `按“${use}”算，这里没有一台到 6 分，所以不推荐。跟踪的型号都在下面的列表里。`,
     details: '详情',
     meta: (panel, year) => `${panel} 面板，${year} 款`,
     scoreFor: (use, score) => `用途「${use}」得分 ${score}（满分 10）`,
@@ -606,6 +618,9 @@ const zh: Copy = {
     processing: '画面处理',
     outOf: '满分 10',
     method: '评分依据公开规格和实验室测量：面板类型、背光分区、峰值亮度、刷新率和 HDMI 2.1 接口数，再按你的用途加权。',
+    estNote: '≈ 表示这台电视还没有公开的亮度实测，亮度这一项是按同档机型估的。只有实测过亮度、并且得分 6 分以上的电视才会进推荐。',
+    brightnessEst: '亮度是按同档机型估的：这台还没有公开的实验室实测。',
+    estimated: (score: string) => `约 ${score} 分，部分为估算`,
   },
 
   pros: '优点',
@@ -730,6 +745,10 @@ const zh: Copy = {
     picksTitle: '适合你桌面的显示器',
     best: '首选',
     bestWhy: '按你的用途得分最高。',
+    budgetWhy: '花得最少，这个用途仍然够用。',
+    estNote: '“修图剪片”下的 ≈：厂商没有公布这台显示器的色域，色彩这一项是按面板类型估的。它仍在列表里，但不会进推荐。',
+    colorEst: '色彩是按面板类型估的：厂商没有公布色域。',
+    p3Claimed: 'P3 广色域（未公布百分比）',
     useLabel: '主要用来做什么？',
     use: {
       everyday: '什么都做',
@@ -958,6 +977,7 @@ const zh: Copy = {
     uses: '用途',
     budgetBtn: (v) => `预算：${v}`,
     brandBtn: (v) => `品牌：${v}`,
+    screenBtn: (v) => `屏幕：${v}`,
     any: '不限',
     all: '全部',
     filters: '预算和品牌',
@@ -991,6 +1011,12 @@ export function copyFor(lang: Lang): Copy {
 }
 
 /* ------------------------------ formatting ------------------------------ */
+
+/** "An 85\" TV", "A 65\" TV": the article follows how the number is said. */
+export function aAn(n: number): 'A' | 'An' {
+  const lead = String(Math.trunc(n));
+  return lead.startsWith('8') || lead === '11' || lead === '18' ? 'An' : 'A';
+}
 
 export function formatDistance(meters: number, unit: 'imperial' | 'metric', lang: Lang): string {
   if (unit === 'metric') return lang === 'zh' ? `${meters.toFixed(1)} 米` : `${meters.toFixed(1)} m`;

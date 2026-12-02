@@ -324,3 +324,65 @@ test('phones: the sections menu on screen one', async ({ page, isMobile }) => {
   await page.getByRole('dialog').getByRole('link', { name: '中文' }).dispatchEvent('click');
   await expect(page).toHaveURL(/\/zh\/monitor$/);
 });
+
+test('filters land in the address bar, so a copied link shows the same list', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'same code on phones; the desktop controls are easier to drive');
+  await page.goto('/tv/65');
+  await page.getByRole('button', { name: 'Games' }).click();
+  await page.getByRole('button', { name: 'Up to $1,500' }).click();
+  await expect(page).toHaveURL(/\/tv\/65\?.*use=gaming.*budget=1500/);
+  await page.goto('/monitor/best');
+  await page.getByRole('button', { name: 'Photo and video' }).click();
+  await page.getByRole('button', { name: 'About 27"' }).click();
+  await expect(page).toHaveURL(/\/monitor\/best\?.*use=creative.*screen=27/);
+});
+
+test('the TV stand width can be typed, not only stepped', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'phones drag the stand in the picture');
+  await page.goto('/?d=2.74&place=stand&stand=120');
+  const width = page.getByLabel('TV stand width');
+  await width.click();
+  await width.press('End');
+  for (let i = 0; i < 3; i++) await width.press('Backspace');
+  await expect(width).toHaveValue(''); // an empty box stays empty while you type
+  await width.pressSequentially('48');
+  await expect(width).toHaveValue('48');
+  await expect(page).toHaveURL(/stand=48/);
+  // out of range: held until you leave the box, then brought into range
+  await width.fill('5');
+  await width.press('Tab');
+  await expect(width).toHaveValue('24');
+});
+
+test('nothing under 6 is picked, and an estimated score is marked', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'the rules are shared; the desktop page shows the explanation');
+  await page.goto('/tv/75?budget=600');
+  await expect(page.getByText(/Nothing here scores 6 or higher/).filter({ visible: true })).toBeVisible();
+  await expect(page.locator('article').filter({ visible: true })).toHaveCount(0);
+  await expect(page.getByText(/≈ means nobody has published a brightness measurement/).filter({ visible: true })).toBeVisible();
+
+  // with no budget the cheap pick is one that still scores 6
+  await page.getByRole('button', { name: 'Any', exact: true }).click();
+  const spend = page.locator('article').filter({ visible: true }).filter({ hasText: 'Spend less' });
+  await expect(spend).toHaveCount(1);
+  const score = Number((await spend.innerText()).match(/Scores ([\d.]+) out of 10/)?.[1]);
+  expect(score).toBeGreaterThanOrEqual(6);
+});
+
+test('about, scoring and privacy pages, linked from the footer in both languages', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  for (const [name, path, title] of [
+    ['About', '/about', /About My Screen Size Calculator/],
+    ['How we score', '/methodology', /How we score and pick/],
+    ['Privacy', '/privacy', /^Privacy$/],
+  ] as const) {
+    await expect(footer.getByRole('link', { name, exact: true })).toHaveAttribute('href', path);
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+  }
+  await page.goto('/zh/methodology');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('我们怎么评分、怎么挑');
+  await expect(page.getByRole('table').first()).toContainText('50%'); // brightness in a bright room, from the scoring code
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: '隐私', exact: true })).toHaveAttribute('href', '/zh/privacy');
+});

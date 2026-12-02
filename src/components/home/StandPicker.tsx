@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { Copy } from '@/lib/i18n/copy';
 import type { UnitType } from '@/types/calculator';
 
@@ -37,6 +37,16 @@ export function StandPicker({
   const shown = metric ? String(Math.round(current * 2.54)) : String(Math.round(current));
   const step = metric ? 5 / 2.54 : 1;
   const clamp = (v: number) => Math.min(MAX_IN, Math.max(MIN_IN, v));
+  // what is being typed; a half-typed number ("4" on the way to "48") must not be pulled into range
+  const [draft, setDraft] = useState<string | null>(null);
+  const lo = metric ? Math.round(MIN_IN * 2.54) : MIN_IN;
+  const hi = metric ? Math.round(MAX_IN * 2.54) : MAX_IN;
+  const toInches = (v: number) => (metric ? v / 2.54 : v);
+  const commit = () => {
+    const v = Number(draft);
+    if (draft != null && draft.trim() !== '' && Number.isFinite(v) && v > 0) onChange(clamp(toInches(v)));
+    setDraft(null);
+  };
 
   return (
     <div>
@@ -73,13 +83,18 @@ export function StandPicker({
             id={id}
             type="number"
             inputMode="numeric"
-            min={metric ? Math.round(MIN_IN * 2.54) : MIN_IN}
-            max={metric ? Math.round(MAX_IN * 2.54) : MAX_IN}
-            value={shown}
+            min={lo}
+            max={hi}
+            value={draft ?? shown}
             onChange={(e) => {
+              setDraft(e.target.value);
+              // a finished, in-range number applies as you type; anything else waits for Enter or leaving the box
               const v = Number(e.target.value);
-              if (!Number.isFinite(v) || v <= 0) return;
-              onChange(clamp(metric ? v / 2.54 : v));
+              if (e.target.value.trim() !== '' && Number.isFinite(v) && v >= lo && v <= hi) onChange(toInches(v));
+            }}
+            onBlur={commit}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.currentTarget.blur();
             }}
             className="w-[6.5rem] h-10 rounded-full pl-4 pr-10 num font-semibold text-[17px] shadow-[inset_0_0_0_1px_var(--color-line-strong)] focus:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-painter)]"
           />
