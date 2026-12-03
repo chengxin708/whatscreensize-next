@@ -26,6 +26,16 @@ export interface InfoDoc {
 
 export const INFO_UPDATED = '2026-12-02';
 
+/** Who runs the site, as the about and privacy pages name it. */
+export const OPERATOR = 'LNF COMMERCE INC';
+/** A public address for questions; null until there is one to publish. */
+export const CONTACT_EMAIL: string | null = null;
+
+const reach = {
+  en: CONTACT_EMAIL ? ` You can reach us at ${CONTACT_EMAIL}.` : '',
+  zh: CONTACT_EMAIL ? `联系邮箱：${CONTACT_EMAIL}。` : '',
+};
+
 const en: Record<InfoPage, InfoDoc> = {
   about: {
     nav: 'About',
@@ -59,6 +69,10 @@ const en: Record<InfoPage, InfoDoc> = {
         body: [
           'It is not a test lab. Scores are worked out from published specifications and from measurements other labs have published, as described on the scoring page. Where a measurement is missing we say so rather than guess in silence.',
         ],
+      },
+      {
+        heading: 'Who runs it',
+        body: [`My Screen Size Calculator is run by ${OPERATOR}.${reach.en}`],
       },
     ],
   },
@@ -148,6 +162,10 @@ const en: Record<InfoPage, InfoDoc> = {
         heading: 'What we do not collect',
         body: ['No names, no email addresses, no accounts. We do not sell or share personal data, because we do not hold any.'],
       },
+      {
+        heading: 'Who is responsible',
+        body: [`This site is run by ${OPERATOR}, which is responsible for what is described on this page.${reach.en}`],
+      },
     ],
   },
 };
@@ -185,6 +203,10 @@ const zh: Record<InfoPage, InfoDoc> = {
         body: [
           '它不是评测实验室。分数来自公开规格和其他实验室公布的测量数据，具体见评分方法页。缺少测量数据的地方我们会写明，而不是默默猜一个数。',
         ],
+      },
+      {
+        heading: '谁在运营',
+        body: [`My Screen Size Calculator 由 ${OPERATOR} 运营。${reach.zh}`],
       },
     ],
   },
@@ -271,6 +293,10 @@ const zh: Record<InfoPage, InfoDoc> = {
       {
         heading: '我们不收集的内容',
         body: ['不收集姓名，不收集邮箱，没有账号。我们不出售也不分享个人数据，因为我们手里没有。'],
+      },
+      {
+        heading: '谁负责',
+        body: [`本站由 ${OPERATOR} 运营，并对本页所述内容负责。${reach.zh}`],
       },
     ],
   },
