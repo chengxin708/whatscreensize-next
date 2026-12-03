@@ -370,3 +370,8 @@ html:lang(zh-CN) body {
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Collapse unfilled AdSense units cleanly so an empty frame never stays on the page */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

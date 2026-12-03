@@ -8,9 +8,15 @@ import type { Lang } from './copy';
 export type InfoPage = 'about' | 'methodology' | 'privacy';
 export const INFO_PAGES: InfoPage[] = ['about', 'methodology', 'privacy'];
 
+export interface InfoLink {
+  label: string;
+  href: string;
+}
+
 export interface InfoSection {
   heading: string;
   body: string[];
+  links?: InfoLink[];
   /** a table the page fills in from the scoring code */
   table?: 'tvWeights' | 'monitorWeights';
 }
@@ -24,7 +30,7 @@ export interface InfoDoc {
   sections: InfoSection[];
 }
 
-export const INFO_UPDATED = '2026-12-02';
+export const INFO_UPDATED = '2026-12-03';
 
 /** Who runs the site, as the about and privacy pages name it. */
 export const OPERATOR = 'LNF COMMERCE INC';
@@ -60,8 +66,8 @@ const en: Record<InfoPage, InfoDoc> = {
       {
         heading: 'How the site pays for itself',
         body: [
-          'Some store links are affiliate links. If you buy through one, the store may pay us a commission, at no extra cost to you.',
-          'That never changes a ranking. No brand or store can pay to be picked, and a model with no store link is scored the same way as one with three.',
+          'Some store links are affiliate links. If you buy through one, the store may pay us a commission, at no extra cost to you. Guides and reference pages may also show display ads served by Google AdSense.',
+          'Neither changes a ranking. Ads are labeled, no brand or store can pay to be picked, and a model with no store link is scored the same way as one with three.',
         ],
       },
       {
@@ -130,7 +136,7 @@ const en: Record<InfoPage, InfoDoc> = {
   privacy: {
     nav: 'Privacy',
     title: 'Privacy',
-    description: 'What this site keeps in your browser, what it sends to analytics, and what it never collects.',
+    description: 'What this site keeps in your browser, how analytics and advertising cookies work, and how to opt out.',
     lede: 'There are no accounts and no forms here. This is everything the site keeps or sends.',
     sections: [
       {
@@ -147,6 +153,19 @@ const en: Record<InfoPage, InfoDoc> = {
         ],
       },
       {
+        heading: 'Advertising',
+        body: [
+          'Some pages show display ads served by Google AdSense. Third-party vendors, including Google, use cookies, web beacons and IP addresses to serve ads based on your prior visits to this website or other websites on the internet.',
+          'Google’s use of advertising cookies enables it and its partners to serve personalized or non-personalized ads, measure ad performance and prevent invalid traffic. Where the law requires consent (such as in the EEA, the UK and Switzerland), you are asked for your choice before personalized advertising cookies are used.',
+          'You can opt out of personalized advertising in Google Ads Settings, opt out of third-party vendor cookies for personalized advertising at aboutads.info, or read how Google uses information from sites that use its services:',
+        ],
+        links: [
+          { label: 'Google Ads Settings', href: 'https://adssettings.google.com' },
+          { label: 'How Google uses data from partner sites', href: 'https://policies.google.com/technologies/partner-sites' },
+          { label: 'aboutads.info choices', href: 'https://www.aboutads.info/choices/' },
+        ],
+      },
+      {
         heading: 'Hosting',
         body: [
           'The site is served by Vercel. Like any web host, it logs requests (IP address, time and the page asked for) to keep the service running and secure.',
@@ -160,7 +179,9 @@ const en: Record<InfoPage, InfoDoc> = {
       },
       {
         heading: 'What we do not collect',
-        body: ['No names, no email addresses, no accounts. We do not sell or share personal data, because we do not hold any.'],
+        body: [
+          'No names, no email addresses, no accounts. We do not collect or store personal profiles ourselves; cookie and device data used for analytics and advertising are processed by Google and its ad partners as described above.',
+        ],
       },
       {
         heading: 'Who is responsible',
@@ -194,8 +215,8 @@ const zh: Record<InfoPage, InfoDoc> = {
       {
         heading: '网站靠什么维持',
         body: [
-          '部分商店链接是联盟链接。你通过它购买，商店可能付给我们佣金，你不用多付钱。',
-          '这不影响排名。品牌和商店都不能花钱买推荐位，没有商店链接的型号和有三家链接的型号用同一套方法打分。',
+          '部分商店链接是联盟链接。你通过它购买，商店可能付给我们佣金，你不用多付钱。指南和参考页面也可能展示由 Google AdSense 提供的展示广告。',
+          '这两者都不影响排名。广告有明确标识，品牌和商店都不能花钱买推荐位，没有商店链接的型号和有三家链接的型号用同一套方法打分。',
         ],
       },
       {
@@ -264,7 +285,7 @@ const zh: Record<InfoPage, InfoDoc> = {
   privacy: {
     nav: '隐私',
     title: '隐私说明',
-    description: '这个网站在你的浏览器里存了什么、向统计服务发送了什么、从不收集什么。',
+    description: '这个网站在你的浏览器里存了什么、访问统计与广告 Cookie 如何运作，以及如何选择退出。',
     lede: '这里没有账号，也没有表单。下面是网站保存或发送的全部内容。',
     sections: [
       {
@@ -281,6 +302,19 @@ const zh: Record<InfoPage, InfoDoc> = {
         ],
       },
       {
+        heading: '广告',
+        body: [
+          '本站部分页面展示由 Google AdSense 提供的展示广告。包括 Google 在内的第三方供应商会使用 Cookie、网络信标（Web Beacons）和 IP 地址，根据你此前访问本站或其他网站的记录来投放广告。',
+          'Google 使用广告 Cookie 使其自身及其合作伙伴能够展示个性化或非个性化广告、衡量广告效果并防范无效流量。在法律要求事先取得同意的地区（如欧洲经济区、英国和瑞士），网站会在使用个性化广告 Cookie 前先征询你的选择。',
+          '你可以在 Google 广告设置中关闭个性化广告，在 aboutads.info 管理第三方供应商的个性化广告 Cookie，或了解 Google 如何使用来自合作网站的信息：',
+        ],
+        links: [
+          { label: 'Google 广告设置', href: 'https://adssettings.google.com' },
+          { label: 'Google 如何使用合作网站的信息', href: 'https://policies.google.com/technologies/partner-sites?hl=zh-CN' },
+          { label: 'aboutads.info 选择退出', href: 'https://www.aboutads.info/choices/' },
+        ],
+      },
+      {
         heading: '托管',
         body: ['网站由 Vercel 托管。和所有网站托管服务一样，它会记录请求（IP 地址、时间和请求的页面），用于保障服务运行和安全。'],
       },
@@ -292,7 +326,9 @@ const zh: Record<InfoPage, InfoDoc> = {
       },
       {
         heading: '我们不收集的内容',
-        body: ['不收集姓名，不收集邮箱，没有账号。我们不出售也不分享个人数据，因为我们手里没有。'],
+        body: [
+          '不收集姓名，不收集邮箱，没有账号。我们自己不建立或保存任何个人档案；用于访问统计和广告投放的 Cookie 与设备信息均按上文所述由 Google 及其广告合作伙伴处理。',
+        ],
       },
       {
         heading: '谁负责',

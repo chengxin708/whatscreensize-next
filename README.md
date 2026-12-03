@@ -34,4 +34,8 @@ npm run test:e2e     # 端到端测试
 npm run build        # 生成静态站点到 out/
 ```
 
-环境变量（都可选）：`NEXT_PUBLIC_SITE_URL`（正式域名，用于 canonical 和 sitemap）、`NEXT_PUBLIC_GA_ID`。
+环境变量（都可选）：
+- `NEXT_PUBLIC_SITE_URL`：正式域名，用于 canonical 和 sitemap
+- `NEXT_PUBLIC_GA_ID`：Google Analytics 测量 ID
+- `NEXT_PUBLIC_ADSENSE_CLIENT`：Google AdSense 发布商 ID（已默认内置 `ca-pub-3507796638578704`，设为空字符串可关闭）
+- `NEXT_PUBLIC_ADSENSE_SLOT`：默认展示广告单元 Slot ID（可选按位置单独指定 `NEXT_PUBLIC_ADSENSE_SLOT_GUIDE` / `NEXT_PUBLIC_ADSENSE_SLOT_DISTANCE`）

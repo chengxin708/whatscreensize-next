@@ -76,6 +76,15 @@ export function InfoView({ lang, page }: { lang: Lang; page: InfoPage }) {
                 {p}
               </p>
             ))}
+            {s.links && s.links.length > 0 && (
+              <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[16px]">
+                {s.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link">
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            )}
             {s.table === 'tvWeights' && (
               <Weights
                 caption={s.heading}

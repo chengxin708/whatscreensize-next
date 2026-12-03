@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { copyFor, type Lang } from '@/lib/i18n/copy';
 import { hrefFor } from '@/lib/i18n/paths';
 import { getGuide, listGuides } from '@/lib/guides';
@@ -66,6 +67,7 @@ export function GuideView({ lang, slug }: { lang: Lang; slug: string }) {
         {t.guides.minutes(g.minutes)}
       </p>
       <div className="mt-6 prose-guide" lang={g.contentLang === 'zh' ? 'zh-CN' : 'en'} dangerouslySetInnerHTML={{ __html: g.html }} />
+      <AdSlot lang={lang} placement="guide" className="mt-12 max-w-[68ch]" />
     </article>
   );
 }

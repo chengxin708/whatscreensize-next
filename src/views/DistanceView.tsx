@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { StepBar } from '@/components/flow/StepBar';
 import { notFound } from 'next/navigation';
+import { AdSlot } from '@/components/ads/AdSlot';
 import { RoomScene } from '@/components/measure/RoomScene';
 import { Faq } from '@/components/seo/Faq';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -60,6 +61,7 @@ export function DistanceHubView({ lang }: { lang: Lang }) {
           })}
         </tbody>
       </table>
+      <AdSlot lang={lang} placement="distance" className="mt-14 max-w-[760px]" />
     </>
   );
 }
@@ -167,6 +169,8 @@ export function DistanceView({ lang, ft }: { lang: Lang; ft: number }) {
       )}
 
       <Faq title={t.faqTitle} items={faq.slice(1)} />
+
+      <AdSlot lang={lang} placement="distance" className="mt-14 max-w-[760px]" />
 
       <nav aria-labelledby="others-title" className="mt-16">
         <h2 id="others-title" className="text-[17px] font-semibold">{t.distance.others}</h2>
