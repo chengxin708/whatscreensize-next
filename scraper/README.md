@@ -81,6 +81,10 @@ docker compose run --rm price-scraper npx tsx src/main.ts --once
 # 立刻把全部商品跑一遍，不分工
 docker compose run --rm price-scraper npx tsx src/main.ts --once --shard=0/1
 
+# 办公室（Windows）上立刻跑一轮：常驻任务占着 scraper.log，所以输出要写到别的文件，不要用 run.cmd
+cd /d C:\wss-scraper\app && set PLAYWRIGHT_BROWSERS_PATH=C:\wss-scraper\browsers
+node --env-file=.env --import tsx src/main.ts --once < nul > C:\Temp\wss-once.log 2>&1
+
 # 自己电脑上
 cd scraper && npm install
 npx tsx src/main.ts --once --no-git --only=amazon --limit=3   # 只改本地 ../data，不提交
