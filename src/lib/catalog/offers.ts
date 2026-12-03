@@ -1,6 +1,6 @@
 /** Shared by TVs and monitors: turn the price files into what a product page shows. */
 import { computePriceStats, dayString, type DailyPrice, type PriceStats } from '@/lib/pricing/stats';
-import { PRIMARY_RETAILERS, RETAILER_NAMES, type HistoryFile, type OffersFile, type RetailerId } from './types';
+import { RETAILER_NAMES, STORE_ORDER, type HistoryFile, type OffersFile, type RetailerId } from './types';
 
 /** Prices older than this are shown as stale, not as today's price. */
 export const STALE_AFTER_MS = 3 * 86_400_000;
@@ -22,7 +22,7 @@ export interface StorePrice {
   priceCents: number;
 }
 
-/** The stores with a price you can pay today, in the order the page shows them (Amazon first). */
+/** The stores with a price you can pay today, in the order the page lists them (Amazon first). */
 export function storePrices(p: Pick<PricedFields, 'offers'>): StorePrice[] {
   return p.offers
     .filter((o) => o.fresh && o.priceCents != null && o.inStock !== false)
@@ -30,9 +30,9 @@ export function storePrices(p: Pick<PricedFields, 'offers'>): StorePrice[] {
 }
 
 export interface PricedFields {
-  /** the stores shown, in the order shown: Amazon, Best Buy, the maker's own site; other stores only when none of them has a current price */
+  /** every store we have checked, in the order shown: Amazon, Best Buy, the maker's own site, then the others */
   offers: OfferView[];
-  /** the first of those with a fresh, in-stock price: where the page sends you */
+  /** the lowest fresh, in-stock price among them: the page's big price and where it sends you */
   bestOffer: OfferView | null;
   /** price used for ranking: best offer, else MSRP */
   priceCents: number | null;
@@ -75,15 +75,15 @@ export function priceFields(
   for (const o of all) {
     if (highest != null && o.priceCents != null && o.priceCents < highest * 0.5) o.fresh = false;
   }
-  // Amazon, then Best Buy, then the maker's own site. Another store is only a stand-in for when none of them sells the model today.
+  // every store is listed, Amazon first; the page leads with the lowest price you can pay today
   const usable = (o: OfferView) => o.fresh && o.priceCents != null && o.inStock !== false;
-  const rank = (o: OfferView) => {
-    const i = PRIMARY_RETAILERS.indexOf(o.retailer);
-    return i === -1 ? PRIMARY_RETAILERS.length : i;
+  const place = (o: OfferView) => {
+    const i = STORE_ORDER.indexOf(o.retailer);
+    return i === -1 ? STORE_ORDER.length : i;
   };
-  const primary = all.filter((o) => rank(o) < PRIMARY_RETAILERS.length).sort((a, b) => rank(a) - rank(b));
-  const offers = primary.some(usable) ? primary : [...primary, ...all.filter((o) => rank(o) === PRIMARY_RETAILERS.length)];
-  const bestOffer = offers.find(usable) ?? null;
+  const offers = [...all].sort((x, y) => place(x) - place(y));
+  // a tie goes to the store listed first
+  const bestOffer = offers.filter(usable).reduce<OfferView | null>((low, o) => (low && low.priceCents! <= o.priceCents! ? low : o), null);
   const msrpCents = msrpUsd != null ? Math.round(msrpUsd * 100) : null;
   const hist = (history[slug] ?? []).map(([day, cents]) => ({ day, cents }));
   return {

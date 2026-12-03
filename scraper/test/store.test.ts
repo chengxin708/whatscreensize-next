@@ -51,23 +51,18 @@ describe('mergeResults', () => {
     expect(out.history.a).toEqual([['2026-12-01', 140000]]);
   });
 
-  it('records the price the site leads with: Amazon, else Best Buy, else the lowest other store', () => {
-    const run = (results: Parameters<typeof mergeResults>[2]) => mergeResults({ updatedAt: null, offers: {} }, {}, results, now).history.a;
-    // Amazon leads even when Best Buy and Walmart are cheaper
-    expect(
-      run([
+  it('records the lowest price of the day across every store', () => {
+    const out = mergeResults(
+      { updatedAt: null, offers: {} },
+      {},
+      [
         { slug: 'a', retailer: 'amazon', ok: true, priceCents: 129700 },
-        { slug: 'a', retailer: 'bestbuy', ok: true, priceCents: 119999 },
-        { slug: 'a', retailer: 'walmart', ok: true, priceCents: 99900 },
-      ])
-    ).toEqual([['2026-12-01', 129700]]);
-    // no Amazon or Best Buy price today: the cheapest of the stand-ins
-    expect(
-      run([
-        { slug: 'a', retailer: 'walmart', ok: true, priceCents: 109900 },
-        { slug: 'a', retailer: 'pcrichard', ok: true, priceCents: 104999 },
-      ])
-    ).toEqual([['2026-12-01', 104999]]);
+        { slug: 'a', retailer: 'official', ok: true, priceCents: 139999 },
+        { slug: 'a', retailer: 'pcrichard', ok: true, priceCents: 119999 },
+      ],
+      now
+    );
+    expect(out.history.a).toEqual([['2026-12-01', 119999]]);
   });
 
   it('does not mutate its inputs', () => {

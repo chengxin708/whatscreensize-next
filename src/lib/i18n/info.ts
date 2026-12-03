@@ -43,7 +43,7 @@ const en: Record<InfoPage, InfoDoc> = {
       {
         heading: 'Where the prices come from',
         body: [
-          'We check Amazon and Best Buy three times a day, and other stores for the models neither of them sells. A price that has not been confirmed for three days is no longer shown as today’s price. When no store price has been found for a model yet, the page shows its launch price and says so.',
+          'We check Amazon, Best Buy, the makers’ own stores, Walmart and P.C. Richard & Son three times a day. Every store’s price is listed, and the big price on a page is the lowest of them. A price that has not been confirmed for three days is no longer shown as today’s price. When no store price has been found for a model yet, the page shows its launch price and says so.',
           'Prices are in US dollars, for the models sold in the United States. The same TV often has a different model name and price in other countries.',
         ],
       },
@@ -169,7 +169,7 @@ const zh: Record<InfoPage, InfoDoc> = {
       {
         heading: '价格从哪里来',
         body: [
-          '我们每天检查 3 次 Amazon 和 Best Buy；这两家都不卖的型号，再查其他商店。超过 3 天没有确认过的价格，不再当作今天的价格显示。某个型号还没找到商店价格时，页面显示的是首发价，并且会写明。',
+          '我们每天检查 3 次 Amazon、Best Buy、厂商官网、Walmart 和 P.C. Richard。每家的价格都会列出来，页面上的大字价格是其中最低的。超过 3 天没有确认过的价格，不再当作今天的价格显示。某个型号还没找到商店价格时，页面显示的是首发价，并且会写明。',
           '价格是美元，对应在美国销售的型号。同一台电视在其他国家的型号名称和价格往往不同。',
         ],
       },

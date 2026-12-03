@@ -71,7 +71,7 @@ export interface PriceBlockData {
   verdict: PriceVerdict | null;
   vsAvg90: number | null;
   spark: number[];
-  /** every shown store's price, the leading one first; the block lists the ones after it */
+  /** every store's price in listing order (Amazon first); the block lists the ones other than the big price's store */
   stores?: Array<{ name: string; priceCents: number }>;
 }
 
@@ -89,7 +89,9 @@ export function PriceBlock({ t, p, big = false }: { t: Copy; p: PriceBlockData; 
       </div>
       {!p.priceIsMsrp && p.stores && p.stores.length > 1 && (
         <ul className="mt-1.5 grid gap-0.5 text-[14px] text-ink-2">
-          {p.stores.slice(1).map((s) => (
+          {p.stores
+            .filter((s) => s.name !== p.retailer)
+            .map((s) => (
             <li key={s.name} className="num">
               <span className="font-semibold text-ink">{formatUsd(s.priceCents)}</span> {t.price.at(s.name)}
             </li>

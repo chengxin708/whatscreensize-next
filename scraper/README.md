@@ -1,7 +1,7 @@
 # 自动抓价程序（NAS 和办公室两台机器一起跑）
 
 每天 3 次（纽约时间 06:15 / 12:15 / 18:15，各随机延后 0–40 分钟）检查目录里每台电视、显示器、支架在
-Amazon、Best Buy、厂商官网的价格（这三处是网站优先显示的），以及 Walmart、P.C. Richard 的价格（只在前三处都没有时才显示），写进仓库的 `data/prices/`，提交并推送到 GitHub 的 `main`。
+Amazon、Best Buy、厂商官网、Walmart、P.C. Richard 的价格（网站上五处都列出来，Amazon 排最前，大字显示其中最低的），写进仓库的 `data/prices/`，提交并推送到 GitHub 的 `main`。
 Vercel 发现新提交后自动重新部署，网站价格就更新了。
 
 ```

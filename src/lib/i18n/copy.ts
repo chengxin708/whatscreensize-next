@@ -198,7 +198,7 @@ const en = {
 
   deals: {
     title: 'TV price drops',
-    lede: 'Every TV below its usual price, compared with what it sold for over the last 90 days. Checked three times a day at Amazon and Best Buy.',
+    lede: 'Every TV below its usual price, compared with what it sold for over the last 90 days. Checked three times a day at Amazon, Best Buy and three more stores.',
   },
 
   monitor: {
@@ -497,7 +497,7 @@ const en = {
     tags: { best: 'Top', value: 'Value', budget: 'Saver' },
     meta: (panel: string, year: number) => `${panel}, ${year}`,
     monitorMeta: (size: number, res: string, panel: string, hz: number | null) => `${size}" ${res} ${panel}${hz ? `, ${hz}Hz` : ''}`,
-    lowestAt: (store: string) => `Today at ${store}`,
+    lowestAt: (store: string) => `Lowest today, ${store}`,
     uses: 'What it is for',
     budgetBtn: (v: string) => `Budget: ${v}`,
     brandBtn: (v: string) => `Brand: ${v}`,
@@ -720,7 +720,7 @@ const zh: Copy = {
 
   deals: {
     title: '电视降价',
-    lede: '所有低于平时价格的电视，和过去 90 天的售价比较。每天在 Amazon 和 Best Buy 查 3 次。',
+    lede: '所有低于平时价格的电视，和过去 90 天的售价比较。每天在 Amazon、Best Buy 等五处查 3 次。',
   },
 
   monitor: {
@@ -1011,7 +1011,7 @@ const zh: Copy = {
     tags: { best: '首选', value: '划算', budget: '省钱' },
     meta: (panel, year) => `${panel}，${year} 款`,
     monitorMeta: (size, res, panel, hz) => `${size}" ${res} ${panel}${hz ? `，${hz}Hz` : ''}`,
-    lowestAt: (store) => `${store} 今天的价格`,
+    lowestAt: (store) => `今天最低，${store}`,
     uses: '用途',
     budgetBtn: (v) => `预算：${v}`,
     brandBtn: (v) => `品牌：${v}`,

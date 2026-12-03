@@ -37,35 +37,32 @@ describe('priceFields', () => {
     offers: { 'x-65': Object.fromEntries(Object.entries(offers).map(([r, o]) => [r, { ...o, lastSuccessAt: at }])) },
   });
 
-  it('leads with Amazon even when Best Buy is cheaper, and lists Amazon first', () => {
+  it('lists Amazon first and leads with the lowest price', () => {
     const p = priceFields('x-65', 2699, file({ bestbuy: { priceCents: 119999 }, amazon: { priceCents: 129700 } }), {}, now);
     expect(p.offers.map((o) => o.retailer)).toEqual(['amazon', 'bestbuy']);
-    expect(p.bestOffer?.retailer).toBe('amazon');
-    expect(p.priceCents).toBe(129700);
+    expect(p.bestOffer?.retailer).toBe('bestbuy');
+    expect(p.priceCents).toBe(119999);
   });
 
-  it('shows only Amazon and Best Buy when either has it, whatever other stores ask', () => {
+  it('shows every store, in the listing order', () => {
     const p = priceFields(
       'x-65',
       2699,
-      file({ walmart: { priceCents: 99900 }, pcrichard: { priceCents: 134999 }, bestbuy: { priceCents: 129999 } }),
+      file({ walmart: { priceCents: 99900 }, pcrichard: { priceCents: 134999 }, official: { priceCents: 139999 }, bestbuy: { priceCents: 129999 }, amazon: { priceCents: 131000 } }),
       {},
-      now
+      now,
+      'LG'
     );
-    expect(p.offers.map((o) => o.retailer)).toEqual(['bestbuy']);
-    expect(p.bestOffer?.retailer).toBe('bestbuy');
+    expect(p.offers.map((o) => o.retailer)).toEqual(['amazon', 'bestbuy', 'official', 'walmart', 'pcrichard']);
+    expect(p.offers[2].retailerName).toBe('LG'); // the maker's store goes by the maker's name
+    expect(p.bestOffer?.retailer).toBe('walmart');
   });
 
-  it('moves on to Best Buy when Amazon is out of stock', () => {
-    const p = priceFields('x-65', 2699, file({ amazon: { priceCents: 129700, inStock: false }, bestbuy: { priceCents: 139999 } }), {}, now);
-    expect(p.bestOffer?.retailer).toBe('bestbuy');
-    expect(p.offers.map((o) => o.retailer)).toEqual(['amazon', 'bestbuy']);
-  });
-
-  it('falls back to another store only when neither Amazon nor Best Buy sells it today', () => {
-    const p = priceFields('x-65', 2699, file({ walmart: { priceCents: 109900 }, pcrichard: { priceCents: 104999 } }), {}, now);
-    expect(p.offers.map((o) => o.retailer)).toEqual(['pcrichard', 'walmart']); // cheapest first among the stand-ins
-    expect(p.bestOffer?.retailer).toBe('pcrichard');
-    expect(p.priceIsMsrp).toBe(false);
+  it('gives a tie to the store listed first, and skips one that is out of stock', () => {
+    const tie = priceFields('x-65', 2699, file({ bestbuy: { priceCents: 129700 }, amazon: { priceCents: 129700 } }), {}, now);
+    expect(tie.bestOffer?.retailer).toBe('amazon');
+    const out = priceFields('x-65', 2699, file({ amazon: { priceCents: 119900, inStock: false }, bestbuy: { priceCents: 139999 } }), {}, now);
+    expect(out.bestOffer?.retailer).toBe('bestbuy');
+    expect(out.offers.map((o) => o.retailer)).toEqual(['amazon', 'bestbuy']);
   });
 });

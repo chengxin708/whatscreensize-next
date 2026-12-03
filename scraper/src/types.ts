@@ -1,7 +1,5 @@
 export type Retailer = 'bestbuy' | 'amazon' | 'walmart' | 'pcrichard' | 'official';
 export const RETAILERS: Retailer[] = ['bestbuy', 'amazon', 'walmart', 'pcrichard', 'official'];
-/** The stores the site shows by preference, in order; the others stand in only when neither has a model. */
-export const PRIMARY_RETAILERS: Retailer[] = ['amazon', 'bestbuy', 'official'];
 
 /** One SKU the website wants priced, as returned by GET /api/ingest/targets. */
 export interface Target {

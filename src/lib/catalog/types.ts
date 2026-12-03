@@ -5,8 +5,8 @@
 
 export type RetailerId = 'bestbuy' | 'amazon' | 'walmart' | 'pcrichard' | 'official';
 
-/** The stores we show by preference, in this order. The rest appear only when neither has a model. */
-export const PRIMARY_RETAILERS: RetailerId[] = ['amazon', 'bestbuy', 'official'];
+/** The order stores are listed in: Amazon first, then Best Buy, the maker's own store, and the rest. */
+export const STORE_ORDER: RetailerId[] = ['amazon', 'bestbuy', 'official', 'walmart', 'pcrichard'];
 
 export const RETAILER_NAMES: Record<RetailerId, string> = {
   bestbuy: 'Best Buy',

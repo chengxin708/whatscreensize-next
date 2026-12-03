@@ -5,7 +5,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { PRIMARY_RETAILERS, RETAILERS, type PriceResult, type Retailer, type Target } from './types';
+import { RETAILERS, type PriceResult, type Retailer, type Target } from './types';
 
 interface CatalogSku {
   size: number;
@@ -185,20 +185,13 @@ export function mergeResults(
     }
   }
 
-  // today's price as the site shows it: Amazon's, else Best Buy's, else the lowest of the other stores;
-  // in stock, from offers that succeeded today
+  // today's lowest in-stock price, from offers that succeeded today: the price the site leads with
   for (const slug of touched) {
-    const bySlug = nextOffers.offers[slug] ?? {};
-    const todays = (r: Retailer) => {
-      const o = bySlug[r];
-      return o?.lastSuccessAt && nyDay(new Date(o.lastSuccessAt)) === today && o.inStock !== false && o.priceCents ? o.priceCents : null;
-    };
-    const lead = PRIMARY_RETAILERS.map(todays).find((p) => p != null);
-    const others = RETAILERS.filter((r) => !PRIMARY_RETAILERS.includes(r))
-      .map(todays)
-      .filter((p): p is number => p != null);
-    if (lead == null && others.length === 0) continue;
-    const low = lead ?? Math.min(...others);
+    const prices = Object.values(nextOffers.offers[slug] ?? {})
+      .filter((o) => o?.lastSuccessAt && nyDay(new Date(o.lastSuccessAt)) === today && o.inStock !== false && o.priceCents)
+      .map((o) => o!.priceCents!);
+    if (prices.length === 0) continue;
+    const low = Math.min(...prices);
     const series = (nextHistory[slug] ??= []);
     const last = series[series.length - 1];
     if (last && last[0] === today) last[1] = low;
