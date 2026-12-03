@@ -29,7 +29,7 @@ export const INFO_UPDATED = '2026-12-02';
 /** Who runs the site, as the about and privacy pages name it. */
 export const OPERATOR = 'LNF COMMERCE INC';
 /** A public address for questions; null until there is one to publish. */
-export const CONTACT_EMAIL: string | null = null;
+export const CONTACT_EMAIL: string | null = 'support@lnfcommerce.com';
 
 const reach = {
   en: CONTACT_EMAIL ? ` You can reach us at ${CONTACT_EMAIL}.` : '',
