@@ -82,8 +82,9 @@ export function priceFields(
     return i === -1 ? STORE_ORDER.length : i;
   };
   const offers = [...all].sort((x, y) => place(x) - place(y));
-  // a tie goes to the store listed first
-  const bestOffer = offers.filter(usable).reduce<OfferView | null>((low, o) => (low && low.priceCents! <= o.priceCents! ? low : o), null);
+  // a tie goes to the store listed first; from $100 up prices are shown in whole dollars, so $999.95 and $999.99 are a tie
+  const shown = (o: OfferView) => (o.priceCents! >= 100_00 ? Math.round(o.priceCents! / 100) * 100 : o.priceCents!);
+  const bestOffer = offers.filter(usable).reduce<OfferView | null>((low, o) => (low && shown(low) <= shown(o) ? low : o), null);
   const msrpCents = msrpUsd != null ? Math.round(msrpUsd * 100) : null;
   const hist = (history[slug] ?? []).map(([day, cents]) => ({ day, cents }));
   return {

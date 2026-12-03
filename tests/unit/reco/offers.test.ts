@@ -61,6 +61,9 @@ describe('priceFields', () => {
   it('gives a tie to the store listed first, and skips one that is out of stock', () => {
     const tie = priceFields('x-65', 2699, file({ bestbuy: { priceCents: 129700 }, amazon: { priceCents: 129700 } }), {}, now);
     expect(tie.bestOffer?.retailer).toBe('amazon');
+    // a few cents apart reads as the same price on the page: still Amazon's
+    const cents = priceFields('x-65', 2699, file({ walmart: { priceCents: 99995 }, amazon: { priceCents: 99999 } }), {}, now);
+    expect(cents.bestOffer?.retailer).toBe('amazon');
     const out = priceFields('x-65', 2699, file({ amazon: { priceCents: 119900, inStock: false }, bestbuy: { priceCents: 139999 } }), {}, now);
     expect(out.bestOffer?.retailer).toBe('bestbuy');
     expect(out.offers.map((o) => o.retailer)).toEqual(['amazon', 'bestbuy']);
