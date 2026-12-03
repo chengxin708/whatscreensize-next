@@ -71,6 +71,8 @@ export interface PriceBlockData {
   verdict: PriceVerdict | null;
   vsAvg90: number | null;
   spark: number[];
+  /** every shown store's price, the leading one first; the block lists the ones after it */
+  stores?: Array<{ name: string; priceCents: number }>;
 }
 
 export function PriceBlock({ t, p, big = false }: { t: Copy; p: PriceBlockData; big?: boolean }) {
@@ -85,6 +87,15 @@ export function PriceBlock({ t, p, big = false }: { t: Copy; p: PriceBlockData; 
       <div className="mt-1 text-[14px] text-ink-2">
         {p.priceIsMsrp ? t.price.listOnly : p.retailer ? t.price.at(p.retailer) : null}
       </div>
+      {!p.priceIsMsrp && p.stores && p.stores.length > 1 && (
+        <ul className="mt-1.5 grid gap-0.5 text-[14px] text-ink-2">
+          {p.stores.slice(1).map((s) => (
+            <li key={s.name} className="num">
+              <span className="font-semibold text-ink">{formatUsd(s.priceCents)}</span> {t.price.at(s.name)}
+            </li>
+          ))}
+        </ul>
+      )}
       {!p.priceIsMsrp && (
         <div className="mt-2 flex items-center gap-3">
           <VerdictTag t={t} verdict={p.verdict} vsAvg90={p.vsAvg90} />

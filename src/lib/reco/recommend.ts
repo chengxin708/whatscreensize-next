@@ -3,6 +3,7 @@
  * The home calculator downloads one size at a time as static JSON.
  */
 import type { TVListing } from '@/lib/catalog/listings';
+import { storePrices, type StorePrice } from '@/lib/catalog/offers';
 import type { PriceVerdict } from '@/lib/pricing/stats';
 import { brightnessMeasured, isOled, overallScore, type FamilySpecs, type SubScores, type UseCase } from './scoring';
 import type { StandInfo } from './standFit';
@@ -22,6 +23,8 @@ export interface CompactTV {
   listPriceCents: number | null;
   retailer: string | null;
   url: string | null;
+  /** every shown store's price today, Amazon first */
+  stores: StorePrice[];
   /** the maker's own page for the family; null when there is none */
   officialUrl: string | null;
   verdict: PriceVerdict | null;
@@ -51,6 +54,7 @@ export function toCompact(l: TVListing): CompactTV {
     listPriceCents: l.bestOffer?.listPriceCents ?? null,
     retailer: l.bestOffer?.retailerName ?? null,
     url: l.bestOffer?.url ?? null,
+    stores: storePrices(l),
     officialUrl: l.family.officialUrl ?? null,
     verdict: l.stats?.verdict ?? null,
     vsAvg90: l.stats?.vsAvg90 ?? null,

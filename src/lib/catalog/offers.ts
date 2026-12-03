@@ -16,6 +16,19 @@ export interface OfferView {
   fresh: boolean;
 }
 
+/** One store's current price, as a card lists it. */
+export interface StorePrice {
+  name: string;
+  priceCents: number;
+}
+
+/** The stores with a price you can pay today, in the order the page shows them (Amazon first). */
+export function storePrices(p: Pick<PricedFields, 'offers'>): StorePrice[] {
+  return p.offers
+    .filter((o) => o.fresh && o.priceCents != null && o.inStock !== false)
+    .map((o) => ({ name: o.retailerName, priceCents: o.priceCents! }));
+}
+
 export interface PricedFields {
   /** the stores shown, in the order shown: Amazon, Best Buy, the maker's own site; other stores only when none of them has a current price */
   offers: OfferView[];

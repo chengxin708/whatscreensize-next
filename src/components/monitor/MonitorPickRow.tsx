@@ -59,6 +59,7 @@ export function MonitorPickRow({
             verdict: m.verdict,
             vsAvg90: m.vsAvg90,
             spark: m.spark,
+            stores: m.stores,
           }}
         />
         <div className="flex flex-wrap gap-2">

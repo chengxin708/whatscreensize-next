@@ -88,6 +88,7 @@ export function TierSection({
                     verdict: tv.verdict,
                     vsAvg90: tv.vsAvg90,
                     spark: tv.spark,
+                    stores: tv.stores,
                   }}
                 />
                 <Link href={href} className="btn">

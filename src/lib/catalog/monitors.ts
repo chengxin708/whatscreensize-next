@@ -1,7 +1,7 @@
 /** Monitor catalog → listings (pure) and the compact form the /monitor page ships to the browser. */
 import { monitorBaseScores, ppiOf, type MonitorBaseScores, type MonitorSpecs } from '@/lib/reco/monitorScoring';
 import type { PriceVerdict } from '@/lib/pricing/stats';
-import { priceFields, type PricedFields } from './offers';
+import { priceFields, storePrices, type PricedFields, type StorePrice } from './offers';
 import type { HistoryFile, OffersFile, RetailerId } from './types';
 
 export interface CatalogMonitor {
@@ -104,6 +104,8 @@ export interface CompactMonitor {
   listPriceCents: number | null;
   retailer: string | null;
   url: string | null;
+  /** every shown store's price today, Amazon first */
+  stores: StorePrice[];
   verdict: PriceVerdict | null;
   vsAvg90: number | null;
   spark: number[];
@@ -132,6 +134,7 @@ export function toCompactMonitor(l: MonitorListing): CompactMonitor {
     listPriceCents: l.bestOffer?.listPriceCents ?? null,
     retailer: l.bestOffer?.retailerName ?? null,
     url: l.bestOffer?.url ?? null,
+    stores: storePrices(l),
     verdict: l.stats?.verdict ?? null,
     vsAvg90: l.stats?.vsAvg90 ?? null,
     spark: l.history.slice(-90).map((p) => p.cents),
