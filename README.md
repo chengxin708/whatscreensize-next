@@ -24,6 +24,14 @@
 - **价格判断**（`src/lib/pricing/stats.ts`）：和过去 90 天比较，标出“90 天最低”“低于平时”“高于平时”。
 - **指南**：英文在 `src/content/guides/`，中文译文在 `src/content/guides/zh/`，没有译文时中文页显示英文并把 canonical 指向英文页。
 
+## 给 AI 搜索看的内容（GEO）
+
+- `/llms.txt`：网站地图加关键事实（尺寸公式、评分方法、价格来源、各尺寸推荐），`/llms-full.txt` 再加上所有对照表、评分方法和全部指南全文。两者都由 `src/lib/llms.ts` 用和页面相同的计算和数据生成。
+- `robots.txt` 对所有爬虫开放，并点名允许 ChatGPT、Claude、Perplexity、Gemini、Copilot、Apple 等 AI 爬虫。
+- 每页都有 Organization 和 WebSite 结构化数据（固定 `@id`），产品页的 Product 带规格，指南页的 Article 带发布和更新日期。
+- 指南的日期来自 `src/content/guides/dates.json`（git 历史），改完指南跑 `node scripts/guide-dates.mjs` 更新。计算器页的文字改了，把 `src/lib/i18n/info.ts` 里的 `PAGES_UPDATED` 改成当天，sitemap 用它作为更新时间。
+- `npm run build` 结束后，`scripts/set-zh-lang.mjs` 把导出的中文页 `<html lang>` 改成 `zh-CN`，不跑 JavaScript 的爬虫也能认出是中文。
+
 ## 开发
 
 ```

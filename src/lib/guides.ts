@@ -6,6 +6,20 @@ import type { Lang } from '@/lib/i18n/copy';
 
 const DIR = path.join(process.cwd(), 'src', 'content', 'guides');
 
+type GuideDates = Record<string, Partial<Record<Lang, { published: string; modified: string }>>>;
+let datesCache: GuideDates | null = null;
+/** First-published and last-changed dates from git (scripts/guide-dates.mjs writes the file). */
+function guideDates(): GuideDates {
+  if (!datesCache) {
+    try {
+      datesCache = JSON.parse(readFileSync(path.join(DIR, 'dates.json'), 'utf8')) as GuideDates;
+    } catch {
+      datesCache = {};
+    }
+  }
+  return datesCache;
+}
+
 export interface GuideMeta {
   slug: string;
   title: string;
@@ -70,16 +84,38 @@ export function listGuides(lang: Lang = 'en'): GuideMeta[] {
   });
 }
 
-export function getGuide(slug: string, lang: Lang = 'en'): (GuideMeta & { html: string; modified: string }) | null {
+/** Last change to a guide in any language, for the sitemap. */
+export function guideUpdated(slug: string): string | null {
+  const d = guideDates()[slug];
+  const all = [d?.en?.modified, d?.zh?.modified].filter((x): x is string => Boolean(x)).sort();
+  return all.length ? all[all.length - 1] : null;
+}
+
+/** The guide's markdown, for the plain-text copies AI assistants read (/llms-full.txt). */
+export function guideMarkdown(slug: string, lang: Lang = 'en'): string | null {
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
+  try {
+    return readFileSync(fileFor(slug, lang).file, 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+export function getGuide(
+  slug: string,
+  lang: Lang = 'en'
+): (GuideMeta & { html: string; modified: string; published: string | null }) | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
   try {
     const { file, contentLang } = fileFor(slug, lang);
     const md = readFileSync(file, 'utf8');
+    const dated = guideDates()[slug]?.[contentLang];
     // content is our own markdown, rendered once at build time
     return {
       ...parse(slug, md, contentLang),
       html: marked.parse(md, { async: false }) as string,
-      modified: statSync(file).mtime.toISOString().slice(0, 10),
+      modified: dated?.modified ?? statSync(file).mtime.toISOString().slice(0, 10),
+      published: dated?.published ?? null,
     };
   } catch {
     return null;

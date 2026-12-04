@@ -12,7 +12,8 @@ import { allAccessories, allMonitors, findMonitor } from '@/lib/catalog/data';
 import { armFit, toCompactAccessory, type ArmTier } from '@/lib/catalog/accessories';
 import { toCompactMonitor } from '@/lib/catalog/monitors';
 import { formatUsd } from '@/lib/pricing/stats';
-import { breadcrumbJsonLd } from '@/lib/structured';
+import { breadcrumbJsonLd, specProps } from '@/lib/structured';
+import { absolute } from '@/lib/seo';
 import { colorKnown, MONITOR_USES, monitorOverall, monitorScores, sharpFromCm, type MonitorScoreKey } from '@/lib/reco/monitorScoring';
 
 const TYPICAL_CM = 70;
@@ -85,9 +86,27 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: m.name,
+    description: `${m.brand} ${m.model}: ${m.size}-inch ${m.aspect} ${m.panel} monitor, ${m.resolution.replace('x', ' × ')}${m.refreshHz ? `, ${m.refreshHz} Hz` : ''}.`,
+    url: absolute(hrefFor(lang, `/monitor/${m.slug}`)),
+    category: 'Computer monitors',
     brand: { '@type': 'Brand', name: m.brand },
     mpn: m.model,
     model: m.model,
+    additionalProperty: specProps([
+      ['Screen size (inches)', m.size],
+      ['Aspect ratio', m.aspect],
+      ['Resolution', m.resolution.replace('x', ' × ')],
+      ['Pixel density (PPI)', l.ppi],
+      ['Panel type', m.panel],
+      ['Refresh rate (Hz)', m.refreshHz],
+      ['Peak brightness (nits)', m.peakNits],
+      ['HDR certification', m.hdrCert],
+      ['DCI-P3 coverage (%)', m.p3],
+      ['USB-C power delivery (W)', m.usbcW],
+      ['Curved', m.curved == null ? null : m.curved ? 'Yes' : 'No'],
+      ['VESA mount', m.vesa && m.vesa !== 'none' && m.vesa !== 'adapter' ? m.vesa : null],
+      ['Model year', m.year],
+    ]),
     ...(fresh.length
       ? {
           offers: {

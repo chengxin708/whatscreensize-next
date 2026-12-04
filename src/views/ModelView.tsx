@@ -16,7 +16,8 @@ import type { TVListing } from '@/lib/catalog/listings';
 import { formatUsd } from '@/lib/pricing/stats';
 import { brightnessMeasured, overallScore, USE_CASES } from '@/lib/reco/scoring';
 import { toCompact } from '@/lib/reco/recommend';
-import { breadcrumbJsonLd } from '@/lib/structured';
+import { breadcrumbJsonLd, specProps } from '@/lib/structured';
+import { absolute } from '@/lib/seo';
 
 /** One sentence answering "is now a good time to buy?" */
 function verdictSentence(t: Copy, l: TVListing): string {
@@ -69,9 +70,24 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: `${f.name} ${size}"`,
+    description: `${f.brand} ${f.family}: ${size}-inch ${f.panel === 'Mini-LED' && f.backlight === 'rgb' ? 'RGB Mini-LED' : f.panel} TV, ${f.year} model.`,
+    url: absolute(tvModelPath(lang, size, family)),
+    category: 'Televisions',
     brand: { '@type': 'Brand', name: f.brand },
-    ...(l.image ? { image: l.image.src } : {}),
+    ...(l.image ? { image: absolute(l.image.src) } : {}),
     ...(l.modelNumber ? { mpn: l.modelNumber, model: l.modelNumber } : {}),
+    additionalProperty: specProps([
+      ['Screen size (inches)', size],
+      ['Panel type', f.panel === 'Mini-LED' && f.backlight === 'rgb' ? 'RGB Mini-LED' : f.panel],
+      ['Refresh rate (Hz)', f.refreshHz],
+      ['HDMI 2.1 ports', f.hdmi21],
+      ['Peak brightness (nits)', f.peakNits],
+      ['Local dimming zones', f.panel === 'Mini-LED' || f.panel === 'LED' ? f.zones : null],
+      ['Dolby Vision', f.dolbyVision == null ? null : f.dolbyVision ? 'Yes' : 'No'],
+      ['HDR10+', f.hdr10Plus == null ? null : f.hdr10Plus ? 'Yes' : 'No'],
+      ['Smart TV platform', f.os],
+      ['Model year', f.year],
+    ]),
     ...(fresh.length
       ? {
           offers: {

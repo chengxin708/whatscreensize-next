@@ -7,7 +7,7 @@ import { listGuides } from '@/lib/guides';
 import { Faq } from '@/components/seo/Faq';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { homeFaq } from '@/lib/faq';
-import { calculatorJsonLd, faqJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/structured';
+import { calculatorJsonLd, faqJsonLd } from '@/lib/structured';
 
 export function HomeView({ lang }: { lang: Lang }) {
   const t = copyFor(lang);
@@ -20,9 +20,7 @@ export function HomeView({ lang }: { lang: Lang }) {
     <>
       <JsonLd
         data={[
-          websiteJsonLd(lang),
-          organizationJsonLd(),
-          calculatorJsonLd(lang === 'zh' ? '电视尺寸计算器' : 'TV size calculator', hrefFor(lang, '/'), t.home.lede),
+          calculatorJsonLd(lang === 'zh' ? '电视尺寸计算器' : 'TV size calculator', hrefFor(lang, '/'), t.home.lede, lang),
           faqJsonLd(faq),
         ]}
       />

@@ -226,6 +226,7 @@ const en = {
     title: 'Guides',
     lede: 'Short answers to the questions people ask before buying a screen.',
     minutes: (n: number) => `${n} min read`,
+    updated: (d: string) => `Updated ${new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`,
     back: 'All guides',
     tvGroup: 'TVs',
     monitorGroup: 'Monitors',
@@ -748,6 +749,10 @@ const zh: Copy = {
     title: '选购指南',
     lede: '买屏幕之前大家最常问的问题，简短回答。',
     minutes: (n) => `${n} 分钟读完`,
+    updated: (d) => {
+      const [y, m, day] = d.split('-').map(Number);
+      return `更新于 ${y} 年 ${m} 月 ${day} 日`;
+    },
     back: '全部指南',
     tvGroup: '电视',
     monitorGroup: '显示器',

@@ -154,6 +154,15 @@ const monitorDatabase: Record<string, MonitorSpec[]> = {
   ],
 };
 
+/** Pixel density of a common monitor size and resolution, as the monitor calculator lists it (null if not listed). */
+export function commonMonitorPpi(size: number, res: string): number | null {
+  for (const list of Object.values(monitorDatabase)) {
+    const m = list.find((x) => x.size === size && x.res === res);
+    if (m) return m.ppi;
+  }
+  return null;
+}
+
 export function calculateMonitorSpecs(distanceCm: number): MonitorResult {
   const idealPPI = Math.round(8732 / distanceCm);
   const comfortThreshold = idealPPI * 0.85;
