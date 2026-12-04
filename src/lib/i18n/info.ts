@@ -31,6 +31,12 @@ export interface InfoDoc {
 }
 
 export const INFO_UPDATED = '2026-12-03';
+/**
+ * Last change to the calculator pages' words and rules (TV size by distance, monitor calculator,
+ * guides list). Their content only changes when the code does, so the sitemap reports this date
+ * rather than the build time; bump it when those pages change.
+ */
+export const PAGES_UPDATED = '2026-12-04';
 
 /** Who runs the site, as the about and privacy pages name it. */
 export const OPERATOR = 'LNF COMMERCE INC';

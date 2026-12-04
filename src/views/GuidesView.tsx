@@ -54,7 +54,7 @@ export function GuideView({ lang, slug }: { lang: Lang; slug: string }) {
     <article className="pt-8">
       <JsonLd
         data={[
-          articleJsonLd({ title: g.title, description: g.description, path: hrefFor(lang, `/guides/${slug}`), modified: g.modified, lang: g.contentLang }),
+          articleJsonLd({ title: g.title, description: g.description, path: hrefFor(lang, `/guides/${slug}`), modified: g.modified, published: g.published, lang: g.contentLang }),
           breadcrumbJsonLd([
             { name: t.guides.title, path: hrefFor(lang, '/guides') },
             { name: g.title, path: hrefFor(lang, `/guides/${slug}`) },
@@ -65,6 +65,8 @@ export function GuideView({ lang, slug }: { lang: Lang; slug: string }) {
         <Link href={hrefFor(lang, '/guides')} className="hover:text-ink">{t.guides.back}</Link>
         <span aria-hidden="true" className="mx-2">/</span>
         {t.guides.minutes(g.minutes)}
+        <span aria-hidden="true" className="mx-2">·</span>
+        <time dateTime={g.modified}>{t.guides.updated(g.modified)}</time>
       </p>
       <div className="mt-6 prose-guide" lang={g.contentLang === 'zh' ? 'zh-CN' : 'en'} dangerouslySetInnerHTML={{ __html: g.html }} />
       <AdSlot lang={lang} placement="guide" className="mt-12 max-w-[68ch]" />

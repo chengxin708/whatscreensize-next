@@ -2,7 +2,7 @@ import { copyFor, type Lang } from '@/lib/i18n/copy';
 import { hrefFor } from '@/lib/i18n/paths';
 import { INFO_UPDATED, infoDoc, type InfoPage } from '@/lib/i18n/info';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { breadcrumbJsonLd } from '@/lib/structured';
+import { breadcrumbJsonLd, infoPageJsonLd } from '@/lib/structured';
 import { USE_CASES, USE_CASE_WEIGHTS, type ScoreKey } from '@/lib/reco/scoring';
 import { MONITOR_USES, MONITOR_WEIGHTS, type MonitorScoreKey } from '@/lib/reco/monitorScoring';
 
@@ -59,6 +59,14 @@ export function InfoView({ lang, page }: { lang: Lang; page: InfoPage }) {
     <article className="pt-10 md:pt-14">
       <JsonLd
         data={[
+          infoPageJsonLd({
+            kind: page === 'about' ? 'AboutPage' : 'WebPage',
+            title: doc.title,
+            description: doc.description,
+            path: hrefFor(lang, `/${page}`),
+            modified: INFO_UPDATED,
+            lang,
+          }),
           breadcrumbJsonLd([
             { name: t.nav.home, path: hrefFor(lang, '/') },
             { name: doc.nav, path: hrefFor(lang, `/${page}`) },

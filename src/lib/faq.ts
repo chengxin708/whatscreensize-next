@@ -4,8 +4,9 @@
  * so the numbers in an answer always match the page.
  */
 import { formatDistance, formatDistanceRange, type Lang } from '@/lib/i18n/copy';
-import { fovForDiagonal, idealDistanceRange, sizeFit, tvSizeGuide } from '@/lib/calculators';
+import { commonMonitorPpi, fovForDiagonal, idealDistanceRange, sizeFit, tvSizeGuide } from '@/lib/calculators';
 import { formatUsd } from '@/lib/pricing/stats';
+import { idealPpi, sharpFromCm } from '@/lib/reco/monitorScoring';
 import { TV_TIERS, type CompactTV, type TierPick, type TierPicks, type TvTier } from '@/lib/reco/recommend';
 
 export interface QA {
@@ -165,4 +166,78 @@ export function distanceFaq(ft: number, lang: Lang): QA[] {
     });
   }
   return qa;
+}
+
+/*
+ * Monitor questions. Every number comes from the same rule the monitor calculator uses:
+ * pixels stop being visible to a 20/20 eye at 1 arc-minute, which needs about 8732 ÷ distance (cm) PPI.
+ */
+const MONITOR_DESK_CM = 70;
+/** label shown, and the calculator's own size/resolution key (its PPI comes from the same table the page shows) */
+const MON = [
+  { size: 24, res: '1080p', key: 'FHD' },
+  { size: 27, res: '1440p', key: 'QHD' },
+  { size: 27, res: '4K', key: '4K' },
+  { size: 32, res: '1440p', key: 'QHD' },
+  { size: 32, res: '4K', key: '4K' },
+  { size: 34, res: '3440 × 1440', key: 'WQHD' },
+] as const;
+
+const cmIn = (cm: number, lang: Lang) => (zh(lang) ? `${cm} 厘米` : `${Math.round(cm / 2.54)} in (${cm} cm)`);
+
+export function monitorFaq(lang: Lang): QA[] {
+  const need = idealPpi(MONITOR_DESK_CM);
+  const grade = (ppi: number) => (ppi >= need ? 'sharp' : ppi >= need * 0.85 ? 'fine' : 'soft');
+  const rows = MON.map((m) => ({ ...m, ppi: commonMonitorPpi(m.size, m.key) ?? 0 }));
+  const name = (m: (typeof rows)[number]) => (zh(lang) ? `${m.size} 寸 ${m.res}` : `${m.size}-inch ${m.res}`);
+  const byGrade = (g: 'sharp' | 'fine' | 'soft') =>
+    rows
+      .filter((m) => m.size !== 34 && grade(m.ppi) === g)
+      .map((m) => (zh(lang) ? `${name(m)}（${m.ppi} PPI）` : `${name(m)} (${m.ppi} PPI)`))
+      .join(zh(lang) ? '、' : ', ');
+  const q27 = rows.find((m) => m.size === 27 && m.res === '1440p')!;
+  const q32 = rows.find((m) => m.size === 32 && m.res === '1440p')!;
+  const verdict = (g: string) =>
+    zh(lang)
+      ? { sharp: '完全看不出像素', fine: '和理想值差不到 15%，大多数人看不出来', soft: '能看出文字边缘发糊' }[g]
+      : { sharp: 'its pixels are invisible', fine: 'it is within 15% of ideal, which most people will not notice', soft: 'text on it can look jagged' }[g];
+  const dist = cmIn(MONITOR_DESK_CM, lang);
+
+  return zh(lang)
+    ? [
+        {
+          q: '显示器买多大、多少分辨率合适？',
+          a: `先量眼睛到屏幕的距离。常见书桌距离约 ${dist}，要约 ${need} PPI 文字才清楚。这个距离下，清楚的有：${byGrade('sharp')}；基本够用的有：${byGrade('fine')}；偏糊的有：${byGrade('soft')}。`,
+        },
+        {
+          q: '坐多远才看不出显示器的像素？',
+          a: rows.map((m) => `${name(m)} 在 ${cmIn(sharpFromCm(m.ppi), lang)}以外`).join('，') + '。再近就开始能看出像素。',
+        },
+        {
+          q: '27 寸 2K（1440p）够清楚吗？',
+          a: `${q27.ppi} PPI，在 ${cmIn(sharpFromCm(q27.ppi), lang)}以外看不出像素。坐在 ${dist}时${verdict(grade(q27.ppi))}。32 寸 2K 只有 ${q32.ppi} PPI，同样距离${verdict(grade(q32.ppi))}。`,
+        },
+        {
+          q: '显示器清不清楚是怎么算的？',
+          a: '视力 1.0（20/20）的眼睛大约能分辨 1 角分。像素小于这个角度就看不出来，对应的像素密度约为 8732 ÷ 距离（厘米）PPI。我们把每台显示器的 PPI 和这个数比较：达到为清楚，差 15% 以内为够用，再低为偏糊。',
+        },
+      ]
+    : [
+        {
+          q: 'What size and resolution monitor should I get?',
+          a: `Measure from your eyes to the screen. At a typical desk distance of ${dist}, text looks sharp at about ${need} pixels per inch. From there, these are sharp: ${byGrade('sharp')}. These are fine: ${byGrade('fine')}. These look soft: ${byGrade('soft')}.`,
+        },
+        {
+          q: 'How far away do monitor pixels stop being visible?',
+          a: rows.map((m) => `${name(m)}: from ${cmIn(sharpFromCm(m.ppi), lang)}`).join('; ') + '. Sit closer and you start to see pixels.',
+        },
+        {
+          q: 'Is 1440p sharp enough on a 27-inch monitor?',
+          a: `It has ${q27.ppi} PPI, so pixels disappear from ${cmIn(sharpFromCm(q27.ppi), lang)}. At ${dist}, ${verdict(grade(q27.ppi))}. A 32-inch 1440p monitor has only ${q32.ppi} PPI; at the same distance ${verdict(grade(q32.ppi))}.`,
+        },
+        {
+          q: 'How do you work out whether a monitor looks sharp?',
+          a: 'A 20/20 eye resolves about 1 arc-minute. Pixels smaller than that are invisible, which takes about 8732 ÷ distance in cm pixels per inch (3438 ÷ distance in inches). We compare each monitor’s PPI to that: at or above it is sharp, within 15% is fine, below that is soft.',
+        },
+      ];
 }
