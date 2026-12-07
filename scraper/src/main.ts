@@ -8,7 +8,7 @@
  *   tsx src/main.ts --once --shard=0/1   → every SKU, even on a machine that normally takes half
  */
 import { runOnce } from './run';
-import { nextRunOf, turnOf } from './schedule';
+import { nextRunBy, nextRunOf, turnOf } from './schedule';
 import { parseShard } from './shard';
 import { sleep } from './net';
 import { amazon } from './retailers/amazon';
@@ -62,6 +62,8 @@ const enabled = (opt('only') ?? process.env.RETAILERS ?? 'bestbuy,amazon,walmart
   .filter((s) => all[s]);
 const adapters = enabled.map((s) => all[s]);
 
+const partial = ['only', 'limit', 'slug', 'kind'].some((name) => opt(name) != null);
+
 const runOpts = {
   repoDir,
   git: gitCfg,
@@ -73,6 +75,8 @@ const runOpts = {
   shard,
   turn: () => turnOf(new Date(), runAt, timeZone),
   machine,
+  // a partial run (one store, a few SKUs) must not replace the machine's entry in the status file
+  nextRunBy: partial ? undefined : () => nextRunBy(new Date(), runAt, timeZone, jitter),
 };
 
 async function main() {

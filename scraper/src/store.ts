@@ -63,6 +63,30 @@ interface CatalogMonitor {
 const OFFERS = 'data/prices/offers.json';
 const HISTORY = 'data/prices/history.json';
 export const DATA_FILES = [OFFERS, HISTORY];
+/** One entry per machine, rewritten at the end of every full run: what a monitor reads. */
+export const STATUS_FILE = 'data/prices/status.json';
+
+export interface MachineStatus {
+  startedAt: string;
+  finishedAt: string;
+  /** this machine's next run should be in the file by then; null when it has no schedule */
+  nextRunBy: string | null;
+  skus: number;
+  ok: number;
+  failed: number;
+  /** stores that served a bot check and were dropped for the rest of the run */
+  blocked: Retailer[];
+  stores: Partial<Record<Retailer, { ok: number; failed: number }>>;
+}
+export interface StatusFile {
+  howToRead: string;
+  machines: Record<string, MachineStatus>;
+}
+
+const HOW_TO_READ =
+  'Each machine rewrites its own entry at the end of a run. A machine is down when the current time is past its nextRunBy. ' +
+  'A store needs a look when it is listed in blocked, or its ok count is 0. ' +
+  'A high failed count alone is normal: most failures are models that store does not sell.';
 
 const readJson = <T>(file: string, fallback: T): T => {
   try {
@@ -222,4 +246,22 @@ export function applyToRepo(repoDir: string, results: PriceResult[], now = new D
   const next = mergeResults(offers, history, results, now);
   writeFileSync(offersPath, stringifyOffers(next.offers));
   writeFileSync(historyPath, stringifyHistory(next.history));
+}
+
+/** A run's summary for one machine; the other machines' entries are left as they are. */
+export function mergeStatus(file: StatusFile | null, machine: string, entry: MachineStatus): StatusFile {
+  return { howToRead: HOW_TO_READ, machines: { ...(file?.machines ?? {}), [machine]: entry } };
+}
+
+/** One machine per line, so two machines never touch the same line. */
+export function stringifyStatus(s: StatusFile): string {
+  const lines = Object.keys(s.machines)
+    .sort()
+    .map((k) => `    ${JSON.stringify(k)}: ${JSON.stringify(s.machines[k])}`);
+  return `{\n  "howToRead": ${JSON.stringify(s.howToRead)},\n  "machines": {\n${lines.join(',\n')}\n  }\n}\n`;
+}
+
+export function applyStatusToRepo(repoDir: string, machine: string, entry: MachineStatus): void {
+  const file = path.join(repoDir, STATUS_FILE);
+  writeFileSync(file, stringifyStatus(mergeStatus(readJson<StatusFile | null>(file, null), machine, entry)));
 }

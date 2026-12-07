@@ -76,3 +76,14 @@ export function turnOf(now: Date, times: string, timeZone: string): number {
   // before today's first time this equals yesterday's last, so the count never jumps or repeats
   return day * list.length + passed;
 }
+
+/** How long a run may take after its latest possible start before a monitor should call it missing. */
+const RUN_ALLOWANCE_MS = 4 * 3_600_000;
+
+/**
+ * The deadline a monitor holds this machine to: the next scheduled time after `now`, plus the
+ * longest jitter, plus the time a run is allowed to take.
+ */
+export function nextRunBy(now: Date, times: string, timeZone: string, jitterMinutes = 0): Date {
+  return new Date(nextRunOf(now, times, timeZone, 0).getTime() + jitterMinutes * 60_000 + RUN_ALLOWANCE_MS);
+}

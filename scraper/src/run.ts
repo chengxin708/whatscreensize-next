@@ -1,8 +1,8 @@
 import { closeBrowser, politePause } from './net';
-import { applyToRepo, DATA_FILES, loadTargets, nyDay } from './store';
+import { applyStatusToRepo, applyToRepo, DATA_FILES, loadTargets, nyDay, STATUS_FILE, type MachineStatus } from './store';
 import { commitAndPush, redact, syncRepo, type GitConfig } from './git';
 import { inShard, type Shard } from './shard';
-import { BlockedError, type PriceResult, type RetailerAdapter, type Target } from './types';
+import { BlockedError, type PriceResult, type Retailer, type RetailerAdapter, type Target } from './types';
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -28,6 +28,11 @@ export interface RunOptions {
   turn?: () => number;
   /** shown in the commit message, so the history says which machine checked */
   machine?: string;
+  /**
+   * Set on full scheduled runs: the machine's entry in the status file is rewritten with this run.
+   * Returns when the next run should have landed (the monitor's deadline), or null without a schedule.
+   */
+  nextRunBy?: () => Date | null;
   log?: (msg: string) => void;
 }
 
@@ -35,7 +40,7 @@ export interface RunSummary {
   targets: number;
   ok: number;
   failed: number;
-  blocked: string[];
+  blocked: Retailer[];
   pushed: boolean;
 }
 
@@ -46,6 +51,7 @@ export interface RunSummary {
  */
 export async function runOnce(opts: RunOptions): Promise<RunSummary> {
   const log = opts.log ?? ((m: string) => console.log(`[${new Date().toISOString()}] ${m}`));
+  const startedAt = new Date();
   if (opts.git) {
     log(`syncing ${redact(opts.git.remote)} (${opts.git.branch})`);
     await syncRepo(opts.git);
@@ -67,10 +73,17 @@ export async function runOnce(opts: RunOptions): Promise<RunSummary> {
 
   const results: PriceResult[] = [];
   const summary: RunSummary = { targets: targets.length, ok: 0, failed: 0, blocked: [], pushed: false };
+  const stores: MachineStatus['stores'] = {};
   const record = (r: PriceResult) => {
     results.push(r);
-    if (r.ok) summary.ok++;
-    else summary.failed++;
+    const store = (stores[r.retailer] ??= { ok: 0, failed: 0 });
+    if (r.ok) {
+      summary.ok++;
+      store.ok++;
+    } else {
+      summary.failed++;
+      store.failed++;
+    }
     const price = r.ok ? `$${(r.priceCents! / 100).toFixed(2)}` : `✗ ${r.error}`;
     log(`  ${r.retailer.padEnd(7)} ${r.slug.padEnd(30)} ${price}`);
   };
@@ -103,11 +116,25 @@ export async function runOnce(opts: RunOptions): Promise<RunSummary> {
   }
 
   const message = `chore(prices): ${nyDay(new Date())} — ${summary.ok} prices${summary.blocked.length ? `, blocked: ${summary.blocked.join(',')}` : ''}${opts.machine ? ` (${opts.machine})` : ''}`;
+  const writeStatus = opts.machine && opts.nextRunBy;
+  const files = writeStatus ? [...DATA_FILES, STATUS_FILE] : DATA_FILES;
   for (let attempt = 1; attempt <= 3; attempt++) {
     applyToRepo(opts.repoDir, results);
+    if (writeStatus) {
+      applyStatusToRepo(opts.repoDir, opts.machine!, {
+        startedAt: startedAt.toISOString(),
+        finishedAt: new Date().toISOString(),
+        nextRunBy: opts.nextRunBy!()?.toISOString() ?? null,
+        skus: summary.targets,
+        ok: summary.ok,
+        failed: summary.failed,
+        blocked: summary.blocked,
+        stores,
+      });
+    }
     if (!opts.git) break;
     try {
-      summary.pushed = await commitAndPush(opts.git, DATA_FILES, message);
+      summary.pushed = await commitAndPush(opts.git, files, message);
       break;
     } catch (e) {
       log(`push failed (attempt ${attempt}): ${redact(String(e))}`);

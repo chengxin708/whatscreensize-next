@@ -15,7 +15,7 @@ import {
   siblingSizeUrl,
 } from '../src/parse';
 import { offerFor } from '../src/retailers/official';
-import { nextRun, nextRunOf, zonedToUtc } from '../src/schedule';
+import { nextRun, nextRunBy, nextRunOf, zonedToUtc } from '../src/schedule';
 import type { Listing, Target } from '../src/types';
 
 const target: Target = {
@@ -483,5 +483,20 @@ describe('a maker’s own site', () => {
     // the page already is this size, or the address has no model in it
     expect(siblingSizeUrl('https://electronics.sony.com/tv-video/televisions/all-tvs/p/k65xr80m2', 'K65XR80M2', 65)).toBeNull();
     expect(siblingSizeUrl('https://us.tcl.com/products/qm7l-series', '65QM7L', 65)).toBeNull();
+  });
+});
+
+describe('nextRunBy', () => {
+  const times = '06:15,12:15,18:15';
+  const tz = 'America/New_York';
+
+  it('is the next scheduled time plus the longest jitter and four hours for the run', () => {
+    // 08:21 in New York: the next run starts 12:15–12:55 and has until 16:55
+    expect(nextRunBy(new Date('2026-12-07T13:21:00Z'), times, tz, 40).toISOString()).toBe('2026-12-07T21:55:00.000Z');
+  });
+
+  it("points at tomorrow morning after the day's last run", () => {
+    // 20:31 in New York → 06:15 + 40 min + 4 h the next day
+    expect(nextRunBy(new Date('2026-12-08T01:31:00Z'), times, tz, 40).toISOString()).toBe('2026-12-08T15:55:00.000Z');
   });
 });

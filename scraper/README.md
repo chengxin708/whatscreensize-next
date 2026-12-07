@@ -73,6 +73,37 @@ scraper/deploy.sh <ssh 主机名> docker 'C:\Users\<用户>\wss-scraper'    # NA
 scraper/deploy.sh <ssh 主机名> task   'C:\wss-scraper\app'              # 办公室：重装依赖并重启计划任务
 ```
 
+## 监控：两台机器有没有在抓
+
+每台机器跑完一整轮，会把自己那一条写进 `data/prices/status.json`（和价格一起提交）。给监控工具看这两个地址：
+
+- 仓库里的原件：`https://raw.githubusercontent.com/chengxin708/whatscreensize-next/main/data/prices/status.json`
+- 网站上的副本：`https://www.myscreensizecalculator.com/status.json`（多一个 `builtAt`，是这次部署的构建时间）
+
+```json
+{
+  "machines": {
+    "nas": {
+      "startedAt": "…", "finishedAt": "…",
+      "nextRunBy": "…",
+      "skus": 120, "ok": 265, "failed": 277,
+      "blocked": [],
+      "stores": { "amazon": { "ok": 70, "failed": 50 }, "…": {} }
+    },
+    "office": { "…": "…" }
+  }
+}
+```
+
+怎么判断：
+
+- **机器停了**：现在的时间已经过了它的 `nextRunBy`（下一轮的排定时间 + 最长随机延后 + 4 小时）。
+- **被商店拦了**：`blocked` 里有商店名。
+- **某个商店抓不到了**：`stores` 里它的 `ok` 是 0。`failed` 多是正常的，大部分是那家店不卖这个型号。
+- **网站没跟着更新**：原件里的 `finishedAt` 比网站副本的新，而且已经过去半小时以上。
+
+只抓一部分的手动运行（`--only`、`--limit`、`--slug`、`--kind`）不会改这个文件。
+
 ## 手动跑、本机测试
 
 ```

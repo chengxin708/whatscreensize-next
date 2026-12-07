@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { loadTargets, mergeResults, stringifyHistory, stringifyOffers, nyDay, type OffersFile } from '../src/store';
+import { mergeStatus, stringifyStatus, type MachineStatus } from '../src/store';
 
 const now = new Date('2026-12-01T12:00:00Z'); // 07:00 in New York
 
@@ -111,5 +112,36 @@ describe('loadTargets', () => {
     expect(t[0].offers.find((o) => o.retailer === 'amazon')?.retailerItemId).toBe('B0GRK5D3RW');
     expect(t[1]).toMatchObject({ modelNumber: 'U2725QE', family: 'U2725QE', sizeInches: 27, msrpCents: 87999 });
     expect(t[1].offers.find((o) => o.retailer === 'bestbuy')?.retailerItemId).toBe('6600000');
+  });
+});
+
+describe('status file', () => {
+  const run = (finishedAt: string, over: Partial<MachineStatus> = {}): MachineStatus => ({
+    startedAt: '2026-12-07T11:20:00.000Z',
+    finishedAt,
+    nextRunBy: '2026-12-07T21:55:00.000Z',
+    skus: 120,
+    ok: 265,
+    failed: 277,
+    blocked: [],
+    stores: { amazon: { ok: 70, failed: 50 } },
+    ...over,
+  });
+
+  it("replaces a machine's own entry and leaves the other machine's alone", () => {
+    const first = mergeStatus(null, 'nas', run('2026-12-07T13:00:00.000Z'));
+    const second = mergeStatus(first, 'office', run('2026-12-07T13:21:00.000Z', { blocked: ['amazon'] }));
+    const third = mergeStatus(second, 'nas', run('2026-12-07T19:00:00.000Z'));
+    expect(Object.keys(third.machines)).toEqual(['nas', 'office']);
+    expect(third.machines.nas.finishedAt).toBe('2026-12-07T19:00:00.000Z');
+    expect(third.machines.office).toEqual(second.machines.office);
+  });
+
+  it('writes one machine per line and reads back the same', () => {
+    const file = mergeStatus(mergeStatus(null, 'office', run('2026-12-07T13:21:00.000Z')), 'nas', run('2026-12-07T13:00:00.000Z'));
+    const text = stringifyStatus(file);
+    expect(JSON.parse(text)).toEqual(file);
+    expect(text.split('\n').filter((l) => l.includes('finishedAt'))).toHaveLength(2);
+    expect(text.indexOf('"nas"')).toBeLessThan(text.indexOf('"office"'));
   });
 });
