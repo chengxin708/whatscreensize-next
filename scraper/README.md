@@ -104,6 +104,8 @@ scraper/deploy.sh <ssh 主机名> task   'C:\wss-scraper\app'              # 办
 
 只抓一部分的手动运行（`--only`、`--limit`、`--slug`、`--kind`）不会改这个文件。
 
+办公室那台只靠 Wi-Fi 上网，网卡驱动崩过（2026-12-07，机器开着却断网 16 小时）。上面另装了计划任务"WSS network watchdog"（`windows/netwatch.ps1`，每 5 分钟、以 SYSTEM 身份运行）：路由器连不上 10 分钟就重启 Wi-Fi 网卡，再过 30 分钟还不通就重启电脑（6 小时内最多一次）；只是外网断、路由器还通时什么都不做。日志在 `C:\wss-scraper\logs\netwatch.log`，只在出事时才写。换了机器重装用 `windows/install-netwatch.ps1`。
+
 ## 手动跑、本机测试
 
 ```
