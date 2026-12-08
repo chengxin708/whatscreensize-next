@@ -435,7 +435,9 @@ test('computers: the TV stand can be dragged wider in the room picture, as on ph
     await page.goto(path);
     const box = page.getByRole('spinbutton', { name: 'TV stand width' }).filter({ visible: true });
     const handle = page.getByRole('slider', { name: /drag its end/ }).filter({ visible: true });
-    await expect(box).toHaveValue('71');
+    // 71 in to start; the TV's page then shows what was dragged on step ①
+    const start = Number(await box.inputValue());
+    expect(start).toBeGreaterThanOrEqual(71);
 
     await handle.scrollIntoViewIfNeeded();
     const b = (await handle.boundingBox())!;
@@ -444,7 +446,7 @@ test('computers: the TV stand can be dragged wider in the room picture, as on ph
     for (let i = 1; i <= 8; i++) await page.mouse.move(b.x + b.width / 2 + i * 5, b.y + b.height / 2);
     await page.mouse.up();
     const dragged = Number(await box.inputValue());
-    expect(dragged).toBeGreaterThan(71);
+    expect(dragged).toBeGreaterThan(start);
     await expect(page.getByText(`${dragged} in`, { exact: true }).filter({ visible: true }).first()).toBeVisible(); // written on the stand
 
     await handle.focus();
