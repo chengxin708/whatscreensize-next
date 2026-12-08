@@ -393,3 +393,19 @@ test('about, scoring and privacy pages, linked from the footer in both languages
   await expect(page.getByRole('table').first()).toContainText('50%'); // brightness in a bright room, from the scoring code
   await expect(page.getByRole('contentinfo').getByRole('link', { name: '隐私', exact: true })).toHaveAttribute('href', '/zh/privacy');
 });
+
+test('Chinese page starts in metric, and switching to feet sticks', async ({ page, isMobile }) => {
+  await page.goto('/zh');
+  const units = isMobile ? page.getByRole('group', { name: '单位' }) : page;
+  const feet = units.getByRole('button', { name: '英尺', exact: true }).filter({ visible: true });
+  const metres = units.getByRole('button', { name: '米', exact: true }).filter({ visible: true });
+  await expect(metres).toHaveAttribute('aria-pressed', 'true');
+
+  // before the distance is touched: this used to flip straight back to metres
+  await feet.click();
+  await page.waitForTimeout(500);
+  await expect(feet).toHaveAttribute('aria-pressed', 'true');
+
+  await page.reload();
+  await expect(feet).toHaveAttribute('aria-pressed', 'true');
+});

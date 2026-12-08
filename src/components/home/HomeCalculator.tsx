@@ -28,6 +28,8 @@ function nearestAvailable(size: number, sizes: number[]): number {
 
 const QUICK_SIZES = [43, 50, 55, 65, 75, 85, 98, 115];
 const PICK_KEY = 'wss-tv-pick';
+/** set once the Chinese page has given this browser its metric start */
+const ZH_METRIC_KEY = 'wss-zh-metric-default';
 const TONE_DOT = { good: 'bg-deal', warn: 'bg-tape', bad: 'bg-high' } as const;
 
 /** Step ①: how far you sit → what size, and where it will go. */
@@ -49,9 +51,17 @@ export function HomeCalculator({ lang, sizes }: Props) {
     sessionStorage.setItem(PICK_KEY, String(p));
   }, []);
 
-  // Chinese visitors start in metric unless they already chose
+  // Chinese visitors start in metric unless they already chose. Only once per browser: run on every
+  // change, it switched straight back to metric whenever someone picked inches before moving the tape.
   useEffect(() => {
-    if (ready && lang === 'zh' && flow.d == null && flow.u === 'imperial') update({ u: 'metric' });
+    if (!ready || lang !== 'zh') return;
+    try {
+      if (localStorage.getItem(ZH_METRIC_KEY)) return;
+      localStorage.setItem(ZH_METRIC_KEY, '1');
+    } catch {
+      return; // no storage: leave the unit as it is rather than risk switching it back again
+    }
+    if (flow.d == null && flow.u === 'imperial') update({ u: 'metric' });
   }, [ready, lang, flow.d, flow.u, update]);
 
   // keep the address bar shareable (debounced while dragging the tape)
