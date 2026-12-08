@@ -5,6 +5,7 @@
 import { isMonitorUse, type MonitorUse } from '@/lib/reco/monitorScoring';
 import { SCREEN_CLASSES, type ScreenClass } from '@/lib/reco/monitorPicks';
 import type { UnitType } from '@/types/calculator';
+import { unitForPage } from '@/lib/unitPref';
 
 export interface MonitorFlow {
   /** eye-to-screen distance in cm; null until set */
@@ -48,7 +49,8 @@ export function readMonitorFlow(withUrl = false): MonitorFlow {
     saved = {};
   }
   const fromUrl = withUrl ? fromParams(new URLSearchParams(window.location.search)) : {};
-  return { ...DEFAULT_MONITOR_FLOW, ...saved, ...fromUrl };
+  // units follow the page's language, not the saved flow (see unitPref.ts)
+  return { ...DEFAULT_MONITOR_FLOW, ...saved, ...fromUrl, u: unitForPage(fromUrl.u) };
 }
 
 export function saveMonitorFlow(f: MonitorFlow): void {

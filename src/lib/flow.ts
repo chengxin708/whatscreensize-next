@@ -5,6 +5,7 @@
  */
 import { isUseCase, type UseCase } from '@/lib/reco/scoring';
 import type { UnitType } from '@/types/calculator';
+import { unitForPage } from '@/lib/unitPref';
 
 export interface TvFlow {
   /** eye-to-screen distance, meters; null until the visitor sets it */
@@ -59,7 +60,8 @@ export function readFlow(withUrl = false): TvFlow {
   if (saved.place == null && saved.stand != null) saved.place = 'stand'; // saved before the wall/stand split
   // a shared link wins over what this browser remembered
   const fromUrl = withUrl ? fromParams(new URLSearchParams(window.location.search)) : {};
-  return { ...DEFAULT_FLOW, ...saved, ...fromUrl };
+  // units follow the page's language, not the saved flow (see unitPref.ts)
+  return { ...DEFAULT_FLOW, ...saved, ...fromUrl, u: unitForPage(fromUrl.u) };
 }
 
 export function saveFlow(f: TvFlow): void {

@@ -9,6 +9,7 @@ import {
   saveMonitorFlow,
   type MonitorFlow,
 } from './monitorFlow';
+import { pageLang, rememberUnit } from './unitPref';
 import { mirrorQuery, MONITOR_PAGES } from './urlState';
 
 export function useMonitorFlow() {
@@ -33,6 +34,7 @@ export function useMonitorFlow() {
     const next = { ...latest.current, ...patch };
     latest.current = next;
     setFlow(next);
+    if (patch.u) rememberUnit(pageLang(), patch.u);
     saveMonitorFlow(next);
     mirrorQuery(monitorFlowQuery(next), MONITOR_PAGES);
   }, []);

@@ -394,18 +394,37 @@ test('about, scoring and privacy pages, linked from the footer in both languages
   await expect(page.getByRole('contentinfo').getByRole('link', { name: '隐私', exact: true })).toHaveAttribute('href', '/zh/privacy');
 });
 
-test('Chinese page starts in metric, and switching to feet sticks', async ({ page, isMobile }) => {
+test('units: English starts in feet and inches, Chinese in metres, and each language keeps its own choice', async ({ page, isMobile }) => {
+  const unitButton = (name: string) =>
+    (isMobile ? page.getByRole('group', { name: /^(Units|单位)$/ }) : page).getByRole('button', { name, exact: true }).filter({ visible: true });
+  const pressed = (name: string) => expect(unitButton(name)).toHaveAttribute('aria-pressed', 'true');
+  const enFeet = isMobile ? 'ft' : 'ft / in';
+  const enMetres = isMobile ? 'm' : 'meters';
+
+  await page.goto('/');
+  await pressed(enFeet);
   await page.goto('/zh');
-  const units = isMobile ? page.getByRole('group', { name: '单位' }) : page;
-  const feet = units.getByRole('button', { name: '英尺', exact: true }).filter({ visible: true });
-  const metres = units.getByRole('button', { name: '米', exact: true }).filter({ visible: true });
-  await expect(metres).toHaveAttribute('aria-pressed', 'true');
+  await pressed('米');
+  await page.goto('/monitor');
+  await pressed('in');
+  await page.goto('/zh/monitor');
+  await pressed('厘米');
 
-  // before the distance is touched: this used to flip straight back to metres
-  await feet.click();
+  // a choice made before the distance is touched sticks, also after a reload (it used to flip back on /zh)
+  await page.goto('/zh');
+  await unitButton('英尺').click();
   await page.waitForTimeout(500);
-  await expect(feet).toHaveAttribute('aria-pressed', 'true');
-
+  await pressed('英尺');
   await page.reload();
-  await expect(feet).toHaveAttribute('aria-pressed', 'true');
+  await pressed('英尺');
+
+  // ...and stays on the Chinese pages: switching the English pages to metres leaves it alone
+  await page.goto('/');
+  await pressed(enFeet);
+  await unitButton(enMetres).click();
+  await pressed(enMetres);
+  await page.goto('/zh');
+  await pressed('英尺');
+  await page.goto('/');
+  await pressed(enMetres);
 });

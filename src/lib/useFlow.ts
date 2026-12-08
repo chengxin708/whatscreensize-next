@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DEFAULT_FLOW, flowQuery, onFlowChange, readFlow, saveFlow, type TvFlow } from './flow';
+import { pageLang, rememberUnit } from './unitPref';
 import { mirrorQuery, TV_PAGES } from './urlState';
 
 /** Shared TV-flow answers for any step. `ready` is false during SSR / first paint. */
@@ -29,6 +30,7 @@ export function useTvFlow() {
     const next = { ...latest.current, ...patch };
     latest.current = next;
     setFlow(next);
+    if (patch.u) rememberUnit(pageLang(), patch.u);
     saveFlow(next);
     mirrorQuery(flowQuery(next), TV_PAGES);
   }, []);
