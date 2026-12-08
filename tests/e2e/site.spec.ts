@@ -7,7 +7,7 @@ test.describe('step ① size', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/How far is your couch/);
     await expect(page.getByText('65-inch TV', { exact: true }).filter({ visible: true })).toBeVisible(); // default 9 ft
 
-    const tape = page.getByRole('slider');
+    const tape = page.getByRole('slider', { name: /^Distance/ });
     await tape.focus();
     for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowRight');
     await expect(page.getByText('85-inch TV', { exact: true }).filter({ visible: true })).toBeVisible();
@@ -23,7 +23,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
   test.skip(!!isMobile, 'phones use the three screens');
   await page.goto('/?d=2.74');
   await page.getByRole('button', { name: 'On a TV stand' }).click();
-  await page.getByLabel('TV stand width').fill('55');
+  await page.getByLabel('TV stand width', { exact: true }).fill('55');
   await page.getByRole('link', { name: 'Next: the best 65-inch TVs' }).click();
 
   // step ②
@@ -51,7 +51,7 @@ test('the three steps carry your answers through to "before you buy"', async ({ 
 
   // step ① is one click back, with the answers kept
   await steps.getByRole('link', { name: /TV size/ }).click();
-  await expect(page.getByLabel('TV stand width')).toHaveValue('55');
+  await expect(page.getByLabel('TV stand width', { exact: true })).toHaveValue('55');
 });
 
 test('size page lists every TV and links to step ③', async ({ page, isMobile }) => {
@@ -131,7 +131,7 @@ test('nav: TV and Monitors on top, the steps below as each section’s sub-navig
   await expect(steps.locator('[aria-current="step"]')).toContainText('TV size');
 
   // work out 85", then "Best TVs" goes to that size
-  await page.getByRole('slider').focus();
+  await page.getByRole('slider', { name: /^Distance/ }).focus();
   for (let i = 0; i < 30; i++) await page.keyboard.press('ArrowRight');
   await expect(page.getByText('85-inch TV', { exact: true }).filter({ visible: true })).toBeVisible();
   await steps.getByRole('link', { name: /Best TVs/ }).click();
@@ -155,7 +155,7 @@ test('TV stand: a typical 71 in stand to start, balance on the wall, feet and ba
   await expect(page.getByText('75-inch TV', { exact: true }).filter({ visible: true })).toBeVisible();
 
   // on the wall (default): judged against a typical stand until you give yours
-  const width = page.getByLabel('TV stand width');
+  const width = page.getByLabel('TV stand width', { exact: true });
   await expect(width).toHaveValue('71');
   await expect(page.getByText(/almost as wide as a typical 71 in TV stand/)).toBeVisible();
   await width.fill('90');
@@ -343,7 +343,7 @@ test('filters land in the address bar, so a copied link shows the same list', as
 test('the TV stand width can be typed, not only stepped', async ({ page, isMobile }) => {
   test.skip(!!isMobile, 'phones drag the stand in the picture');
   await page.goto('/?d=2.74&place=stand&stand=120');
-  const width = page.getByLabel('TV stand width');
+  const width = page.getByLabel('TV stand width', { exact: true });
   await width.click();
   await width.press('End');
   for (let i = 0; i < 3; i++) await width.press('Backspace');
@@ -427,4 +427,28 @@ test('units: English starts in feet and inches, Chinese in metres, and each lang
   await pressed('英尺');
   await page.goto('/');
   await pressed(enMetres);
+});
+
+test('computers: the TV stand can be dragged wider in the room picture, as on phones', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'phones have their own room view');
+  for (const path of ['/', '/tv/65/lg-c6']) {
+    await page.goto(path);
+    const box = page.getByRole('spinbutton', { name: 'TV stand width' }).filter({ visible: true });
+    const handle = page.getByRole('slider', { name: /drag its end/ }).filter({ visible: true });
+    await expect(box).toHaveValue('71');
+
+    await handle.scrollIntoViewIfNeeded();
+    const b = (await handle.boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    for (let i = 1; i <= 8; i++) await page.mouse.move(b.x + b.width / 2 + i * 5, b.y + b.height / 2);
+    await page.mouse.up();
+    const dragged = Number(await box.inputValue());
+    expect(dragged).toBeGreaterThan(71);
+    await expect(page.getByText(`${dragged} in`, { exact: true }).filter({ visible: true }).first()).toBeVisible(); // written on the stand
+
+    await handle.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(box).toHaveValue(String(dragged - 1));
+  }
 });

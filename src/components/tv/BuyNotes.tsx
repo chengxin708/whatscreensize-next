@@ -120,6 +120,12 @@ export function BuyNotes({ lang, tv }: { lang: Lang; tv: CompactTV }) {
       sizeLabel={`${tv.brand} ${tv.size}"`}
       placement={flow.place}
       consoleWidthM={flow.stand != null ? flow.stand * 0.0254 : undefined}
+      standEdit={{
+        onChange: (v) => update({ stand: v }),
+        unit,
+        label: formatLength(flow.stand ?? STANDARD_STAND_IN, unit, lang),
+        name: t.stand.drag,
+      }}
       model={{
         widthIn: tv.widthIn,
         stand: tv.stand,

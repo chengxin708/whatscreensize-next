@@ -8,7 +8,7 @@ import { StepBar } from '@/components/flow/StepBar';
 import { TvSizeScreen, type SizePick } from '@/components/phone/TvSizeScreen';
 import { StandPicker } from './StandPicker';
 import { rememberSize } from '@/components/site/NavLinks';
-import { copyFor, formatDistance, type Lang } from '@/lib/i18n/copy';
+import { copyFor, formatDistance, formatLength, type Lang } from '@/lib/i18n/copy';
 import { hrefFor, tvSizePath } from '@/lib/i18n/paths';
 import { DEFAULT_DISTANCE_M, STANDARD_STAND_IN, fovForDiagonal, tvSizeGuide, tvWidthIn } from '@/lib/calculators';
 import { flowQuery } from '@/lib/flow';
@@ -108,6 +108,12 @@ export function HomeCalculator({ lang, sizes }: Props) {
       compareLabel={t.scene.compare(other)}
       placement={flow.place}
       consoleWidthM={standIn != null ? standIn * 0.0254 : undefined}
+      standEdit={{
+        onChange: (v) => update({ stand: v }),
+        unit,
+        label: formatLength(standIn ?? STANDARD_STAND_IN, unit, lang),
+        name: t.stand.drag,
+      }}
       caption={t.scene.caption(distLabel)}
       showCaption={withCaption}
     />
