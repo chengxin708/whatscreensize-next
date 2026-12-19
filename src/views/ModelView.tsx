@@ -1,3 +1,4 @@
+import { ScreenFit } from '@/components/ScreenFit';
 import { notFound } from 'next/navigation';
 import { ScoreBars } from '@/components/tv/PriceBits';
 import { OffersPanel, PriceHistory } from '@/components/tv/OffersPanel';
@@ -105,7 +106,7 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
     <>
       <JsonLd
         data={[
-          jsonLd,
+          ...(jsonLd.offers ? [jsonLd] : []),
           breadcrumbJsonLd([
             { name: t.nav.home, path: hrefFor(lang, '/') },
             { name: t.sizePage.crumb(size), path: tvSizePath(lang, size) },
@@ -146,6 +147,7 @@ export function ModelView({ lang, size, family }: { lang: Lang; size: number; fa
             )}
           </header>
           <BuyNotes lang={lang} tv={toCompact(l)} />
+          <ScreenFit lang={lang} diagonal={size} />
         </div>
 
         <Fold

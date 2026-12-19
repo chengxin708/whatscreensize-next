@@ -1,3 +1,4 @@
+import { ScreenFit } from '@/components/ScreenFit';
 import { notFound } from 'next/navigation';
 import { MonitorBuyNotes } from '@/components/monitor/MonitorBuyNotes';
 import { MonitorStepBar } from '@/components/flow/MonitorStepBar';
@@ -124,7 +125,7 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
     <>
       <JsonLd
         data={[
-          jsonLd,
+          ...(jsonLd.offers ? [jsonLd] : []),
           breadcrumbJsonLd([
             { name: t.nav.home, path: hrefFor(lang, '/') },
             { name: t.mon.crumb, path: hrefFor(lang, '/monitor') },
@@ -148,6 +149,7 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
           </p>
           <p className="mt-2 text-[16px] text-ink-2 max-lg:hidden">{t.mon.sharpFrom(sharpCm, Math.round(sharpCm / 2.54))}</p>
           <MonitorBuyNotes lang={lang} m={compact} arms={arms.map((x) => x.a)} />
+          <ScreenFit lang={lang} diagonal={m.size} resolution={m.resolution} />
         </div>
         <Fold
           id="prices"
