@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: BRAND, template: `%s | ${BRAND}` },
   applicationName: BRAND,
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/icon.svg', apple: '/apple-touch-icon.png' },
+  appleWebApp: { capable: true, title: 'Screen Size', statusBarStyle: 'default' },
   twitter: { card: 'summary_large_image' },
 };
 
