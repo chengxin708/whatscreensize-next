@@ -47,6 +47,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(ga)});`,
               }}
             />
+            {/* store_click: which store link was clicked, on which page. Tagged links carry data-store / data-kind / data-item. */}
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-store]');if(!a)return;var h='';try{h=new URL(a.href).hostname}catch(_){}gtag('event','store_click',{store:(a.getAttribute('data-store')||h).toLowerCase().replace(/[^a-z]/g,''),link_kind:a.getAttribute('data-kind')||'',item:a.getAttribute('data-item')||'',link_domain:h,page_path:location.pathname})},true);`,
+              }}
+            />
           </>
         )}
       </head>

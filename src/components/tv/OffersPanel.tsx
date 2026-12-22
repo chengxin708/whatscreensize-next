@@ -61,7 +61,7 @@ export function OffersPanel({
                 <span className="flex items-center gap-3">
                   <span className={`cond num text-[24px] font-[800] ${o.fresh ? '' : 'text-ink-3'}`}>{formatUsd(o.priceCents)}</span>
                   {o.url && (
-                    <a href={o.url} target="_blank" rel="sponsored nofollow noopener" className="btn !min-h-[38px] !px-3.5 !text-[14px]">
+                    <a href={o.url} target="_blank" rel="sponsored nofollow noopener" data-store={o.retailer} data-kind="buy" className="btn !min-h-[38px] !px-3.5 !text-[14px]">
                       {lang === 'zh' ? '去看看' : 'View'}
                       <span className="sr-only"> {o.retailerName}</span>
                     </a>
@@ -78,7 +78,7 @@ export function OffersPanel({
             <span className="block font-medium">{t.price.officialSite(official.brand)}</span>
             <span className="block text-[13px] text-ink-3">{t.price.officialNote}</span>
           </span>
-          <a href={official.url} target="_blank" rel="nofollow noopener" className="btn btn-quiet !min-h-[38px] !px-3.5 !text-[14px]">
+          <a href={official.url} target="_blank" rel="nofollow noopener" data-store="official" data-kind="official" className="btn btn-quiet !min-h-[38px] !px-3.5 !text-[14px]">
             {lang === 'zh' ? '去官网' : 'Visit'}
             <span className="sr-only"> {official.brand}</span>
           </a>
@@ -94,6 +94,8 @@ export function OffersPanel({
                 href={url(encodeURIComponent(search))}
                 target="_blank"
                 rel="nofollow noopener"
+                data-store={name}
+                data-kind="search"
                 className="btn btn-quiet !min-h-[40px] !px-3.5 !text-[14px]"
               >
                 {t.price.searchAt(name)}

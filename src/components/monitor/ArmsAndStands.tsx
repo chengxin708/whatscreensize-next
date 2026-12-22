@@ -36,7 +36,7 @@ function BuyLink({ item, lang }: { item: CompactAccessory; lang: Lang }) {
     <span className="flex items-center gap-3">
       <span className="cond num text-[22px] font-[800] leading-none">{formatUsd(item.priceCents)}</span>
       {item.url && item.retailer ? (
-        <a href={item.url} target="_blank" rel="sponsored nofollow noopener" className="link text-[14px]">
+        <a href={item.url} target="_blank" rel="sponsored nofollow noopener" data-store={item.retailer} data-item={item.slug} data-kind="accessory" className="link text-[14px]">
           {t.price.viewAt(item.retailer)}
         </a>
       ) : (

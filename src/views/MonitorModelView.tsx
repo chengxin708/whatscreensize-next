@@ -254,7 +254,7 @@ export function MonitorModelView({ lang, slug }: { lang: Lang; slug: string }) {
                       <span className="flex items-center gap-3">
                         <span className="cond num text-[22px] font-[800]">{formatUsd(a.priceCents)}</span>
                         {a.url && a.retailer && (
-                          <a href={a.url} target="_blank" rel="sponsored nofollow noopener" className="link text-[14px]">
+                          <a href={a.url} target="_blank" rel="sponsored nofollow noopener" data-store={a.retailer} data-item={a.slug} data-kind="accessory" className="link text-[14px]">
                             {t.price.viewAt(a.retailer)}
                           </a>
                         )}
