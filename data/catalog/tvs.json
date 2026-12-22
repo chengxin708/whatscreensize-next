@@ -1759,6 +1759,210 @@
       ]
     },
     {
+      "slug": "samsung-r85h",
+      "brand": "Samsung",
+      "family": "R85H",
+      "name": "Samsung Micro RGB R85H",
+      "officialUrl": "https://www.samsung.com/us/tvs/micro-rgb/65-inch-micro-rgb-4k-tv-r85h-sku-mrn65r85hafxza/",
+      "year": 2026,
+      "tier": "premium",
+      "panel": "Mini-LED",
+      "backlight": "rgb",
+      "panelDetail": "Samsung 'Micro RGB' RGB-LED backlit LCD, 'Ultimate Micro Dimming', 'Micro RGB AI Engine' processor; no Glare Free anti-reflection layer (unlike the R95H); Samsung publishes no zone count or nit rating. (RGB Mini-LED)",
+      "refreshHz": 144,
+      "hdmi21": 4,
+      "peakNits": null,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "2026 step-down Micro RGB, US sizes 55/65/75/85/100. 144 Hz VRR; Samsung spec: all 4 HDMI accept 4K 144 Hz. No Dolby Vision or DTS. RTINGS reviewed the 65-in (good contrast, bright, vivid color, low input lag; but visible blooming from large dimming zones, color bleed into whites, poor reflection handling) and rates the R95H considerably better; its headline brightness numbers are behind a login and no other lab 10% measurement was found, so peakNits is null. Stand: Round Feet, wide or narrow position (Samsung 'Stand (Basic)' / 'Stand (Minimum)'); the 100-in uses a 'Metal Linear' stand. 100-in model code has no 'A' (MRN100R85HFXZA). msrp = Samsung US launch price (Samsung.com showed $999.99/$1,199.99/$1,499.99/$2,499.99/$12,999.99 on 2026-12-22). Not found on Amazon.",
+      "sources": [
+        "https://news.samsung.com/us/samsung-new-standard-color-micro-rgb-tv-lineup",
+        "https://www.samsung.com/us/tvs/micro-rgb/65-inch-micro-rgb-4k-tv-r85h-sku-mrn65r85hafxza/",
+        "https://www.samsung.com/us/gapi/v1/bridge/cacheable/bridge-data?data_type=Specs&group_id=585741&store_type=B2C",
+        "https://www.rtings.com/tv/reviews/samsung/r85h",
+        "https://www.sammobile.com/reviews/samsung-r85h-micro-rgb-tv-review/"
+      ],
+      "skus": [
+        {
+          "size": 55,
+          "model": "MRN55R85HAFXZA",
+          "msrp": 1599.99,
+          "ids": {
+            "bestbuy": "6671645"
+          },
+          "widthIn": 48.19,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 40.73,
+            "depthIn": 8.58,
+            "altSpanIn": 9.84
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/55-inch-micro-rgb-4k-tv-r85h-sku-mrn55r85hafxza/"
+        },
+        {
+          "size": 65,
+          "model": "MRN65R85HAFXZA",
+          "msrp": 2099.99,
+          "ids": {
+            "bestbuy": "6671643"
+          },
+          "widthIn": 56.81,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 47.62,
+            "depthIn": 10.11,
+            "altSpanIn": 11.82
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/65-inch-micro-rgb-4k-tv-r85h-sku-mrn65r85hafxza/"
+        },
+        {
+          "size": 75,
+          "model": "MRN75R85HAFXZA",
+          "msrp": 2799.99,
+          "ids": {
+            "bestbuy": "6671644"
+          },
+          "widthIn": 65.61,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 55.24,
+            "depthIn": 12.59,
+            "altSpanIn": 13.41
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/75-inch-micro-rgb-4k-tv-r85h-sku-mrn75r85hafxza/"
+        },
+        {
+          "size": 85,
+          "model": "MRN85R85HAFXZA",
+          "msrp": 3999.99,
+          "ids": {
+            "bestbuy": "6671642"
+          },
+          "widthIn": 74.36,
+          "stand": {
+            "type": "adjustable",
+            "spanIn": 63.98,
+            "depthIn": 14.53,
+            "altSpanIn": 14.2
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/85-inch-micro-rgb-4k-tv-r85h-sku-mrn85r85hafxza/"
+        },
+        {
+          "size": 100,
+          "model": "MRN100R85HFXZA",
+          "msrp": 12999.99,
+          "ids": {
+            "bestbuy": "6675779"
+          },
+          "widthIn": 87.8,
+          "stand": {
+            "type": "feet",
+            "spanIn": 67.8,
+            "depthIn": 16.4
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/100-inch-micro-rgb-4k-tv-r85h-sku-mrn100r85hfxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-r85h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/micro-rgb/65-inch-micro-rgb-4k-tv-r85h-sku-mrn65r85hafxza/"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-r95h",
+      "brand": "Samsung",
+      "family": "R95H",
+      "name": "Samsung Micro RGB R95H",
+      "officialUrl": "https://www.samsung.com/us/tvs/micro-rgb/65-inch-micro-rgb-4k-tv-r95h-sku-mrn65r95hafxza/",
+      "year": 2026,
+      "tier": "flagship",
+      "panel": "Mini-LED",
+      "backlight": "rgb",
+      "panelDetail": "Samsung 'Micro RGB' RGB-LED backlit LCD (R/G/B LEDs under 100 microns), 'Ultimate Micro Dimming Pro', 'Glare Free' anti-reflection, 'Micro RGB AI Engine Pro' processor; Samsung publishes no zone count or nit rating. (RGB Mini-LED)",
+      "refreshHz": 165,
+      "hdmi21": 4,
+      "peakNits": 2163,
+      "zones": null,
+      "dolbyVision": false,
+      "hdr10Plus": true,
+      "os": "Tizen (One UI Tizen)",
+      "notes": "2026 Micro RGB flagship, US sizes 65/75/85 (the 115-in is still the 2025 R95F). 165 Hz VRR native; Samsung spec: all 4 HDMI accept 4K 165 Hz (4K 165 only from a PC). No Dolby Vision or DTS. Peak = Tom's Guide 10% window, 65-inch (2,163 nits; TechRadar measured 1,977 in Filmmaker). Reviews: deep blacks with very little blooming, excellent reflection handling and HDMI 2.1 gaming; blue tint out of the box and some color bleed into whites; weak speakers. What Hi-Fi? reportedly counted 1,344 zones on a 65-in UK set (not verified, so zones left null). Centre pedestal 'Infinity Air Stand'. msrp = Samsung US launch price (Samsung.com showed $2,499.99/$3,499.99/$4,999.99 on 2026-12-22). Not found on Amazon.",
+      "sources": [
+        "https://news.samsung.com/us/samsung-new-standard-color-micro-rgb-tv-lineup",
+        "https://www.samsung.com/us/tvs/micro-rgb/65-inch-micro-rgb-4k-tv-r95h-sku-mrn65r95hafxza/",
+        "https://www.samsung.com/us/gapi/v1/bridge/cacheable/bridge-data?data_type=Specs&group_id=585741&store_type=B2C",
+        "https://www.tomsguide.com/tvs/4k-tvs/samsung-r95h-review",
+        "https://www.rtings.com/tv/tools/compare/samsung-r85h-samsung-r95h/127428/127429"
+      ],
+      "skus": [
+        {
+          "size": 65,
+          "model": "MRN65R95HAFXZA",
+          "msrp": 3199.99,
+          "ids": {
+            "bestbuy": "6671169"
+          },
+          "widthIn": 56.58,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.0,
+            "depthIn": 11.89
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/65-inch-micro-rgb-4k-tv-r95h-sku-mrn65r95hafxza/"
+        },
+        {
+          "size": 75,
+          "model": "MRN75R95HAFXZA",
+          "msrp": 4499.99,
+          "ids": {
+            "bestbuy": "6671019"
+          },
+          "widthIn": 65.31,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.0,
+            "depthIn": 13.74
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/75-inch-micro-rgb-4k-tv-r95h-sku-mrn75r95hafxza/"
+        },
+        {
+          "size": 85,
+          "model": "MRN85R95HAFXZA",
+          "msrp": 6499.99,
+          "ids": {
+            "bestbuy": "6671018"
+          },
+          "widthIn": 74.04,
+          "stand": {
+            "type": "pedestal",
+            "spanIn": 14.79,
+            "depthIn": 15.49
+          },
+          "standIncluded": true,
+          "standSource": "https://www.samsung.com/us/tvs/micro-rgb/85-inch-micro-rgb-4k-tv-r95h-sku-mrn85r95hafxza/"
+        }
+      ],
+      "images": [
+        {
+          "file": "samsung-r95h.webp",
+          "credit": "Samsung Electronics",
+          "source": "https://www.samsung.com/us/tvs/micro-rgb/75-inch-micro-rgb-4k-tv-r95h-sku-mrn75r95hafxza/"
+        }
+      ]
+    },
+    {
       "slug": "samsung-r95f",
       "brand": "Samsung",
       "family": "R95F",
