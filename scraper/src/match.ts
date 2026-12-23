@@ -17,7 +17,31 @@ const EXCLUDE = new RegExp(
 /** For arms and stands only used/refurbished listings are out; "mount" and "bracket" are the product. */
 const EXCLUDE_ACCESSORY = /\b(renewed|refurbished|refurb|open[- ]box|pre-?owned|used)\b/i;
 
+/** Two or more; capped at 12 so a screen size in front of the word ("27 Pack of 1") is not read as a count. */
+const COUNT = String.raw`(?:[2-9]|1[0-2]|two|three|four|five|six|eight|ten|twelve)`;
+
+/**
+ * Several of the product sold as one listing: "2 Pack", "(2-Pack)", "2PK", "Two-Pack", "Twin Pack", "Pack of 2",
+ * "Bundle of 2", "Multipack". Its price is for all of them. "1 Pack", "Pack of 1", "battery pack" and "Backpack"
+ * are single items. A bare "2 x" is left alone: titles use it for ports and resolutions ("2 x HDMI", "3840 x 2160").
+ */
+const MULTI_PACK = new RegExp(
+  [
+    // not "2.1 Pack" or "V2 Pack", and not the "2 Pack" inside "Gen 2 Pack of 1"
+    String.raw`(?<![\w.])${COUNT}\)?[\s-]*(?:packs?|pk)\b(?!\s+of\s+(?:1|one)\b)`,
+    String.raw`\b(?:twin|dual|double|triple)[\s-]+pack\b`,
+    String.raw`\b(?:packs?|bundle|set|lot|case|box)\s+of\s+\(?${COUNT}\b(?!\.\d)`,
+    String.raw`\bmulti[\s-]?packs?\b`,
+  ].join('|'),
+  'i'
+);
+
+export function isMultiPack(title: string): boolean {
+  return MULTI_PACK.test(title);
+}
+
 export function isExcludedTitle(title: string, kind?: Target['kind']): boolean {
+  if (isMultiPack(title)) return true;
   return (kind === 'accessory' ? EXCLUDE_ACCESSORY : EXCLUDE).test(title);
 }
 

@@ -1,6 +1,6 @@
 import { browserContext } from '../net';
 import { bestBuyCardsToListings, type BestBuyCard } from '../parse';
-import { pickListing } from '../match';
+import { isMultiPack, pickListing } from '../match';
 import { BlockedError, type Listing, type PriceResult, type RetailerAdapter, type Target } from '../types';
 
 function toResult(target: Target, l: Listing): PriceResult {
@@ -27,7 +27,7 @@ async function checkViaApi(target: Target, apiKey: string): Promise<PriceResult>
   if (res.status === 403 || res.status === 429) throw new BlockedError('bestbuy', `api ${res.status}`);
   if (!res.ok) throw new Error(`api HTTP ${res.status}`);
   const data = (await res.json()) as { products?: Array<Record<string, unknown>> };
-  const p = data.products?.[0];
+  const p = data.products?.find((x) => !isMultiPack(String(x.name)));
   if (!p) return { slug: target.slug, retailer: 'bestbuy', ok: false, error: 'not found in api' };
   const sale = Math.round(Number(p.salePrice) * 100);
   const regular = Math.round(Number(p.regularPrice) * 100);

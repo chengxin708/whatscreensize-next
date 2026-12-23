@@ -69,11 +69,13 @@ export function priceFields(
     })
     .sort((a, b) => (a.priceCents ?? Infinity) - (b.priceCents ?? Infinity));
 
-  // defense in depth: a price under half of another store's is almost always a mismatched listing
-  const prices = all.filter((o) => o.fresh && o.priceCents != null).map((o) => o.priceCents!);
-  const highest = prices.length > 1 ? Math.max(...prices) : null;
+  // defense in depth: a price under half of what the other stores ask is almost always a mismatched listing.
+  // Measured against the middle price, not the highest: one store listing a 2-pack must not rule out the
+  // stores that agree on the real price. With two stores there is no majority, so the lower one is dropped.
+  const prices = all.filter((o) => o.fresh && o.priceCents != null).map((o) => o.priceCents!); // ascending, like `all`
+  const middle = prices.length > 1 ? prices[Math.floor(prices.length / 2)] : null;
   for (const o of all) {
-    if (highest != null && o.priceCents != null && o.priceCents < highest * 0.5) o.fresh = false;
+    if (middle != null && o.priceCents != null && o.priceCents < middle * 0.5) o.fresh = false;
   }
   // every store is listed, Amazon first; the page leads with the lowest price you can pay today
   const usable = (o: OfferView) => o.fresh && o.priceCents != null && o.inStock !== false;

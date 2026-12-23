@@ -37,6 +37,27 @@ describe('priceFields', () => {
     offers: { 'x-65': Object.fromEntries(Object.entries(offers).map(([r, o]) => [r, { ...o, lastSuccessAt: at }])) },
   });
 
+  it('keeps the price two stores agree on when a third lists a 2-pack', () => {
+    // hp-527pu on 2026-12-08: Best Buy's listing was a 2 Pack
+    const p = priceFields('x-65', null, file({ amazon: { priceCents: 31999 }, walmart: { priceCents: 30999 }, bestbuy: { priceCents: 80999 } }), {}, now);
+    expect(p.bestOffer?.retailer).toBe('walmart');
+    expect(p.priceCents).toBe(30999);
+    expect(p.offers.find((o) => o.retailer === 'amazon')?.fresh).toBe(true);
+  });
+
+  it('still drops one price far below what the other stores agree on', () => {
+    // sony-bravia-7-ii-75 on 2026-12-09
+    const p = priceFields(
+      'x-65',
+      3099.99,
+      file({ amazon: { priceCents: 74999 }, bestbuy: { priceCents: 199999 }, pcrichard: { priceCents: 199800 }, official: { priceCents: 199999 } }),
+      {},
+      now
+    );
+    expect(p.offers.find((o) => o.retailer === 'amazon')?.fresh).toBe(false);
+    expect(p.priceCents).toBe(199800);
+  });
+
   it('lists Amazon first and leads with the lowest price', () => {
     const p = priceFields('x-65', 2699, file({ bestbuy: { priceCents: 119999 }, amazon: { priceCents: 129700 } }), {}, now);
     expect(p.offers.map((o) => o.retailer)).toEqual(['amazon', 'bestbuy']);

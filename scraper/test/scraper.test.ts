@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { pickListing, modelCore, parseUsd, isExcludedTitle, priceIsPlausible, matchStrength, seriesStem } from '../src/match';
+import { pickListing, modelCore, parseUsd, isExcludedTitle, isMultiPack, priceIsPlausible, matchStrength, seriesStem } from '../src/match';
 import {
   parseAmazonSearch,
   parseAmazonProduct,
@@ -498,5 +498,69 @@ describe('nextRunBy', () => {
   it("points at tomorrow morning after the day's last run", () => {
     // 20:31 in New York → 06:15 + 40 min + 4 h the next day
     expect(nextRunBy(new Date('2026-12-08T01:31:00Z'), times, tz, 40).toISOString()).toBe('2026-12-08T15:55:00.000Z');
+  });
+});
+
+describe('multi-packs', () => {
+  const hp: Target = { kind: 'monitor', slug: 'hp-527pu', modelNumber: '527pu', sizeInches: 27, brand: 'HP', family: '527pu', msrpCents: null, offers: [] };
+  const hpListing = (title: string, priceCents: number): Listing => ({
+    itemId: title,
+    title,
+    url: 'https://www.bestbuy.com/x',
+    priceCents,
+    listPriceCents: null,
+    inStock: true,
+    firstParty: true,
+  });
+  // the real Best Buy titles
+  const twoPack =
+    'HP - Series 5 Pro 527pu 27" QHD IPS Monitor With 5ms Response Time, Pivot, HDMI, Displayport & DKZ (9E0G5AA#ABA) 2 Pack - Black/Silver';
+  const single =
+    'HP - Series 5 Pro 527pu 27" QHD IPS Monitor With 5ms Response Time, Flicker Free, HDMI, Displayport & DKZ (9E0G5AA#ABA) - Black/Silver';
+
+  it.each([
+    twoPack,
+    'HP 527pu 27" Monitor (2-Pack)',
+    'HP 527pu 27" Monitor, 2PK',
+    'HP 527pu 27" Monitor (2) Pack',
+    'HP 527pu 27" Monitor Two-Pack',
+    'HP 527pu 27" Monitor Twin Pack',
+    'HP 527pu 27" Monitor Dual-Pack',
+    'HP 527pu 27" Monitor, Pack of 2',
+    'HP 527pu 27" Monitor, Pack of Two',
+    'HP 527pu 27" Monitor Bundle of 2',
+    'HP 527pu 27" Monitor Set of 2',
+    'HP 527pu 27" Monitor 10-Pack',
+    'HP 527pu 27" Monitor Multi-Pack',
+  ])('is one: %s', (title) => {
+    expect(isMultiPack(title)).toBe(true);
+    expect(isExcludedTitle(title, 'monitor')).toBe(true);
+    expect(isExcludedTitle(title, 'accessory')).toBe(true); // two arms are not the price of one either
+  });
+
+  it.each([
+    single,
+    'Hisense 65U8QG 65" 4K UHD Mini-LED LCD TVs Television Type, 1 Pack', // a real Walmart title
+    'HP 527pu 27" Monitor, Pack of 1',
+    'HP 527pu Monitor 27 Pack of 1',
+    'HP 527pu 27" Monitor Gen 2 Pack of 1',
+    'HP 527pu 27" Monitor Single Pack',
+    'Portable 16" Monitor with Battery Pack',
+    'Portable 16" Monitor, Fits Any Backpack',
+    'Monitor 27" with HDMI 2.1 Pack-in Cable',
+    'Samsung 43" Monitor with Gaming Hub V2 Pack',
+    'LG 27" Monitor 3840 x 2160, 2 x HDMI, 2 USB-C',
+    'HUANUO Dual Monitor Arm for 2 Monitors',
+    'VIVO Dual Monitor Stand, Set of Clamps',
+  ])('is not one: %s', (title) => {
+    expect(isMultiPack(title)).toBe(false);
+  });
+
+  it('takes the single monitor when the 2-pack is listed first', () => {
+    expect(pickListing([hpListing(twoPack, 80999), hpListing(single, 40999)], hp)?.priceCents).toBe(40999);
+  });
+
+  it('takes nothing when the store only lists the 2-pack', () => {
+    expect(pickListing([hpListing(twoPack, 80999)], hp)).toBeNull();
   });
 });
