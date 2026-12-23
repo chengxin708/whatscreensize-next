@@ -2,6 +2,6 @@
   "howToRead": "Each machine rewrites its own entry at the end of a run. A machine is down when the current time is past its nextRunBy. A store needs a look when it is listed in blocked, or its ok count is 0. A high failed count alone is normal: most failures are models that store does not sell.",
   "machines": {
     "nas": {"startedAt":"2026-12-23T17:32:37.555Z","finishedAt":"2026-12-23T19:19:54.070Z","nextRunBy":"2026-12-24T03:55:00.000Z","skus":114,"ok":209,"failed":240,"blocked":["amazon"],"stores":{"amazon":{"ok":0,"failed":1},"official":{"ok":51,"failed":61},"pcrichard":{"ok":47,"failed":65},"walmart":{"ok":50,"failed":62},"bestbuy":{"ok":61,"failed":51}}},
-    "office": {"startedAt":"2026-12-23T11:38:15.615Z","finishedAt":"2026-12-23T13:26:59.238Z","nextRunBy":"2026-12-23T21:55:00.000Z","skus":114,"ok":283,"failed":279,"blocked":[],"stores":{"official":{"ok":50,"failed":62},"pcrichard":{"ok":47,"failed":65},"walmart":{"ok":51,"failed":61},"amazon":{"ok":73,"failed":41},"bestbuy":{"ok":62,"failed":50}}}
+    "office": {"startedAt":"2026-12-23T17:31:55.254Z","finishedAt":"2026-12-23T19:32:10.730Z","nextRunBy":"2026-12-24T03:55:00.000Z","skus":125,"ok":289,"failed":208,"blocked":["amazon"],"stores":{"amazon":{"ok":0,"failed":1},"pcrichard":{"ok":66,"failed":58},"official":{"ok":75,"failed":49},"walmart":{"ok":74,"failed":50},"bestbuy":{"ok":74,"failed":50}}}
   }
 }
