@@ -1,6 +1,6 @@
 import { fetchHtml, politePause } from '../net';
 import { findModelLink, parseOfficialOffers, siblingSizeUrl, type OfficialOffer } from '../parse';
-import { normalizeModel, priceIsPlausible } from '../match';
+import { isOneNewUnit, normalizeModel, priceIsPlausible } from '../match';
 import type { RetailerAdapter, Target } from '../types';
 
 /**
@@ -34,7 +34,7 @@ export function offerFor(offers: OfficialOffer[], model: string): OfficialOffer 
     const s = normalizeModel(sku);
     return s === want || (s.length >= 6 && (s.startsWith(want) || want.startsWith(s)));
   };
-  const hits = offers.filter((o) => same(o.sku) && o.priceCents != null);
+  const hits = offers.filter((o) => same(o.sku) && o.priceCents != null && isOneNewUnit(o.name));
   return hits.find((o) => o.inStock !== false) ?? hits[0] ?? null;
 }
 

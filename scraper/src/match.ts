@@ -1,9 +1,9 @@
 import type { Listing, Target } from './types';
 
-/** Listings that are not the plain TV/monitor: bundles, used units, accessories made "for" a model. */
+/** Listings that are not the plain TV/monitor: bundles, accessories made "for" a model. Used units: see isUsedTitle. */
 const EXCLUDE = new RegExp(
   [
-    String.raw`\b(bundle|package|combo|renewed|refurbished|refurb|open[- ]box|pre-?owned|used|protection|warranty)\b`,
+    String.raw`\b(bundle|package|combo|protection|warranty)\b`,
     String.raw`\b(sound ?bar|subwoofer|mount(?:ing)? (?:kit|bracket)|wall mount|bracket|cover|dust|screen protector|stand only|remote only|replacement|parts|power cord)\b`,
     // a screen sold together with something: "TV with a WireLogic HDMI Cable", "with Walts Fixed Mount ... Surge Protector"
     String.raw`\b(hdmi cable|surge protector|outlet surge|fixed mount|tilt(?:ing)? mount|full[- ]motion mount|installation)\b`,
@@ -14,8 +14,27 @@ const EXCLUDE = new RegExp(
   'i'
 );
 
-/** For arms and stands only used/refurbished listings are out; "mount" and "bracket" are the product. */
-const EXCLUDE_ACCESSORY = /\b(renewed|refurbished|refurb|open[- ]box|pre-?owned|used)\b/i;
+/**
+ * Not a new unit. Every store has its own word: Walmart puts "Restored" in front of the title, Amazon adds
+ * "(Renewed)", others say refurbished, open box, pre-owned or used. A Walmart listing can switch: the same item id
+ * is titled "Restored Hisense ..." while a refurbished unit is on offer and "Hisense ..." when a new one is back.
+ */
+const USED = new RegExp(
+  [
+    // "not refurbished", "never used": a new unit saying so
+    String.raw`(?<!\b(?:not|non|never|no)[\s-]+)\b(?:refurb(?:ished)?|reconditioned|pre[\s-]?owned)\b`,
+    String.raw`(?<!\b(?:not|non|never|no)[\s-]+)(?<!\beasy[\s-])\bopen[\s-]?box\b`,
+    // "restored colors" describes the picture, not the unit
+    String.raw`(?<!\b(?:not|non|never|no)[\s-]+)\b(?:restored|re-?newed)\b(?!\s+(?:colou?rs?|details?|pictures?|images?|contrast|clarity|sound|audio|design|look)\b)`,
+    // "can be used as a TV", "used for gaming" describe what it does
+    String.raw`(?<!\b(?:not|non|never|no|be|is|are|commonly|widely|often)[\s-]+)\bused\b(?!\s+(?:for|as|with|in|by|to|on|at|when)\b)`,
+  ].join('|'),
+  'i'
+);
+
+export function isUsedTitle(title: string): boolean {
+  return USED.test(title);
+}
 
 /** Two or more; capped at 12 so a screen size in front of the word ("27 Pack of 1") is not read as a count. */
 const COUNT = String.raw`(?:[2-9]|1[0-2]|two|three|four|five|six|eight|ten|twelve)`;
@@ -40,9 +59,14 @@ export function isMultiPack(title: string): boolean {
   return MULTI_PACK.test(title);
 }
 
+/** One new unit: what every price on the site has to be, whatever the product and the store. */
+export function isOneNewUnit(title: string): boolean {
+  return !isMultiPack(title) && !isUsedTitle(title);
+}
+
 export function isExcludedTitle(title: string, kind?: Target['kind']): boolean {
-  if (isMultiPack(title)) return true;
-  return (kind === 'accessory' ? EXCLUDE_ACCESSORY : EXCLUDE).test(title);
+  // for arms and stands "mount" and "bracket" are the product, so the word list is for screens only
+  return !isOneNewUnit(title) || (kind !== 'accessory' && EXCLUDE.test(title));
 }
 
 export function normalizeModel(s: string): string {

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { pickListing, modelCore, parseUsd, isExcludedTitle, isMultiPack, priceIsPlausible, matchStrength, seriesStem } from '../src/match';
+import { pickListing, modelCore, parseUsd, isExcludedTitle, isMultiPack, isUsedTitle, priceIsPlausible, matchStrength, seriesStem } from '../src/match';
 import {
   parseAmazonSearch,
   parseAmazonProduct,
@@ -562,5 +562,84 @@ describe('multi-packs', () => {
 
   it('takes nothing when the store only lists the 2-pack', () => {
     expect(pickListing([hpListing(twoPack, 80999)], hp)).toBeNull();
+  });
+});
+
+describe('refurbished and used units', () => {
+  it.each([
+    // real Walmart titles
+    'Restored SONY K65XR90M2 TVs',
+    'Restored BenQ PD2730S 27" IPS 5K UHD (5120 x 2880) Designer Monitor, 60 Hz, 5 ms, Thunderbolt 4 (90W) Integrated USB Hub & Stereo Speakers',
+    'Restored Ergotron Desk Mount for Monitor Curved Screen Display Matte Black 45475224',
+    'Restored Hisense 75" U7 Mini-LED ULED 4K UHD Smart Google TV (75U7SG, 2026 Model)',
+    'LG OLED65C5PUA 65" TV (Restored)',
+    'LG 65" C5 OLED TV - Factory Restored',
+    'LG 65" C5 OLED TV (Renewed)',
+    'Renewed LG OLED65C5PUA',
+    'Samsung Certified Re-Newed 65" S90H',
+    'LG 65" C5 OLED TV Refurbished',
+    'LG 65" C5 OLED TV, Seller Refurb',
+    'LG 65" C5 OLED TV Open Box',
+    'LG 65" C5 OLED TV (Open-Box)',
+    'LG 65" C5 OLED TV Pre-Owned',
+    'Preowned LG 65" C5 OLED TV',
+    'Used LG 65" C5 OLED TV',
+    'LG 65" C5 OLED TV - Used - Very Good',
+    'LG 65" C5 OLED TV, Used',
+  ])('is one: %s', (title) => {
+    expect(isUsedTitle(title)).toBe(true);
+    for (const kind of ['tv', 'monitor', 'accessory'] as const) expect(isExcludedTitle(title, kind)).toBe(true);
+  });
+
+  it.each([
+    'Hisense 55-inch Class U8 Series Mini-LED QLED 4K UHD Google Smart TV (55U8QG, 2025 Model)',
+    'LG - 75" Class MRGB95 Micro RGB evo AI 4K Smart webOS TV with Triple 100% Color Coverage Certified (2026)',
+    'Samsung 43" Smart Monitor, Can Be Used as a TV',
+    'Dell 27" Monitor, Used for Gaming and Office Work',
+    'Samsung 65" TV, AI Upscaling with Restored Details',
+    'LG 65" C5 OLED TV, Brand New, Not Refurbished',
+    'LG 65" C5 OLED TV, New, Never Used',
+    'HUANUO Monitor Arm, Easy-Open Box',
+  ])('is not one: %s', (title) => {
+    expect(isUsedTitle(title)).toBe(false);
+    expect(isExcludedTitle(title, 'monitor')).toBe(false);
+  });
+
+  const u8: Target = {
+    slug: 'hisense-u8qg-55',
+    modelNumber: '55U8QG',
+    sizeInches: 55,
+    brand: 'Hisense',
+    family: 'U8QG',
+    year: 2025,
+    msrpCents: 149999,
+    offers: [],
+  };
+  const restored = L({ title: 'Restored Hisense 55" Class U8 Series Mini-LED (55U8QG, 2025 Model)', priceCents: 59995, firstParty: true });
+  const fresh = L({ title: 'Hisense 55-inch Class U8 Series Mini-LED (55U8QG, 2025 Model)', priceCents: 69799 });
+
+  it('takes the new unit when a cheaper restored one is listed first', () => {
+    expect(pickListing([restored, fresh], u8)?.priceCents).toBe(69799);
+    expect(pickListing([restored], u8)).toBeNull();
+  });
+
+  it('refuses a listing it already knows once the title turns to "Restored"', () => {
+    expect(matchStrength(fresh, u8)).toBe('model');
+    expect(matchStrength(restored, u8)).toBeNull();
+  });
+
+  it('skips the refurbished offer on a maker’s own page', () => {
+    const html = `<script type="application/ld+json">${JSON.stringify([
+      {
+        name: 'OLED65C5PUA',
+        sku: 'OLED65C5PUA',
+        offers: [
+          { price: 899, availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/RefurbishedCondition' },
+          { price: 1399, availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition' },
+        ],
+      },
+      { name: 'OLED65C5PUA (Certified Refurbished)', sku: 'OLED65C5PUA', offers: { price: 799, availability: 'https://schema.org/InStock' } },
+    ])}</script>`;
+    expect(offerFor(parseOfficialOffers(html), 'OLED65C5PUA')?.priceCents).toBe(139900);
   });
 });

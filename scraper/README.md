@@ -32,6 +32,10 @@ NAS（Docker 容器）  ─┐
 | Walmart | 普通请求读搜索结果 | 商品页有人机验证，搜索页通常能用；被拦就当轮跳过 |
 | P.C. Richard | 普通请求读搜索结果 | 每个商品一块，带它自己的型号代码、价格和原价；主要卖电视 |
 
+只收单台新机的价格：标题写明套装（2 Pack 等）或翻新、二手（Restored、Renewed、Refurbished、Open Box、Pre-owned、Used）的一律跳过，
+规则在 `src/match.ts` 的 `isOneNewUnit`，五家共用。Walmart 的翻新机只写 “Restored”，而且同一个商品编号会在新机和翻新机之间切换。
+如果翻新价已经写进了价格文件，在仓库根目录运行 `node scripts/clean-used-prices.mjs --write` 清掉，可以重复运行。
+
 任何一家出现验证码，程序会在当轮停用这家，其它照常。抓失败不会覆盖旧价格；
 网站上超过 3 天没成功更新的价格不会当作“今日价格”显示。
 

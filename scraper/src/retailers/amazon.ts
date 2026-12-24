@@ -1,6 +1,6 @@
 import { browserContext, fetchHtml, politePause } from '../net';
 import { isAmazonCaptcha, isAmazonInterstitial, parseAmazonProduct, parseAmazonSearch } from '../parse';
-import { isMultiPack, matchStrength, pickListing, priceIsPlausible } from '../match';
+import { isOneNewUnit, matchStrength, pickListing, priceIsPlausible } from '../match';
 import { BlockedError, type Listing, type PriceResult, type RetailerAdapter, type Target } from '../types';
 
 async function getPage(url: string): Promise<string> {
@@ -56,8 +56,8 @@ function toResult(target: Target, l: Listing): PriceResult {
 
 async function checkProduct(target: Target, asin: string): Promise<Listing | null> {
   const listing = parseAmazonProduct(await getPage(`https://www.amazon.com/dp/${asin}`), asin);
-  if (!listing || isMultiPack(listing.title)) return null;
-  // an accessory's ASIN comes from our own catalog, so the page is the product; only reject used/refurb
+  if (!listing || !isOneNewUnit(listing.title)) return null;
+  // an accessory's ASIN comes from our own catalog, so the page is the product
   const trusted = target.kind === 'accessory' && target.offers.some((o) => o.retailer === 'amazon' && o.retailerItemId === asin);
   if (!trusted && !matchStrength(listing, target)) return null;
   if (!priceIsPlausible(listing.priceCents, target.msrpCents, target.sizeInches)) return null;

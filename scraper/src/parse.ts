@@ -237,6 +237,8 @@ export function parseOfficialOffers(html: string): OfficialOffer[] {
         const sku = [f.sku, f.mpn, own].find((v): v is string => typeof v === 'string' && v.length > 0);
         const price = Number(f.price ?? f.lowPrice);
         if (!sku) continue;
+        // the maker's own refurbished units are marked here, not always in the name
+        if (/(?:Used|Refurbished|Damaged)Condition/i.test(String(f.itemCondition ?? o.itemCondition ?? ''))) continue;
         const availability = typeof f.availability === 'string' ? f.availability : '';
         out.push({
           sku,
